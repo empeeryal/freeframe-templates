@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact · Lintel Architecture</title>
+    <meta name="description" content="Visit or write to Lintel Architecture at 206 Winnebago Street in Decorah, Iowa. Studio hours, a map of downtown and a contact form." />
+    <meta name="theme-color" content="#f4f1e9" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lintel Architecture" />
+    <meta property="og:title" content="Contact · Lintel Architecture" />
+    <meta property="og:description" content="Visit or write to Lintel Architecture at 206 Winnebago Street in Decorah, Iowa. Studio hours, a map of downtown and a contact form." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,400&amp;family=Syncopate:wght@400;700&amp;family=Tenor+Sans&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('lintel:theme');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')d.classList.add('dark');})();</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body data-page="contact" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only z-[60] bg-blue px-4 py-3 text-on-blue focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-ink bg-paper/95 backdrop-blur">
+      <div class="wrap flex min-h-[4.25rem] items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3 text-ink"><svg viewBox="0 0 44 32" class="h-8 w-11 shrink-0" aria-hidden="true"><rect x="2" y="5" width="40" height="6" class="fill-blue"/><path d="M7 11v19M37 11v19M2 30h40" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 30V18h16v12" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/></svg><span class="leading-none"><span class="block font-label text-[1.05rem] font-bold tracking-[0.22em]">LINTEL<span class="sr-only"> Architecture, home</span></span><span class="label mt-1 hidden text-[9px] sm:block" aria-hidden="true">Architecture · Decorah, Iowa</span></span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-1">
+            <li><a class="nav-link" href="projects.html">Projects</a></li>
+            <li><a class="nav-link" href="practice.html">Practice</a></li>
+            <li><a class="nav-link" href="process.html">Process</a></li>
+            <li><a class="nav-link" href="journal.html">Journal</a></li>
+            <li><a class="nav-link" href="contact.html" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="start.html" class="btn-primary btn-sm hidden sm:inline-flex">Start a project <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode" class="grid size-11 place-items-center border border-line-strong bg-card text-ink transition hover:border-ink">
+            <svg data-icon-moon viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+            <svg data-icon-sun viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          </button>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center border border-ink bg-card lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.5rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="projects.html">Projects<span class="label" aria-hidden="true">A-100</span></a></li>
+          <li><a class="m-link" href="practice.html">Practice<span class="label" aria-hidden="true">G-001</span></a></li>
+          <li><a class="m-link" href="process.html">Process<span class="label" aria-hidden="true">G-002</span></a></li>
+          <li><a class="m-link" href="journal.html">Journal<span class="label" aria-hidden="true">G-004</span></a></li>
+          <li><a class="m-link" href="contact.html" aria-current="page">Contact<span class="label" aria-hidden="true">G-005</span></a></li>
+        </ul>
+        <a href="start.html" class="btn-primary mt-5 w-full">Start a project <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="drafting border-b border-ink">
+        <div class="wrap grid gap-8 py-12 sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+          <div>
+            <p class="flex flex-wrap items-center gap-3"><span class="sheet-no">G-005</span><span class="h-px w-10 bg-ink" aria-hidden="true"></span><span class="label">Contact</span></p>
+            <h1 class="h-page mt-5">Come up the stairs, or write.</h1>
+          </div>
+          <p class="lead">The studio is the second floor at 206 Winnebago Street, above the bakery. Visitors are welcome during studio hours; for a first meeting about a project, the brief builder is the quickest way in.</p>
+        </div>
+      </section>
+
+      <div class="wrap grid gap-10 py-12 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+        <div class="grid content-start gap-6">
+          <section class="sheet" aria-labelledby="visit-title">
+            <div class="flex items-center justify-between border-b border-ink px-5 py-2"><h2 id="visit-title" class="sheet-no">The studio</h2><span class="label">Central time</span></div>
+            <div class="grid gap-6 p-5 sm:grid-cols-2">
+              <div>
+                <p class="label-strong">Address</p>
+                <address class="mt-2 leading-relaxed not-italic">Lintel Architecture<br>206 Winnebago Street, Upstairs<br>Decorah, IA 52101</address>
+                <p class="label-strong mt-5">Phone and email</p>
+                <p class="mt-2 leading-relaxed"><a class="link" href="tel:+15635550147">(563) 555-0147</a><br><a class="link" href="mailto:hello@lintel.example">hello@lintel.example</a></p>
+              </div>
+              <div>
+                <p class="label-strong">Hours</p>
+                <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[15px]"><dt>Mon–Thu</dt><dd class="text-ink-soft">8:30 a.m.–5:30 p.m.</dd><dt>Friday</dt><dd class="text-ink-soft">8:30 a.m.–3:00 p.m.</dd><dt>Sat–Sun</dt><dd class="text-ink-soft">Closed</dd></dl>
+                <p class="mt-3 flex items-baseline gap-2 text-[15px] font-bold"><span class="dot bg-line-strong" data-open-dot aria-hidden="true"></span><span data-open-status>Closed now. Opens tomorrow at 8:30 a.m. Central</span></p>
+                <p class="mt-2 text-sm text-ink-faint"><span data-next-holiday>Closed Friday, Dec 25 for Christmas Day.</span> We close on all federal holidays.</p>
+              </div>
+            </div>
+          </section>
+
+          <figure class="sheet-inset" aria-labelledby="map-caption">
+            <div class="flex items-center justify-between border-b border-ink px-4 py-2"><span class="sheet-no">C-101</span><span class="label">Site plan · Downtown Decorah</span></div>
+            <div class="drafting px-2 py-2">
+              <svg viewBox="0 0 560 380" class="dwg block h-auto w-full" role="img" aria-label="Map of downtown Decorah: the studio on Winnebago Street between Water and Main, with the Upper Iowa River to the north">
+                <path d="M0 52 C90 30 170 70 260 48 S430 20 560 46 L560 0 L0 0 Z" class="glass" stroke="none"/>
+                <path d="M0 150H560M0 262H560M120 70V380M250 60V380M380 50V380M500 48V380" fill="none" style="stroke:var(--color-paper-2);stroke-width:14"/>
+                <path d="M0 150H560M0 262H560M120 70V380M250 60V380M380 50V380M500 48V380" class="hair"/>
+                <g class="thin">
+                  <rect x="136" y="166" width="40" height="34"/><rect x="186" y="166" width="50" height="34"/><rect x="136" y="210" width="98" height="38"/>
+                  <rect x="266" y="222" width="34" height="24"/><rect x="310" y="166" width="56" height="36"/><rect x="310" y="212" width="56" height="34"/>
+                  <rect x="396" y="166" width="90" height="80"/><rect x="136" y="276" width="98" height="90"/><rect x="266" y="276" width="100" height="40"/>
+                  <rect x="396" y="276" width="90" height="60"/><rect x="20" y="166" width="86" height="80"/><rect x="266" y="74" width="100" height="62"/><rect x="136" y="80" width="98" height="56"/>
+                </g>
+                <g aria-hidden="true">
+                  <text x="300" y="30" text-anchor="middle" class="text-[13px] sm:text-[9px]" style="font-family:var(--font-label);text-transform:uppercase;letter-spacing:.1em;paint-order:stroke;stroke:var(--color-paper-2);stroke-width:4px;stroke-linejoin:round;fill:var(--color-ink-soft);stroke:var(--color-glass)">Upper Iowa River</text>
+                  <text x="8" y="154" class="text-[12px] sm:text-[9px]" style="font-family:var(--font-label);text-transform:uppercase;letter-spacing:.1em;paint-order:stroke;stroke:var(--color-paper-2);stroke-width:4px;stroke-linejoin:round;fill:var(--color-ink-soft)">Water St.</text>
+                  <text x="8" y="266" class="text-[12px] sm:text-[9px]" style="font-family:var(--font-label);text-transform:uppercase;letter-spacing:.1em;paint-order:stroke;stroke:var(--color-paper-2);stroke-width:4px;stroke-linejoin:round;fill:var(--color-ink-soft)">Main St.</text>
+                  <text transform="translate(124 322) rotate(-90)" text-anchor="middle" class="text-[12px] sm:text-[9px]" style="font-family:var(--font-label);text-transform:uppercase;letter-spacing:.1em;paint-order:stroke;stroke:var(--color-paper-2);stroke-width:4px;stroke-linejoin:round;fill:var(--color-ink-soft)">Mill</text>
+                  <text transform="translate(254 322) rotate(-90)" text-anchor="middle" class="text-[12px] sm:text-[9px]" style="font-family:var(--font-label);text-transform:uppercase;letter-spacing:.1em;paint-order:stroke;stroke:var(--color-paper-2);stroke-width:4px;stroke-linejoin:round;fill:var(--color-ink-soft)">Winnebago</text>
+                  <text transform="translate(384 322) rotate(-90)" text-anchor="middle" class="text-[12px] sm:text-[9px]" style="font-family:var(--font-label);text-transform:uppercase;letter-spacing:.1em;paint-order:stroke;stroke:var(--color-paper-2);stroke-width:4px;stroke-linejoin:round;fill:var(--color-ink-soft)">Court</text>
+                </g>
+                <rect x="266" y="166" width="34" height="46" class="accent-fill"/>
+                <path d="M300 189H404" class="accent"/>
+                <rect x="402" y="174" width="154" height="34" class="paper" stroke="var(--color-blue)" stroke-width=".8"/>
+                <text x="412" y="197" class="text-[16px] sm:hidden" style="font-family:var(--font-label);text-transform:uppercase;letter-spacing:.08em;font-weight:700;fill:var(--color-ink)">Lintel</text>
+                <text x="412" y="188" class="t-room hidden sm:inline" style="font-size:10px;font-weight:700">Lintel</text>
+                <text x="410" y="200" class="t-area hidden sm:inline" style="font-size:7.5px">206 Winnebago, upstairs</text>
+                <circle cx="150" cy="300" r="5" class="paper" stroke="currentColor" stroke-width=".8"/><text x="160" y="304" class="text-[12px] sm:text-[9px]" style="font-family:var(--font-label);text-transform:uppercase;letter-spacing:.1em;fill:var(--color-ink-soft)">Parking</text>
+                <g transform="translate(520 330)"><circle r="14" class="thin"/><path d="M0 -13 L5 6 L0 2 L-5 6 Z" class="accent-fill"/><text y="-17" text-anchor="middle" class="t-big">N</text></g>
+              </svg>
+            </div>
+            <figcaption id="map-caption" class="border-t border-ink p-4 text-[15px] text-ink-soft">The street door is between the bakery and the bike shop; the studio is up one flight. Free two-hour parking on Winnebago Street and in the city lot behind the block. If the stairs are a problem, tell us and we will meet you downstairs or on your site.</figcaption>
+          </figure>
+        </div>
+
+        <section class="sheet-inset" aria-labelledby="form-title">
+          <div class="flex items-center justify-between border-b border-ink px-5 py-2.5"><h2 id="form-title" class="sheet-no">Write to us</h2><span class="label">We reply by <span data-reply-by>Tue, Dec 1</span></span></div>
+          <form id="contact-form" class="grid gap-5 p-5 sm:p-7" novalidate>
+            <p class="text-ink-soft">Starting a project? The <a class="link" href="start.html">brief builder</a> gives you a timeline and a meeting time. For everything else, use this form.</p>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div><label for="f-name" class="field-label">Name</label><input id="f-name" name="name" class="field" autocomplete="name" aria-describedby="f-name-error"><p id="f-name-error" class="field-error" data-error="name" hidden></p></div>
+              <div><label for="f-email" class="field-label">Email</label><input id="f-email" name="email" type="email" class="field" autocomplete="email" aria-describedby="f-email-error"><p id="f-email-error" class="field-error" data-error="email" hidden></p></div>
+              <div><label for="f-phone" class="field-label">Phone <span class="font-normal text-ink-faint">(optional)</span></label><input id="f-phone" name="phone" type="tel" class="field" autocomplete="tel" aria-describedby="f-phone-error"><p id="f-phone-error" class="field-error" data-error="phone" hidden></p></div>
+              <div><label for="f-topic" class="field-label">About</label>
+                <select id="f-topic" name="topic" class="field" aria-describedby="f-topic-error">
+                  <option value="">Choose one</option>
+                  <option value="project">A new project</option>
+                  <option value="existing">A project we are working on</option>
+                  <option value="press">Press and publications</option>
+                  <option value="careers">Working at Lintel</option>
+                  <option value="other">Something else</option>
+                </select>
+                <p id="f-topic-error" class="field-error" data-error="topic" hidden></p></div>
+            </div>
+            <div><label for="f-message" class="field-label">Message</label><textarea id="f-message" name="message" rows="6" class="field" aria-describedby="f-message-error"></textarea><p id="f-message-error" class="field-error" data-error="message" hidden></p></div>
+            <div class="flex flex-wrap items-center gap-4"><button type="submit" class="btn-primary">Send message <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></button><p class="text-sm text-ink-faint">Astrid reads every message.</p></div>
+          </form>
+          <div class="p-5 sm:p-7" data-contact-success hidden>
+            <p class="sheet-no">Message received</p>
+            <h3 id="contact-success-title" tabindex="-1" class="mt-2 font-display text-3xl outline-none">Thanks, <span data-contact-name>Sam</span>.</h3>
+            <p class="mt-3 leading-relaxed text-ink-soft">Your message is with the studio under reference <strong class="text-ink" data-contact-ref>LT-M1000</strong>. Astrid will reply by <strong class="text-ink" data-reply-by>Tue, Dec 1</strong>, or call if you left a number.</p>
+            <button type="button" class="btn-quiet mt-6" data-contact-again>Write another message</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="mt-auto border-t border-ink bg-paper">
+      <div class="wrap py-10">
+        <div class="grid border border-ink bg-card md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+          <div class="border-b border-ink p-5 lg:border-r lg:border-b-0">
+            <a href="index.html" class="flex items-center gap-3 text-ink"><svg viewBox="0 0 44 32" class="h-8 w-11 shrink-0" aria-hidden="true"><rect x="2" y="5" width="40" height="6" class="fill-blue"/><path d="M7 11v19M37 11v19M2 30h40" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 30V18h16v12" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/></svg><span class="font-label text-[1.05rem] font-bold tracking-[0.22em]">LINTEL</span></a>
+            <p class="mt-4 text-[15px] leading-relaxed text-ink-soft">Houses, renovations and small public buildings for northeast Iowa and the Driftless, drawn by hand first.</p>
+            <address class="mt-4 text-[15px] leading-relaxed not-italic">Lintel Architecture<br />206 Winnebago Street, Upstairs<br />Decorah, IA 52101<br /><a class="link" href="tel:+15635550147">(563) 555-0147</a><br /><a class="link" href="mailto:hello@lintel.example">hello@lintel.example</a></address>
+          </div>
+          <div class="border-b border-ink p-5 md:border-l lg:border-b-0 lg:border-l-0 lg:border-r">
+            <p class="label-strong">Sheet index</p>
+            <ul class="mt-3 text-[15px]">
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">A-000</span><a class="foot-link" href="index.html">Cover</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">A-100</span><a class="foot-link" href="projects.html">Projects</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-001</span><a class="foot-link" href="practice.html">Practice</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-002</span><a class="foot-link" href="process.html">Process</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-003</span><a class="foot-link" href="start.html">Start a project</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-004</span><a class="foot-link" href="journal.html">Journal</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-005</span><a class="foot-link" href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="border-b border-ink p-5 md:border-b-0 lg:border-r">
+            <p class="label-strong">Studio hours</p>
+            <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[15px]"><dt>Mon–Thu</dt><dd class="text-ink-soft">8:30 a.m.–5:30 p.m.</dd><dt>Friday</dt><dd class="text-ink-soft">8:30 a.m.–3:00 p.m.</dd><dt>Sat–Sun</dt><dd class="text-ink-soft">Closed</dd></dl>
+            <p class="mt-3 flex items-baseline gap-2 text-sm"><span class="dot bg-line-strong" data-open-dot aria-hidden="true"></span><span data-open-status>Central time. Closed on federal holidays.</span></p>
+          </div>
+          <div class="flex flex-col justify-between gap-4 p-5 md:border-l lg:border-l-0">
+            <div>
+              <p class="label-strong">Drawn by</p>
+              <p class="mt-2 text-[15px] text-ink-soft">Sigrid Engebretson, Oren Amadi and the studio</p>
+              <p class="label-strong mt-4">Issued</p>
+              <p class="mt-2 text-[15px] text-ink-soft" data-today>Nov 29, 2026</p>
+            </div>
+            <p class="text-sm text-ink-faint">© <span data-year>2026</span> Lintel Architecture. Lintel is a fictional practice: its people, clients and projects are invented.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,228 @@
+/* Lintel — Tailwind CSS v4 source.
+   Edit the tokens in @theme below, then rebuild with `npm run build` (writes assets/css/style.css). */
+@import "tailwindcss";
+
+/* Docs and metadata are not markup: keep their words out of the generated CSS. */
+@source not "../*.md";
+@source not "../*.json";
+
+/* Dark mode is a class on <html>, set before paint by the inline script in each page's <head>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Drafting paper, graphite and one accent: blueprint blue. Every color in the site comes from these. */
+  --color-paper: #f4f1e9;       /* page: warm drafting paper */
+  --color-paper-2: #ebe6da;     /* bands, tracks, selected rooms */
+  --color-card: #faf8f2;        /* sheets, cards, inputs */
+  --color-ink: #23262b;         /* graphite: text and linework */
+  --color-ink-soft: #484c53;    /* secondary text (AA on paper and paper-2) */
+  --color-ink-faint: #5f636a;   /* captions, dimensions (AA on paper and paper-2) */
+  --color-line: #d3cdbf;        /* hairlines and the fine grid */
+  --color-line-strong: #8d887c; /* inputs, dimension lines (3:1 on paper) */
+  --color-blue: #1d4f8f;        /* blueprint blue: links, buttons, the accent line */
+  --color-blue-deep: #143b6d;   /* hover */
+  --color-blue-soft: #dde5ef;   /* tinted fills, selected chips */
+  --color-on-blue: #faf8f2;     /* text on blue */
+  --color-glass: #c9d7e6;       /* glazing in drawings */
+  --color-danger: #a3361a;      /* form errors */
+
+  --font-display: "Tenor Sans", "Gill Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inria Sans", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-label: "Syncopate", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-draft: cubic-bezier(.3, .7, .2, 1);
+}
+
+/* Dark mode: a blueprint at night. The same tokens, redefined. */
+@layer base {
+  :root.dark {
+    --color-paper: #11161d;
+    --color-paper-2: #17202a;
+    --color-card: #1a232e;
+    --color-ink: #ebe7dd;
+    --color-ink-soft: #c0bcb2;
+    --color-ink-faint: #a09d95;
+    --color-line: #2b3542;
+    --color-line-strong: #66717f;
+    --color-blue: #8fb5ea;
+    --color-blue-deep: #b7d0f3;
+    --color-blue-soft: #1f3048;
+    --color-on-blue: #10161d;
+    --color-glass: #2c4561;
+    --color-danger: #ff9d85;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; color-scheme: light; }
+  body { @apply bg-paper font-sans text-[17px] text-ink antialiased; }
+  h1, h2, h3 { @apply font-display font-normal; }
+  ::selection { background: var(--color-blue); color: var(--color-on-blue); }
+  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; }
+  [id] { scroll-margin-top: 6rem; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 border px-5 text-[15px] font-bold tracking-[0.01em] whitespace-nowrap transition duration-150 select-none disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[80rem] px-4 sm:px-6 lg:px-10; }
+
+  /* The measured grid: a 12px drafting grid with a heavier line every 60px. */
+  .drafting {
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--color-line) 70%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-line) 70%, transparent) 1px, transparent 1px),
+      linear-gradient(color-mix(in srgb, var(--color-line) 32%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-line) 32%, transparent) 1px, transparent 1px);
+    background-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px;
+    background-position: -1px -1px;
+  }
+
+  /* Sheet labels: "A-101", set wide like drafting lettering. */
+  .sheet-no { @apply shrink-0 font-label text-[11px] font-bold tracking-[0.14em] whitespace-nowrap text-blue uppercase; }
+  .label { @apply font-label text-[10.5px] tracking-[0.12em] text-ink-faint uppercase; }
+  .label-strong { @apply font-label text-[10.5px] font-bold tracking-[0.12em] text-ink uppercase; }
+
+  .h-display { @apply font-display text-[2.5rem] leading-[1.04] tracking-[-0.01em] text-balance sm:text-[3.6rem] lg:text-[4.4rem]; }
+  .h-page { @apply font-display text-[2.3rem] leading-[1.06] tracking-[-0.01em] text-balance sm:text-[3.1rem] lg:text-[3.6rem]; }
+  .h-section { @apply font-display text-[1.75rem] leading-[1.12] text-balance sm:text-[2.3rem]; }
+  .lead { @apply text-lg leading-relaxed text-ink-soft text-pretty sm:text-xl; }
+  .prose-copy p { @apply mt-4 leading-relaxed text-ink-soft text-pretty first:mt-0; }
+  .link { @apply text-blue underline decoration-blue/40 decoration-1 underline-offset-4 hover:decoration-blue; }
+
+  /* Section header: sheet number, a hairline, the title. */
+  .sheet-head { @apply flex items-center gap-3 border-b border-ink pb-2; }
+
+  /* Buttons: square corners, hairline borders, like a stamped title block. */
+  .btn-primary { @apply btn border-blue bg-blue text-on-blue hover:border-blue-deep hover:bg-blue-deep; }
+  .btn-outline { @apply btn border-ink bg-card text-ink hover:bg-paper-2; }
+  .btn-quiet { @apply btn border-line-strong bg-transparent text-ink hover:border-ink; }
+  .btn-sm { @apply min-h-10 px-3.5 text-sm; }
+
+  /* Cards are drawing sheets: a hairline border with a thin inner frame. */
+  .sheet { @apply border border-ink bg-card; }
+  .sheet-inset { @apply border border-ink bg-card shadow-[inset_0_0_0_4px_var(--color-card),inset_0_0_0_5px_var(--color-line)]; }
+
+  /* Title block cells */
+  .tb-cell { @apply border-ink px-3 py-2; }
+
+  /* Chips and stamps */
+  .chip { @apply inline-flex items-center gap-1.5 border border-line-strong px-2 py-0.5 font-label text-[9.5px] tracking-[0.1em] whitespace-nowrap text-ink-soft uppercase; }
+  .chip-blue { @apply border-blue/50 bg-blue-soft text-blue-deep; }
+  .dot { @apply inline-block size-2 rounded-full; }
+
+  /* Header navigation */
+  .nav-link { @apply relative px-3 py-2 text-[15px] text-ink-soft transition hover:text-ink; }
+  .nav-link[aria-current="page"] { @apply text-ink; }
+  .nav-link[aria-current="page"]::after { content: ""; @apply absolute right-3 bottom-0.5 left-3 h-px bg-blue; box-shadow: 0 2px 0 var(--color-blue); }
+  .m-link { @apply flex items-center justify-between border-b border-line py-3.5 font-display text-xl text-ink; }
+  .m-link[aria-current="page"] { @apply text-blue; }
+
+  /* Toggle buttons (filters, sheet tabs) */
+  .toggle { @apply min-h-10 border border-line-strong bg-card px-3 text-sm text-ink-soft transition hover:border-ink hover:text-ink; }
+  .toggle[aria-pressed="true"] { @apply border-ink bg-ink text-paper; }
+  .tab { @apply min-h-11 border border-b-0 border-line-strong bg-paper-2 px-4 font-label text-[10.5px] font-bold tracking-[0.12em] text-ink-soft uppercase transition hover:text-ink; }
+  .tab[aria-selected="true"] { @apply border-ink bg-card text-blue; }
+
+  /* Choice cards (brief builder) */
+  .choice { @apply relative flex cursor-pointer items-start gap-3 border border-line-strong bg-card p-4 transition hover:border-ink; }
+  .choice:has(input:checked) { @apply border-blue bg-blue-soft shadow-[inset_3px_0_0_var(--color-blue)]; }
+  .choice:has(input:focus-visible) { @apply outline-2 outline-offset-2 outline-blue; }
+  .choice input { @apply mt-1 size-4 shrink-0 accent-blue; }
+
+  /* Form fields */
+  .field-label { @apply mb-1.5 block text-[15px] font-bold text-ink; }
+  .field { @apply block min-h-11 w-full border border-line-strong bg-card px-3 py-2 text-base text-ink placeholder:text-ink-faint focus:border-ink focus:outline-2 focus:outline-offset-1 focus:outline-blue; }
+  .field[aria-invalid="true"] { @apply border-danger; }
+  .field-error { @apply mt-1.5 text-sm font-bold text-danger; }
+  .field-hint { @apply mt-1.5 text-sm text-ink-faint; }
+
+  /* Footer */
+  .foot-link { @apply text-ink-soft hover:text-blue; }
+
+  /* Scroll reveal: only when JS runs and motion is allowed. */
+  .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s var(--ease-draft), transform .6s var(--ease-draft); }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+/* Drawings (SVG). Lines use the ink and accent tokens so they follow dark mode. */
+@layer components {
+  .dwg { color: var(--color-ink); }
+  .dwg text { font-family: var(--font-label); font-size: 7px; letter-spacing: .08em; fill: var(--color-ink-soft); text-transform: uppercase; }
+  .dwg .t-room { font-size: 6.5px; fill: var(--color-ink); }
+  .dwg .t-area { font-size: 5.5px; fill: var(--color-ink-faint); }
+  .dwg .t-dim { font-size: 5.5px; fill: var(--color-ink-faint); }
+  .dwg .t-big { font-size: 9px; fill: var(--color-ink); font-weight: 700; }
+  .dwg .wall { fill: none; stroke: var(--color-ink); stroke-width: 2.4; stroke-linejoin: miter; }
+  .dwg .part { fill: none; stroke: var(--color-ink); stroke-width: .8; }
+  .dwg .room { fill: transparent; stroke: none; transition: fill .2s; }
+  .dwg .room.is-on { fill: color-mix(in srgb, var(--color-blue) 16%, transparent); }
+  .dwg .out { fill: none; stroke: var(--color-line-strong); stroke-width: .7; stroke-dasharray: 3 2; }
+  .dwg .win { fill: var(--color-card); stroke: var(--color-ink); stroke-width: .6; }
+  .dwg .door { fill: none; stroke: var(--color-ink-soft); stroke-width: .6; }
+  .dwg .dim { fill: none; stroke: var(--color-line-strong); stroke-width: .6; }
+  .dwg .thin { fill: none; stroke: var(--color-ink); stroke-width: .6; }
+  .dwg .hair { fill: none; stroke: var(--color-ink-faint); stroke-width: .4; }
+  .dwg .cut { fill: var(--color-ink); stroke: var(--color-ink); stroke-width: 1; }
+  .dwg .cut-light { fill: var(--color-paper-2); stroke: var(--color-ink); stroke-width: 1.6; stroke-linejoin: round; }
+  .dwg .glass { fill: var(--color-glass); stroke: var(--color-ink); stroke-width: .7; }
+  .dwg .accent { fill: none; stroke: var(--color-blue); stroke-width: 1.2; }
+  .dwg .accent-fill { fill: var(--color-blue); }
+  .dwg .earth { fill: url(#none); }
+  .dwg .paper { fill: var(--color-card); }
+  .dwg .exist { fill: var(--color-paper-2); stroke: var(--color-ink-faint); stroke-width: .8; }
+
+  /* Hero axonometric: every line draws itself, then the faces fill in. */
+  .axo .ax { stroke: var(--color-ink); stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+  .axo .face { fill: var(--color-card); }
+  .axo .roof { fill: var(--color-paper-2); }
+  .axo .plinth-top { fill: color-mix(in srgb, var(--color-paper-2) 60%, var(--color-card)); stroke-width: .8; }
+  .axo .glass, .axo .win { fill: var(--color-glass); stroke-width: .8; }
+  .axo .accent { fill: var(--color-blue); stroke: var(--color-blue); }
+  .axo .thin, .axo .batten { stroke-width: .6; }
+  .axo .seam { stroke-width: .45; stroke: var(--color-ink-faint); }
+  .axo .tree { stroke-width: .7; fill: color-mix(in srgb, var(--color-blue) 6%, transparent); }
+  .axo .shadow { stroke: none; fill: color-mix(in srgb, var(--color-ink) 7%, transparent); }
+  .axo .grid-lines line { stroke: var(--color-line); stroke-width: .6; }
+  .axo .bubbles line, .axo .bubbles circle { stroke: var(--color-line-strong); stroke-width: .7; fill: var(--color-paper); }
+  .axo .bubbles text { font-family: var(--font-label); font-size: 8px; font-weight: 700; fill: var(--color-ink-faint); text-anchor: middle; }
+  .axo .dim line { stroke: var(--color-blue); stroke-width: .7; }
+  .axo .dim text, .axo .note text { font-family: var(--font-label); font-size: 10.5px; letter-spacing: .1em; fill: var(--color-ink-soft); text-transform: uppercase; }
+  .axo .dim text { fill: var(--color-blue); font-weight: 700; }
+  .axo .note circle { fill: var(--color-blue); }
+  .axo .note polyline { fill: none; stroke: var(--color-blue); stroke-width: .7; }
+}
+
+/* On phones the hero's notes, dimensions and grid letters would be too small to read: the drawing shows alone. */
+@media (max-width: 639px) {
+  .axo .note, .axo .dim text, .axo .bubbles text { display: none; }
+}
+
+@keyframes ax-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ax-fill { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+@keyframes ax-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .axo .ax { stroke-dasharray: 1; animation: ax-draw 1.1s var(--ease-draft) both, ax-fill .9s ease-out both; animation-delay: var(--d, 0s), calc(var(--d, 0s) + 1.6s); }
+  .js .axo .note, .js .axo .dim, .js .axo .bubbles { animation: ax-fade .8s ease-out both; animation-delay: calc(var(--d, 2.6s) + .4s); }
+  .js .axo .dim, .js .axo .bubbles { --d: 2.4s; }
+  .js .draw-line { stroke-dasharray: 1; animation: ax-draw 1.2s var(--ease-draft) .2s both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: #fff; }
+}

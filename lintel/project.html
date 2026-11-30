@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Project · Lintel Architecture</title>
+    <meta name="description" content="A Lintel Architecture project with its plan, section and elevation, room-by-room notes, a materials schedule and the people who built it." />
+    <meta name="theme-color" content="#f4f1e9" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lintel Architecture" />
+    <meta property="og:title" content="Project · Lintel Architecture" />
+    <meta property="og:description" content="A Lintel Architecture project with its plan, section and elevation, room-by-room notes, a materials schedule and the people who built it." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,400&amp;family=Syncopate:wght@400;700&amp;family=Tenor+Sans&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('lintel:theme');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')d.classList.add('dark');})();</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body data-page="project" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only z-[60] bg-blue px-4 py-3 text-on-blue focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-ink bg-paper/95 backdrop-blur">
+      <div class="wrap flex min-h-[4.25rem] items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3 text-ink"><svg viewBox="0 0 44 32" class="h-8 w-11 shrink-0" aria-hidden="true"><rect x="2" y="5" width="40" height="6" class="fill-blue"/><path d="M7 11v19M37 11v19M2 30h40" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 30V18h16v12" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/></svg><span class="leading-none"><span class="block font-label text-[1.05rem] font-bold tracking-[0.22em]">LINTEL<span class="sr-only"> Architecture, home</span></span><span class="label mt-1 hidden text-[9px] sm:block" aria-hidden="true">Architecture · Decorah, Iowa</span></span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-1">
+            <li><a class="nav-link" href="projects.html" aria-current="page">Projects</a></li>
+            <li><a class="nav-link" href="practice.html">Practice</a></li>
+            <li><a class="nav-link" href="process.html">Process</a></li>
+            <li><a class="nav-link" href="journal.html">Journal</a></li>
+            <li><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="start.html" class="btn-primary btn-sm hidden sm:inline-flex">Start a project <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode" class="grid size-11 place-items-center border border-line-strong bg-card text-ink transition hover:border-ink">
+            <svg data-icon-moon viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+            <svg data-icon-sun viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          </button>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center border border-ink bg-card lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.5rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="projects.html" aria-current="page">Projects<span class="label" aria-hidden="true">A-100</span></a></li>
+          <li><a class="m-link" href="practice.html">Practice<span class="label" aria-hidden="true">G-001</span></a></li>
+          <li><a class="m-link" href="process.html">Process<span class="label" aria-hidden="true">G-002</span></a></li>
+          <li><a class="m-link" href="journal.html">Journal<span class="label" aria-hidden="true">G-004</span></a></li>
+          <li><a class="m-link" href="contact.html">Contact<span class="label" aria-hidden="true">G-005</span></a></li>
+        </ul>
+        <a href="start.html" class="btn-primary mt-5 w-full">Start a project <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
+      </nav>
+    </header>
+    <main id="main" data-project-page>
+      <div data-project-found>
+        <section class="drafting border-b border-ink">
+          <div class="wrap pt-8 pb-10 sm:pb-12">
+            <nav aria-label="Breadcrumb" class="text-sm text-ink-faint"><ol class="flex flex-wrap gap-2"><li><a class="link" href="projects.html">Projects</a></li><li aria-hidden="true">/</li><li aria-current="page" data-p-crumb>Trout Run House</li></ol></nav>
+            <div class="mt-6 grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-start">
+              <div>
+                <p class="flex flex-wrap items-center gap-3"><span class="sheet-no" data-p-sheet>A-101</span><span class="h-px w-10 bg-ink" aria-hidden="true"></span><span class="label" data-p-place>Decorah, Winneshiek County, Iowa</span></p>
+                <h1 class="h-page mt-5" data-p-name>Trout Run House</h1>
+                <p class="lead mt-5" data-p-summary>A one-story house stepped into a wooded slope above Trout Run.</p>
+                <div class="mt-5 flex flex-wrap items-center gap-2"><span class="flex flex-wrap gap-2" data-p-chips></span><span data-p-star></span></div>
+                <p class="sheet mt-6 flex gap-3 p-4 text-[15px]" data-p-phase hidden><span class="dot mt-2 shrink-0 bg-blue" aria-hidden="true"></span><span><span class="label-strong block">This week</span><span data-p-phase-text></span></span></p>
+                <dl class="mt-6 border-t border-ink" data-p-facts></dl>
+              </div>
+              <figure class="sheet-inset">
+                <div class="flex items-center justify-between border-b border-ink px-4 py-2"><span class="sheet-no">A-001</span><span class="label">Axonometric</span></div>
+                <div class="drafting px-2 py-2 text-ink" data-p-axon></div>
+                <figcaption class="border-t border-ink px-4 py-2 text-[13px] text-ink-soft">The building section extruded to its full length, seen from above.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="wrap py-14" aria-labelledby="viewer-title">
+          <div class="sheet-head"><span class="sheet-no">A-200</span><h2 id="viewer-title" class="h-section ml-1">Drawings</h2></div>
+          <p class="mt-3 max-w-2xl text-ink-soft">Switch sheets with the tabs. On the plan, choose a numbered room to see its size and notes.</p>
+          <div class="mt-6 flex flex-wrap gap-1" role="tablist" aria-label="Drawing sheets">
+            <button type="button" role="tab" id="tab-plan" class="tab" data-sheet-tab="plan" aria-selected="true" aria-controls="sheet-panel">Plan</button>
+            <button type="button" role="tab" id="tab-section" class="tab" data-sheet-tab="section" aria-selected="false" aria-controls="sheet-panel" tabindex="-1">Section</button>
+            <button type="button" role="tab" id="tab-elevation" class="tab" data-sheet-tab="elevation" aria-selected="false" aria-controls="sheet-panel" tabindex="-1">Elevation</button>
+          </div>
+          <div id="sheet-panel" role="tabpanel" aria-labelledby="tab-plan" class="grid border border-ink bg-card lg:grid-cols-[1fr_21rem]">
+            <div class="min-w-0 border-b border-ink lg:border-r lg:border-b-0">
+              <p class="border-b border-line px-4 py-2 sheet-no" data-sheet-title>A-101 · Main floor plan</p>
+              <div class="drafting relative" data-sheet-stage></div>
+            </div>
+            <div class="p-5">
+              <div data-plan-side>
+                <div data-room-info aria-live="polite"></div>
+                <p class="label-strong mt-6">Room schedule</p>
+                <ul class="mt-2" data-room-list></ul>
+                <p class="mt-2 text-sm text-ink-faint" data-room-total></p>
+              </div>
+              <div data-other-side hidden>
+                <p class="label-strong">About this sheet</p>
+                <p class="mt-2 text-[15px] leading-relaxed text-ink-soft" data-other-text></p>
+                <p class="mt-4 text-sm text-ink-faint">The graphic scale at the bottom of each sheet is in feet; use it rather than measuring the screen.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="border-y border-ink bg-card" aria-labelledby="story-title">
+          <div class="wrap grid gap-10 py-14 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+            <div>
+              <div class="sheet-head"><span class="sheet-no">G-001</span><h2 id="story-title" class="h-section ml-1">The project</h2></div>
+              <div class="prose-copy mt-6 max-w-2xl text-[17px]" data-p-story></div>
+              <div class="mt-8" data-p-posts-wrap hidden><p class="label-strong">In the journal</p><ul class="mt-2 grid gap-1" data-p-posts></ul></div>
+            </div>
+            <div class="grid content-start gap-8">
+              <div><p class="label-strong">Collaborators</p><ul class="mt-2 text-[15px]" data-p-collab></ul></div>
+              <div><p class="label-strong">Recognition</p><ul class="mt-2 text-[15px]" data-p-awards></ul></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="wrap py-14" aria-labelledby="materials-title">
+          <div class="sheet-head"><span class="sheet-no">A-601</span><h2 id="materials-title" class="h-section ml-1">Materials schedule</h2></div>
+          <div class="relative mt-6 overflow-x-auto">
+            <table class="w-full min-w-[40rem] border-t border-ink text-[15px]">
+              <caption class="sr-only">Exterior and interior materials, keyed to the tags on the elevation</caption>
+              <thead><tr class="border-b border-ink text-left"><th scope="col" class="label w-14 py-2 pr-3 font-normal">Tag</th><th scope="col" class="label py-2 pr-3 font-normal">Material</th><th scope="col" class="label py-2 pr-3 font-normal">Specification</th><th scope="col" class="label py-2 font-normal">Where</th></tr></thead>
+              <tbody data-p-materials></tbody>
+            </table>
+          </div>
+          <nav class="mt-12 grid gap-4 sm:grid-cols-2" aria-label="More projects">
+            <a class="sheet group block p-5 transition hover:border-blue" href="project.html" data-p-prev><span class="label">Previous project</span><span class="mt-1 block font-display text-xl group-hover:text-blue" data-p-prev-name>Calmar Seed Barn Studio</span></a>
+            <a class="sheet group block p-5 text-right transition hover:border-blue" href="project.html" data-p-next><span class="label">Next project</span><span class="mt-1 block font-display text-xl group-hover:text-blue" data-p-next-name>Canoe Creek Farmhouse</span></a>
+          </nav>
+        </section>
+      </div>
+
+      <section class="wrap py-16" data-project-missing hidden aria-labelledby="missing-title">
+        <div class="sheet-inset mx-auto max-w-2xl p-8">
+          <p class="sheet-no">Sheet not in set</p>
+          <h1 id="missing-title" class="h-section mt-3">We couldn’t find that project.</h1>
+          <p class="mt-3 text-ink-soft">The link may be old or mistyped. Here is every project in the set:</p>
+          <ul class="mt-5 grid gap-2" data-missing-list></ul>
+          <a class="btn-outline mt-6" href="projects.html">Back to all projects</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-auto border-t border-ink bg-paper">
+      <div class="wrap py-10">
+        <div class="grid border border-ink bg-card md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+          <div class="border-b border-ink p-5 lg:border-r lg:border-b-0">
+            <a href="index.html" class="flex items-center gap-3 text-ink"><svg viewBox="0 0 44 32" class="h-8 w-11 shrink-0" aria-hidden="true"><rect x="2" y="5" width="40" height="6" class="fill-blue"/><path d="M7 11v19M37 11v19M2 30h40" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 30V18h16v12" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/></svg><span class="font-label text-[1.05rem] font-bold tracking-[0.22em]">LINTEL</span></a>
+            <p class="mt-4 text-[15px] leading-relaxed text-ink-soft">Houses, renovations and small public buildings for northeast Iowa and the Driftless, drawn by hand first.</p>
+            <address class="mt-4 text-[15px] leading-relaxed not-italic">Lintel Architecture<br />206 Winnebago Street, Upstairs<br />Decorah, IA 52101<br /><a class="link" href="tel:+15635550147">(563) 555-0147</a><br /><a class="link" href="mailto:hello@lintel.example">hello@lintel.example</a></address>
+          </div>
+          <div class="border-b border-ink p-5 md:border-l lg:border-b-0 lg:border-l-0 lg:border-r">
+            <p class="label-strong">Sheet index</p>
+            <ul class="mt-3 text-[15px]">
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">A-000</span><a class="foot-link" href="index.html">Cover</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">A-100</span><a class="foot-link" href="projects.html">Projects</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-001</span><a class="foot-link" href="practice.html">Practice</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-002</span><a class="foot-link" href="process.html">Process</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-003</span><a class="foot-link" href="start.html">Start a project</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-004</span><a class="foot-link" href="journal.html">Journal</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-005</span><a class="foot-link" href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="border-b border-ink p-5 md:border-b-0 lg:border-r">
+            <p class="label-strong">Studio hours</p>
+            <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[15px]"><dt>Mon–Thu</dt><dd class="text-ink-soft">8:30 a.m.–5:30 p.m.</dd><dt>Friday</dt><dd class="text-ink-soft">8:30 a.m.–3:00 p.m.</dd><dt>Sat–Sun</dt><dd class="text-ink-soft">Closed</dd></dl>
+            <p class="mt-3 flex items-baseline gap-2 text-sm"><span class="dot bg-line-strong" data-open-dot aria-hidden="true"></span><span data-open-status>Central time. Closed on federal holidays.</span></p>
+          </div>
+          <div class="flex flex-col justify-between gap-4 p-5 md:border-l lg:border-l-0">
+            <div>
+              <p class="label-strong">Drawn by</p>
+              <p class="mt-2 text-[15px] text-ink-soft">Sigrid Engebretson, Oren Amadi and the studio</p>
+              <p class="label-strong mt-4">Issued</p>
+              <p class="mt-2 text-[15px] text-ink-soft" data-today>Nov 29, 2026</p>
+            </div>
+            <p class="text-sm text-ink-faint">© <span data-year>2026</span> Lintel Architecture. Lintel is a fictional practice: its people, clients and projects are invented.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

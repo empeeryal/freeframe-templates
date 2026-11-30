@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The practice · Lintel Architecture</title>
+    <meta name="description" content="Meet the principals and team of Lintel Architecture in Decorah, Iowa: how we work, what we value, the studio on Winnebago Street and our awards and publications." />
+    <meta name="theme-color" content="#f4f1e9" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lintel Architecture" />
+    <meta property="og:title" content="The practice · Lintel Architecture" />
+    <meta property="og:description" content="Meet the principals and team of Lintel Architecture in Decorah, Iowa: how we work, what we value, the studio on Winnebago Street and our awards and publications." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,400&amp;family=Syncopate:wght@400;700&amp;family=Tenor+Sans&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('lintel:theme');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')d.classList.add('dark');})();</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body data-page="practice" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only z-[60] bg-blue px-4 py-3 text-on-blue focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-ink bg-paper/95 backdrop-blur">
+      <div class="wrap flex min-h-[4.25rem] items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3 text-ink"><svg viewBox="0 0 44 32" class="h-8 w-11 shrink-0" aria-hidden="true"><rect x="2" y="5" width="40" height="6" class="fill-blue"/><path d="M7 11v19M37 11v19M2 30h40" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 30V18h16v12" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/></svg><span class="leading-none"><span class="block font-label text-[1.05rem] font-bold tracking-[0.22em]">LINTEL<span class="sr-only"> Architecture, home</span></span><span class="label mt-1 hidden text-[9px] sm:block" aria-hidden="true">Architecture · Decorah, Iowa</span></span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-1">
+            <li><a class="nav-link" href="projects.html">Projects</a></li>
+            <li><a class="nav-link" href="practice.html" aria-current="page">Practice</a></li>
+            <li><a class="nav-link" href="process.html">Process</a></li>
+            <li><a class="nav-link" href="journal.html">Journal</a></li>
+            <li><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="start.html" class="btn-primary btn-sm hidden sm:inline-flex">Start a project <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode" class="grid size-11 place-items-center border border-line-strong bg-card text-ink transition hover:border-ink">
+            <svg data-icon-moon viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+            <svg data-icon-sun viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          </button>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center border border-ink bg-card lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.5rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="projects.html">Projects<span class="label" aria-hidden="true">A-100</span></a></li>
+          <li><a class="m-link" href="practice.html" aria-current="page">Practice<span class="label" aria-hidden="true">G-001</span></a></li>
+          <li><a class="m-link" href="process.html">Process<span class="label" aria-hidden="true">G-002</span></a></li>
+          <li><a class="m-link" href="journal.html">Journal<span class="label" aria-hidden="true">G-004</span></a></li>
+          <li><a class="m-link" href="contact.html">Contact<span class="label" aria-hidden="true">G-005</span></a></li>
+        </ul>
+        <a href="start.html" class="btn-primary mt-5 w-full">Start a project <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="drafting border-b border-ink">
+        <div class="wrap grid gap-8 py-12 sm:py-14 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+          <div>
+            <p class="flex flex-wrap items-center gap-3"><span class="sheet-no">G-001</span><span class="h-px w-10 bg-ink" aria-hidden="true"></span><span class="label">The practice</span></p>
+            <h1 class="h-page mt-5">Six people, one long table, <span data-years-practice>15</span> years of buildings in the Driftless.</h1>
+          </div>
+          <p class="lead">Sigrid Engebretson started Lintel in 2011 to design for the place she grew up. Oren Amadi joined in 2015 and brought the civic and preservation work. Everyone here has a hand in every project.</p>
+        </div>
+      </section>
+
+      <section class="wrap py-14 sm:py-16" aria-labelledby="principals-title">
+        <div class="sheet-head reveal"><span class="sheet-no">G-101</span><h2 id="principals-title" class="h-section ml-1">Principals</h2></div>
+        <ul class="mt-8 grid gap-6 xl:grid-cols-2" data-principals></ul>
+      </section>
+
+      <section class="wrap pb-14 sm:pb-16" aria-labelledby="team-title">
+        <div class="sheet-head reveal"><span class="sheet-no">G-102</span><h2 id="team-title" class="h-section ml-1">The studio</h2></div>
+        <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-team></ul>
+      </section>
+
+      <section class="border-y border-ink bg-card" aria-labelledby="approach-title">
+        <div class="wrap grid gap-10 py-14 sm:py-16 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+          <div class="reveal">
+            <div class="sheet-head"><span class="sheet-no">G-201</span><h2 id="approach-title" class="h-section ml-1">Approach</h2></div>
+            <p class="lead mt-6">A lintel is the beam over a door or window: the plain piece that carries the wall so the opening can exist. We named the practice after it because that is most of the job.</p>
+          </div>
+          <ol class="reveal grid gap-px border border-ink bg-ink sm:grid-cols-3">
+            <li class="bg-card p-5"><p class="sheet-no">01</p><h3 class="mt-2 text-xl">Fit the site</h3><p class="mt-2 text-[15px] leading-relaxed text-ink-soft">Bluffs, floodplains, northwest winds and limestone a foot down. The land decides the first half of the design.</p></li>
+            <li class="bg-card p-5"><p class="sheet-no">02</p><h3 class="mt-2 text-xl">Fewer, better rooms</h3><p class="mt-2 text-[15px] leading-relaxed text-ink-soft">We would rather help you build 1,800 good square feet than 2,600 ordinary ones, and we will tell you when a room isn’t earning its keep.</p></li>
+            <li class="bg-card p-5"><p class="sheet-no">03</p><h3 class="mt-2 text-xl">Drawn to be built</h3><p class="mt-2 text-[15px] leading-relaxed text-ink-soft">Our drawings answer the builder’s questions before they ask. Fewer surprises means fewer change orders.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="wrap grid gap-10 py-14 sm:py-16 lg:grid-cols-2 lg:gap-16" aria-labelledby="values-title">
+        <div class="reveal">
+          <div class="sheet-head"><span class="sheet-no">G-202</span><h2 id="values-title" class="h-section ml-1">What we value</h2></div>
+          <dl class="mt-6">
+            <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[11rem_1fr]"><dt class="font-display text-lg">Plain talk</dt><dd class="text-ink-soft">Fees in writing before you commit, cost estimates at every phase, and bad news early.</dd></div>
+            <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[11rem_1fr]"><dt class="font-display text-lg">Local hands</dt><dd class="text-ink-soft">Builders, millworkers and quarries within a short drive, so the money and the knowledge stay here.</dd></div>
+            <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[11rem_1fr]"><dt class="font-display text-lg">Long life</dt><dd class="text-ink-soft">Buildings designed to need a new roof in fifty years, not a new everything in twenty.</dd></div>
+            <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[11rem_1fr]"><dt class="font-display text-lg">Small is fine</dt><dd class="text-ink-soft">A sauna, a porch or a stair can get the same care as a library.</dd></div>
+          </dl>
+        </div>
+        <figure class="reveal sheet-inset">
+          <div class="flex items-center justify-between border-b border-ink px-4 py-2"><span class="sheet-no">G-203</span><span class="label">The studio · Front elevation</span></div>
+          <div class="drafting px-3 py-3">
+            <svg viewBox="0 0 520 380" class="dwg block h-auto w-full" role="img" aria-label="Front elevation of the studio building: a two-story 1880s brick commercial building with a bakery storefront below and the studio's tall windows above">
+              <defs><pattern id="studio-brick" width="18" height="12" patternUnits="userSpaceOnUse"><path d="M0 6H18M0 12H18M9 0V6M0 6V12" stroke="var(--color-ink-faint)" stroke-width=".4" fill="none"/></pattern></defs>
+              <rect x="110" y="40" width="300" height="300" class="paper"/>
+              <rect x="110" y="40" width="300" height="300" fill="url(#studio-brick)"/>
+              <path d="M100 40H420V58H100Z" class="cut-light"/>
+              <path d="M104 58H416" class="thin"/>
+              <g>
+                <rect x="140" y="88" width="46" height="96" class="glass"/><path d="M140 136H186M163 88V184" class="thin"/><path d="M134 82H192" class="wall"/>
+                <rect x="237" y="88" width="46" height="96" class="glass"/><path d="M237 136H283M260 88V184" class="thin"/><path d="M231 82H289" class="wall"/>
+                <rect x="334" y="88" width="46" height="96" class="glass"/><path d="M334 136H380M357 88V184" class="thin"/><path d="M328 82H386" class="wall"/>
+              </g>
+              <path d="M110 210H410" class="wall"/>
+              <rect x="122" y="222" width="110" height="104" class="glass"/><path d="M177 222V326" class="thin"/>
+              <rect x="250" y="226" width="36" height="114" class="paper" stroke="currentColor" stroke-width="1"/><rect x="256" y="234" width="24" height="44" class="glass"/>
+              <rect x="300" y="222" width="98" height="104" class="glass"/><path d="M349 222V326" class="thin"/>
+              <rect x="406" y="214" width="4" height="126" class="cut"/>
+              <rect x="110" y="40" width="300" height="300" class="wall" fill="none"/>
+              <path d="M40 340H480" class="wall"/>
+              <path d="M410 160H446" class="accent"/><text x="450" y="163" class="t-dim" style="font-size:10px">Studio</text>
+              <path d="M410 268H446" class="accent"/><text x="450" y="271" class="t-dim" style="font-size:10px">Bakery</text>
+              <text x="260" y="30" text-anchor="middle" class="t-big">1888</text>
+              <path d="M110 362H410M110 356V368M410 356V368" class="dim"/><text x="260" y="376" text-anchor="middle" class="t-dim" style="font-size:10px">25′-0″</text>
+            </svg>
+          </div>
+          <figcaption class="border-t border-ink p-4 text-[15px] leading-relaxed text-ink-soft">Our studio is the second floor of an 1888 commercial building on Winnebago Street, above a bakery. Three tall windows face west; the flat files, the model shelves and the long table fill the rest. Visitors are welcome during studio hours.</figcaption>
+        </figure>
+      </section>
+
+      <section class="drafting border-t border-ink" aria-labelledby="recognition">
+        <div class="wrap grid gap-10 py-14 sm:py-16 lg:grid-cols-2 lg:gap-16">
+          <div class="reveal">
+            <div class="sheet-head"><span class="sheet-no">G-301</span><h2 id="recognition" class="h-section ml-1">Awards</h2></div>
+            <ul class="mt-4" data-awards></ul>
+          </div>
+          <div class="reveal">
+            <div class="sheet-head"><span class="sheet-no">G-302</span><h2 class="h-section ml-1">Publications</h2></div>
+            <ul class="mt-4" data-publications></ul>
+            <div class="sheet mt-8 p-5"><p class="font-display text-xl">Writing about small buildings in the Midwest?</p><p class="mt-2 text-[15px] text-ink-soft">Drawings and project notes are available to the press on request.</p><a class="link mt-3 inline-block" href="contact.html?topic=press">Contact the studio</a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-auto border-t border-ink bg-paper">
+      <div class="wrap py-10">
+        <div class="grid border border-ink bg-card md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+          <div class="border-b border-ink p-5 lg:border-r lg:border-b-0">
+            <a href="index.html" class="flex items-center gap-3 text-ink"><svg viewBox="0 0 44 32" class="h-8 w-11 shrink-0" aria-hidden="true"><rect x="2" y="5" width="40" height="6" class="fill-blue"/><path d="M7 11v19M37 11v19M2 30h40" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 30V18h16v12" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/></svg><span class="font-label text-[1.05rem] font-bold tracking-[0.22em]">LINTEL</span></a>
+            <p class="mt-4 text-[15px] leading-relaxed text-ink-soft">Houses, renovations and small public buildings for northeast Iowa and the Driftless, drawn by hand first.</p>
+            <address class="mt-4 text-[15px] leading-relaxed not-italic">Lintel Architecture<br />206 Winnebago Street, Upstairs<br />Decorah, IA 52101<br /><a class="link" href="tel:+15635550147">(563) 555-0147</a><br /><a class="link" href="mailto:hello@lintel.example">hello@lintel.example</a></address>
+          </div>
+          <div class="border-b border-ink p-5 md:border-l lg:border-b-0 lg:border-l-0 lg:border-r">
+            <p class="label-strong">Sheet index</p>
+            <ul class="mt-3 text-[15px]">
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">A-000</span><a class="foot-link" href="index.html">Cover</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">A-100</span><a class="foot-link" href="projects.html">Projects</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-001</span><a class="foot-link" href="practice.html">Practice</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-002</span><a class="foot-link" href="process.html">Process</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-003</span><a class="foot-link" href="start.html">Start a project</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-004</span><a class="foot-link" href="journal.html">Journal</a></li>
+              <li class="grid grid-cols-[3.75rem_1fr] gap-2 border-b border-line py-1.5"><span class="label pt-0.5">G-005</span><a class="foot-link" href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="border-b border-ink p-5 md:border-b-0 lg:border-r">
+            <p class="label-strong">Studio hours</p>
+            <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[15px]"><dt>Mon–Thu</dt><dd class="text-ink-soft">8:30 a.m.–5:30 p.m.</dd><dt>Friday</dt><dd class="text-ink-soft">8:30 a.m.–3:00 p.m.</dd><dt>Sat–Sun</dt><dd class="text-ink-soft">Closed</dd></dl>
+            <p class="mt-3 flex items-baseline gap-2 text-sm"><span class="dot bg-line-strong" data-open-dot aria-hidden="true"></span><span data-open-status>Central time. Closed on federal holidays.</span></p>
+          </div>
+          <div class="flex flex-col justify-between gap-4 p-5 md:border-l lg:border-l-0">
+            <div>
+              <p class="label-strong">Drawn by</p>
+              <p class="mt-2 text-[15px] text-ink-soft">Sigrid Engebretson, Oren Amadi and the studio</p>
+              <p class="label-strong mt-4">Issued</p>
+              <p class="mt-2 text-[15px] text-ink-soft" data-today>Nov 29, 2026</p>
+            </div>
+            <p class="text-sm text-ink-faint">© <span data-year>2026</span> Lintel Architecture. Lintel is a fictional practice: its people, clients and projects are invented.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

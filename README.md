@@ -16,7 +16,7 @@ documentation, other stacks and premium templates are on [freeframe.dev](https:/
 Open `index.html` in a browser: no install or build step is needed. Each template's `README.md` and
 `DOCS.md` explain how to customize and deploy it.
 
-## Templates (87)
+## Templates (88)
 
 ### App
 
@@ -136,6 +136,7 @@ Open `index.html` in a browser: no install or build step is needed. Each templat
 | --- | --- |
 | [<img src="https://freeframe.dev/thumbs/folio.jpg" width="240" alt="Folio template">](https://freeframe.dev/templates/folio?ref=github) | **[Folio](folio/)**<br>A bold, dark portfolio for designers who want their work to do the talking.<br>[Live preview](https://freeframe.dev/demos/html/folio/index.html?ref=github) · [Docs](https://freeframe.dev/templates/folio/docs/html?ref=github)<br>Also for Next.js, Astro, Nuxt, WordPress on [freeframe.dev](https://freeframe.dev/templates/folio?ref=github) |
 | [<img src="https://freeframe.dev/thumbs/lens.jpg" width="240" alt="Lens template">](https://freeframe.dev/templates/lens?ref=github) | **[Lens](lens/)**<br>An image-led portfolio for wedding, portrait and travel photographers.<br>[Live preview](https://freeframe.dev/demos/html/lens/index.html?ref=github) · [Docs](https://freeframe.dev/templates/lens/docs/html?ref=github)<br>Also for Next.js, Astro, Nuxt, WordPress on [freeframe.dev](https://freeframe.dev/templates/lens?ref=github) |
+| [<img src="https://freeframe.dev/thumbs/lintel.jpg" width="240" alt="Lintel template">](https://freeframe.dev/templates/lintel?ref=github) | **[Lintel](lintel/)**<br>An architect's portfolio drawn like a construction set, with interactive plans, sections and elevations for every project and a brief builder that plans your timeline.<br>[Live preview](https://freeframe.dev/demos/html/lintel/index.html?ref=github) · [Docs](https://freeframe.dev/templates/lintel/docs/html?ref=github)<br>Also for Next.js, Astro, Nuxt, WordPress on [freeframe.dev](https://freeframe.dev/templates/lintel?ref=github) |
 | [<img src="https://freeframe.dev/thumbs/overprint.jpg" width="240" alt="Overprint template">](https://freeframe.dev/templates/overprint?ref=github) | **[Overprint](overprint/)**<br>A risograph-print portfolio for an independent illustrator, with overprinting inks, a print shop and a commission estimator.<br>[Live preview](https://freeframe.dev/demos/html/overprint/index.html?ref=github) · [Docs](https://freeframe.dev/templates/overprint/docs/html?ref=github) |
 | [<img src="https://freeframe.dev/thumbs/rillmark.jpg" width="240" alt="Rillmark template">](https://freeframe.dev/templates/rillmark?ref=github) | **[Rillmark](rillmark/)**<br>An editorial, kinetic portfolio for an independent motion designer and director, with a live showreel, case studies and a fee estimator.<br>[Live preview](https://freeframe.dev/demos/html/rillmark/index.html?ref=github) · [Docs](https://freeframe.dev/templates/rillmark/docs/html?ref=github) |
 
