@@ -6,7 +6,7 @@ Profile is a developer portfolio with a résumé, projects, writing and a ⌘K c
 person is **Sam Lindqvist**, a fictional engineer. It pairs a printable résumé and a filterable project
 gallery with a writing archive, a `/uses` page and a validated contact form, with persistent dark mode
 and keyboard-first navigation. It is built with HTML5, Tailwind CSS v4 and vanilla JavaScript, and needs
-no build step. This guide covers version 1.1.13.
+no build step. This guide covers version 1.1.14.
 
 Live demo: [freeframe.dev/templates/profile](https://freeframe.dev/templates/profile)
 
@@ -83,7 +83,7 @@ change them.
 
 ### Content
 
-All words are in the HTML. Search and replace "Sam Lindqvist" and `sam@example.com` across the folder
+All words are in the HTML. Search and replace "Sam Lindqvist" and `sam@samlindqvist.example` across the folder
 (including `<meta name="author">`). Things driven by attributes or scripts:
 
 - **Projects** on `projects.html`: each card in `[data-project-grid]` has comma-separated tags with no

@@ -5,7 +5,7 @@
 Folio is a dark, type-led portfolio for product designers, developers and small studios. The demo
 content belongs to Mira Okafor, a fictional independent product designer in Lancaster, PA, with six sample
 projects and one full case study. It is built with plain HTML5, Tailwind CSS v4 and a small vanilla
-JavaScript file, so it runs without a build step. This guide covers version 1.1.11.
+JavaScript file, so it runs without a build step. This guide covers version 1.1.12.
 
 Live demo: [freeframe.dev/templates/folio](https://freeframe.dev/templates/folio)
 
@@ -92,7 +92,7 @@ To change fonts, replace that link on every page and update `--font-sans` and `-
 
 ### Content
 
-All text is plain HTML in the page files. Names, email address (`hello@example.com`) and the
+All text is plain HTML in the page files. Names, email address (`hello@miraokafor.example`) and the
 city appear on several pages, so a project-wide search and replace is the quickest way to rebrand.
 
 **Projects** are `<article>` cards. On `work.html` each card carries its categories:
@@ -196,7 +196,7 @@ and pauses on hover. Reduced motion stops it.
 
 ### Copy email button
 
-Any button with `data-copy="hello@example.com"` copies that value to the clipboard and briefly changes
+Any button with `data-copy="hello@miraokafor.example"` copies that value to the clipboard and briefly changes
 its `[data-copy-label]` text to "Copied" (or "Press Ctrl+C" if the browser blocks clipboard access).
 Change the attribute when you change the email address.
 
@@ -256,7 +256,7 @@ a reply within two business days, like the "Response time" on the page: change b
      success.hidden = false;
      success.focus();
    }).catch(function () {
-     alert('Sorry, the message could not be sent. Please email hello@example.com.');
+     alert('Sorry, the message could not be sent. Please email hello@miraokafor.example.');
    });
    ```
 

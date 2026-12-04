@@ -6,6 +6,12 @@ All notable changes to the Keystone HTML template are documented here. The forma
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-04
+
+### Fixed
+
+- The portfolio heading reads "since 2022" instead of a range ending in 2026, so it never goes out of date.
+
 ## [1.0.7] - 2026-11-19
 
 ### Fixed

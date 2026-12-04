@@ -7,6 +7,12 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.15] - 2026-12-04
+
+### Fixed
+
+- Contact email addresses use the business's own fictional domain (amaraandtheo.example) instead of example.com.
+
 ## [1.0.14] - 2026-11-19
 
 ### Fixed

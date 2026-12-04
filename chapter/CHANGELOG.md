@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-04
+
+### Fixed
+
+- The stylesheet is now built from this template's own pages only, so it's about 55 KB instead of 434 KB.
+
 ## [1.0.6] - 2026-11-19
 
 ### Fixed

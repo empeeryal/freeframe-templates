@@ -301,7 +301,7 @@ The RSVP sends `state`, a plain object:
   "plusOne": { "bringing": false, "name": "", "meal": "", "dietary": "" },
   "song": "September",
   "note": "",
-  "email": "priya@example.com"
+  "email": "priya@amaraandtheo.example"
 }
 ```
 

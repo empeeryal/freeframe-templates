@@ -4,6 +4,12 @@ All notable changes to Frond are documented here.
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-04
+
+### Fixed
+
+- Every page now has an `og:site_name` tag for link previews.
+
 ## [1.0.5] - 2026-11-24
 
 ### Fixed

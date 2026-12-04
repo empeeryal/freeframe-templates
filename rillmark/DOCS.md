@@ -3,11 +3,11 @@
 ## Overview
 
 Rillmark is a multi-page portfolio website for an independent motion designer and director. The demo is
-built for Rillmark, the fictional studio of Marika Drever on Arch Street in Hartford, Connecticut, who makes
+built for Rillmark, the fictional studio of Marika Drever on Arch Street in Worcester, Massachusetts, who makes
 title sequences, brand motion, explainer animation and music videos. It is plain HTML5, Tailwind CSS v4
 and vanilla JavaScript with no dependencies: a showreel drawn live in SVG, fifteen projects with their own
 case studies and artwork, a fee estimator in dollars, a journal, an about page and a project inquiry. This
-guide covers version 1.0.4 (see `template.json` and [CHANGELOG.md](CHANGELOG.md)). The template page,
+guide covers version 1.0.5 (see `template.json` and [CHANGELOG.md](CHANGELOG.md)). The template page,
 with a link to the live demo, is at https://freeframe.dev/templates/rillmark.
 
 American spelling, US dollars and Eastern time (America/New_York) are used throughout.
@@ -48,7 +48,7 @@ rillmark/
     js/main.js           every script: dates, artwork, showreel, filters, case study, estimator, forms
     img/favicon.svg      browser tab icon
     img/marika.svg       illustrated portrait of the director (400 x 480)
-    img/studio.svg       illustration of the studio window over the Connecticut River (640 x 480)
+    img/studio.svg       illustration of the studio window over the Blackstone River (640 x 480)
     img/og-image.svg     social sharing image source (1200 x 630)
     img/og-image.png     social sharing image used by og:image
   src/input.css          Tailwind source: design tokens and components
@@ -351,7 +351,7 @@ shows the latest three.
 
 ### Studio clock and availability
 
-The header and contact page show the time in Hartford (`[data-local-clock]`, "2:32 PM EST" or "EDT"), updated
+The header and contact page show the time in Worcester (`[data-local-clock]`, "2:32 PM EST" or "EDT"), updated
 every 15 seconds. `[data-open-state]` on the contact page says whether the studio is open, from
 `STUDIO.hours`, federal holidays and the winter closure. Availability is described in
 [Demo dates](#demo-dates).

@@ -7,6 +7,12 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-04
+
+### Fixed
+
+- One customer logo on the home page no longer looks like a real web address.
+
 ## [1.0.7] - 2026-11-15
 
 ### Fixed

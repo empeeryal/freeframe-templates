@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.14] - 2026-12-04
+
+### Fixed
+
+- The discography heading reads "since 2019" instead of a range ending in 2026, so it never goes out of date.
+
 ## [1.0.13] - 2026-11-19
 
 ### Fixed

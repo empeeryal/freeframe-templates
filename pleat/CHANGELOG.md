@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-04
+
+### Fixed
+
+- Every page now has an `og:site_name` tag for link previews.
+
 ## [1.0.6] - 2026-11-19
 
 ### Fixed

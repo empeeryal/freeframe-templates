@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-04
+
+### Fixed
+
+- The onboarding chart caption on the home page no longer names a fixed year.
+
 ## [1.0.5] - 2026-11-19
 
 ### Fixed

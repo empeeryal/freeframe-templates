@@ -20,7 +20,7 @@ window.RILLMARK = (function () {
     director: 'Marika Drever',
     email: 'studio@rillmark.example',
     phone: '(860) 555-0152',
-    address: ['Studio 3, 61 Arch Street', 'Hartford, CT 06103'],
+    address: ['Studio 3, 61 Arch Street', 'Worcester, MA 01608'],
     // Opening hours, by day of the week (0 = Sunday). Times are America/New_York.
     hours: { 1: ['09:30', '17:30'], 2: ['09:30', '17:30'], 3: ['09:30', '17:30'], 4: ['09:30', '17:30'], 5: ['09:30', '14:00'] },
     // How far ahead a new project can start, and how many business days a reply takes.
@@ -129,7 +129,7 @@ window.RILLMARK = (function () {
     {
       id: 'lowlight-hours', title: 'The Lowlight Hours', client: 'Kettlebrook Pictures', discipline: 'titles', year: 2025, runtime: 72,
       role: 'Title design and animation', motif: 'windows', palette: ['#101828', '#f6efe1', '#f2b84b', '#5f7da8'],
-      summary: 'Opening titles for a six-part drama set in one Hartford apartment house over one long night.',
+      summary: 'Opening titles for a six-part drama set in one Worcester apartment house over one long night.',
       tags: ['drama', 'television', 'opening titles', 'typography'],
       brief: [
         'The Lowlight Hours follows six neighbors in a Frog Hollow six-family house over a single winter night. The showrunner wanted titles that told you that before anyone spoke.',
@@ -155,12 +155,12 @@ window.RILLMARK = (function () {
       quote: { text: 'Marika found the visual idea inside a very complicated show, then gave us titles our viewers talk about.', name: 'Annis Greig', role: 'Series producer, Kettlebrook Pictures' }
     },
     {
-      id: 'heat-gets-home', title: 'How the Heat Gets Home', client: 'Coltsville Heat', discipline: 'explainer', year: 2025, runtime: 95,
+      id: 'heat-gets-home', title: 'How the Heat Gets Home', client: 'Canal District Heat', discipline: 'explainer', year: 2025, runtime: 95,
       role: 'Script, design and animation', motif: 'pipes', palette: ['#f2eadf', '#2b2233', '#e4572e', '#2f8f83'],
       summary: 'An explainer for a community heat network: where the warm water comes from and what it costs.',
       tags: ['energy', 'co-op', 'community', 'public information'],
       brief: [
-        'Coltsville Heat is a community-owned heat network connecting 900 apartments to warmth from a riverside water-source heat pump. Residents had questions: is it safe, what happens to my boiler, who do I call?',
+        'Canal District Heat is a community-owned heat network connecting 900 apartments to warmth from a riverside water-source heat pump. Residents had questions: is it safe, what happens to my boiler, who do I call?',
         'The co-op needed one film for door-to-door tablets, the website and a public meeting, with subtitles in four languages.'
       ],
       frames: [
@@ -171,7 +171,7 @@ window.RILLMARK = (function () {
       ],
       process: [
         { title: 'Questions first', text: 'We sat in on two residents’ meetings and wrote the script from the questions people actually asked.' },
-        { title: 'One drop of water', text: 'The film follows a single drop of warm water from the Connecticut River to a kitchen radiator, so nobody has to understand a diagram.' },
+        { title: 'One drop of water', text: 'The film follows a single drop of warm water from the Blackstone River to a kitchen radiator, so nobody has to understand a diagram.' },
         { title: 'Four languages', text: 'Type and timing were designed so the subtitles in English, Spanish, Polish and Portuguese never fight the animation.' }
       ],
       results: [
@@ -179,7 +179,7 @@ window.RILLMARK = (function () {
         { figure: '4', label: 'subtitle languages' },
         { figure: '−60%', label: 'calls to the helpline asking how it works' }
       ],
-      credits: [['Client', 'Coltsville Heat'], ['Script, design and animation', 'Marika Drever'], ['Voice and sound', 'Calum Torrance']],
+      credits: [['Client', 'Canal District Heat'], ['Script, design and animation', 'Marika Drever'], ['Voice and sound', 'Calum Torrance']],
       quote: null
     },
     {
@@ -412,7 +412,7 @@ window.RILLMARK = (function () {
       summary: 'A fundraising film for a children’s literacy nonprofit that puts a book in every school bag.',
       tags: ['nonprofit', 'children', 'fundraising', 'illustration'],
       brief: [
-        'Bookwren gives a free book to every elementary school student in Greater Hartford each semester. The nonprofit needed a film for its benefit night that would make adults reach for their phones.',
+        'Bookwren gives a free book to every elementary school student in Greater Worcester each semester. The nonprofit needed a film for its benefit night that would make adults reach for their phones.',
         'Requirements: under 90 seconds, no sad music, and a clear ask at the end.'
       ],
       frames: [
@@ -422,7 +422,7 @@ window.RILLMARK = (function () {
         { t: 0.96, caption: 'The ask: $10 is one child’s book for a semester.' }
       ],
       process: [
-        { title: 'Children’s drawings', text: 'Students from two Hartford elementary schools drew the creatures that fly out of the bag.' },
+        { title: 'Children’s drawings', text: 'Students from two Worcester elementary schools drew the creatures that fly out of the bag.' },
         { title: 'One clear number', text: 'The whole script builds to one figure, $10, so the ask is impossible to miss.' },
         { title: 'Made for a school gym', text: 'Mixed for a school-gym PA as well as phones.' }
       ],
@@ -440,7 +440,7 @@ window.RILLMARK = (function () {
       summary: 'Logo and trailer titles for an indie game about a lighthouse town slowly swallowed by the sea.',
       tags: ['games', 'trailer', 'logo', 'low-poly'],
       brief: [
-        'Glimmerfield is a four-person studio in Hartford. Hollowtide, their second game, needed a logo animation and trailer titles for its store page and a showcase slot.',
+        'Glimmerfield is a four-person studio in Worcester. Hollowtide, their second game, needed a logo animation and trailer titles for its store page and a showcase slot.',
         'The art style is low-poly and muted, so the titles had to sit inside it, not on top.'
       ],
       frames: [
@@ -527,10 +527,10 @@ window.RILLMARK = (function () {
       ]
     },
     {
-      id: 'twenty-four-frames-of-the-tay', date: '2026-09-04', topic: 'studio', minutes: 3, title: 'Twenty-four frames of the Connecticut',
+      id: 'twenty-four-frames-of-the-blackstone', date: '2026-09-04', topic: 'studio', minutes: 3, title: 'Twenty-four frames of the Blackstone',
       excerpt: 'The view from the studio window, one frame an hour for a day, and why I keep doing it.',
       body: [
-        'Once a season I put a camera on the studio windowsill and take one frame an hour for a day. Twenty-four frames of the river, the Founders Bridge and the hills past East Hartford.',
+        'Once a season I put a camera on the studio windowsill and take one frame an hour for a day. Twenty-four frames of the river, the old mill bridge and the hills past Grafton.',
         'It’s the best color reference I have. The September set has a gray-green at four in the afternoon that ended up in the Seastack titles, and a pink at six that I still haven’t found a use for.'
       ]
     },
@@ -581,11 +581,11 @@ window.RILLMARK = (function () {
 
   // Collaborators on the about page. `shape` and `colour` draw their portrait mark in main.js.
   var PEOPLE = [
-    { name: 'Calum Torrance', role: 'Sound design and music', base: 'West Hartford', shape: 'wave', colour: '#7fb7c9', note: 'Has scored or sound-designed eight of the films in the index. Records foley in his stairwell.' },
-    { name: 'Jojo Dalgety', role: '3D, lighting and cloth', base: 'Wethersfield', shape: 'cube', colour: '#f2b84b', note: 'Cinema 4D and Houdini. Joins when a project needs things that are modeled, lit and rendered.' },
-    { name: 'Isabel Moncur', role: 'Cel animation and illustration', base: 'Middletown', shape: 'line', colour: '#ff9f5a', note: 'Draws frame by frame in TVPaint. The hand behind Paper Lanterns and Bookwren.' },
-    { name: 'Lucas Pacheco', role: 'Edit and color', base: 'Hartford', shape: 'bars', colour: '#8f6bd8', note: 'Cuts, grades and wrangles archive. Owns more VHS decks than anyone should.' },
-    { name: 'Rory Baird', role: 'Producer', base: 'Glastonbury', shape: 'grid', colour: '#5ce1b9', note: 'Schedules, budgets and the calm voice on the call when the deadline moves.' }
+    { name: 'Calum Torrance', role: 'Sound design and music', base: 'Shrewsbury', shape: 'wave', colour: '#7fb7c9', note: 'Has scored or sound-designed eight of the films in the index. Records foley in his stairwell.' },
+    { name: 'Jojo Dalgety', role: '3D, lighting and cloth', base: 'Auburn', shape: 'cube', colour: '#f2b84b', note: 'Cinema 4D and Houdini. Joins when a project needs things that are modeled, lit and rendered.' },
+    { name: 'Isabel Moncur', role: 'Cel animation and illustration', base: 'Leominster', shape: 'line', colour: '#ff9f5a', note: 'Draws frame by frame in TVPaint. The hand behind Paper Lanterns and Bookwren.' },
+    { name: 'Lucas Pacheco', role: 'Edit and color', base: 'Worcester', shape: 'bars', colour: '#8f6bd8', note: 'Cuts, grades and wrangles archive. Owns more VHS decks than anyone should.' },
+    { name: 'Rory Baird', role: 'Producer', base: 'Northborough', shape: 'grid', colour: '#5ce1b9', note: 'Schedules, budgets and the calm voice on the call when the deadline moves.' }
   ];
 
   return {

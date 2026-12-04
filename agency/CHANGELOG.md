@@ -7,6 +7,12 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.1.12] - 2026-12-04
+
+### Fixed
+
+- The awards figure on the home page reads "since 2019" instead of a range ending in 2026, so it never goes out of date.
+
 ## [1.1.11] - 2026-11-19
 
 ### Fixed

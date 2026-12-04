@@ -7,6 +7,12 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-04
+
+### Fixed
+
+- The budget, giving and pantry figures say "last year" instead of 2025, so they never go out of date.
+
 ## [1.0.8] - 2026-11-19
 
 ### Fixed

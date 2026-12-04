@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.10] - 2026-12-04
+
+### Fixed
+
+- The price formatter is now named `dollars()` (it was `pounds()`) and takes cents; prices look the same.
+
 ## [1.0.9] - 2026-11-24
 
 ### Fixed

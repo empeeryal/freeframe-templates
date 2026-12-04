@@ -209,7 +209,7 @@
   function formatLine(c) { return c.format === 'online' ? 'Live online' : 'In person · ' + c.room; }
   function levelLabel(c) { var l = find(LEVELS, c.level); return l.code + ' · ' + l.name; }
   // Money in cents → "$274.75".
-  function pounds(pence) { return '$' + (pence / 100).toFixed(2); }
+  function dollars(cents) { return '$' + (cents / 100).toFixed(2); }
 
   var ICONS = {
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
@@ -685,12 +685,12 @@
         '<p class="mt-1 text-sm text-muted">' + levelLabel(c) + ' · ' + scheduleLabel(c) + '</p>' +
         '<p class="text-sm text-muted">' + esc(formatLine(c)) + ', from ' + longDate(c.starts) + '</p>' +
         '<dl class="mt-5 space-y-2 border-t-2 border-dashed border-ink/15 pt-4 text-sm">' +
-        row('Course fee', pounds(q.fee)) +
-        (q.discount ? row('Discount (15%)', '−' + pounds(q.discount)) : '') +
-        (q.book ? row('Course book', pounds(q.book)) : '') +
-        row('Total', pounds(q.total), ' border-t-2 border-ink pt-3 text-base font-semibold') +
+        row('Course fee', dollars(q.fee)) +
+        (q.discount ? row('Discount (15%)', '−' + dollars(q.discount)) : '') +
+        (q.book ? row('Course book', dollars(q.book)) : '') +
+        row('Total', dollars(q.total), ' border-t-2 border-ink pt-3 text-base font-semibold') +
         '</dl>' +
-        (draft.plan === 'instalments' ? '<p class="mt-3 text-sm text-muted">Three monthly payments: ' + pounds(q.instalments[0]) + ', ' + pounds(q.instalments[1]) + ' and ' + pounds(q.instalments[2]) + '</p>' : '') +
+        (draft.plan === 'instalments' ? '<p class="mt-3 text-sm text-muted">Three monthly payments: ' + dollars(q.instalments[0]) + ', ' + dollars(q.instalments[1]) + ' and ' + dollars(q.instalments[2]) + '</p>' : '') +
         '<p class="mt-4 text-sm font-medium ' + (c.seats <= 3 ? 'text-tomato-ink' : 'text-muted') + '">' + placesLabel(c) + '</p>';
     }
     function renderReview() {
@@ -705,7 +705,7 @@
         ['Payment', PLANS[draft.plan]],
         ['Discount rate', draft.concession ? 'Yes' : 'No'],
         ['Course book', draft.book ? 'Yes' : 'No'],
-        ['Total', pounds(q.total)]
+        ['Total', dollars(q.total)]
       ];
       $('[data-review]', root).innerHTML = rows.map(function (r) {
         return '<div class="flex flex-wrap justify-between gap-x-6 gap-y-1 py-3"><dt class="text-muted">' + r[0] + '</dt><dd class="text-right font-medium break-all">' + r[1] + '</dd></div>';

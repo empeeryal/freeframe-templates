@@ -743,7 +743,7 @@
   /* ------------------------------------------------------------------
    * 10. Pricing: monthly / annual switch (?billing=annual).
    * ------------------------------------------------------------------ */
-  var gbp = function (n) { return '$' + n.toFixed(2); };
+  var usd = function (n) { return '$' + n.toFixed(2); };
   function initPricing() {
     var sw = $('[data-billing-switch]');
     if (!sw) return;
@@ -766,11 +766,11 @@
         if (annual) {
           var full = p.monthly * 12;
           var saving = full - p.annual;
-          priceEl.textContent = gbp(p.annual / 12);
+          priceEl.textContent = usd(p.annual / 12);
           periodEl.textContent = '/month';
-          billedEl.textContent = gbp(p.annual) + ' billed once a year. You save ' + gbp(saving) + ' (' + Math.round((saving / full) * 100) + '%).';
+          billedEl.textContent = usd(p.annual) + ' billed once a year. You save ' + usd(saving) + ' (' + Math.round((saving / full) * 100) + '%).';
         } else {
-          priceEl.textContent = gbp(p.monthly);
+          priceEl.textContent = usd(p.monthly);
           periodEl.textContent = '/month';
           billedEl.textContent = 'Billed monthly. Cancel anytime.';
         }

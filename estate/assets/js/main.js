@@ -21,12 +21,12 @@
    * ==================================================================== */
 
   var AGENTS = [
-    { id: 1, name: 'Eleanor Vance', role: 'Founding Partner', phone: '(207) 555-0156', email: 'eleanor@example.com', img: 'assets/img/agent-1.svg' },
-    { id: 2, name: 'Marcus Bell', role: 'Senior Agent, Coastal Homes', phone: '(207) 555-0151', email: 'marcus@example.com', img: 'assets/img/agent-2.svg' },
-    { id: 3, name: 'Priya Nair', role: 'Rentals Director', phone: '(207) 555-0152', email: 'priya@example.com', img: 'assets/img/agent-3.svg' },
-    { id: 4, name: 'Tom Okafor', role: 'Agent, Waterfront Apartments', phone: '(207) 555-0153', email: 'tom@example.com', img: 'assets/img/agent-4.svg' },
-    { id: 5, name: 'Grace Lindholm', role: 'Agent, Family Homes', phone: '(207) 555-0154', email: 'grace@example.com', img: 'assets/img/agent-5.svg' },
-    { id: 6, name: 'Daniel Ruiz', role: 'Valuation Specialist', phone: '(207) 555-0155', email: 'daniel@example.com', img: 'assets/img/agent-6.svg' }
+    { id: 1, name: 'Eleanor Vance', role: 'Founding Partner', phone: '(207) 555-0156', email: 'eleanor@harborandhill.example', img: 'assets/img/agent-1.svg' },
+    { id: 2, name: 'Marcus Bell', role: 'Senior Agent, Coastal Homes', phone: '(207) 555-0151', email: 'marcus@harborandhill.example', img: 'assets/img/agent-2.svg' },
+    { id: 3, name: 'Priya Nair', role: 'Rentals Director', phone: '(207) 555-0152', email: 'priya@harborandhill.example', img: 'assets/img/agent-3.svg' },
+    { id: 4, name: 'Tom Okafor', role: 'Agent, Waterfront Apartments', phone: '(207) 555-0153', email: 'tom@harborandhill.example', img: 'assets/img/agent-4.svg' },
+    { id: 5, name: 'Grace Lindholm', role: 'Agent, Family Homes', phone: '(207) 555-0154', email: 'grace@harborandhill.example', img: 'assets/img/agent-5.svg' },
+    { id: 6, name: 'Daniel Ruiz', role: 'Valuation Specialist', phone: '(207) 555-0155', email: 'daniel@harborandhill.example', img: 'assets/img/agent-6.svg' }
   ];
 
   // status: 'buy' or 'rent' (rent prices are per month). listed: days since listing.

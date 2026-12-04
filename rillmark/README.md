@@ -1,7 +1,7 @@
 # Rillmark: free HTML5 + Tailwind CSS motion designer portfolio template
 
 A complete portfolio website for an independent motion designer and director, built for **Rillmark**, the
-fictional Hartford studio of Marika Drever: title sequences, brand motion, explainer animation and music
+fictional Worcester studio of Marika Drever: title sequences, brand motion, explainer animation and music
 videos. It is editorial and kinetic: a variable-width display face that stretches into place, monospace
 slates and timecodes, a cool lilac paper and deep plum night sections. Every frame of artwork is SVG,
 drawn from the project data. Plain HTML, Tailwind CSS v4 and vanilla JavaScript.
@@ -12,7 +12,7 @@ saved shortlist; every project has its own case study with a styleframe scrubber
 estimates a fee with a full breakdown in dollars, the journal and availability roll forward with the
 calendar, and the inquiry form finishes with a reference and next steps.
 
-**Version 1.0.4** · [Documentation](DOCS.md) · [Changelog](CHANGELOG.md) ·
+**Version 1.0.5** · [Documentation](DOCS.md) · [Changelog](CHANGELOG.md) ·
 [Live demo](https://freeframe.dev/templates/rillmark)
 
 ## Quick start

@@ -7,6 +7,13 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.1.16] - 2026-12-04
+
+### Fixed
+
+- Contact email addresses use the business's own fictional domain (keelathletic.example) instead of example.com.
+- The results stat on the home page counts pounds lifted last year instead of kilograms lifted in 2025.
+
 ## [1.1.15] - 2026-11-19
 
 ### Fixed

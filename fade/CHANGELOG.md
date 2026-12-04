@@ -7,6 +7,12 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.12] - 2026-12-04
+
+### Fixed
+
+- The apprentice opening on the About page reads "Fall class" instead of "Fall 2026 class", and the review average on the home page no longer names a month, so neither goes out of date.
+
 ## [1.0.11] - 2026-11-23
 
 ### Fixed

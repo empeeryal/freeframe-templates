@@ -7,6 +7,13 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-04
+
+### Fixed
+
+- Contact email addresses use the business's own fictional domain (ivyandash.example) instead of example.com.
+- The journal heading no longer names a past season ("Autumn 2026"); it reads "Notes from the studio · Fall".
+
 ## [1.0.6] - 2026-11-15
 
 ### Fixed

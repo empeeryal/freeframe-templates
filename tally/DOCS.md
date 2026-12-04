@@ -5,7 +5,7 @@
 Tally is a marketing website template for a SaaS or fintech product: invoicing, expenses and simple
 bookkeeping software for freelancers and small studios. The fictional company is Tally Software, Inc., based
 on Ionia Avenue in Grand Rapids, Michigan, so prices are in US dollars, exclude sales tax, and the copy uses
-American spelling. Times are Eastern (`America/Detroit`). It is plain HTML, Tailwind CSS v4 and one vanilla JavaScript file. This guide covers version 1.0.7.
+American spelling. Times are Eastern (`America/Detroit`). It is plain HTML, Tailwind CSS v4 and one vanilla JavaScript file. This guide covers version 1.0.8.
 See the live demo at [freeframe.dev/templates/tally](https://freeframe.dev/templates/tally).
 
 Money and tax copy in the template is deliberately general ("not tax advice", no guaranteed savings). If you

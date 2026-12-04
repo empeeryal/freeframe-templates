@@ -15,7 +15,7 @@ window.VOWS = {
     "ceremony_iso": "2027-06-19T15:00:00-04:00",
     "rsvp_by": "April 1, 2027",
     "hashtag": "#AmaraAndTheoSayIDo",
-    "email": "hello@example.com"
+    "email": "hello@amaraandtheo.example"
   },
   "events": [
     {

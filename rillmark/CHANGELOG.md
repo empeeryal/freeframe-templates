@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-04
+
+### Fixed
+
+- The studio moved to Worcester, Massachusetts, because another Freeframe template is set in Hartford: the address, map details, collaborators and a journal post are updated to match.
+
 ## [1.0.4] - 2026-11-19
 
 ### Fixed

@@ -7,6 +7,12 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.11] - 2026-12-04
+
+### Fixed
+
+- The price formatter is now named `usd()` (it was `gbp()`); prices look the same.
+
 ## [1.0.10] - 2026-11-19
 
 ### Fixed

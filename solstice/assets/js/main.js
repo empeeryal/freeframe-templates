@@ -179,7 +179,7 @@
     document.title = shiftText(document.title);
   }
   function minutes(hhmm) { var p = hhmm.split(':'); return Number(p[0]) * 60 + Number(p[1]); }
-  function gbp(n) {
+  function usd(n) {
     var whole = Math.abs(n % 1) < 0.005;
     return new Intl.NumberFormat('en-US', { style: 'currency', currency: D.currency || 'USD', minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(n);
   }
@@ -307,8 +307,8 @@
   /* ---------------------------------------------------------- early-bird prices */
   var isEarly = now() < new Date(D.earlyBirdEnds);
   function ticketPrice(t) { return isEarly ? t.early : t.price; }
-  $$('[data-price-of]').forEach(function (el) { var t = tickets.get(el.dataset.priceOf); if (t) el.textContent = gbp(ticketPrice(t)); });
-  $$('[data-full-of]').forEach(function (el) { var t = tickets.get(el.dataset.fullOf); if (t) { el.textContent = gbp(t.price); el.hidden = !isEarly; } });
+  $$('[data-price-of]').forEach(function (el) { var t = tickets.get(el.dataset.priceOf); if (t) el.textContent = usd(ticketPrice(t)); });
+  $$('[data-full-of]').forEach(function (el) { var t = tickets.get(el.dataset.fullOf); if (t) { el.textContent = usd(t.price); el.hidden = !isEarly; } });
   $$('[data-early-only]').forEach(function (el) { if (!isEarly) el.hidden = true; });
   $$('[data-early-hide]').forEach(function (el) { el.hidden = isEarly; });
 
@@ -808,18 +808,18 @@
         $('output', row).setAttribute('aria-label', q + ' × ' + item.name);
       });
       var t = totals();
-      var rows = t.lines.map(function (l) { return '<div class="flex justify-between gap-4"><dt>' + esc(l[0]) + '</dt><dd class="font-bold tabular-nums">' + gbp(l[1]) + '</dd></div>'; });
-      if (t.count && t.discount) rows.push('<div class="flex justify-between gap-4 text-sea"><dt class="font-bold">Group discount (' + Math.round(D.groupDiscount * 100) + '%)</dt><dd class="font-bold whitespace-nowrap tabular-nums">−' + gbp(t.discount) + '</dd></div>');
-      if (t.count) rows.push('<div class="flex justify-between gap-4 text-muted"><dt>Service fee (' + gbp(D.fee) + ' × ' + t.count + ')</dt><dd class="font-bold tabular-nums">' + gbp(t.fees) + '</dd></div>');
+      var rows = t.lines.map(function (l) { return '<div class="flex justify-between gap-4"><dt>' + esc(l[0]) + '</dt><dd class="font-bold tabular-nums">' + usd(l[1]) + '</dd></div>'; });
+      if (t.count && t.discount) rows.push('<div class="flex justify-between gap-4 text-sea"><dt class="font-bold">Group discount (' + Math.round(D.groupDiscount * 100) + '%)</dt><dd class="font-bold whitespace-nowrap tabular-nums">−' + usd(t.discount) + '</dd></div>');
+      if (t.count) rows.push('<div class="flex justify-between gap-4 text-muted"><dt>Service fee (' + usd(D.fee) + ' × ' + t.count + ')</dt><dd class="font-bold tabular-nums">' + usd(t.fees) + '</dd></div>');
       summaryList.innerHTML = rows.length ? rows.join('') : '<div class="text-muted"><dt class="font-semibold">Your cart is empty</dt><dd>Choose some tickets to get started.</dd></div>';
-      totalEl.textContent = gbp(t.total);
+      totalEl.textContent = usd(t.total);
       lastTotal = t.total;
       var need = D.groupSize - t.count;
       groupHint.innerHTML = !t.count ? 'Buy ' + D.groupSize + ' or more tickets in one order and save ' + Math.round(D.groupDiscount * 100) + '% on tickets.'
         : need > 0 ? 'Add <strong>' + need + ' more ' + (need === 1 ? 'ticket' : 'tickets') + '</strong> to unlock ' + Math.round(D.groupDiscount * 100) + '% off for your group.'
-        : '<strong>Group discount unlocked.</strong> You’re saving ' + gbp(t.discount) + ' on tickets.';
+        : '<strong>Group discount unlocked.</strong> You’re saving ' + usd(t.discount) + ' on tickets.';
       var early = $('[data-early-saving]', shop);
-      if (early) { early.hidden = !(isEarly && t.saving > 0); early.textContent = 'Early-bird prices save you ' + gbp(t.saving); }
+      if (early) { early.hidden = !(isEarly && t.saving > 0); early.textContent = 'Early-bird prices save you ' + usd(t.saving); }
       var msg = problem();
       warnEl.hidden = !msg;
       warnEl.textContent = msg;
@@ -865,7 +865,7 @@
     $('[data-checkout-back]', shop).addEventListener('click', function () { goStep(1); });
     stepDetails.addEventListener('solstice:valid', function () {
       $('[data-order-ref]', stepDone).textContent = makeRef();
-      $('[data-order-total]', stepDone).textContent = gbp(lastTotal);
+      $('[data-order-total]', stepDone).textContent = usd(lastTotal);
       cart = { tickets: {}, addons: {} };
       renderCart();
       goStep(3);

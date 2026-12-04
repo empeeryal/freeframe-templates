@@ -409,7 +409,7 @@
     return prefix + '-' + out;
   }
   // 41000 -> "41,000" (comma thousands separator)
-  function chf(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function withCommas(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function store(key, value) { try { safeStorage.setItem(key, value); } catch (e) {} }
   function read(key) { try { return safeStorage.getItem(key); } catch (e) { return null; } }
   function setParams(params) {
@@ -904,12 +904,12 @@
         out.live.textContent = 'No services selected.';
         return;
       }
-      out.budget.textContent = '$' + chf(est.low) + '–$' + chf(est.high);
+      out.budget.textContent = '$' + withCommas(est.low) + '–$' + withCommas(est.high);
       out.weeks.textContent = est.weeks[0] + '–' + est.weeks[1] + ' weeks';
       // Keep the breakdown in the order the services are listed on the page.
       out.lines.innerHTML = Object.keys(SCOPE).filter(function (k) { return brief.scope.indexOf(k) !== -1; }).map(function (k) {
         var s = SCOPE[k];
-        return '<li class="flex justify-between gap-4 border-b border-rule py-2"><span>' + esc(s.label) + '</span><span class="tnum text-mute">' + chf(s.cost[0] / 1000) + '–' + chf(s.cost[1] / 1000) + 'k</span></li>';
+        return '<li class="flex justify-between gap-4 border-b border-rule py-2"><span>' + esc(s.label) + '</span><span class="tnum text-mute">' + withCommas(s.cost[0] / 1000) + '–' + withCommas(s.cost[1] / 1000) + 'k</span></li>';
       }).join('') +
         '<li class="flex justify-between gap-4 py-2 text-mute"><span>Scale: ' + SCALE[brief.scale].label + ' · Timeline: ' + URGENCY[brief.urgency].label + '</span><span class="tnum">×' + (SCALE[brief.scale].mult * URGENCY[brief.urgency].mult).toFixed(2) + '</span></li>';
       var q = new URLSearchParams();
@@ -917,7 +917,7 @@
       q.set('budget', est.band);
       q.set('timeline', brief.urgency);
       out.cta.setAttribute('href', 'contact.html?' + q.toString().replace(/%2C/g, ','));
-      out.live.textContent = 'Estimate updated: $' + chf(est.low) + ' to $' + chf(est.high) + ', ' + est.weeks[0] + ' to ' + est.weeks[1] + ' weeks.';
+      out.live.textContent = 'Estimate updated: $' + withCommas(est.low) + ' to $' + withCommas(est.high) + ', ' + est.weeks[0] + ' to ' + est.weeks[1] + ' weeks.';
     };
     estRoot.addEventListener('change', function () {
       brief.scope = $$('input[name="scope"]:checked', estRoot).map(function (cb) { return cb.value; });

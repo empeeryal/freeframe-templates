@@ -6,6 +6,13 @@ All notable changes to the Studio HTML template are documented here. The format 
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-04
+
+### Fixed
+
+- The estimator's number formatter is now named `withCommas()` (it was `chf()`); figures look the same.
+- The clients heading on the home page reads "since 2015" instead of a range ending in 2026, so it never goes out of date.
+
 ## [1.0.8] - 2026-11-13
 
 ### Fixed

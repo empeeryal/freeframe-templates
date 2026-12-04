@@ -7,6 +7,12 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.1.12] - 2026-12-04
+
+### Fixed
+
+- The search box in the search dialog now has a label for screen readers.
+
 ## [1.1.11] - 2026-11-06
 
 ### Changed
