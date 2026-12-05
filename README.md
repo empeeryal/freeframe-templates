@@ -16,12 +16,13 @@ documentation, other stacks and premium templates are on [freeframe.dev](https:/
 Open `index.html` in a browser: no install or build step is needed. Each template's `README.md` and
 `DOCS.md` explain how to customize and deploy it.
 
-## Templates (88)
+## Templates (89)
 
 ### App
 
 | | |
 | --- | --- |
+| [<img src="https://freeframe.dev/thumbs/bincrest.jpg" width="240" alt="Bincrest template">](https://freeframe.dev/templates/bincrest?ref=github) | **[Bincrest](bincrest/)**<br>A dark, industrial SaaS website for inventory software, with a live multi-channel stock board in the hero.<br>[Live preview](https://freeframe.dev/demos/html/bincrest/index.html?ref=github) · [Docs](https://freeframe.dev/templates/bincrest/docs/html?ref=github)<br>Also for Next.js, Astro, Nuxt, WordPress on [freeframe.dev](https://freeframe.dev/templates/bincrest?ref=github) |
 | [<img src="https://freeframe.dev/thumbs/cipheroak.jpg" width="240" alt="Cipheroak template">](https://freeframe.dev/templates/cipheroak?ref=github) | **[Cipheroak](cipheroak/)**<br>Hold the keys. Know the plan.<br>[Live preview](https://freeframe.dev/demos/html/cipheroak/index.html?ref=github) · [Docs](https://freeframe.dev/templates/cipheroak/docs/html?ref=github) |
 | [<img src="https://freeframe.dev/thumbs/dashboard.jpg" width="240" alt="Dashboard template">](https://freeframe.dev/templates/dashboard?ref=github) | **[Dashboard](dashboard/)**<br>A polished admin dashboard with live charts, data tables and settings.<br>[Live preview](https://freeframe.dev/demos/html/dashboard/index.html?ref=github) · [Docs](https://freeframe.dev/templates/dashboard/docs/html?ref=github)<br>Also for Next.js, Astro, Nuxt, WordPress on [freeframe.dev](https://freeframe.dev/templates/dashboard?ref=github) |
 | [<img src="https://freeframe.dev/thumbs/drift.jpg" width="240" alt="Drift template">](https://freeframe.dev/templates/drift?ref=github) | **[Drift](drift/)**<br>A dark, starlit launch site for a sleep app, with a bedtime calculator and sound previews.<br>[Live preview](https://freeframe.dev/demos/html/drift/index.html?ref=github) · [Docs](https://freeframe.dev/templates/drift/docs/html?ref=github) |

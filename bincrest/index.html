@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bincrest: inventory management for shops that sell everywhere</title>
+    <meta name="description" content="Bincrest keeps one stock count for your storefront, online shop, marketplace listings and wholesale accounts, with bins, purchase orders, barcode scanning and low-stock alerts for independent retailers." />
+    <meta name="theme-color" content="#121110" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bincrest" />
+    <meta property="og:title" content="Bincrest: one count for every shelf, site and marketplace" />
+    <meta property="og:description" content="Bincrest keeps one stock count for your storefront, online shop, marketplace listings and wholesale accounts, with bins, purchase orders, barcode scanning and low-stock alerts for independent retailers." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&amp;family=Gantari:ital,wght@0,400;0,500;0,600;1,400&amp;family=Kode+Mono:wght@400;500;600&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body data-page="index" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only z-[60] bg-signal px-4 py-3 font-semibold text-tag-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur transition-colors">
+      <div class="wrap flex min-h-[4.25rem] items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 rounded" aria-label="Bincrest home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><path d="M4 11 16 4l12 7z" fill="#ff4d2e"/><rect x="4" y="12.5" width="24" height="15.5" rx="1.5" fill="#ff4d2e"/><path d="M8.5 16.5v8M14 16.5v8M19.5 16.5v8M23.5 16.5v8" stroke="#121110" stroke-width="1.3"/><path d="M11 16.5v8M16.8 16.5v8" stroke="#121110" stroke-width="2.4"/></svg><span class="font-display text-[1.4rem] font-bold tracking-[-0.02em]">Bincrest</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="product.html">Product</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="customers.html">Customers</a></li>
+            <li><a class="nav-link" href="integrations.html">Integrations</a></li>
+            <li><a class="nav-link" href="updates.html">Updates</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="demo.html" class="btn-signal btn-sm hidden sm:inline-flex">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center rounded-[3px] border border-line-strong lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.5rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+            <li><a class="m-link" href="product.html">Product</a></li>
+            <li><a class="m-link" href="pricing.html">Pricing</a></li>
+            <li><a class="m-link" href="customers.html">Customers</a></li>
+            <li><a class="m-link" href="integrations.html">Integrations</a></li>
+            <li><a class="m-link" href="updates.html">Updates</a></li>
+            <li><a class="m-link" href="company.html">Company</a></li>
+        </ul>
+        <a href="demo.html" class="btn-signal mt-5 w-full">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="relative overflow-hidden border-b border-line">
+        <div class="gridlines pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" aria-hidden="true"></div>
+        <div class="wrap relative pt-12 pb-14 sm:pt-16 lg:pb-20">
+          <div class="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-14">
+            <div>
+              <p class="binmark"><b>A-01</b>Inventory for shops that sell everywhere</p>
+              <h1 class="h-display mt-5">One count for every shelf, site and marketplace.</h1>
+            </div>
+            <div>
+              <p class="lead">Bincrest keeps a single stock count for your storefront, your online shop, your marketplace listings and your wholesale accounts. Sell the last lantern anywhere and it’s gone everywhere, within seconds.</p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a href="demo.html" class="btn-signal">Book a 30-minute demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+                <a href="pricing.html" class="btn-line">See pricing</a>
+              </div>
+              <p class="mt-5 font-mono text-[13px] text-ash"><span data-trial-days>14</span>-day trial · no card · set up in an afternoon</p>
+            </div>
+          </div>
+
+          <div class="panel mt-12 overflow-hidden shadow-[0_40px_80px_-40px_rgb(0_0_0/.9)]" data-board>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="flex items-center gap-2 rounded-[3px] border border-line bg-ink px-2 py-1 font-mono text-xs font-semibold text-bone"><span class="size-2 rounded-full bg-ok" data-live-dot aria-hidden="true"></span><span data-board-live>Live</span></span>
+                <div class="min-w-0">
+                  <h2 class="truncate text-base font-bold">Cairnfield Outfitters · stock board</h2>
+                  <p class="truncate font-mono text-xs text-ash">Spearfish, SD · 2 buildings · 4 channels · last sync <span data-board-sync>0.4 s</span></p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="seg" role="group" aria-label="Show items">
+                  <button type="button" data-board-filter="all" aria-pressed="true">All</button>
+                  <button type="button" data-board-filter="low" aria-pressed="false">Low stock</button>
+                  <button type="button" data-board-filter="watch" aria-pressed="false">Watching <span class="font-mono" data-watch-count>0</span></button>
+                </div>
+                <button type="button" class="btn-line btn-sm" data-board-play>
+                  <svg data-icon-pause viewBox="0 0 20 20" class="size-4" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3.5" height="12" rx="1"/><rect x="11.5" y="4" width="3.5" height="12" rx="1"/></svg>
+                  <svg data-icon-play viewBox="0 0 20 20" class="hidden size-4" fill="currentColor" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg>
+                  <span data-play-label>Pause</span><span class="sr-only"> simulated orders</span>
+                </button>
+                <button type="button" class="btn-line btn-sm" data-board-step>Next order</button>
+              </div>
+            </div>
+            <dl class="grid grid-cols-2 border-b border-line sm:grid-cols-4">
+              <div class="border-r border-b border-line px-4 py-3 sm:border-b-0"><dt class="font-mono text-[11px] tracking-[0.1em] text-ash uppercase">Units on hand</dt><dd class="mt-1 font-mono text-2xl font-semibold" data-board-units>280</dd></div>
+              <div class="border-b border-line px-4 py-3 sm:border-r sm:border-b-0"><dt class="font-mono text-[11px] tracking-[0.1em] text-ash uppercase">Orders today</dt><dd class="mt-1 font-mono text-2xl font-semibold" data-board-orders>31</dd></div>
+              <div class="border-r border-line px-4 py-3"><dt class="font-mono text-[11px] tracking-[0.1em] text-ash uppercase">Low stock</dt><dd class="mt-1 font-mono text-2xl font-semibold text-low" data-board-low>1 SKU</dd></div>
+              <div class="px-4 py-3"><dt class="font-mono text-[11px] tracking-[0.1em] text-ash uppercase">Open purchase orders</dt><dd class="mt-1 font-mono text-2xl font-semibold" data-board-pos>1</dd></div>
+            </dl>
+            <div class="grid lg:grid-cols-[minmax(0,1fr)_17rem]">
+              <div class="relative min-w-0 overflow-x-auto">
+                <table class="w-full min-w-[20rem] text-sm">
+                  <caption class="sr-only">Stock by item, with units sold today in each channel</caption>
+                  <thead>
+                    <tr class="font-mono text-[11px] tracking-[0.06em] text-ash uppercase">
+                      <th scope="col" class="px-2 py-2.5 sm:px-3 text-left font-medium">Item</th>
+                      <th scope="col" class="hidden px-3 py-2.5 text-left font-medium md:table-cell">Bin</th>
+                      <th scope="col" class="hidden px-3 py-2.5 text-right font-medium lg:table-cell"><span class="inline-flex items-center gap-1.5"><svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 4.5 3h11L17 7.5zM4.5 7.5V16h11V7.5M8.5 16v-4h3v4"/></svg>Store</span><span class="block text-bone" data-channel-total="store">21</span></th>
+                      <th scope="col" class="hidden px-3 py-2.5 text-right font-medium lg:table-cell"><span class="inline-flex items-center gap-1.5"><svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="12" rx="1.5"/><path d="M2.5 7h15M9 11h5"/></svg>Online</span><span class="block text-bone" data-channel-total="web">16</span></th>
+                      <th scope="col" class="hidden px-3 py-2.5 text-right font-medium lg:table-cell"><span class="inline-flex items-center gap-1.5"><svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5 10 3l8 5.5M4 8.5V16h12V8.5M8 16v-4.5h4V16"/></svg>Market</span><span class="block text-bone" data-channel-total="market">14</span></th>
+                      <th scope="col" class="hidden px-3 py-2.5 text-right font-medium lg:table-cell"><span class="inline-flex items-center gap-1.5"><svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="12" height="8.5"/><path d="M2 16h16M4 12.5V16M10 12.5V16M16 12.5V16M10 4v3"/></svg>Whsl</span><span class="block text-bone" data-channel-total="wholesale">18</span></th>
+                      <th scope="col" class="px-2 py-2.5 sm:px-3 text-right font-medium">On hand</th>
+                      <th scope="col" class="px-2 py-2.5 sm:px-3 text-left font-medium">Status</th>
+                      <th scope="col" class="px-2 py-2.5 sm:px-3 text-right font-medium"><span class="sr-only">Watch</span></th>
+                    </tr>
+                  </thead>
+                  <tbody data-board-body></tbody>
+                </table>
+                <p class="border-t border-line px-4 py-6 text-center text-sm text-dust" data-board-empty hidden></p>
+              </div>
+              <aside class="border-t border-line lg:border-t-0 lg:border-l" aria-labelledby="feed-title">
+                <h3 id="feed-title" class="flex items-center justify-between border-b border-line px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.1em] text-ash uppercase">Activity <span class="normal-case tracking-normal">newest first</span></h3>
+                <ol class="px-4 py-1" data-board-feed></ol>
+              </aside>
+            </div>
+            <p class="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-xs text-ash"><span>Orders here play from a typical Saturday at Cairnfield. Star an item to watch it.</span><span class="hidden font-mono sm:inline">Units sold today per channel</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-b border-line py-10" aria-labelledby="shops-title">
+        <div class="wrap">
+          <h2 id="shops-title" class="text-center font-mono text-xs font-medium tracking-[0.12em] text-ash uppercase">Counted on by 1,900 independent shops in 48 states</h2>
+          <ul class="mt-7 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:grid-cols-8">
+            <li class="flex items-center justify-center gap-2 text-dust"><svg viewBox="0 0 48 48" class="size-7 shrink-0" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg><span class="font-display text-[15px] leading-tight font-bold">Gearhollow</span></li>
+            <li class="flex items-center justify-center gap-2 text-dust"><svg viewBox="0 0 48 48" class="size-7 shrink-0" aria-hidden="true"><rect x="13" y="12" width="22" height="30" rx="3" fill="currentColor"/><rect x="12" y="6" width="24" height="6" rx="2" fill="currentColor" opacity=".6"/></svg><span class="font-display text-[15px] leading-tight font-bold">Steepwell</span></li>
+            <li class="flex items-center justify-center gap-2 text-dust"><svg viewBox="0 0 48 48" class="size-7 shrink-0" aria-hidden="true"><path d="M17 12a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 14h18v4H15zM17 18h14l-2 18H19zM14 37h20v5H14z" fill="currentColor"/></svg><span class="font-display text-[15px] leading-tight font-bold">Cairnfield</span></li>
+            <li class="flex items-center justify-center gap-2 text-dust"><svg viewBox="0 0 48 48" class="size-7 shrink-0" aria-hidden="true"><path d="M24 5c3 3.5 3 7 0 9.5-3-2.5-3-6 0-9.5zM12 17h24v4H12zM13 21h22v21H13z" fill="currentColor"/></svg><span class="font-display text-[15px] leading-tight font-bold">Bramblecote</span></li>
+            <li class="flex items-center justify-center gap-2 text-dust"><svg viewBox="0 0 48 48" class="size-7 shrink-0" aria-hidden="true"><circle cx="24" cy="10" r="5" fill="currentColor"/><path d="M9 33c0-11 7-19 15-19s15 8 15 19zM7 32h34v9H7z" fill="currentColor"/></svg><span class="font-display text-[15px] leading-tight font-bold">Fieldbrae</span></li>
+            <li class="flex items-center justify-center gap-2 text-dust"><svg viewBox="0 0 48 48" class="size-7 shrink-0" aria-hidden="true"><path d="M13 37 37 11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><ellipse cx="11" cy="38" rx="5" ry="9" transform="rotate(45 11 38)" fill="currentColor"/><ellipse cx="38" cy="11" rx="5" ry="9" transform="rotate(45 38 11)" fill="currentColor"/></svg><span class="font-display text-[15px] leading-tight font-bold">Pinemark</span></li>
+            <li class="flex items-center justify-center gap-2 text-dust"><svg viewBox="0 0 48 48" class="size-7 shrink-0" aria-hidden="true"><path d="M14 10h20l3 31H11z" fill="currentColor"/><circle cx="24" cy="26" r="5" fill="#121110"/></svg><span class="font-display text-[15px] leading-tight font-bold">Hollin Bean</span></li>
+            <li class="flex items-center justify-center gap-2 text-dust"><svg viewBox="0 0 48 48" class="size-7 shrink-0" aria-hidden="true"><path d="M17 8 6 14l4 8 5-2v21h18V20l5 2 4-8-11-6c-1 3-4 5-7 5s-6-2-7-5z" fill="currentColor"/></svg><span class="font-display text-[15px] leading-tight font-bold">Quillby</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="py-20 sm:py-24" aria-labelledby="features-title">
+        <div class="wrap">
+          <div class="grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:items-end">
+            <div>
+              <p class="binmark"><b>B-02</b>What Bincrest does</p>
+              <h2 id="features-title" class="h-section mt-4">Stop selling things you don’t have.</h2>
+            </div>
+            <p class="lead lg:pb-1">Most small shops run stock on a spreadsheet, a point of sale and a hopeful guess. Bincrest replaces the guess with one count, then helps you keep it right: bins, purchase orders, scanning and alerts.</p>
+          </div>
+          <ul class="mt-12 grid gap-px overflow-hidden rounded-[4px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            <li class="reveal bg-panel p-7">
+              <svg viewBox="0 0 64 48" class="h-12 w-16" aria-hidden="true"><rect x="24" y="16" width="16" height="16" rx="2" fill="#ff4d2e"/><path d="M8 8h10M8 40h10M46 8h10M46 40h10" stroke="#c3bcb1" stroke-width="3" stroke-linecap="round"/><path d="M18 8l6 8M18 40l6-8M46 8l-6 8M46 40l-6-8" stroke="#6b655c" stroke-width="1.5"/><path d="M28 24h8" stroke="#121110" stroke-width="2"/></svg>
+              <h3 class="mt-5 text-xl font-bold">Multi-channel sync</h3>
+              <p class="mt-2 text-dust">Storefront, online shop, marketplace listings and wholesale work from one number. A sale anywhere updates the rest in about 15 seconds.</p>
+              <a class="link mt-4 inline-block text-sm" href="product.html#sync">How sync works</a>
+            </li>
+            <li class="reveal bg-panel p-7">
+              <svg viewBox="0 0 64 48" class="h-12 w-16" aria-hidden="true"><path d="M4 14h56M4 30h56M4 46h56" stroke="#6b655c" stroke-width="2"/><rect x="8" y="4" width="14" height="10" fill="#c3bcb1"/><rect x="26" y="6" width="10" height="8" fill="#6b655c"/><rect x="40" y="20" width="16" height="10" fill="#c3bcb1"/><rect x="10" y="34" width="18" height="12" fill="#6b655c"/><rect x="38" y="16.5" width="16" height="6" rx="1" fill="#ede4cf"/><path d="M41 18v3M43 18v3M46 18v3M48 18v3" stroke="#1c1a17"/></svg>
+              <h3 class="mt-5 text-xl font-bold">Bins and locations</h3>
+              <p class="mt-2 text-dust">Every item has a bin like <span class="font-mono text-bone">B-07-3</span>, in every building. Pick lists come out in walking order and new staff find things on day one.</p>
+              <a class="link mt-4 inline-block text-sm" href="product.html#bins">Bins and labels</a>
+            </li>
+            <li class="reveal bg-panel p-7">
+              <svg viewBox="0 0 64 48" class="h-12 w-16" aria-hidden="true"><path d="M10 4h30l10 10v32H10z" fill="#ede4cf"/><path d="M40 4v10h10" fill="none" stroke="#1c1a17" stroke-width="1.5"/><path d="M16 22h22M16 28h22M16 34h14" stroke="#1c1a17" stroke-width="2"/><circle cx="50" cy="38" r="9" fill="#ff4d2e"/><path d="M46 38h8M50 34v8" stroke="#121110" stroke-width="2.2"/></svg>
+              <h3 class="mt-5 text-xl font-bold">Purchase orders</h3>
+              <p class="mt-2 text-dust">When stock hits its reorder point, Bincrest drafts the order to the right supplier in case packs. Receive it by scanning the boxes as they come off the truck.</p>
+              <a class="link mt-4 inline-block text-sm" href="product.html#purchase-orders">Purchasing and receiving</a>
+            </li>
+            <li class="reveal bg-panel p-7">
+              <svg viewBox="0 0 64 48" class="h-12 w-16" aria-hidden="true"><rect x="20" y="2" width="24" height="44" rx="4" fill="#23211e" stroke="#c3bcb1" stroke-width="2"/><rect x="24" y="10" width="16" height="22" fill="#ede4cf"/><path d="M27 14v14M29 14v14M32 14v14M34 14v14M37 14v14" stroke="#1c1a17" stroke-width="1.2"/><path d="M14 21h36" stroke="#ff4d2e" stroke-width="2"/></svg>
+              <h3 class="mt-5 text-xl font-bold">Barcode scanning</h3>
+              <p class="mt-2 text-dust">Receive, count, move and pick with a phone camera or a Bluetooth scanner. It works in the back corner with one bar of signal and catches up later.</p>
+              <a class="link mt-4 inline-block text-sm" href="product.html#scanning">Scanning</a>
+            </li>
+            <li class="reveal bg-panel p-7">
+              <svg viewBox="0 0 64 48" class="h-12 w-16" aria-hidden="true"><path d="M32 6a14 14 0 0 1 14 14v10l4 6H14l4-6V20A14 14 0 0 1 32 6z" fill="#f0c04f"/><path d="M27 40a5 5 0 0 0 10 0" fill="#f0c04f"/><circle cx="46" cy="10" r="7" fill="#ff4d2e"/><text x="46" y="13.5" text-anchor="middle" font-size="10" font-weight="700" fill="#121110" font-family="Kode Mono, monospace">3</text></svg>
+              <h3 class="mt-5 text-xl font-bold">Low-stock alerts</h3>
+              <p class="mt-2 text-dust">A morning digest of what’s low, grouped by supplier so it reads like a shopping list. Or one alert per item, in email or team chat.</p>
+              <a class="link mt-4 inline-block text-sm" href="product.html#alerts">Alerts</a>
+            </li>
+            <li class="reveal bg-panel p-7">
+              <svg viewBox="0 0 64 48" class="h-12 w-16" aria-hidden="true"><path d="M6 44h54" stroke="#6b655c" stroke-width="2"/><rect x="10" y="24" width="8" height="20" fill="#6b655c"/><rect x="22" y="14" width="8" height="30" fill="#c3bcb1"/><rect x="34" y="28" width="8" height="16" fill="#6b655c"/><rect x="46" y="6" width="8" height="38" fill="#ff4d2e"/></svg>
+              <h3 class="mt-5 text-xl font-bold">Reports</h3>
+              <p class="mt-2 text-dust">Sell-through by channel, weeks of stock left, dead stock and shrink. The numbers your buyer needs on Monday, on one page.</p>
+              <a class="link mt-4 inline-block text-sm" href="product.html#reports">Reports</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="border-y border-line bg-panel py-20 sm:py-24" aria-labelledby="sync-title">
+        <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+          <div>
+            <p class="binmark"><b>C-03</b>How sync works</p>
+            <h2 id="sync-title" class="h-section mt-4">A sale anywhere is a sale everywhere.</h2>
+            <ol class="mt-8 grid gap-6">
+              <li class="reveal grid grid-cols-[3rem_1fr] gap-4"><span class="font-mono text-2xl font-semibold text-signal">01</span><div><h3 class="text-lg font-bold">Someone buys a lantern</h3><p class="mt-1 text-dust">At your counter, on your website, through a marketplace listing or in a wholesale order. Each channel tells Bincrest the moment it happens.</p></div></li>
+              <li class="reveal grid grid-cols-[3rem_1fr] gap-4"><span class="font-mono text-2xl font-semibold text-signal">02</span><div><h3 class="text-lg font-bold">It comes off one count</h3><p class="mt-1 text-dust">Bincrest takes the unit from the bin it lives in and reserves it until the order ships, so two channels can’t sell the same lantern.</p></div></li>
+              <li class="reveal grid grid-cols-[3rem_1fr] gap-4"><span class="font-mono text-2xl font-semibold text-signal">03</span><div><h3 class="text-lg font-bold">Every channel updates</h3><p class="mt-1 text-dust">The new number goes to every other channel in about 15 seconds. At zero, marketplace listings pause on their own and come back when stock arrives.</p></div></li>
+            </ol>
+          </div>
+          <figure class="reveal panel bg-ink p-4 sm:p-6">
+            <svg viewBox="0 0 520 360" class="h-auto w-full" role="img" aria-labelledby="sync-svg-title">
+              <title id="sync-svg-title">Four sales channels connected to one stock count for a brass camp lantern, 17 on hand</title>
+              <g stroke="#2e2b27"><path d="M0 60h520M0 180h520M0 300h520M130 0v360M260 0v360M390 0v360"/></g>
+              <g fill="none" stroke="#6b655c" stroke-width="1.5" stroke-dasharray="4 5"><path d="M118 72C190 72 180 150 196 158"/><path d="M118 288C190 288 180 210 196 202"/><path d="M402 72C330 72 340 150 324 158"/><path d="M402 288C330 288 340 210 324 202"/></g>
+              <g fill="none" stroke="#ff4d2e" stroke-width="2.2"><path d="M118 72C190 72 180 150 196 158"/></g>
+              <g font-family="Kode Mono, monospace" font-size="12">
+                <rect x="14" y="44" width="104" height="56" rx="3" fill="#1a1917" stroke="#ff4d2e"/><text x="28" y="67" fill="#efe9df" font-size="13" font-family="Bai Jamjuree, sans-serif" font-weight="700">Storefront</text><text x="28" y="86" fill="#ff6f55">−1 sold</text>
+                <rect x="14" y="260" width="104" height="56" rx="3" fill="#1a1917" stroke="#2e2b27"/><text x="28" y="283" fill="#efe9df" font-size="13" font-family="Bai Jamjuree, sans-serif" font-weight="700">Online shop</text><text x="28" y="302" fill="#948d82">shows 17</text>
+                <rect x="402" y="44" width="104" height="56" rx="3" fill="#1a1917" stroke="#2e2b27"/><text x="416" y="67" fill="#efe9df" font-size="13" font-family="Bai Jamjuree, sans-serif" font-weight="700">Marketplace</text><text x="416" y="86" fill="#948d82">shows 17</text>
+                <rect x="402" y="260" width="104" height="56" rx="3" fill="#1a1917" stroke="#2e2b27"/><text x="416" y="283" fill="#efe9df" font-size="13" font-family="Bai Jamjuree, sans-serif" font-weight="700">Wholesale</text><text x="416" y="302" fill="#948d82">shows 17</text>
+                <rect x="196" y="118" width="128" height="124" rx="4" fill="#ede4cf"/><circle cx="210" cy="132" r="4" fill="#121110"/>
+                <text x="260" y="140" text-anchor="middle" fill="#1c1a17" font-size="11">CF-LNT-204</text>
+                <text x="260" y="186" text-anchor="middle" fill="#1c1a17" font-size="40" font-weight="600">17</text>
+                <text x="260" y="206" text-anchor="middle" fill="#1c1a17" font-size="10">on hand · A-03-2</text>
+                <path d="M216 218v14M219 218v14M223 218v14M226 218v14M231 218v14M234 218v14M238 218v14M243 218v14M246 218v14M250 218v14M255 218v14M258 218v14M263 218v14M267 218v14M270 218v14M275 218v14M279 218v14M283 218v14M288 218v14M292 218v14M296 218v14M300 218v14M304 218v14" stroke="#1c1a17" stroke-width="1.5"/>
+              </g>
+              <text x="260" y="338" text-anchor="middle" fill="#948d82" font-size="12" font-family="Kode Mono, monospace">sync to every channel ≈ 15 s</text>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <section class="py-20 sm:py-24" aria-labelledby="quotes-title">
+        <div class="wrap">
+          <p class="binmark"><b>D-04</b>From the shop floor</p>
+          <h2 id="quotes-title" class="h-section mt-4 max-w-3xl">Owners who stopped counting on Sundays.</h2>
+          <ul class="mt-12 grid gap-5 lg:grid-cols-3">
+            <li class="reveal panel flex flex-col p-6">
+              <svg viewBox="0 0 48 48" class="size-12" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="#35322d" stroke-width="6"/><circle cx="24" cy="24" r="19" fill="none" stroke="#6b655c" stroke-width="6" stroke-dasharray="2.4 3"/><circle cx="24" cy="24" r="14.5" fill="none" stroke="#c3bcb1" stroke-width="1.8"/><path d="M24 10v28M10 24h28M14 14l20 20M34 14 14 34" stroke="#6b655c" stroke-width=".9"/><circle cx="24" cy="24" r="3.2" fill="#ff4d2e"/></svg>
+              <blockquote class="mt-5 flex-1 text-lg leading-snug">“We used to sell the last 700c tube online while a mechanic was putting it on a customer’s bike. That hasn’t happened once since the bench started scanning parts out.”</blockquote>
+              <p class="mt-5 border-t border-line pt-4 text-sm"><span class="font-semibold">Tibor Gorecki</span><span class="block text-ash">Gearhollow Bicycle Co., Laramie, WY</span></p>
+            </li>
+            <li class="reveal panel flex flex-col p-6">
+              <svg viewBox="0 0 48 48" class="size-12" aria-hidden="true"><rect x="13" y="12" width="22" height="30" rx="3" fill="#2f5d4a"/><rect x="12" y="7.5" width="24" height="6" rx="2" fill="#c3bcb1"/><rect x="13" y="19" width="22" height="14" fill="#ede4cf"/><path d="M19.5 30.5c0-5.5 4-8.5 9-8.5 0 5.5-4 8.5-9 8.5z" fill="#2f5d4a"/><rect x="13" y="36" width="22" height="2" fill="#ff4d2e"/></svg>
+              <blockquote class="mt-5 flex-1 text-lg leading-snug">“I buy tea in 5-pound bags and sell it in 4-ounce tins. Bincrest finally does that math for me, and it tells me to reorder a first flush before the harvest sells out.”</blockquote>
+              <p class="mt-5 border-t border-line pt-4 text-sm"><span class="font-semibold">Kezia Truong</span><span class="block text-ash">Steepwell Tea Merchants, Port Townsend, WA</span></p>
+            </li>
+            <li class="reveal panel flex flex-col p-6">
+              <svg viewBox="0 0 48 48" class="size-12" aria-hidden="true"><path d="M24 5.5c2.6 3 2.6 6 0 8.2-2.6-2.2-2.6-5.2 0-8.2z" fill="#f0c04f"/><rect x="12" y="16" width="24" height="4" rx="1.5" fill="#c3bcb1"/><rect x="13" y="19" width="22" height="23" rx="4" fill="#4a2f4f"/><rect x="16" y="25" width="16" height="11" rx="1" fill="#ede4cf"/></svg>
+              <blockquote class="mt-5 flex-1 text-lg leading-snug">“Thirty-one makers, each paid monthly. I used to count their shelves by hand. Now I print one report and write the checks.”</blockquote>
+              <p class="mt-5 border-t border-line pt-4 text-sm"><span class="font-semibold">Constance Albee</span><span class="block text-ash">Bramblecote Gifts, Galena, IL</span></p>
+            </li>
+          </ul>
+          <dl class="mt-14 grid gap-px overflow-hidden rounded-[4px] border border-line bg-line sm:grid-cols-3">
+            <div class="bg-ink p-6"><dt class="text-sm text-dust">Count accuracy at Cairnfield Outfitters</dt><dd class="mt-2 font-mono text-4xl font-semibold">99.4%</dd></div>
+            <div class="bg-ink p-6"><dt class="text-sm text-dust">Oversold orders a month at Gearhollow</dt><dd class="mt-2 font-mono text-4xl font-semibold">14 <span class="text-ash">→</span> <span class="text-signal">0</span></dd></div>
+            <div class="bg-ink p-6"><dt class="text-sm text-dust">Marketplace listings update within</dt><dd class="mt-2 font-mono text-4xl font-semibold">15 s</dd></div>
+          </dl>
+          <p class="mt-8"><a class="link" href="customers.html">Read ten customer stories</a></p>
+        </div>
+      </section>
+
+      <section class="relative overflow-hidden border-t border-line bg-panel py-16 sm:py-20" aria-labelledby="cta-title">
+        <div class="gridlines pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
+        <div class="wrap relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div>
+            <h2 id="cta-title" class="h-section">See your own SKUs in Bincrest.</h2>
+            <p class="mt-4 max-w-2xl text-lg text-dust">Send us a spreadsheet of your products before the call. We’ll load it into a workspace, so the demo shows your bins and your channels, not ours.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 lg:justify-end">
+            <a href="demo.html" class="btn-signal">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+            <a href="pricing.html" class="btn-line">Estimate your plan</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-auto border-t border-line bg-ink">
+      <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5 rounded" aria-label="Bincrest home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><path d="M4 11 16 4l12 7z" fill="#ff4d2e"/><rect x="4" y="12.5" width="24" height="15.5" rx="1.5" fill="#ff4d2e"/><path d="M8.5 16.5v8M14 16.5v8M19.5 16.5v8M23.5 16.5v8" stroke="#121110" stroke-width="1.3"/><path d="M11 16.5v8M16.8 16.5v8" stroke="#121110" stroke-width="2.4"/></svg><span class="font-display text-[1.35rem] font-bold tracking-[-0.02em]">Bincrest</span></a>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-dust">Inventory and stock management for independent shops that sell in more than one place. Made in Cedar Rapids, Iowa.</p>
+          <p class="mt-5 flex flex-wrap gap-1.5"><span class="tag">CR-IA-52401</span><span class="tag">SYNC 15 S</span></p>
+        </div>
+        <div>
+          <h2 class="font-mono text-xs font-medium tracking-[0.12em] text-ash uppercase">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            <li><a class="foot-link" href="product.html">Product tour</a></li>
+            <li><a class="foot-link" href="product.html#reorder">Reorder calculator</a></li>
+            <li><a class="foot-link" href="pricing.html">Pricing</a></li>
+            <li><a class="foot-link" href="integrations.html">Integrations</a></li>
+            <li><a class="foot-link" href="updates.html">Product updates</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-mono text-xs font-medium tracking-[0.12em] text-ash uppercase">Company</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            <li><a class="foot-link" href="customers.html">Customer stories</a></li>
+            <li><a class="foot-link" href="company.html">About Bincrest</a></li>
+            <li><a class="foot-link" href="company.html#roles">Open roles</a></li>
+            <li><a class="foot-link" href="demo.html">Book a demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-mono text-xs font-medium tracking-[0.12em] text-ash uppercase">Talk to us</h2>
+          <address class="mt-4 grid gap-2.5 text-sm text-dust not-italic">
+            <span>1021 Third Street SE, Suite 204<br />Cedar Rapids, IA 52401</span>
+            <a class="foot-link font-mono" href="tel:+13195550147">(319) 555-0147</a>
+            <a class="foot-link" href="mailto:hello@bincrest.example">hello@bincrest.example</a>
+            <span>Support weekdays, 7:00 a.m. to 7:00 p.m. Central</span>
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-line">
+        <div class="wrap flex flex-col gap-2 py-6 text-sm text-ash sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Bincrest, Inc. All rights reserved.</p>
+          <p>Bincrest and its customers are fictional.</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

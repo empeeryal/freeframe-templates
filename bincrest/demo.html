@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book a demo | Bincrest</title>
+    <meta name="description" content="Book a 30-minute Bincrest demo with our Cedar Rapids team. Pick a time that suits you and bring a list of your SKUs: we’ll show them syncing across your channels." />
+    <meta name="theme-color" content="#121110" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bincrest" />
+    <meta property="og:title" content="Book a demo | Bincrest" />
+    <meta property="og:description" content="Book a 30-minute Bincrest demo with our Cedar Rapids team. Pick a time that suits you and bring a list of your SKUs: we’ll show them syncing across your channels." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&amp;family=Gantari:ital,wght@0,400;0,500;0,600;1,400&amp;family=Kode+Mono:wght@400;500;600&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body data-page="demo" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only z-[60] bg-signal px-4 py-3 font-semibold text-tag-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur transition-colors">
+      <div class="wrap flex min-h-[4.25rem] items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 rounded" aria-label="Bincrest home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><path d="M4 11 16 4l12 7z" fill="#ff4d2e"/><rect x="4" y="12.5" width="24" height="15.5" rx="1.5" fill="#ff4d2e"/><path d="M8.5 16.5v8M14 16.5v8M19.5 16.5v8M23.5 16.5v8" stroke="#121110" stroke-width="1.3"/><path d="M11 16.5v8M16.8 16.5v8" stroke="#121110" stroke-width="2.4"/></svg><span class="font-display text-[1.4rem] font-bold tracking-[-0.02em]">Bincrest</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="product.html">Product</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="customers.html">Customers</a></li>
+            <li><a class="nav-link" href="integrations.html">Integrations</a></li>
+            <li><a class="nav-link" href="updates.html">Updates</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="demo.html" class="btn-signal btn-sm hidden sm:inline-flex" aria-current="page">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center rounded-[3px] border border-line-strong lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.5rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+            <li><a class="m-link" href="product.html">Product</a></li>
+            <li><a class="m-link" href="pricing.html">Pricing</a></li>
+            <li><a class="m-link" href="customers.html">Customers</a></li>
+            <li><a class="m-link" href="integrations.html">Integrations</a></li>
+            <li><a class="m-link" href="updates.html">Updates</a></li>
+            <li><a class="m-link" href="company.html">Company</a></li>
+        </ul>
+        <a href="demo.html" class="btn-signal mt-5 w-full" aria-current="page">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="relative overflow-hidden">
+        <div class="gridlines pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_40%)]" aria-hidden="true"></div>
+        <div class="wrap relative grid gap-10 py-14 sm:py-16 lg:grid-cols-[1fr_22rem] lg:gap-14">
+          <div class="min-w-0">
+            <p class="binmark"><b>DEMO</b>Talk to our team</p>
+            <h1 class="h-display mt-5">Book a <span class="whitespace-nowrap">30-minute</span> demo.</h1>
+            <p class="lead mt-5 max-w-2xl">Pick a time, tell us a little about your shop, and someone from our Cedar Rapids team will walk you through Bincrest with your own kind of stock.</p>
+            <p class="mt-5 flex items-center gap-2 rounded-[3px] border border-signal-line bg-signal-soft px-3 py-2 text-sm text-bone sm:w-fit" data-demo-plan hidden>From your estimate: the <strong class="font-semibold" data-demo-plan-name>Shopfloor</strong> plan.</p>
+
+            <form class="mt-10 grid gap-8" data-demo-form>
+              <input type="hidden" name="plan" value="" />
+              <fieldset class="grid gap-4">
+                <legend class="mb-4 flex items-center gap-3 font-display text-xl font-bold"><span class="tag">01</span>Pick a time</legend>
+                <div class="grid grid-cols-5 gap-1.5 sm:flex sm:gap-2" data-demo-days role="group" aria-label="Day"></div>
+                <div class="flex flex-wrap gap-2" data-demo-times role="group" aria-label="Time, Central"></div>
+                <p class="text-sm text-ash" data-zone-note>Times are Central, 30 minutes on video.</p>
+                <p class="flex flex-wrap items-center gap-2 text-sm"><span class="text-dust">Your pick:</span><span class="font-mono font-semibold text-bone" data-slot-summary>No time picked yet</span></p>
+                <input type="hidden" name="slot" value="" />
+                <p class="field-error" data-error-for="slot" hidden></p>
+              </fieldset>
+
+              <fieldset class="grid gap-4">
+                <legend class="mb-4 flex items-center gap-3 font-display text-xl font-bold"><span class="tag">02</span>About you</legend>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label class="field-label" for="d-first">First name</label>
+                    <input id="d-first" name="firstName" class="field" type="text" autocomplete="given-name" aria-describedby="d-first-error" />
+                    <p id="d-first-error" class="field-error" data-error-for="firstName" hidden></p>
+                  </div>
+                  <div>
+                    <label class="field-label" for="d-last">Last name</label>
+                    <input id="d-last" name="lastName" class="field" type="text" autocomplete="family-name" aria-describedby="d-last-error" />
+                    <p id="d-last-error" class="field-error" data-error-for="lastName" hidden></p>
+                  </div>
+                  <div>
+                    <label class="field-label" for="d-email">Work email</label>
+                    <input id="d-email" name="email" class="field" type="email" autocomplete="email" placeholder="you@yourshop.example" aria-describedby="d-email-error" />
+                    <p id="d-email-error" class="field-error" data-error-for="email" hidden></p>
+                  </div>
+                  <div>
+                    <label class="field-label" for="d-phone">Phone <span class="font-normal text-ash">(optional)</span></label>
+                    <input id="d-phone" name="phone" class="field" type="tel" autocomplete="tel" placeholder="(319) 555-0100" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="grid gap-4">
+                <legend class="mb-4 flex items-center gap-3 font-display text-xl font-bold"><span class="tag">03</span>About your shop</legend>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div class="sm:col-span-2">
+                    <label class="field-label" for="d-shop">Shop name</label>
+                    <input id="d-shop" name="shop" class="field" type="text" autocomplete="organization" aria-describedby="d-shop-error" />
+                    <p id="d-shop-error" class="field-error" data-error-for="shop" hidden></p>
+                  </div>
+                  <div>
+                    <label class="field-label" for="d-type">Type of shop</label>
+                    <select id="d-type" name="shopType" class="field" aria-describedby="d-type-error">
+                      <option value="" selected>Choose one</option>
+                      <option value="bike">Bike shop</option>
+                      <option value="beverage">Tea or coffee merchant</option>
+                      <option value="outdoor">Outdoor store</option>
+                      <option value="gifts">Gift shop</option>
+                      <option value="apparel">Apparel brand</option>
+                      <option value="other">Something else</option>
+                    </select>
+                    <p id="d-type-error" class="field-error" data-error-for="shopType" hidden></p>
+                  </div>
+                  <div>
+                    <label class="field-label" for="d-skus">How many SKUs?</label>
+                    <select id="d-skus" name="skuBand" class="field" aria-describedby="d-skus-error">
+                      <option value="" selected>Choose one</option>
+                      <option value="u500">Under 500</option>
+                      <option value="500-2k">500 to 2,000</option>
+                      <option value="2k-10k">2,000 to 10,000</option>
+                      <option value="10k-plus">More than 10,000</option>
+                    </select>
+                    <p id="d-skus-error" class="field-error" data-error-for="skuBand" hidden></p>
+                  </div>
+                </div>
+                <fieldset aria-describedby="d-channels-error">
+                  <legend class="field-label">Where do you sell?</legend>
+                  <div class="grid gap-2 sm:grid-cols-2">
+                    <label class="flex min-h-11 items-center gap-3 rounded-[3px] border border-line bg-panel px-3 text-[15px]"><input type="checkbox" name="channels" value="Storefront" class="size-4 accent-signal" /> Storefront</label>
+                    <label class="flex min-h-11 items-center gap-3 rounded-[3px] border border-line bg-panel px-3 text-[15px]"><input type="checkbox" name="channels" value="Online shop" class="size-4 accent-signal" /> Online shop</label>
+                    <label class="flex min-h-11 items-center gap-3 rounded-[3px] border border-line bg-panel px-3 text-[15px]"><input type="checkbox" name="channels" value="Marketplace" class="size-4 accent-signal" /> Marketplace</label>
+                    <label class="flex min-h-11 items-center gap-3 rounded-[3px] border border-line bg-panel px-3 text-[15px]"><input type="checkbox" name="channels" value="Wholesale" class="size-4 accent-signal" /> Wholesale</label>
+                  </div>
+                  <p id="d-channels-error" class="field-error" data-error-for="channels" hidden></p>
+                </fieldset>
+                <div>
+                  <label class="field-label" for="d-msg">Anything we should know? <span class="font-normal text-ash">(optional)</span></label>
+                  <textarea id="d-msg" name="message" class="field min-h-28" maxlength="600" aria-describedby="d-msg-count" placeholder="What you use today, what keeps going wrong, what you’d like to see."></textarea>
+                  <p id="d-msg-count" class="field-hint text-right font-mono" data-msg-count>0 / 600</p>
+                </div>
+              </fieldset>
+
+              <div class="flex flex-wrap items-center gap-4 border-t border-line pt-6">
+                <button type="submit" class="btn-signal">Request this demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></button>
+                <p class="text-sm text-ash">We’ll confirm by email within one business day.</p>
+              </div>
+            </form>
+
+            <div class="panel ticks mt-10 p-6 sm:p-8" tabindex="-1" data-demo-success hidden>
+              <p class="binmark"><b>OK</b>Request received</p>
+              <h2 class="mt-4 text-3xl font-bold">Thanks, <span data-ok-name>Sam</span>. Your demo request is in.</h2>
+              <dl class="mt-6 grid gap-px overflow-hidden rounded-[3px] border border-line bg-line sm:grid-cols-2">
+                <div class="bg-ink p-4"><dt class="text-sm text-ash">Requested time</dt><dd class="mt-1 font-semibold" data-ok-when></dd></div>
+                <div class="bg-ink p-4"><dt class="text-sm text-ash">Reference</dt><dd class="mt-1 font-mono text-lg font-semibold text-signal" data-ok-ref>BC-0000</dd></div>
+                <div class="bg-ink p-4"><dt class="text-sm text-ash">We’ll write to</dt><dd class="mt-1 font-semibold break-all" data-ok-email></dd></div>
+                <div class="bg-ink p-4"><dt class="text-sm text-ash">Channels</dt><dd class="mt-1 font-semibold" data-ok-channels></dd></div>
+              </dl>
+              <h3 class="mt-7 font-display text-lg font-bold">What happens next</h3>
+              <ol class="mt-3 grid gap-3 text-dust">
+                <li class="flex gap-3"><span class="font-mono text-signal">1.</span>Within one business day, someone from our team confirms the time by email and sends a video link.</li>
+                <li class="flex gap-3"><span class="font-mono text-signal">2.</span>If you can, reply with a spreadsheet export of your products. We’ll load it so the demo shows your own stock.</li>
+                <li class="flex gap-3"><span class="font-mono text-signal">3.</span>On the call we’ll connect a test channel together. Questions before then? Call <a class="link font-mono" href="tel:+13195550147">(319) 555-0147</a> and mention your reference.</li>
+              </ol>
+              <button type="button" class="btn-line btn-sm mt-7" data-demo-again>Request another time</button>
+            </div>
+          </div>
+
+          <aside class="grid content-start gap-5" aria-label="About the demo">
+            <div class="panel p-5">
+              <h2 class="font-display text-lg font-bold">On the call</h2>
+              <ul class="mt-3 grid gap-2.5 text-[15px] text-dust">
+                <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 bg-signal" aria-hidden="true"></span>Your channels connected to a test workspace</li>
+                <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 bg-signal" aria-hidden="true"></span>Bins, labels and a scan from your phone</li>
+                <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 bg-signal" aria-hidden="true"></span>Reorder points for your best sellers</li>
+                <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 bg-signal" aria-hidden="true"></span>A plan and a price, if you want one</li>
+              </ul>
+            </div>
+            <div class="panel p-5">
+              <h2 class="font-display text-lg font-bold">Rather call?</h2>
+              <p class="mt-2"><a class="link font-mono text-lg" href="tel:+13195550147">(319) 555-0147</a></p>
+              <p class="mt-1 text-sm text-dust">Weekdays, 7:00 a.m. to 7:00 p.m. Central</p>
+              <p class="mt-3 flex items-center gap-2.5 text-sm"><span class="size-2.5 shrink-0 rounded-full bg-ok" data-support-dot aria-hidden="true"></span><span data-support-status>Support is open weekdays.</span></p>
+            </div>
+            <figure class="panel p-5">
+              <blockquote class="text-[17px] leading-snug">“The demo used our own spreadsheet. By the end of the call I could see which of our hats would run out first.”</blockquote>
+              <figcaption class="mt-3 text-sm text-ash">Petronella Tesch, Fieldbrae Knitwear, Viroqua, WI</figcaption>
+            </figure>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-auto border-t border-line bg-ink">
+      <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5 rounded" aria-label="Bincrest home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><path d="M4 11 16 4l12 7z" fill="#ff4d2e"/><rect x="4" y="12.5" width="24" height="15.5" rx="1.5" fill="#ff4d2e"/><path d="M8.5 16.5v8M14 16.5v8M19.5 16.5v8M23.5 16.5v8" stroke="#121110" stroke-width="1.3"/><path d="M11 16.5v8M16.8 16.5v8" stroke="#121110" stroke-width="2.4"/></svg><span class="font-display text-[1.35rem] font-bold tracking-[-0.02em]">Bincrest</span></a>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-dust">Inventory and stock management for independent shops that sell in more than one place. Made in Cedar Rapids, Iowa.</p>
+          <p class="mt-5 flex flex-wrap gap-1.5"><span class="tag">CR-IA-52401</span><span class="tag">SYNC 15 S</span></p>
+        </div>
+        <div>
+          <h2 class="font-mono text-xs font-medium tracking-[0.12em] text-ash uppercase">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            <li><a class="foot-link" href="product.html">Product tour</a></li>
+            <li><a class="foot-link" href="product.html#reorder">Reorder calculator</a></li>
+            <li><a class="foot-link" href="pricing.html">Pricing</a></li>
+            <li><a class="foot-link" href="integrations.html">Integrations</a></li>
+            <li><a class="foot-link" href="updates.html">Product updates</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-mono text-xs font-medium tracking-[0.12em] text-ash uppercase">Company</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            <li><a class="foot-link" href="customers.html">Customer stories</a></li>
+            <li><a class="foot-link" href="company.html">About Bincrest</a></li>
+            <li><a class="foot-link" href="company.html#roles">Open roles</a></li>
+            <li><a class="foot-link" href="demo.html">Book a demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-mono text-xs font-medium tracking-[0.12em] text-ash uppercase">Talk to us</h2>
+          <address class="mt-4 grid gap-2.5 text-sm text-dust not-italic">
+            <span>1021 Third Street SE, Suite 204<br />Cedar Rapids, IA 52401</span>
+            <a class="foot-link font-mono" href="tel:+13195550147">(319) 555-0147</a>
+            <a class="foot-link" href="mailto:hello@bincrest.example">hello@bincrest.example</a>
+            <span>Support weekdays, 7:00 a.m. to 7:00 p.m. Central</span>
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-line">
+        <div class="wrap flex flex-col gap-2 py-6 text-sm text-ash sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Bincrest, Inc. All rights reserved.</p>
+          <p>Bincrest and its customers are fictional.</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

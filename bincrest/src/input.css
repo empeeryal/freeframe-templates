@@ -1,0 +1,167 @@
+/* Bincrest — Tailwind CSS v4 source.
+   Edit the tokens in @theme below, then rebuild with `npm run build` (writes assets/css/style.css). */
+@import "tailwindcss";
+
+/* Docs and metadata are not markup: keep their words out of the generated CSS. */
+@source not "../*.md";
+@source not "../*.json";
+
+@theme {
+  /* Surfaces: warm near-black, from the page up to raised panels. */
+  --color-ink: #121110;          /* page background */
+  --color-panel: #1a1917;        /* cards, tables, the stock board */
+  --color-panel-2: #23211e;      /* table heads, tracks, pressed states */
+  --color-line: #2e2b27;         /* hairlines and grid lines */
+  --color-line-strong: #6b655c;  /* inputs and chart axes (3:1 on ink) */
+
+  /* Text */
+  --color-bone: #efe9df;         /* headings and body */
+  --color-dust: #c3bcb1;         /* secondary text */
+  --color-ash: #948d82;          /* captions, meta (AA on panel) */
+
+  /* The one bright accent: signal vermilion. Buttons, focus, "needs attention". */
+  --color-signal: #ff4d2e;
+  --color-signal-strong: #ff6f55;
+  --color-signal-soft: #2c1611;
+  --color-signal-line: #5e2516;
+
+  /* Shelf-tag cream, used for bin labels and SKU tags (dark ink text on top). */
+  --color-tag: #ede4cf;
+  --color-tag-ink: #1c1a17;
+
+  /* Stock status */
+  --color-ok: #6fd39b;
+  --color-ok-soft: #14271c;
+  --color-low: #f0c04f;
+  --color-low-soft: #2d2410;
+
+  --font-display: "Bai Jamjuree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Gantari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Kode Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease-crisp: cubic-bezier(.2, .7, .2, 1);
+}
+
+@layer base {
+  html { color-scheme: dark; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-ink font-sans text-bone antialiased; }
+  h1, h2, h3, h4 { @apply font-display; }
+  ::selection { background: var(--color-signal); color: var(--color-tag-ink); }
+  :focus-visible { outline: 2.5px solid var(--color-signal); outline-offset: 3px; border-radius: 3px; }
+  [hidden] { display: none !important; }
+  [id] { scroll-margin-top: 6rem; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  dialog { @apply m-auto; }
+  dialog::backdrop { background: rgb(8 7 6 / .72); }
+  input, select, textarea { min-width: 0; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] px-4.5 text-[15px] font-semibold whitespace-nowrap transition duration-200 select-none disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[80rem] px-4 sm:px-6 lg:px-8; }
+
+  /* Buttons */
+  .btn-signal { @apply btn bg-signal text-tag-ink hover:bg-signal-strong; }
+  .btn-line { @apply btn border border-line-strong text-bone hover:border-bone; }
+  .btn-tag { @apply btn bg-tag text-tag-ink hover:bg-white; }
+  .btn-sm { @apply min-h-10 px-3.5 text-sm; }
+
+  /* Type */
+  .h-display { @apply text-[2.4rem] leading-[1.02] font-bold tracking-[-0.025em] text-balance sm:text-[3.4rem] lg:text-[4rem]; }
+  .h-section { @apply text-[1.9rem] leading-[1.08] font-bold tracking-[-0.02em] text-balance sm:text-[2.6rem]; }
+  .lead { @apply text-lg leading-relaxed text-dust text-pretty; }
+  .link { @apply font-semibold text-bone underline decoration-signal decoration-2 underline-offset-4 hover:text-signal-strong; }
+  .mono { @apply font-mono tracking-tight; }
+
+  /* Bin-location eyebrow: "A-01 / Multi-channel sync" */
+  .binmark { @apply inline-flex items-center gap-2.5 font-mono text-[12.5px] font-medium tracking-[0.08em] text-dust uppercase; }
+  .binmark > b { @apply shrink-0 whitespace-nowrap rounded-[2px] bg-signal px-1.5 py-px font-semibold text-tag-ink; }
+
+  /* Shelf tag: a cream label with a punched hole. */
+  .tag { @apply relative inline-flex items-center gap-1.5 rounded-[3px] bg-tag py-0.5 pr-2 pl-4 font-mono text-[12px] font-semibold tracking-tight whitespace-nowrap text-tag-ink; }
+  .tag::before { content: ""; @apply absolute top-1/2 left-1.5 size-1.5 -translate-y-1/2 rounded-full bg-ink; }
+
+  /* Surfaces */
+  .panel { @apply rounded-[4px] border border-line bg-panel; }
+  .gridlines { background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px); background-size: 40px 40px; }
+  /* Corner ticks, like crop marks on a printed label */
+  .ticks { @apply relative; }
+  .ticks::before, .ticks::after { content: ""; @apply pointer-events-none absolute size-3.5 border-signal; }
+  .ticks::before { @apply -top-px -left-px border-t-2 border-l-2; }
+  .ticks::after { @apply -right-px -bottom-px border-r-2 border-b-2; }
+
+  /* Header navigation */
+  .nav-link { @apply relative rounded px-3 py-2 text-[15px] font-medium text-dust transition hover:text-bone; }
+  .nav-link[aria-current="page"] { @apply text-bone; }
+  .nav-link[aria-current="page"]::after { content: ""; @apply absolute right-3 -bottom-[17px] left-3 h-[3px] bg-signal; }
+  .m-link { @apply flex items-center justify-between border-b border-line py-3.5 font-display text-lg font-semibold text-bone; }
+  .m-link[aria-current="page"] { @apply text-signal; }
+  .foot-link { @apply text-dust hover:text-bone; }
+
+  /* Status chips (stock board, purchase orders) */
+  .chip { @apply inline-flex items-center gap-1.5 rounded-[3px] px-2 py-0.5 font-mono text-[11.5px] font-semibold tracking-tight whitespace-nowrap uppercase; }
+  .st-ok { @apply bg-ok-soft text-ok; }
+  .st-low { @apply bg-low-soft text-low; }
+  .st-out { @apply bg-signal-soft text-signal; }
+  .st-muted { @apply bg-panel-2 text-dust; }
+
+  /* Stock board rows */
+  .board-row { @apply transition-colors duration-500; }
+  .board-row.is-low { @apply bg-low-soft/50; }
+  .board-row.is-hit { @apply bg-signal-soft; }
+  .board-row td, .board-row th { @apply border-t border-line px-2 py-2.5 align-middle sm:px-3; }
+  .qty-tick { animation: qty-tick .7s var(--ease-crisp); }
+
+  /* Form fields */
+  .field-label { @apply mb-1.5 block text-sm font-semibold text-bone; }
+  .field { @apply block min-h-11 w-full rounded-[3px] border border-line-strong bg-ink px-3 py-2 text-base text-bone placeholder:text-ash focus:border-signal focus:outline-2 focus:outline-offset-0 focus:outline-signal; }
+  .field[aria-invalid="true"] { @apply border-signal; }
+  .field-error { @apply mt-1.5 text-sm font-medium text-signal-strong; }
+  .field-hint { @apply mt-1.5 text-sm text-ash; }
+  .num { @apply font-mono; }
+
+  /* Segmented control and filters */
+  .seg { @apply inline-flex rounded-[4px] border border-line bg-ink p-1; }
+  .seg button { @apply min-h-9 rounded-[3px] px-3.5 text-sm font-semibold text-dust transition hover:text-bone; }
+  .seg button[aria-pressed="true"] { @apply bg-tag text-tag-ink; }
+  .filter-btn { @apply inline-flex min-h-10 items-center gap-2 rounded-[3px] border border-line bg-panel px-3.5 text-sm font-semibold text-dust transition hover:border-line-strong hover:text-bone; }
+  .filter-btn[aria-pressed="true"] { @apply border-tag bg-tag text-tag-ink; }
+  .filter-btn .count { @apply font-mono text-xs opacity-80; }
+
+  /* Comparison tables */
+  .cmp th, .cmp td { @apply border-b border-line px-4 py-3 text-left align-top; }
+  .cmp thead th { @apply bg-panel-2 text-sm font-semibold; }
+
+  /* Demo slot buttons */
+  .slot { @apply min-h-11 min-w-[6.5rem] whitespace-nowrap rounded-[3px] border border-line-strong bg-ink px-3 font-mono text-sm font-medium text-bone transition hover:border-bone disabled:cursor-not-allowed disabled:border-line disabled:text-ash disabled:line-through; }
+  .slot[aria-pressed="true"] { @apply border-signal bg-signal text-tag-ink; }
+  .day-btn { @apply grid min-h-14 min-w-0 shrink-0 whitespace-nowrap place-items-center rounded-[3px] border border-line bg-panel px-1 py-1.5 sm:min-w-[4.5rem] sm:px-2 text-center transition hover:border-line-strong; }
+  .day-btn[aria-pressed="true"] { @apply border-tag bg-tag text-tag-ink; }
+
+  /* Scroll reveal: only when JS runs and motion is allowed. */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease-crisp), transform .6s var(--ease-crisp); }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@keyframes qty-tick { from { color: var(--color-signal); transform: translateY(-3px); } to { transform: none; } }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.live-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .qty-tick, .live-dot { animation: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+}

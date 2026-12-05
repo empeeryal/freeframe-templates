@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Integrations: storefronts, marketplaces, point of sale and more | Bincrest</title>
+    <meta name="description" content="Connect Bincrest to your online storefront, marketplace listings, point of sale, accounting ledger, shipping, wholesale portal, scanners and label printers." />
+    <meta name="theme-color" content="#121110" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bincrest" />
+    <meta property="og:title" content="Integrations: storefronts, marketplaces, point of sale and more | Bincrest" />
+    <meta property="og:description" content="Connect Bincrest to your online storefront, marketplace listings, point of sale, accounting ledger, shipping, wholesale portal, scanners and label printers." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&amp;family=Gantari:ital,wght@0,400;0,500;0,600;1,400&amp;family=Kode+Mono:wght@400;500;600&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body data-page="integrations" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only z-[60] bg-signal px-4 py-3 font-semibold text-tag-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur transition-colors">
+      <div class="wrap flex min-h-[4.25rem] items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 rounded" aria-label="Bincrest home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><path d="M4 11 16 4l12 7z" fill="#ff4d2e"/><rect x="4" y="12.5" width="24" height="15.5" rx="1.5" fill="#ff4d2e"/><path d="M8.5 16.5v8M14 16.5v8M19.5 16.5v8M23.5 16.5v8" stroke="#121110" stroke-width="1.3"/><path d="M11 16.5v8M16.8 16.5v8" stroke="#121110" stroke-width="2.4"/></svg><span class="font-display text-[1.4rem] font-bold tracking-[-0.02em]">Bincrest</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="product.html">Product</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="customers.html">Customers</a></li>
+            <li><a class="nav-link" href="integrations.html" aria-current="page">Integrations</a></li>
+            <li><a class="nav-link" href="updates.html">Updates</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="demo.html" class="btn-signal btn-sm hidden sm:inline-flex">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center rounded-[3px] border border-line-strong lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.5rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+            <li><a class="m-link" href="product.html">Product</a></li>
+            <li><a class="m-link" href="pricing.html">Pricing</a></li>
+            <li><a class="m-link" href="customers.html">Customers</a></li>
+            <li><a class="m-link" href="integrations.html" aria-current="page">Integrations</a></li>
+            <li><a class="m-link" href="updates.html">Updates</a></li>
+            <li><a class="m-link" href="company.html">Company</a></li>
+        </ul>
+        <a href="demo.html" class="btn-signal mt-5 w-full">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="relative overflow-hidden border-b border-line">
+        <div class="gridlines pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" aria-hidden="true"></div>
+        <div class="wrap relative grid gap-10 py-14 sm:py-16 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+          <div>
+            <p class="binmark"><b>INT</b>Integrations</p>
+            <h1 class="h-display mt-5">Connect the places you already sell.</h1>
+            <p class="lead mt-6 max-w-2xl">Storefronts, marketplaces, point of sale, accounting, shipping, wholesale portals, scanners and label printers. Most connect in under ten minutes, with nothing to install.</p>
+          </div>
+          <figure class="panel p-5" aria-hidden="true">
+            <svg viewBox="0 0 360 150" class="h-auto w-full">
+              <g fill="none" stroke="#6b655c" stroke-dasharray="3 4"><path d="M64 34h232M64 116h232M180 34v82"/></g>
+              <rect x="152" y="47" width="56" height="56" rx="4" fill="#ff4d2e"/><path d="M160 64 180 54l20 10z" fill="#121110"/><path d="M164 70h32v24h-32z" fill="none" stroke="#121110" stroke-width="2.5"/><path d="M170 74v16M176 74v16M184 74v16M190 74v16" stroke="#121110" stroke-width="2"/>
+              <rect x="20" y="12" width="44" height="44" rx="4" fill="#2b5f8a"/><path d="M30 26h3l3 14h14l3-10H35" fill="none" stroke="#fff" stroke-width="2.6"/>
+              <rect x="296" y="12" width="44" height="44" rx="4" fill="#a3472a"/><path d="M304 30l4-7h16l4 7zM306 30v13h20V30" fill="none" stroke="#fff" stroke-width="2.6"/>
+              <rect x="20" y="94" width="44" height="44" rx="4" fill="#1f6b6b"/><rect x="30" y="104" width="24" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M28 128h28l-2-6H30z" fill="#fff"/>
+              <rect x="296" y="94" width="44" height="44" rx="4" fill="#2f5d4a"/><path d="M318 102l8 11h-5l6 8h-6v7h-6v-7h-6l6-8h-5z" fill="#fff"/>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <section class="py-14 sm:py-16" aria-labelledby="directory-title">
+        <div class="wrap">
+          <h2 id="directory-title" class="sr-only">Integration directory</h2>
+          <div class="grid gap-4 lg:grid-cols-[22rem_1fr] lg:items-start">
+            <div>
+              <label class="field-label" for="int-search">Search integrations</label>
+              <div class="relative">
+                <svg viewBox="0 0 20 20" class="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-ash" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/></svg>
+                <input id="int-search" class="field pl-10" type="search" autocomplete="off" placeholder="Try “labels” or “marketplace”" maxlength="60" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 lg:pt-7" role="group" aria-label="Filter by category" data-int-cats></div>
+          </div>
+          <p class="mt-6 font-mono text-sm text-ash" data-int-count aria-live="off">19 integrations</p>
+          <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-int-list></ul>
+          <div class="panel mt-4 p-8 text-center" data-int-empty hidden>
+            <p class="font-display text-xl font-bold">No integration by that name yet.</p>
+            <p class="mt-2 text-dust">Our API connects anything with a spreadsheet export or an API of its own. Ask us about it on your demo.</p>
+            <button type="button" class="btn-line btn-sm mt-5" data-int-clear>Clear search and filters</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-t border-line bg-panel py-20" aria-labelledby="api-title">
+        <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+          <div>
+            <p class="binmark"><b>API</b>For everything else</p>
+            <h2 id="api-title" class="h-section mt-4">A plain REST API and webhooks.</h2>
+            <p class="lead mt-5">Read and change stock, products, bins and purchase orders. Webhooks tell your systems the moment a count changes, so a custom kiosk or a homegrown wholesale form stays in step.</p>
+            <ul class="mt-6 grid gap-2 text-dust">
+              <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 bg-signal" aria-hidden="true"></span>Keys per user, with read-only keys for reporting tools</li>
+              <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 bg-signal" aria-hidden="true"></span>10 requests a second, with bulk endpoints for imports</li>
+              <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 bg-signal" aria-hidden="true"></span>Read only on Shopfloor, read and write from Multistore</li>
+            </ul>
+          </div>
+          <div class="panel relative min-w-0 overflow-x-auto bg-ink">
+            <p class="border-b border-line px-4 py-2.5 font-mono text-xs break-all text-ash">GET https://api.bincrest.example/v1/stock?sku=CF-LNT-204</p>
+            <pre class="p-4 font-mono text-[13px] leading-relaxed whitespace-pre-wrap text-dust sm:whitespace-pre"><code>{
+  <span class="text-bone">"sku"</span>: <span class="text-ok">"CF-LNT-204"</span>,
+  <span class="text-bone">"name"</span>: <span class="text-ok">"Brass camp lantern"</span>,
+  <span class="text-bone">"on_hand"</span>: <span class="text-signal-strong">17</span>,
+  <span class="text-bone">"available"</span>: <span class="text-signal-strong">15</span>,
+  <span class="text-bone">"reserved"</span>: <span class="text-signal-strong">2</span>,
+  <span class="text-bone">"reorder_point"</span>: <span class="text-signal-strong">12</span>,
+  <span class="text-bone">"bins"</span>: [{ <span class="text-bone">"bin"</span>: <span class="text-ok">"A-03-2"</span>, <span class="text-bone">"qty"</span>: <span class="text-signal-strong">17</span> }],
+  <span class="text-bone">"channels"</span>: [<span class="text-ok">"store"</span>, <span class="text-ok">"web"</span>, <span class="text-ok">"market"</span>, <span class="text-ok">"wholesale"</span>]
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <dialog id="int-dialog" class="w-[min(34rem,calc(100%-2rem))] rounded-[4px] border border-line-strong bg-panel p-0 text-bone" aria-labelledby="int-dialog-title">
+        <div class="flex items-start gap-4 border-b border-line p-5">
+          <span data-dlg-tile></span>
+          <div class="min-w-0 flex-1">
+            <h2 id="int-dialog-title" class="text-2xl font-bold">Integration</h2>
+            <p class="text-sm text-ash" data-dlg-cat></p>
+          </div>
+          <button type="button" class="grid size-10 shrink-0 place-items-center rounded-[3px] text-dust hover:bg-panel-2 hover:text-bone" data-dlg-close aria-label="Close"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="grid gap-5 p-5">
+          <p class="text-dust" data-dlg-blurb></p>
+          <div>
+            <h3 class="font-mono text-xs tracking-[0.1em] text-ash uppercase">What syncs</h3>
+            <ul class="mt-2 grid gap-2" data-dlg-syncs></ul>
+          </div>
+          <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-[3px] border border-line bg-line text-sm">
+            <div class="bg-ink p-3"><dt class="text-ash">Direction</dt><dd class="mt-0.5 font-semibold" data-dlg-direction></dd></div>
+            <div class="bg-ink p-3"><dt class="text-ash">Setup</dt><dd class="mt-0.5 font-semibold" data-dlg-setup></dd></div>
+          </dl>
+          <div class="flex flex-wrap gap-3">
+            <a href="demo.html" class="btn-signal btn-sm">See it on a demo</a>
+            <button type="button" class="btn-line btn-sm" data-dlg-close>Close</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
+
+    <footer class="mt-auto border-t border-line bg-ink">
+      <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5 rounded" aria-label="Bincrest home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><path d="M4 11 16 4l12 7z" fill="#ff4d2e"/><rect x="4" y="12.5" width="24" height="15.5" rx="1.5" fill="#ff4d2e"/><path d="M8.5 16.5v8M14 16.5v8M19.5 16.5v8M23.5 16.5v8" stroke="#121110" stroke-width="1.3"/><path d="M11 16.5v8M16.8 16.5v8" stroke="#121110" stroke-width="2.4"/></svg><span class="font-display text-[1.35rem] font-bold tracking-[-0.02em]">Bincrest</span></a>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-dust">Inventory and stock management for independent shops that sell in more than one place. Made in Cedar Rapids, Iowa.</p>
+          <p class="mt-5 flex flex-wrap gap-1.5"><span class="tag">CR-IA-52401</span><span class="tag">SYNC 15 S</span></p>
+        </div>
+        <div>
+          <h2 class="font-mono text-xs font-medium tracking-[0.12em] text-ash uppercase">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            <li><a class="foot-link" href="product.html">Product tour</a></li>
+            <li><a class="foot-link" href="product.html#reorder">Reorder calculator</a></li>
+            <li><a class="foot-link" href="pricing.html">Pricing</a></li>
+            <li><a class="foot-link" href="integrations.html">Integrations</a></li>
+            <li><a class="foot-link" href="updates.html">Product updates</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-mono text-xs font-medium tracking-[0.12em] text-ash uppercase">Company</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            <li><a class="foot-link" href="customers.html">Customer stories</a></li>
+            <li><a class="foot-link" href="company.html">About Bincrest</a></li>
+            <li><a class="foot-link" href="company.html#roles">Open roles</a></li>
+            <li><a class="foot-link" href="demo.html">Book a demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-mono text-xs font-medium tracking-[0.12em] text-ash uppercase">Talk to us</h2>
+          <address class="mt-4 grid gap-2.5 text-sm text-dust not-italic">
+            <span>1021 Third Street SE, Suite 204<br />Cedar Rapids, IA 52401</span>
+            <a class="foot-link font-mono" href="tel:+13195550147">(319) 555-0147</a>
+            <a class="foot-link" href="mailto:hello@bincrest.example">hello@bincrest.example</a>
+            <span>Support weekdays, 7:00 a.m. to 7:00 p.m. Central</span>
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-line">
+        <div class="wrap flex flex-col gap-2 py-6 text-sm text-ash sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Bincrest, Inc. All rights reserved.</p>
+          <p>Bincrest and its customers are fictional.</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>
