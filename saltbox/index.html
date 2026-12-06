@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saltbox: home cooking from a Lafayette, Louisiana kitchen</title>
+    <meta name="description" content="Gumbo, red beans, biscuits and preserves from Odelia Theriot's kitchen in Lafayette, Louisiana. Recipes that scale, a weekly meal planner and cooking classes." />
+    <meta name="theme-color" content="#f8f3ea" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Saltbox" />
+    <meta property="og:title" content="Saltbox: home cooking from Acadiana" />
+    <meta property="og:description" content="Gumbo, red beans, biscuits and preserves from Odelia Theriot's kitchen in Lafayette, Louisiana. Recipes that scale, a weekly meal planner and cooking classes." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;family=Nothing+You+Could+Do&amp;family=Yeseva+One&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-bold text-card focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+    <header id="site-header" class="sticky top-0 z-40 border-b-2 border-ink bg-rice transition-shadow">
+      <div class="hidden bg-teal text-teal-soft md:block">
+        <div class="wrap flex items-center justify-between gap-4 py-1.5 text-[14.5px]">
+          <p><span data-today>Sunday, December 6, 2026</span> · Lafayette, Louisiana</p>
+          <p>In season: <span class="font-bold text-card" data-season-short>satsumas, pecans and collard greens</span></p>
+        </div>
+      </div>
+      <div class="wrap flex min-h-[4.5rem] items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-2.5"><svg viewBox="0 0 40 40" class="size-10 shrink-0" aria-hidden="true"><path d="M13 17V7.5a7 7 0 0 1 14 0V17" fill="#8a5a33" stroke="#26211c" stroke-width="2"/><circle cx="20" cy="7.5" r="2.2" fill="#f8f3ea" stroke="#26211c" stroke-width="1.4"/><path d="M9.5 17.5c2.5-4.5 18.5-4.5 21 0z" fill="#fffcf6" stroke="#26211c" stroke-width="1.6"/><rect x="7" y="17" width="26" height="18" rx="2.5" fill="#b23d1d" stroke="#26211c" stroke-width="2"/><path d="M7 27h26" stroke="#f1c24b" stroke-width="3"/><circle cx="20" cy="22" r="1.6" fill="#f1c24b"/><rect x="5" y="9.5" width="29" height="5" rx="1.5" fill="#f1c24b" stroke="#26211c" stroke-width="2" transform="rotate(-16 6 14.5)"/></svg><span class="flex flex-col"><span class="font-display text-[1.75rem] leading-none text-ink">Saltbox</span><span class="hidden font-hand text-[0.95rem] leading-tight text-cayenne sm:block">home cooking from Acadiana</span></span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-1">
+            <li><a class="nav-link" href="recipes.html">Recipes</a></li>
+            <li><a class="nav-link" href="plan.html">Meal plan</a></li>
+            <li><a class="nav-link" href="classes.html">Cook with me</a></li>
+            <li><a class="nav-link" href="about.html">About</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="saved.html" class="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-card px-3.5 font-bold text-ink transition hover:bg-cayenne-soft aria-[current=page]:bg-cayenne-soft" data-saved-link><span class="text-cayenne"><svg viewBox="0 0 24 24" class="size-5" aria-hidden="true"><path class="heart-fill" d="M12 20.5s-7.5-4.6-9.3-9.6C1.5 7.4 3.7 4 7.2 4c2.1 0 3.6 1.2 4.8 2.9C13.2 5.2 14.7 4 16.8 4c3.5 0 5.7 3.4 4.5 6.9-1.8 5-9.3 9.6-9.3 9.6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="sr-only sm:not-sr-only">Saved</span> <span class="grid min-w-6 place-items-center rounded-full bg-cayenne px-1.5 text-[14px] leading-6 text-card tnum" data-saved-count>0</span><span class="sr-only"> <span data-saved-word>recipes</span></span></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center rounded-full border-2 border-ink bg-card lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.5rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="recipes.html">Recipes</a></li>
+          <li><a class="m-link" href="plan.html">Meal plan</a></li>
+          <li><a class="m-link" href="classes.html">Cook with me</a></li>
+          <li><a class="m-link" href="about.html">About</a></li>
+          <li><a class="m-link" href="saved.html">Saved recipes</a></li>
+        </ul>
+        <a href="recipes.html" class="btn-cayenne mt-5 w-full">Find a recipe <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+      </nav>
+    </header>
+
+    <main id="main" class="overflow-x-clip">
+      <section class="border-b-2 border-ink bg-linen">
+        <div class="wrap grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14">
+          <div>
+            <p class="kicker">Hey y'all, come on in.</p>
+            <h1 class="h-display mt-4">Home cooking from Acadiana, written down to the last pinch.</h1>
+            <p class="lead mt-5 max-w-xl">I'm Odelia Theriot. Saltbox is where I keep the gumbo, red beans, biscuits and fig preserves I cook in my Lafayette kitchen, tested at my own table and ready to scale for however many you're feeding.</p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="recipes.html" class="btn-cayenne">Browse all 18 recipes <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+              <a href="plan.html" class="btn-line">Plan this week's suppers</a>
+            </div>
+            <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[16px] font-bold text-ink-soft">
+              <li class="flex items-center gap-2"><span class="block size-2.5 rotate-45 bg-cayenne" aria-hidden="true"></span>Every card scales and converts</li>
+              <li class="flex items-center gap-2"><span class="block size-2.5 rotate-45 bg-teal" aria-hidden="true"></span>Cook mode keeps your screen on</li>
+              <li class="flex items-center gap-2"><span class="block size-2.5 rotate-45 bg-butter" aria-hidden="true"></span>A shopping list that adds itself up</li>
+            </ul>
+          </div>
+          <article class="relative">
+            <div class="gingham absolute -inset-3 -rotate-2 border-2 border-ink sm:-inset-5" aria-hidden="true"></div>
+            <div class="relative border-2 border-ink bg-card shadow-[8px_8px_0_0_#26211c]">
+              <div class="border-b-2 border-ink" data-dish="gumbo" data-dish-label="A bowl of chicken and andouille gumbo over rice, with a spoon and a dish of filé"></div>
+              <div class="p-5 sm:p-6">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="font-hand text-[1.35rem] leading-none text-cayenne">Newest on the blog</span><time class="meta" datetime="2026-11-29">Nov 29, 2026</time></p>
+                <h2 class="mt-2 font-display text-[1.75rem] leading-tight sm:text-[2rem]"><a class="hover:text-cayenne-deep" href="gumbo.html">Chicken and Andouille Gumbo, Stirred the Slow Way</a></h2>
+                <p class="mt-2 text-ink-soft">Forty minutes of stirring for a roux the color of milk chocolate. I'll keep you company the whole time.</p>
+                <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15.5px] font-bold"><span class="tnum">3 hr 15 min · Serves 8</span><a class="link" href="gumbo.html#recipe">Jump to the recipe</a></p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-20" aria-labelledby="dinner-title" data-dinner>
+        <div class="wrap grid gap-10 lg:grid-cols-[21rem_1fr] lg:gap-14">
+          <div class="reveal">
+            <p class="kicker">Happy <span data-weekday>Sunday</span>!</p>
+            <h2 id="dinner-title" class="h-section mt-3">What's for dinner tonight?</h2>
+            <p class="mt-4 text-ink-soft">Tell me how much time you have and how you're eating, and I'll pick from the mains and stews. What's in season comes first.</p>
+            <div class="mt-6">
+              <p class="field-label" id="dinner-time-label">How much time?</p>
+              <div class="flex flex-wrap gap-2" role="group" aria-labelledby="dinner-time-label">
+                <button type="button" class="filter-btn" data-dinner-time="any" aria-pressed="true">Any amount</button>
+                <button type="button" class="filter-btn" data-dinner-time="quick" aria-pressed="false">30 minutes or less</button>
+                <button type="button" class="filter-btn" data-dinner-time="hour" aria-pressed="false">Under an hour</button>
+              </div>
+            </div>
+            <div class="mt-5">
+              <p class="field-label" id="dinner-diet-label">Eating</p>
+              <div class="flex flex-wrap gap-2" role="group" aria-labelledby="dinner-diet-label">
+                <button type="button" class="filter-btn" data-dinner-diet="any" aria-pressed="true">Anything</button>
+                <button type="button" class="filter-btn" data-dinner-diet="vegetarian" aria-pressed="false">Vegetarian</button>
+                <button type="button" class="filter-btn" data-dinner-diet="gluten-free" aria-pressed="false">Gluten-free</button>
+                <button type="button" class="filter-btn" data-dinner-diet="dairy-free" aria-pressed="false">Dairy-free</button>
+              </div>
+            </div>
+          </div>
+          <div class="reveal min-w-0">
+            <div class="border-2 border-ink bg-card shadow-[8px_8px_0_0_#26211c]">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink bg-butter px-5 py-3">
+                <p class="font-display text-[1.25rem]">Tonight's pick</p>
+                <p class="text-[15px] font-bold tnum" data-dinner-count>Idea 1 of 9</p>
+              </div>
+              <div data-dinner-result aria-live="polite"></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink px-5 py-4">
+                <p class="text-[15.5px] text-ink-soft">Not feeling it? I've got more.</p>
+                <button type="button" class="btn-teal btn-sm" data-dinner-next>Another idea</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y-2 border-ink bg-teal py-16 text-card sm:py-20" aria-labelledby="season-title">
+        <div class="wrap">
+          <div class="reveal grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:items-end">
+            <div>
+              <p class="font-hand text-[1.5rem] leading-none text-butter">From the market this month</p>
+              <h2 id="season-title" class="h-section mt-3">In season in <span data-month-name>December</span></h2>
+            </div>
+            <p class="text-[1.15rem] text-teal-soft" data-season-note>Satsumas by the bagful, pecans for pralines and a pot of gumbo on every stove.</p>
+          </div>
+          <ul class="reveal mt-10 grid grid-cols-3 gap-x-4 gap-y-6 rounded-2xl border-2 border-ink bg-rice p-6 text-ink sm:grid-cols-6" data-season-produce aria-label="Produce in season this month"></ul>
+          <div class="reveal mt-12 flex flex-wrap items-end justify-between gap-4">
+            <h3 class="font-display text-[1.6rem]">Cook with what's coming in</h3>
+            <a class="inline-flex items-center gap-2 font-bold text-butter underline decoration-2 underline-offset-4 hover:text-card" href="recipes.html?season=winter" data-season-link>Everything for this season <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          </div>
+          <ul class="reveal mt-6 grid gap-6 text-ink sm:grid-cols-2 lg:grid-cols-3" data-season-recipes></ul>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-20" aria-labelledby="latest-title">
+        <div class="wrap">
+          <div class="reveal flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="kicker">Fresh from the kitchen</p>
+              <h2 id="latest-title" class="h-section mt-3">The latest recipes</h2>
+            </div>
+            <a href="recipes.html" class="btn-line btn-sm">See every recipe <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          </div>
+          <ul class="reveal mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3" data-latest="6"></ul>
+        </div>
+      </section>
+
+      <section class="gingham-red border-y-2 border-ink py-16 sm:py-20" aria-labelledby="shortcuts-title">
+        <div class="wrap">
+          <h2 id="shortcuts-title" class="reveal h-section rounded-xl bg-rice/90 px-2 sm:w-fit">Where to start</h2>
+          <ul class="reveal mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <li class="recipe-tile relative p-5"><span class="block w-24 -rotate-3" data-dish="redbeans"></span><h3 class="mt-4 font-display text-[1.3rem]"><a class="after:absolute after:inset-0 hover:text-cayenne-deep" href="recipe.html?r=red-beans">Monday red beans</a></h3><p class="mt-1.5 text-[15.5px] text-ink-soft">Tante Clotilde's wash-day pot, creamy without a drop of cream.</p></li>
+            <li class="recipe-tile relative p-5"><span class="block w-24 rotate-2" data-dish="tacos"></span><h3 class="mt-4 font-display text-[1.3rem]"><a class="after:absolute after:inset-0 hover:text-cayenne-deep" href="recipes.html?time=quick">Ready in 30 minutes</a></h3><p class="mt-1.5 text-[15.5px] text-ink-soft">Catfish tacos, drop biscuits and quick pickles for busy nights.</p></li>
+            <li class="recipe-tile relative p-5"><span class="block w-24 -rotate-2" data-dish="marmalade"></span><h3 class="mt-4 font-display text-[1.3rem]"><a class="after:absolute after:inset-0 hover:text-cayenne-deep" href="recipes.html?course=preserve">Put up for later</a></h3><p class="mt-1.5 text-[15.5px] text-ink-soft">Satsuma marmalade and pickled okra, with every canning step spelled out.</p></li>
+            <li class="recipe-tile relative p-5"><span class="block w-24 rotate-3" data-dish="hash"></span><h3 class="mt-4 font-display text-[1.3rem]"><a class="after:absolute after:inset-0 hover:text-cayenne-deep" href="recipes.html?diet=vegetarian">No meat tonight</a></h3><p class="mt-1.5 text-[15.5px] text-ink-soft">Eleven vegetarian recipes, from tomato pie to sweet potato hash.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-20" aria-labelledby="hello-title">
+        <div class="wrap grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <div class="reveal flex flex-col gap-6 sm:flex-row sm:items-start">
+            <span class="block size-36 shrink-0 overflow-hidden rounded-full border-2 border-ink shadow-[5px_5px_0_0_#26211c]" data-portrait="odelia"></span>
+            <div>
+              <h2 id="hello-title" class="h-section">Hi, I'm Odelia.</h2>
+              <p class="mt-4 text-ink-soft">I grew up in Opelousas in my Mawmaw Roseline's kitchen, where the salt lived in a wooden box by the stove and nobody measured anything. Saltbox is me measuring, finally, so you can cook it too. My Tante Clotilde, Fabrice Comeaux and Lanh Pham bring their own recipes now and then.</p>
+              <a class="link mt-4 inline-block" href="about.html">More about me and the kitchen</a>
+            </div>
+          </div>
+          <div class="reveal grid gap-6">
+            <div class="border-2 border-ink bg-card p-6 shadow-[5px_5px_0_0_#26211c]">
+              <p class="font-hand text-[1.35rem] leading-none text-cayenne">Cook with me</p>
+              <h3 class="mt-2 font-display text-[1.45rem] leading-tight">Next class in my kitchen</h3>
+              <p class="mt-2 text-[17px]" data-next-class>Thursday, December 10 at 6:00 p.m.: Roux, Trinity and a Pot of Gumbo.</p>
+              <a class="btn-ink btn-sm mt-4" href="classes.html" data-next-class-link>See classes and save a seat</a>
+            </div>
+            <div class="border-2 border-ink bg-butter-soft p-6" id="home-letter">
+              <form class="grid gap-4" data-letter-form>
+                <div>
+                  <h3 class="font-display text-[1.45rem] leading-tight">The Sunday letter</h3>
+                  <p class="mt-1.5 text-[16.5px] text-ink-soft">One new recipe, what's good at the market and the week's class dates, every Sunday morning. The next one goes out <span class="font-bold" data-letter-date>Sunday, December 13</span>.</p>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-[1fr_1.4fr_auto] sm:items-start">
+                  <div><label class="field-label" for="hl-first">First name</label><input id="hl-first" name="letterFirst" class="field" type="text" autocomplete="given-name" maxlength="40" aria-describedby="hl-first-err" /><p id="hl-first-err" class="field-error" data-error-for="letterFirst" hidden></p></div>
+                  <div><label class="field-label" for="hl-email">Email</label><input id="hl-email" name="letterEmail" class="field" type="email" autocomplete="email" maxlength="120" aria-describedby="hl-email-err" /><p id="hl-email-err" class="field-error" data-error-for="letterEmail" hidden></p></div>
+                  <button type="submit" class="btn-teal sm:mt-[2.05rem]">Sign me up</button>
+                </div>
+              </form>
+              <div class="grid gap-2" data-letter-success tabindex="-1" hidden>
+                <p class="font-hand text-[1.5rem] leading-none text-cayenne">You're in!</p>
+                <h3 class="font-display text-[1.45rem] leading-tight">Thanks, <span data-letter-name>friend</span>. You're on the list.</h3>
+                <p class="text-[16.5px] text-ink-soft">The next Sunday letter goes out <span class="font-bold" data-letter-next>Sunday, December 13</span>. Every letter has a one-click unsubscribe at the bottom.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-auto border-t-2 border-ink bg-card">
+      <div class="gingham h-4 border-b-2 border-ink" aria-hidden="true"></div>
+      <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr]">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Saltbox home"><svg viewBox="0 0 40 40" class="size-10 shrink-0" aria-hidden="true"><path d="M13 17V7.5a7 7 0 0 1 14 0V17" fill="#8a5a33" stroke="#26211c" stroke-width="2"/><circle cx="20" cy="7.5" r="2.2" fill="#f8f3ea" stroke="#26211c" stroke-width="1.4"/><path d="M9.5 17.5c2.5-4.5 18.5-4.5 21 0z" fill="#fffcf6" stroke="#26211c" stroke-width="1.6"/><rect x="7" y="17" width="26" height="18" rx="2.5" fill="#b23d1d" stroke="#26211c" stroke-width="2"/><path d="M7 27h26" stroke="#f1c24b" stroke-width="3"/><circle cx="20" cy="22" r="1.6" fill="#f1c24b"/><rect x="5" y="9.5" width="29" height="5" rx="1.5" fill="#f1c24b" stroke="#26211c" stroke-width="2" transform="rotate(-16 6 14.5)"/></svg><span class="font-display text-[1.6rem] leading-none">Saltbox</span></a>
+          <p class="mt-4 max-w-xs text-[16px] leading-relaxed text-ink-soft">Everyday Southern and Gulf Coast cooking from a home kitchen in Lafayette, Louisiana, with recipes from family and friends.</p>
+          <p class="mt-3 font-hand text-[1.2rem] text-cayenne">Season it like you mean it.</p>
+        </div>
+        <div>
+          <h2 class="meta">Recipes</h2>
+          <ul class="mt-4 grid gap-2.5 text-[16px]">
+            <li><a class="foot-link" href="recipes.html?course=main">Mains</a></li>
+            <li><a class="foot-link" href="recipes.html?course=stew">Soups and stews</a></li>
+            <li><a class="foot-link" href="recipes.html?course=dessert">Desserts</a></li>
+            <li><a class="foot-link" href="recipes.html?course=preserve">Preserves</a></li>
+            <li><a class="foot-link" href="recipes.html?time=quick">30 minutes or less</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="meta">Saltbox</h2>
+          <ul class="mt-4 grid gap-2.5 text-[16px]">
+            <li><a class="foot-link" href="about.html">About Odelia</a></li>
+            <li><a class="foot-link" href="classes.html">Cooking classes</a></li>
+            <li><a class="foot-link" href="plan.html">Meal plan</a></li>
+            <li><a class="foot-link" href="saved.html">Saved recipes</a></li>
+            <li><a class="foot-link" href="classes.html#letter">The Sunday letter</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="meta">Say hello</h2>
+          <address class="mt-4 grid gap-2.5 text-[16px] text-ink-soft not-italic">
+            <span>Lafayette, Louisiana<br />Central time</span>
+            <a class="foot-link" href="mailto:hello@saltbox.example">hello@saltbox.example</a>
+            <a class="foot-link tnum" href="tel:+13375550172">(337) 555-0172 <span class="text-muted">(class questions)</span></a>
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-rule">
+        <div class="wrap flex flex-col gap-2 py-6 text-[15px] text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Saltbox. Recipes and drawings by Odelia Theriot and friends.</p>
+          <p>Saltbox, its cooks and its readers are fictional.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

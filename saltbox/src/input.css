@@ -1,0 +1,180 @@
+/* Saltbox — Tailwind CSS v4 source.
+   Edit the tokens in @theme below, then rebuild with `npm run build` (writes assets/css/style.css). */
+@import "tailwindcss";
+
+/* Docs and metadata are not markup: keep their words out of the generated CSS. */
+@source not "../*.md";
+@source not "../*.json";
+
+@theme {
+  /* The kitchen table: rice-paper page, a linen runner, index cards. */
+  --color-rice: #f8f3ea;         /* page background */
+  --color-linen: #efe5d4;        /* alternate sections, control bars */
+  --color-card: #fffcf6;         /* recipe cards, inputs */
+  --color-ink: #26211c;          /* cast-iron black: text, outlines, offset shadows */
+  --color-ink-soft: #4a4038;     /* secondary text */
+  --color-muted: #675b4f;        /* captions and meta (AA on rice and linen) */
+  --color-rule: #ddcfb8;         /* hairlines */
+  --color-rule-strong: #8f806b;  /* input borders (3:1 on card) */
+
+  /* Gulf teal: links, primary buttons, the gingham. */
+  --color-teal: #17595a;
+  --color-teal-deep: #0f4243;
+  --color-teal-soft: #d8e9e5;
+
+  /* Cayenne: hand-lettered labels, hearts, warnings. */
+  --color-cayenne: #b23d1d;
+  --color-cayenne-deep: #8e2f15;
+  --color-cayenne-soft: #f7dccf;
+
+  /* Art and highlight tones. */
+  --color-butter: #f1c24b;
+  --color-butter-soft: #fbefc6;
+  --color-okra: #5c7a34;
+  --color-pecan: #8a5a33;
+
+  --font-display: "Yeseva One", Georgia, "Times New Roman", serif;
+  --font-sans: "Alegreya Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-hand: "Nothing You Could Do", "Segoe Print", "Bradley Hand", cursive;
+
+  --ease-warm: cubic-bezier(.3, .7, .2, 1);
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-rice font-sans text-[18px] leading-relaxed text-ink antialiased; font-feature-settings: "kern", "liga", "lnum"; }
+  h1, h2, h3 { @apply font-display font-normal; }
+  ::selection { background: var(--color-butter); color: var(--color-ink); }
+  :focus-visible { outline: 3px solid var(--color-teal); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  [id] { scroll-margin-top: 7rem; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  dialog { @apply m-auto; }
+  dialog::backdrop { background: rgb(38 33 28 / .6); }
+  input, select, textarea { min-width: 0; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[16px] font-bold tracking-[0.01em] whitespace-nowrap transition duration-200 select-none disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[78rem] px-4 sm:px-6 lg:px-8; }
+
+  /* Buttons: pill shapes with a cast-iron outline. */
+  .btn-ink { @apply btn border-2 border-ink bg-ink text-card hover:bg-teal-deep hover:border-teal-deep; }
+  .btn-teal { @apply btn border-2 border-teal bg-teal text-card hover:bg-teal-deep hover:border-teal-deep; }
+  .btn-cayenne { @apply btn border-2 border-ink bg-cayenne text-card shadow-[3px_3px_0_0_#26211c] hover:bg-cayenne-deep active:translate-x-[2px] active:translate-y-[2px] active:shadow-none; }
+  .btn-line { @apply btn border-2 border-ink bg-card text-ink hover:bg-butter-soft; }
+  .btn-sm { @apply min-h-10 px-4 text-[15px]; }
+  .btn-icon { @apply grid size-10 shrink-0 place-items-center rounded-full border-2 border-ink bg-card text-ink transition hover:bg-butter-soft disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-card; }
+  .stepper { @apply grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink bg-card text-ink transition hover:bg-butter-soft disabled:cursor-not-allowed disabled:opacity-35; }
+
+  /* Type */
+  .hand { @apply font-hand tracking-normal; }
+  .kicker { @apply font-hand text-[1.45rem] leading-none text-cayenne; }
+  .h-display { @apply font-display text-[2.6rem] leading-[1.02] tracking-[-0.01em] text-balance sm:text-[3.6rem] lg:text-[4.4rem]; }
+  .h-section { @apply font-display text-[2.1rem] leading-[1.06] text-balance sm:text-[2.7rem]; }
+  .lead { @apply text-[1.2rem] leading-relaxed text-ink-soft text-pretty; }
+  .link { @apply font-bold text-teal underline decoration-teal/40 decoration-2 underline-offset-4 hover:decoration-teal; }
+  .meta { @apply text-[13px] font-bold tracking-[0.14em] text-muted uppercase; }
+  .tnum { font-variant-numeric: tabular-nums lining-nums; }
+  .frac { @apply inline-flex items-baseline tracking-tight; }
+  .frac sup { @apply text-[0.68em] leading-none; vertical-align: 0.42em; }
+  .frac sub { @apply text-[0.68em] leading-none; vertical-align: 0; }
+  .dropcap::first-letter { @apply float-left mt-1 mr-3 font-display text-[4.6rem] leading-[0.82] text-cayenne; }
+  .post-body p { @apply mt-5 text-[19px] leading-[1.75] text-ink first:mt-0; }
+  .post-body h2 { @apply mt-12 font-display text-[1.9rem] leading-tight; }
+
+  /* Gingham tablecloth, drawn with gradients. */
+  .gingham { background-color: var(--color-rice); background-image: linear-gradient(90deg, rgb(23 89 90 / .18) 50%, transparent 50%), linear-gradient(rgb(23 89 90 / .18) 50%, transparent 50%); background-size: 28px 28px; }
+  .gingham-red { background-color: var(--color-rice); background-image: linear-gradient(90deg, rgb(178 61 29 / .16) 50%, transparent 50%), linear-gradient(rgb(178 61 29 / .16) 50%, transparent 50%); background-size: 22px 22px; }
+  .lined { background-image: repeating-linear-gradient(transparent 0 31px, rgb(23 89 90 / .14) 31px 32px); }
+
+  /* Header navigation */
+  .nav-link { @apply relative rounded-full px-3 py-2 text-[16.5px] font-bold text-ink-soft transition hover:bg-linen hover:text-ink; }
+  .nav-link[aria-current="page"] { @apply bg-ink text-card hover:bg-ink hover:text-card; }
+  .m-link { @apply flex items-center justify-between border-b border-rule py-3.5 font-display text-[1.35rem] text-ink; }
+  .m-link[aria-current="page"] { @apply text-cayenne; }
+  .foot-link { @apply text-ink-soft hover:text-teal hover:underline; }
+
+  /* Small labels */
+  .chip { @apply inline-flex items-center rounded-full border border-rule-strong/60 bg-card px-2.5 py-0.5 text-[13px] font-bold whitespace-nowrap text-ink-soft; }
+  .date-tag { @apply inline-block -rotate-2 border-2 border-ink bg-butter px-3 py-2 text-center text-ink shadow-[3px_3px_0_0_#26211c]; }
+
+  /* Recipe tiles in lists */
+  .recipe-tile { @apply border-2 border-ink bg-card shadow-[5px_5px_0_0_#26211c] transition duration-200 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#26211c]; }
+  .heart-btn { @apply grid size-11 place-items-center rounded-full border-2 border-ink bg-card text-cayenne shadow-[2px_2px_0_0_#26211c] transition hover:bg-cayenne-soft; }
+  .heart-btn .heart-fill, .save-btn .heart-fill { fill: transparent; transition: fill .2s; }
+  .heart-btn[aria-pressed="true"] .heart-fill, .save-btn[aria-pressed="true"] .heart-fill { fill: var(--color-cayenne); }
+  .save-btn { @apply text-ink; }
+  .save-btn svg { @apply text-cayenne; }
+  .save-btn[aria-pressed="true"] { @apply bg-cayenne-soft; }
+
+  /* The recipe card: an index card with a red top rule. */
+  .recipe-card { @apply relative border-2 border-ink bg-card shadow-[8px_8px_0_0_#26211c]; border-top-width: 10px; border-top-color: var(--color-cayenne); }
+  .check { @apply size-5 shrink-0 cursor-pointer accent-teal; }
+  .ing-row { @apply border-b border-dashed border-rule last:border-b-0; }
+  .ing-row.is-checked > label > span, .step-row.is-checked .step-text { @apply text-muted line-through decoration-cayenne/60 decoration-2; }
+  .timer { @apply max-w-md rounded-lg border-2 border-ink bg-rice px-3 py-2.5; }
+  .timer-face { @apply min-w-[4.5ch] font-display text-[1.6rem] leading-none text-ink; }
+  .timer.is-running { @apply bg-teal-soft; }
+  .timer.is-done { @apply border-cayenne bg-cayenne-soft; }
+  .timer.is-done .timer-face { @apply text-cayenne-deep; }
+  .nutri th, .nutri td { @apply border-b border-rule px-3 py-2 text-[16px]; }
+  .nutri thead th { @apply border-b-2 border-ink text-[13px] font-bold tracking-[0.1em] text-muted uppercase; }
+  .nutri tbody th { @apply font-semibold; }
+
+  /* Form fields */
+  .field-label { @apply mb-1.5 block text-[16px] font-bold text-ink; }
+  .field { @apply block min-h-11 w-full rounded-lg border-2 border-rule-strong bg-card px-3 py-2 text-[17px] text-ink placeholder:text-muted focus:border-teal focus:outline-3 focus:outline-offset-0 focus:outline-teal/30; }
+  .field[aria-invalid="true"] { @apply border-cayenne bg-cayenne-soft/40; }
+  .field-error { @apply mt-1.5 text-[15px] font-bold text-cayenne-deep; }
+  .field-hint { @apply mt-1.5 text-[15px] text-muted; }
+  .choice { @apply flex min-h-12 cursor-pointer items-start gap-3 rounded-lg border-2 border-rule bg-card px-3 py-2.5 text-[16px] has-[:checked]:border-teal has-[:checked]:bg-teal-soft; }
+  .choice .check { @apply mt-1; }
+
+  /* Segmented control and filters */
+  .seg { @apply inline-flex rounded-full border-2 border-ink bg-card p-0.5; }
+  .seg button { @apply min-h-9 rounded-full px-4 text-[15px] font-bold text-ink-soft transition hover:text-ink; }
+  .seg button[aria-pressed="true"] { @apply bg-ink text-card; }
+  .filter-btn { @apply inline-flex min-h-10 items-center gap-2 rounded-full border-2 border-rule-strong/70 bg-card px-3.5 text-[15.5px] font-bold text-ink-soft transition hover:border-ink hover:text-ink; }
+  .filter-btn[aria-pressed="true"] { @apply border-ink bg-ink text-card; }
+  .filter-btn .count { @apply min-w-6 rounded-full bg-linen px-1.5 text-center text-[13px] text-ink; font-variant-numeric: tabular-nums lining-nums; }
+  .filter-btn[aria-pressed="true"] .count { @apply bg-butter text-ink; }
+
+  /* Cook mode */
+  .cook { @apply h-[100dvh] max-h-none w-full max-w-none bg-rice p-0 text-ink; }
+  .cook[open] { @apply flex; }
+  .cook-text { @apply font-display text-[1.75rem] leading-[1.3] text-balance sm:text-[2.4rem] lg:text-[2.9rem]; }
+
+  /* Scroll reveal: only when JS runs and motion is allowed. */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease-warm), transform .7s var(--ease-warm); }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@keyframes timer-done { 0%, 100% { transform: none; } 30% { transform: rotate(-1.5deg); } 60% { transform: rotate(1.5deg); } }
+.timer.is-done { animation: timer-done .5s ease-in-out 3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .timer.is-done { animation: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Printing: the header, footer and buttons drop out. "Print recipe" prints only the recipe card. */
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  #site-header, footer, .no-print, .timer, .check, dialog { display: none !important; }
+  .print-recipe [data-story] { display: none !important; }
+  .recipe-card { box-shadow: none; border: 1pt solid #000; border-top: 4pt solid #000; break-inside: auto; }
+  .recipe-tile, .reveal { box-shadow: none; opacity: 1 !important; transform: none !important; }
+  .ing-row.is-checked > label > span, .step-row.is-checked .step-text { text-decoration: none; color: #000; }
+  a { text-decoration: none; }
+}

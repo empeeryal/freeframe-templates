@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f8f3ea"/><rect width="20" height="40" fill="#17595a" opacity=".16"/><rect width="40" height="20" fill="#17595a" opacity=".16"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#f8f3ea"/>
+  <rect x="0" y="0" width="1200" height="40" fill="#17595a"/>
+  <text x="70" y="27" font-family="Alegreya Sans" font-size="18" font-weight="700" letter-spacing="2" fill="#fffcf6">RECIPES FROM A HOME KITCHEN IN LAFAYETTE, LOUISIANA</text>
+  <g transform="translate(70 96)">
+    <path d="M13 17V7.5a7 7 0 0 1 14 0V17" fill="#8a5a33" stroke="#26211c" stroke-width="2" transform="scale(1.5)"/>
+    <g transform="scale(1.5)"><path d="M9.5 17.5c2.5-4.5 18.5-4.5 21 0z" fill="#fffcf6" stroke="#26211c" stroke-width="1.6"/><rect x="7" y="17" width="26" height="18" rx="2.5" fill="#b23d1d" stroke="#26211c" stroke-width="2"/><path d="M7 27h26" stroke="#f1c24b" stroke-width="3"/><rect x="5" y="9.5" width="29" height="5" rx="1.5" fill="#f1c24b" stroke="#26211c" stroke-width="2" transform="rotate(-16 6 14.5)"/></g>
+    <text x="74" y="48" font-family="Yeseva One" font-size="46" fill="#26211c">Saltbox</text>
+  </g>
+  <text x="70" y="300" font-family="Yeseva One" font-size="78" fill="#26211c">Season it like</text>
+  <text x="70" y="390" font-family="Yeseva One" font-size="78" fill="#b23d1d">you mean it.</text>
+  <text x="70" y="452" font-family="Alegreya Sans" font-size="29" fill="#4a4038">Gumbo, étouffée, biscuits and fig cake, written for</text>
+  <text x="70" y="490" font-family="Alegreya Sans" font-size="29" fill="#4a4038">home cooks, with a meal planner and shopping list.</text>
+  <text x="70" y="566" font-family="Nothing You Could Do" font-size="30" fill="#17595a">~ Odelia Theriot &amp; friends</text>
+  <g transform="translate(780 120)">
+    <rect x="-18" y="-18" width="400" height="420" fill="url(#g)" stroke="#26211c" stroke-width="3" transform="rotate(3 182 192)"/>
+    <rect x="0" y="0" width="364" height="384" fill="#fffcf6" stroke="#26211c" stroke-width="3"/>
+    <ellipse cx="182" cy="230" rx="150" ry="118" fill="#e9dfcd" stroke="#26211c" stroke-width="3"/>
+    <ellipse cx="182" cy="222" rx="118" ry="88" fill="#fffcf6" stroke="#26211c" stroke-width="2.5"/>
+    <ellipse cx="182" cy="226" rx="96" ry="68" fill="#6b3a1c"/>
+    <ellipse cx="200" cy="218" rx="40" ry="26" fill="#fbf4e4" stroke="#d9ccb0" stroke-width="2"/>
+    <circle cx="130" cy="210" r="11" fill="#8e2f1b"/><circle cx="150" cy="250" r="10" fill="#8e2f1b"/><circle cx="232" cy="256" r="10" fill="#8e2f1b"/>
+    <path d="M118 238c10-10 24-10 34 0" fill="none" stroke="#e8a37f" stroke-width="7" stroke-linecap="round"/>
+    <path d="M236 196c10-8 22-6 30 4" fill="none" stroke="#e8a37f" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#5c7a34"><circle cx="186" cy="204" r="3.5"/><circle cx="208" cy="210" r="3"/><circle cx="196" cy="226" r="3.5"/><circle cx="170" cy="268" r="3"/><circle cx="252" cy="232" r="3"/></g>
+    <path d="M150 104c-8-16 8-24 0-40M190 98c-8-16 8-24 0-40M230 104c-8-16 8-24 0-40" fill="none" stroke="#8f806b" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <path d="M300 300l60 70" stroke="#8a5a33" stroke-width="12" stroke-linecap="round"/>
+    <text x="24" y="44" font-family="Nothing You Could Do" font-size="26" fill="#b23d1d" transform="rotate(-5 24 44)">Sunday gumbo</text>
+  </g>
+</svg>

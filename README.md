@@ -16,7 +16,7 @@ documentation, other stacks and premium templates are on [freeframe.dev](https:/
 Open `index.html` in a browser: no install or build step is needed. Each template's `README.md` and
 `DOCS.md` explain how to customize and deploy it.
 
-## Templates (90)
+## Templates (91)
 
 ### App
 
@@ -45,6 +45,7 @@ Open `index.html` in a browser: no install or build step is needed. Each templat
 | --- | --- |
 | [<img src="https://freeframe.dev/thumbs/ledger.jpg" width="240" alt="Ledger template">](https://freeframe.dev/templates/ledger?ref=github) | **[Ledger](ledger/)**<br>An editorial magazine for long-form writing<br>[Live preview](https://freeframe.dev/demos/html/ledger/index.html?ref=github) · [Docs](https://freeframe.dev/templates/ledger/docs/html?ref=github)<br>Also for Next.js, Astro, Nuxt, WordPress on [freeframe.dev](https://freeframe.dev/templates/ledger?ref=github) |
 | [<img src="https://freeframe.dev/thumbs/notebook.jpg" width="240" alt="Notebook template">](https://freeframe.dev/templates/notebook?ref=github) | **[Notebook](notebook/)**<br>A personal developer blog with series, tags and code that copies<br>[Live preview](https://freeframe.dev/demos/html/notebook/index.html?ref=github) · [Docs](https://freeframe.dev/templates/notebook/docs/html?ref=github)<br>Also for Next.js, Astro, Nuxt, WordPress on [freeframe.dev](https://freeframe.dev/templates/notebook?ref=github) |
+| [<img src="https://freeframe.dev/thumbs/saltbox.jpg" width="240" alt="Saltbox template">](https://freeframe.dev/templates/saltbox?ref=github) | **[Saltbox](saltbox/)**<br>A warm recipe and home-cooking blog from Lafayette, Louisiana, with a recipe card that scales, a cook mode and a meal planner that writes the shopping list.<br>[Live preview](https://freeframe.dev/demos/html/saltbox/index.html?ref=github) · [Docs](https://freeframe.dev/templates/saltbox/docs/html?ref=github)<br>Also for Next.js, Astro, Nuxt, WordPress on [freeframe.dev](https://freeframe.dev/templates/saltbox?ref=github) |
 
 ### Business
 
