@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Course showcase: classes built on Chalkwell | Chalkwell</title>
+    <meta name="description" content="Browse fourteen courses built by independent teachers on Chalkwell: pottery, bookbinding, Spanish, Japanese, fiddle, voice, bookkeeping, grant writing, sourdough and more." />
+    <meta name="theme-color" content="#f6f2ea" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chalkwell" />
+    <meta property="og:title" content="Course showcase: classes built on Chalkwell | Chalkwell" />
+    <meta property="og:description" content="Browse fourteen courses built by independent teachers on Chalkwell: pottery, bookbinding, Spanish, Japanese, fiddle, voice, bookkeeping, grant writing, sourdough and more." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Ysabeau+Office:wght@400;500;600;700&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body data-page="courses" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only z-[60] bg-ink px-4 py-3 font-semibold text-card focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur transition-shadow">
+      <div class="hidden border-b border-rule md:block">
+        <div class="wrap flex items-center justify-between gap-4 py-1.5 text-[13px] text-muted">
+          <p><span data-today>Saturday, December 5, 2026</span> · Montpelier, Vermont</p>
+          <p>Courses and cohorts for independent teachers</p>
+        </div>
+      </div>
+      <div class="wrap flex min-h-[4.25rem] items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Chalkwell home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><circle cx="16" cy="16" r="13.2" fill="none" stroke="#1b1a17" stroke-width="1.5"/><circle cx="16" cy="16" r="8.6" fill="none" stroke="#1b1a17" stroke-width=".8" opacity=".45"/><path d="M8.6 20.8c3.4-1.4 9.2-5.6 14.6-10.2" fill="none" stroke="#7a2948" stroke-width="3.4" stroke-linecap="round"/></svg><span class="font-serif text-[1.6rem] leading-none font-semibold tracking-[-0.01em]">Chalkwell</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-1">
+            <li><a class="nav-link" href="product.html">Product</a></li>
+            <li><a class="nav-link" href="courses.html" aria-current="page">Courses</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="teachers.html">Teachers</a></li>
+            <li><a class="nav-link" href="guides.html">Guides</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="start.html" class="btn-ink btn-sm hidden sm:inline-flex">Start teaching <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center border border-ink lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.5rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+            <li><a class="m-link" href="product.html">Product</a></li>
+            <li><a class="m-link" href="courses.html" aria-current="page">Courses</a></li>
+            <li><a class="m-link" href="pricing.html">Pricing</a></li>
+            <li><a class="m-link" href="teachers.html">Teachers</a></li>
+            <li><a class="m-link" href="guides.html">Guides</a></li>
+            <li><a class="m-link" href="company.html">Company</a></li>
+        </ul>
+        <a href="start.html" class="btn-ink mt-5 w-full">Start teaching <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="border-b border-rule">
+        <div class="wrap grid gap-8 pt-12 pb-10 sm:pt-16 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
+          <div>
+            <p class="kicker"><span>Showcase</span>Built on Chalkwell</p>
+            <h1 class="h-display mt-5">Courses our teachers <em class="text-mulberry">are running now.</em></h1>
+          </div>
+          <p class="lead">Fourteen courses from independent teachers: live cohorts with a start date and self-paced courses you can begin tonight. Each one is a teacher’s own school, built in the same course builder.</p>
+        </div>
+      </section>
+
+      <section class="py-10 sm:py-12" aria-labelledby="catalog-title">
+        <div class="wrap">
+          <h2 id="catalog-title" class="sr-only">Course catalog</h2>
+          <div class="grid gap-5 border-b border-ink pb-6 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div class="grid gap-4">
+              <div class="max-w-md">
+                <label class="field-label" for="course-search">Search courses</label>
+                <div class="relative">
+                  <svg viewBox="0 0 20 20" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+                  <input id="course-search" class="field pl-9" type="search" autocomplete="off" placeholder="Spanish, fiddle, sourdough, a teacher’s name" />
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Subject" data-subject-bar></div>
+            </div>
+            <div class="seg self-start lg:self-end" role="group" aria-label="Format">
+              <button type="button" data-format="all" aria-pressed="true">All formats</button>
+              <button type="button" data-format="cohort" aria-pressed="false">Live cohorts</button>
+              <button type="button" data-format="self" aria-pressed="false">Self-paced</button>
+            </div>
+          </div>
+          <p class="mt-5 font-serif text-lg italic text-ink-soft" data-course-count>14 courses</p>
+          <ul class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-course-list></ul>
+          <div class="border border-rule bg-card p-8 text-center" data-course-empty hidden>
+            <p class="font-serif text-2xl font-semibold">No courses match that.</p>
+            <p class="mt-2 text-ink-soft">Try another word, or show every subject and format.</p>
+            <button type="button" class="btn-rule btn-sm mt-4" data-course-clear>Show all courses</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-t border-rule bg-paper-2 py-16" aria-labelledby="cta-title">
+        <div class="wrap grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <h2 id="cta-title" class="h-section">Teach something people would sign up for?</h2>
+          <div>
+            <p class="text-ink-soft">Start free on Slate, or book a walkthrough and we’ll build your first module together on the call.</p>
+            <div class="mt-5 flex flex-wrap gap-3"><a href="start.html" class="btn-mulberry">Start teaching <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a><a href="product.html#cohorts" class="btn-rule">How cohorts work</a></div>
+          </div>
+        </div>
+      </section>
+
+      <dialog id="course-dialog" class="max-h-[calc(100dvh-2rem)] w-[min(46rem,calc(100%-2rem))] overflow-y-auto border border-ink bg-paper p-0 text-ink" aria-labelledby="course-dialog-title">
+        <div class="relative border-b border-ink">
+          <div data-dlg-cover></div>
+          <button type="button" class="absolute top-3 right-3 grid size-11 place-items-center border border-ink bg-card" data-dlg-close aria-label="Close course details"><svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+        </div>
+        <div class="p-5 sm:p-7">
+          <p class="meta text-mulberry" data-dlg-subject>Making</p>
+          <h2 id="course-dialog-title" class="mt-2 font-serif text-[2rem] leading-tight font-semibold">Course</h2>
+          <p class="mt-3 flex items-center gap-3"><span class="block size-11 shrink-0" data-dlg-portrait></span><span><span class="block font-semibold" data-dlg-teacher></span><span class="block text-[15px] text-muted" data-dlg-town></span></span></p>
+          <p class="mt-4 text-ink-soft" data-dlg-blurb></p>
+          <dl class="mt-5 grid grid-cols-2 border-t border-ink sm:grid-cols-4">
+            <div class="border-b border-rule py-3 pr-3"><dt class="text-[13px] text-muted">Format</dt><dd class="font-semibold" data-dlg-format></dd></div>
+            <div class="border-b border-rule py-3 pr-3"><dt class="text-[13px] text-muted">Length</dt><dd class="font-semibold" data-dlg-length></dd></div>
+            <div class="border-b border-rule py-3 pr-3"><dt class="text-[13px] text-muted">Lessons</dt><dd class="font-semibold" data-dlg-lessons></dd></div>
+            <div class="border-b border-rule py-3 pr-3"><dt class="text-[13px] text-muted">Price</dt><dd class="font-serif text-xl font-semibold tnum" data-dlg-price></dd></div>
+          </dl>
+          <div class="mt-6 grid gap-8 sm:grid-cols-2">
+            <div><h3 class="font-serif text-xl font-semibold">Syllabus</h3><ol class="mt-2 border-b border-rule text-[15.5px]" data-dlg-modules></ol></div>
+            <div><h3 class="font-serif text-xl font-semibold" data-dlg-starts-title>Next cohorts</h3><ul class="mt-2 border-b border-rule text-[15.5px]" data-dlg-starts></ul></div>
+          </div>
+          <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-ink pt-5">
+            <p class="text-[15px] text-ink-soft">Built on Chalkwell. <a class="link" href="start.html">Teach a course like this</a></p>
+            <button type="button" class="btn-rule btn-sm" data-dlg-close>Close</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
+
+    <footer class="mt-auto border-t border-ink bg-paper">
+      <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Chalkwell home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><circle cx="16" cy="16" r="13.2" fill="none" stroke="#1b1a17" stroke-width="1.5"/><circle cx="16" cy="16" r="8.6" fill="none" stroke="#1b1a17" stroke-width=".8" opacity=".45"/><path d="M8.6 20.8c3.4-1.4 9.2-5.6 14.6-10.2" fill="none" stroke="#7a2948" stroke-width="3.4" stroke-linecap="round"/></svg><span class="font-serif text-[1.5rem] leading-none font-semibold">Chalkwell</span></a>
+          <p class="mt-4 max-w-xs text-[15px] leading-relaxed text-ink-soft">Courses, cohorts and payments for people who teach a craft, a language, an instrument or a trade. Made in Montpelier, Vermont.</p>
+          <p class="mt-4 font-serif text-[15px] text-muted italic">Small rooms, taught well.</p>
+        </div>
+        <div>
+          <h2 class="meta">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="foot-link" href="product.html">How it works</a></li>
+            <li><a class="foot-link" href="product.html#payments">Revenue calculator</a></li>
+            <li><a class="foot-link" href="pricing.html">Pricing</a></li>
+            <li><a class="foot-link" href="courses.html">Course showcase</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="meta">Chalkwell</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="foot-link" href="teachers.html">Teacher stories</a></li>
+            <li><a class="foot-link" href="guides.html">Guides</a></li>
+            <li><a class="foot-link" href="company.html">About us</a></li>
+            <li><a class="foot-link" href="company.html#roles">Open roles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="meta">Write or call</h2>
+          <address class="mt-4 grid gap-2.5 text-[15px] text-ink-soft not-italic">
+            <span>41 Langdon Street, Second Floor<br />Montpelier, VT 05602</span>
+            <a class="foot-link tnum" href="tel:+18025550138">(802) 555-0138</a>
+            <a class="foot-link" href="mailto:hello@chalkwell.example">hello@chalkwell.example</a>
+            <span>Teacher support weekdays, 9:00 a.m. to 5:30 p.m. Eastern</span>
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-rule">
+        <div class="wrap flex flex-col gap-2 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Chalkwell, Inc. All rights reserved.</p>
+          <p>Chalkwell, its teachers and their courses are fictional.</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chalkwell: courses and cohorts for independent teachers</title>
+    <meta name="description" content="Chalkwell helps independent teachers build online courses, run small live cohorts, keep a class talking and get paid, with a course builder, drip scheduling, community and payouts." />
+    <meta name="theme-color" content="#f6f2ea" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chalkwell" />
+    <meta property="og:title" content="Chalkwell: teach what you know to a room you choose" />
+    <meta property="og:description" content="Chalkwell helps independent teachers build online courses, run small live cohorts, keep a class talking and get paid, with a course builder, drip scheduling, community and payouts." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Ysabeau+Office:wght@400;500;600;700&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body data-page="index" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only z-[60] bg-ink px-4 py-3 font-semibold text-card focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur transition-shadow">
+      <div class="hidden border-b border-rule md:block">
+        <div class="wrap flex items-center justify-between gap-4 py-1.5 text-[13px] text-muted">
+          <p><span data-today>Saturday, December 5, 2026</span> · Montpelier, Vermont</p>
+          <p>Courses and cohorts for independent teachers</p>
+        </div>
+      </div>
+      <div class="wrap flex min-h-[4.25rem] items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Chalkwell home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><circle cx="16" cy="16" r="13.2" fill="none" stroke="#1b1a17" stroke-width="1.5"/><circle cx="16" cy="16" r="8.6" fill="none" stroke="#1b1a17" stroke-width=".8" opacity=".45"/><path d="M8.6 20.8c3.4-1.4 9.2-5.6 14.6-10.2" fill="none" stroke="#7a2948" stroke-width="3.4" stroke-linecap="round"/></svg><span class="font-serif text-[1.6rem] leading-none font-semibold tracking-[-0.01em]">Chalkwell</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-1">
+            <li><a class="nav-link" href="product.html">Product</a></li>
+            <li><a class="nav-link" href="courses.html">Courses</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="teachers.html">Teachers</a></li>
+            <li><a class="nav-link" href="guides.html">Guides</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="start.html" class="btn-ink btn-sm hidden sm:inline-flex">Start teaching <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center border border-ink lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.5rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+            <li><a class="m-link" href="product.html">Product</a></li>
+            <li><a class="m-link" href="courses.html">Courses</a></li>
+            <li><a class="m-link" href="pricing.html">Pricing</a></li>
+            <li><a class="m-link" href="teachers.html">Teachers</a></li>
+            <li><a class="m-link" href="guides.html">Guides</a></li>
+            <li><a class="m-link" href="company.html">Company</a></li>
+        </ul>
+        <a href="start.html" class="btn-ink mt-5 w-full">Start teaching <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="border-b border-rule">
+        <div class="wrap pt-12 pb-10 sm:pt-16 lg:pb-12">
+          <div class="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
+            <div>
+              <p class="kicker"><span>No. 1</span>For independent teachers</p>
+              <h1 class="h-display mt-5">Teach what you know to a room <em class="text-mulberry">you choose.</em></h1>
+            </div>
+            <div>
+              <p class="lead">Chalkwell is a quiet place to build a course, run small cohorts, keep your students talking and get paid. Made for people who teach a craft, a language, an instrument or a trade.</p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a href="start.html" class="btn-mulberry">Start teaching <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+                <a href="courses.html" class="btn-rule">See courses built on Chalkwell</a>
+              </div>
+              <p class="mt-4 text-[15px] text-muted">Free to start on Slate · <span data-trial-days>14</span>-day Studio trial, no card</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="wrap pb-16 sm:pb-20">
+          <div class="border border-ink bg-card shadow-[8px_8px_0_0_#eee8dc]" data-cb>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink px-4 py-3 sm:px-5">
+              <div class="min-w-0">
+                <h2 class="font-serif text-xl font-semibold">Try the course builder</h2>
+                <p class="text-[15px] text-ink-soft">Rename, reorder and add lessons. Turn on drip to see when each module opens.</p>
+              </div>
+              <button type="button" class="btn-rule btn-sm" data-cb-reset>Reset outline</button>
+            </div>
+            <div class="grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+              <div class="min-w-0 p-4 sm:p-5 lg:border-r lg:border-rule">
+                <label class="meta" for="cb-title">Course title</label>
+                <input id="cb-title" class="mt-1.5 block min-h-12 w-full border-b border-ink bg-transparent px-1 font-serif text-[1.3rem] leading-tight font-semibold focus:border-mulberry sm:text-[1.6rem] focus:outline-none" type="text" maxlength="70" value="Wheel-Throwing Foundations" data-cb-title />
+                <ol class="mt-4" data-cb-modules></ol>
+                <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-ink pt-4">
+                  <button type="button" class="btn-ink btn-sm disabled:hover:bg-ink" data-cb-add-module><span aria-hidden="true">+</span> Add a module</button>
+                  <p class="text-sm text-muted" data-cb-limit>Up to 6 modules of 8 lessons each in this preview.</p>
+                </div>
+                <p class="mt-3 flex items-center gap-2 text-sm text-ink-soft"><svg viewBox="0 0 20 20" class="size-4 shrink-0 text-sage" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span data-cb-status>Your outline is saved in this browser as you edit.</span></p>
+              </div>
+              <div class="min-w-0 border-t border-rule bg-paper-2 p-4 sm:p-5 lg:border-t-0">
+                <p class="meta">What your students see</p>
+                <p class="mt-2 font-serif text-[1.55rem] leading-tight font-semibold" data-cb-title-out>Wheel-Throwing Foundations</p>
+                <dl class="mt-4 grid grid-cols-3 border-y border-ink">
+                  <div class="py-3 pr-2"><dt class="text-[13px] text-muted">Modules</dt><dd class="font-serif text-[1.15rem] font-semibold whitespace-nowrap tnum sm:text-[1.35rem]" data-cb-module-count>3 modules</dd></div>
+                  <div class="border-l border-rule py-3 pl-3"><dt class="text-[13px] text-muted">Lessons</dt><dd class="font-serif text-[1.15rem] font-semibold whitespace-nowrap tnum sm:text-[1.35rem]" data-cb-lessons>7 lessons</dd></div>
+                  <div class="border-l border-rule py-3 pl-3"><dt class="text-[13px] text-muted">Runtime</dt><dd class="font-serif text-[1.15rem] font-semibold whitespace-nowrap tnum sm:text-[1.35rem]" data-cb-runtime>2 h 26 min</dd></div>
+                </dl>
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  <button type="button" class="group inline-flex min-h-10 items-center gap-3 text-[15px] font-semibold" data-cb-drip aria-pressed="false">
+                    <span class="relative inline-flex h-6 w-11 shrink-0 items-center border border-ink bg-card transition group-aria-pressed:bg-mulberry" aria-hidden="true"><span class="size-4 translate-x-[3px] bg-ink transition group-aria-pressed:translate-x-[23px] group-aria-pressed:bg-card"></span></span>
+                    Drip schedule <span class="font-normal text-muted" data-cb-drip-label>Off</span>
+                  </button>
+                  <div class="seg" role="group" aria-label="Release a module">
+                    <button type="button" data-cb-every="7" aria-pressed="true" disabled>Weekly</button>
+                    <button type="button" data-cb-every="14" aria-pressed="false" disabled>Every 2 weeks</button>
+                  </div>
+                </div>
+                <p class="mt-3 text-[15px] text-ink-soft" data-cb-schedule>Drip is off: every module opens the day a student enrolls.</p>
+                <ol class="mt-3 border-b border-rule" data-cb-drip-list></ol>
+                <div class="mt-4" data-cb-calendar hidden></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-20" aria-labelledby="contents-title">
+        <div class="wrap grid gap-10 lg:grid-cols-[19rem_1fr] lg:gap-16">
+          <div class="reveal">
+            <p class="kicker"><span>No. 2</span>In this issue</p>
+            <h2 id="contents-title" class="h-section mt-4">Four tools, one quiet place.</h2>
+            <p class="mt-4 text-ink-soft">No marketplace in the middle, no ads next to your lessons, no algorithm deciding who finds you. Your students, your list, your prices.</p>
+          </div>
+          <ol class="reveal border-t border-ink">
+            <li class="grid grid-cols-[3rem_1fr] gap-x-4 border-b border-rule py-6 sm:grid-cols-[4rem_1fr_auto]">
+              <span class="font-serif text-[2.4rem] leading-none text-mulberry italic">i</span>
+              <div><h3 class="h-card">The course builder</h3><p class="mt-1.5 max-w-xl text-ink-soft">Modules, lessons, video, downloads and quizzes in an outline you can rearrange with a keyboard. Drip lessons by the week or open everything at once.</p></div>
+              <a class="link col-start-2 mt-2 self-end text-[15px] sm:col-start-3 sm:mt-0" href="product.html#builder">Read more<span class="sr-only"> about the course builder</span></a>
+            </li>
+            <li class="grid grid-cols-[3rem_1fr] gap-x-4 border-b border-rule py-6 sm:grid-cols-[4rem_1fr_auto]">
+              <span class="font-serif text-[2.4rem] leading-none text-mulberry italic">ii</span>
+              <div><h3 class="h-card">Cohorts with a start date</h3><p class="mt-1.5 max-w-xl text-ink-soft">Set a seat limit and a Monday, take a waitlist, run live sessions with recordings by dinner, and see who’s falling behind before they disappear.</p></div>
+              <a class="link col-start-2 mt-2 self-end text-[15px] sm:col-start-3 sm:mt-0" href="product.html#cohorts">Read more<span class="sr-only"> about cohorts</span></a>
+            </li>
+            <li class="grid grid-cols-[3rem_1fr] gap-x-4 border-b border-rule py-6 sm:grid-cols-[4rem_1fr_auto]">
+              <span class="font-serif text-[2.4rem] leading-none text-mulberry italic">iii</span>
+              <div><h3 class="h-card">A room for each class</h3><p class="mt-1.5 max-w-xl text-ink-soft">Threads under every lesson, a shared notebook per cohort and private feedback between you and one student. No feeds, no likes.</p></div>
+              <a class="link col-start-2 mt-2 self-end text-[15px] sm:col-start-3 sm:mt-0" href="product.html#community">Read more<span class="sr-only"> about community</span></a>
+            </li>
+            <li class="grid grid-cols-[3rem_1fr] gap-x-4 border-b border-rule py-6 sm:grid-cols-[4rem_1fr_auto]">
+              <span class="font-serif text-[2.4rem] leading-none text-mulberry italic">iv</span>
+              <div><h3 class="h-card">Payments and payouts</h3><p class="mt-1.5 max-w-xl text-ink-soft">Seats, payment plans, sliding-scale codes and gift seats, paid out to your bank every Friday. Work out your take-home before you set a price.</p></div>
+              <a class="link col-start-2 mt-2 self-end text-[15px] sm:col-start-3 sm:mt-0" href="product.html#payments">Read more<span class="sr-only"> about payments</span></a>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="border-y border-rule bg-paper-2 py-16 sm:py-20" aria-labelledby="cohorts-title">
+        <div class="wrap grid gap-10 lg:grid-cols-[19rem_1fr] lg:gap-16">
+          <div class="reveal">
+            <p class="kicker"><span>No. 3</span>Starting soon</p>
+            <h2 id="cohorts-title" class="h-section mt-4">Cohorts opening on Chalkwell.</h2>
+            <p class="mt-4 text-ink-soft" data-cohorts-note>Cohorts begin on Mondays and skip federal holidays.</p>
+            <a href="courses.html?format=cohort" class="btn-rule mt-6">All live cohorts <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          </div>
+          <ol class="reveal border-b border-rule" data-cohorts aria-label="Upcoming cohort start dates"></ol>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-24" aria-labelledby="quote-title">
+        <div class="wrap">
+          <h2 id="quote-title" class="sr-only">From a teacher</h2>
+          <figure class="reveal mx-auto grid max-w-5xl gap-8 md:grid-cols-[1fr_11rem] md:items-end">
+            <blockquote class="font-serif text-[2rem] leading-[1.15] font-medium text-balance sm:text-[2.8rem]">
+              <p><span class="text-mulberry">“</span>I teach on a porch in Floyd on Friday nights. Now I also teach in twenty-three countries, and the porch is still where it happens.<span class="text-mulberry">”</span></p>
+            </blockquote>
+            <figcaption class="flex items-center gap-4 md:block">
+              <span class="block size-20 md:size-44" data-portrait="hamish"></span>
+              <span class="md:mt-3 md:block"><span class="block font-semibold">Hamish Kirchwey</span><span class="block text-[15px] text-muted">Kirchwey Fiddle School, Floyd, VA</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="border-y border-ink" aria-labelledby="numbers-title">
+        <h2 id="numbers-title" class="sr-only">Chalkwell in numbers</h2>
+        <dl class="wrap grid grid-cols-2 lg:grid-cols-4">
+          <div class="border-r border-b border-rule py-8 pr-4 lg:border-b-0"><dt class="text-[15px] text-ink-soft">Independent teachers</dt><dd class="mt-1 font-serif text-[2.6rem] leading-none font-medium tnum">2,480</dd></div>
+          <div class="border-b border-rule py-8 pl-4 lg:border-r lg:border-b-0 lg:pr-4"><dt class="text-[15px] text-ink-soft">Students this year</dt><dd class="mt-1 font-serif text-[2.6rem] leading-none font-medium tnum">61,300</dd></div>
+          <div class="border-r border-rule py-8 pr-4 lg:pl-4"><dt class="text-[15px] text-ink-soft">Median cohort size</dt><dd class="mt-1 font-serif text-[2.6rem] leading-none font-medium tnum">12</dd></div>
+          <div class="py-8 pl-4"><dt class="text-[15px] text-ink-soft">Paid out to teachers last year</dt><dd class="mt-1 font-serif text-[2.6rem] leading-none font-medium tnum">$14.2M</dd></div>
+        </dl>
+      </section>
+
+      <section class="py-16 sm:py-20" aria-labelledby="stories-title">
+        <div class="wrap">
+          <div class="reveal flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p class="kicker"><span>No. 4</span>Teachers on Chalkwell</p>
+              <h2 id="stories-title" class="h-section mt-4">Small schools, taught by one person.</h2>
+            </div>
+            <a href="teachers.html" class="link">Read all ten stories</a>
+          </div>
+          <ul class="reveal mt-10 grid gap-px border border-rule bg-rule md:grid-cols-3">
+            <li class="bg-paper p-6">
+              <span class="block size-16" data-portrait="rosalba"></span>
+              <p class="meta mt-5">Languages · Silver City, NM</p>
+              <h3 class="mt-2 h-card"><a class="hover:text-mulberry hover:underline" href="teachers.html?type=languages">Mesa Larga Spanish</a></h3>
+              <p class="mt-2 text-ink-soft">“I stopped chasing payments. If you’re in the room, you paid.”</p>
+              <p class="mt-3 text-sm text-muted">Rosalba Quiroga · 31 cohorts</p>
+            </li>
+            <li class="bg-paper p-6">
+              <span class="block size-16" data-portrait="prudence"></span>
+              <p class="meta mt-5">Work skills · Cazenovia, NY</p>
+              <h3 class="mt-2 h-card"><a class="hover:text-mulberry hover:underline" href="teachers.html?type=work">Haddix Books Lab</a></h3>
+              <p class="mt-2 text-ink-soft">“Tax season used to be my busiest month for clients. Now it’s my busiest month for students.”</p>
+              <p class="mt-3 text-sm text-muted">Prudence Haddix · 688 students</p>
+            </li>
+            <li class="bg-paper p-6">
+              <span class="block size-16" data-portrait="zuzana"></span>
+              <p class="meta mt-5">Food · Hermann, MO</p>
+              <h3 class="mt-2 h-card"><a class="hover:text-mulberry hover:underline" href="teachers.html?type=food">Szilagyi Bread School</a></h3>
+              <p class="mt-2 text-ink-soft">“I answer questions with flour on my hands. Students can see I’m real.”</p>
+              <p class="mt-3 text-sm text-muted">Zuzana Szilagyi · 3,150 students</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="pb-20" aria-labelledby="cta-title">
+        <div class="wrap">
+          <div class="reveal rule-double grid gap-8 pt-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+            <h2 id="cta-title" class="h-section">Your first cohort can start on a Monday.</h2>
+            <div>
+              <p class="text-ink-soft">Book a twenty-minute walkthrough with someone from our Montpelier team, or start free on Slate and publish your first course tonight.</p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <a href="start.html" class="btn-mulberry">Book a walkthrough <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+                <a href="pricing.html" class="btn-rule">Compare plans</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-auto border-t border-ink bg-paper">
+      <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Chalkwell home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><circle cx="16" cy="16" r="13.2" fill="none" stroke="#1b1a17" stroke-width="1.5"/><circle cx="16" cy="16" r="8.6" fill="none" stroke="#1b1a17" stroke-width=".8" opacity=".45"/><path d="M8.6 20.8c3.4-1.4 9.2-5.6 14.6-10.2" fill="none" stroke="#7a2948" stroke-width="3.4" stroke-linecap="round"/></svg><span class="font-serif text-[1.5rem] leading-none font-semibold">Chalkwell</span></a>
+          <p class="mt-4 max-w-xs text-[15px] leading-relaxed text-ink-soft">Courses, cohorts and payments for people who teach a craft, a language, an instrument or a trade. Made in Montpelier, Vermont.</p>
+          <p class="mt-4 font-serif text-[15px] text-muted italic">Small rooms, taught well.</p>
+        </div>
+        <div>
+          <h2 class="meta">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="foot-link" href="product.html">How it works</a></li>
+            <li><a class="foot-link" href="product.html#payments">Revenue calculator</a></li>
+            <li><a class="foot-link" href="pricing.html">Pricing</a></li>
+            <li><a class="foot-link" href="courses.html">Course showcase</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="meta">Chalkwell</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="foot-link" href="teachers.html">Teacher stories</a></li>
+            <li><a class="foot-link" href="guides.html">Guides</a></li>
+            <li><a class="foot-link" href="company.html">About us</a></li>
+            <li><a class="foot-link" href="company.html#roles">Open roles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="meta">Write or call</h2>
+          <address class="mt-4 grid gap-2.5 text-[15px] text-ink-soft not-italic">
+            <span>41 Langdon Street, Second Floor<br />Montpelier, VT 05602</span>
+            <a class="foot-link tnum" href="tel:+18025550138">(802) 555-0138</a>
+            <a class="foot-link" href="mailto:hello@chalkwell.example">hello@chalkwell.example</a>
+            <span>Teacher support weekdays, 9:00 a.m. to 5:30 p.m. Eastern</span>
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-rule">
+        <div class="wrap flex flex-col gap-2 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Chalkwell, Inc. All rights reserved.</p>
+          <p>Chalkwell, its teachers and their courses are fictional.</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

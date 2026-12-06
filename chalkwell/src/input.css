@@ -1,0 +1,151 @@
+/* Chalkwell — Tailwind CSS v4 source.
+   Edit the tokens in @theme below, then rebuild with `npm run build` (writes assets/css/style.css). */
+@import "tailwindcss";
+
+/* Docs and metadata are not markup: keep their words out of the generated CSS. */
+@source not "../*.md";
+@source not "../*.json";
+
+@theme {
+  /* Paper and ink: a warm off-white page, like an uncoated small-press stock. */
+  --color-paper: #f6f2ea;        /* page background */
+  --color-paper-2: #eee8dc;      /* alternate sections, table heads */
+  --color-card: #fbf9f4;         /* raised panels, inputs */
+  --color-ink: #1b1a17;          /* headings, body text, rules that matter */
+  --color-ink-soft: #48443d;     /* secondary text */
+  --color-muted: #6a655b;        /* captions and meta (AA on paper and paper-2) */
+  --color-rule: #d9d2c4;         /* hairlines */
+  --color-rule-strong: #8e877a;  /* input borders, chart axes (3:1 on paper) */
+
+  /* The one accent: mulberry ink. Links, primary buttons, focus, section numbers. */
+  --color-mulberry: #7a2948;
+  --color-mulberry-deep: #5e1f37;
+  --color-mulberry-soft: #f2e4e8;
+  --color-mulberry-line: #d9b6c2;
+
+  /* Quiet supporting tones, used in illustrations and status marks only. */
+  --color-sage: #5f6f58;
+  --color-sage-soft: #e3e8dc;
+  --color-ochre: #d1a253;
+  --color-ochre-soft: #f4ead6;
+
+  --font-serif: "Ibarra Real Nova", Georgia, "Times New Roman", serif;
+  --font-sans: "Ysabeau Office", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --ease-quiet: cubic-bezier(.25, .7, .25, 1);
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-paper font-sans text-[17px] leading-relaxed text-ink antialiased; font-feature-settings: "kern", "liga"; }
+  h1, h2, h3, h4 { @apply font-serif; }
+  ::selection { background: var(--color-mulberry); color: var(--color-card); }
+  :focus-visible { outline: 2px solid var(--color-mulberry); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  [id] { scroll-margin-top: 6rem; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  dialog { @apply m-auto; }
+  dialog::backdrop { background: rgb(27 26 23 / .55); }
+  input, select, textarea { min-width: 0; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 px-5 text-[15px] font-semibold tracking-[0.01em] whitespace-nowrap transition duration-200 select-none disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[76rem] px-4 sm:px-6 lg:px-8; }
+
+  /* Buttons: square corners, like a set of type. */
+  .btn-ink { @apply btn bg-ink text-card hover:bg-mulberry; }
+  .btn-mulberry { @apply btn bg-mulberry text-card hover:bg-mulberry-deep; }
+  .btn-rule { @apply btn border border-ink text-ink hover:bg-ink hover:text-card; }
+  .btn-sm { @apply min-h-10 px-3.5 text-sm; }
+  .btn-icon { @apply grid size-9 shrink-0 place-items-center border border-rule bg-card text-ink-soft transition hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-rule; }
+
+  /* Type */
+  .kicker { @apply flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[12.5px] font-semibold tracking-[0.18em] text-mulberry uppercase; }
+  .kicker > span { @apply whitespace-nowrap font-serif text-[15px] font-medium tracking-normal normal-case italic; }
+  .h-display { @apply text-[2.6rem] leading-[1.02] font-medium tracking-[-0.015em] text-balance sm:text-[3.6rem] lg:text-[4.5rem]; }
+  .h-section { @apply text-[2.1rem] leading-[1.06] font-medium tracking-[-0.01em] text-balance sm:text-[2.8rem]; }
+  .h-card { @apply text-[1.45rem] leading-tight font-semibold; }
+  .lead { @apply text-[1.2rem] leading-relaxed text-ink-soft text-pretty; }
+  .link { @apply font-semibold text-mulberry underline decoration-mulberry-line decoration-1 underline-offset-4 hover:decoration-mulberry; }
+  .meta { @apply font-sans text-[13px] font-semibold tracking-[0.14em] text-muted uppercase; }
+  .tnum { font-variant-numeric: tabular-nums lining-nums; }
+  .dropcap::first-letter { @apply float-left mt-1.5 mr-2.5 font-serif text-[4.3rem] leading-[0.8] font-semibold text-mulberry; }
+
+  /* Rules: hairlines and the double rule of a masthead. */
+  .rule-double { @apply border-t-[3px] border-double border-ink; }
+
+  /* Surfaces */
+  .panel { @apply border border-rule bg-card; }
+
+  /* Header navigation */
+  .nav-link { @apply relative px-2.5 py-2 text-[15.5px] font-medium text-ink-soft transition hover:text-ink; }
+  .nav-link[aria-current="page"] { @apply text-ink; }
+  .nav-link[aria-current="page"]::after { content: ""; @apply absolute right-2.5 bottom-0.5 left-2.5 h-px bg-mulberry; }
+  .m-link { @apply flex items-center justify-between border-b border-rule py-3.5 font-serif text-xl font-medium text-ink; }
+  .m-link[aria-current="page"] { @apply text-mulberry; }
+  .foot-link { @apply text-ink-soft hover:text-mulberry; }
+
+  /* Small labels */
+  .chip { @apply inline-flex items-center gap-1.5 border border-rule px-2 py-0.5 text-[12.5px] font-semibold tracking-[0.04em] whitespace-nowrap text-ink-soft; }
+  .chip-mulberry { @apply border-mulberry-line bg-mulberry-soft text-mulberry-deep; }
+  .chip-sage { @apply border-sage/30 bg-sage-soft text-[#3f4c3a]; }
+
+  /* Form fields */
+  .field-label { @apply mb-1.5 block text-[15px] font-semibold text-ink; }
+  .field { @apply block min-h-11 w-full border border-rule-strong bg-card px-3 py-2 text-base text-ink placeholder:text-muted focus:border-mulberry focus:outline-2 focus:outline-offset-0 focus:outline-mulberry; }
+  .field[aria-invalid="true"] { @apply border-mulberry bg-mulberry-soft/40; }
+  .field-error { @apply mt-1.5 text-sm font-semibold text-mulberry; }
+  .field-hint { @apply mt-1.5 text-sm text-muted; }
+  .choice { @apply flex min-h-11 items-center gap-3 border border-rule bg-card px-3 text-[15.5px] has-[:checked]:border-ink; }
+
+  /* Segmented control and filters */
+  .seg { @apply inline-flex border border-ink p-0.5; }
+  .seg button { @apply min-h-9 px-3.5 text-sm font-semibold text-ink-soft transition hover:text-ink; }
+  .seg button[aria-pressed="true"] { @apply bg-ink text-card; }
+  .seg button:disabled { @apply cursor-not-allowed opacity-45; }
+  .filter-btn { @apply inline-flex min-h-10 items-center gap-2 border border-rule bg-card px-3.5 text-[15px] font-semibold text-ink-soft transition hover:border-ink hover:text-ink; }
+  .filter-btn[aria-pressed="true"] { @apply border-ink bg-ink text-card; }
+  .filter-btn .count { @apply font-serif text-[15px] font-medium italic opacity-80; }
+
+  /* Course builder */
+  .cb-input { @apply min-h-9 w-full min-w-0 border border-transparent bg-transparent px-2 py-1 text-ink hover:border-rule focus:border-mulberry focus:bg-card focus:outline-none; }
+  .cb-min { @apply min-h-9 w-[3.4rem] shrink-0 appearance-none border border-rule bg-card px-1.5 text-right text-[15px] text-ink focus:border-mulberry focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none; -moz-appearance: textfield; }
+  .cb-min[aria-invalid="true"] { @apply border-mulberry bg-mulberry-soft; }
+
+  /* Comparison table */
+  .cmp th, .cmp td { @apply border-b border-rule px-4 py-3 text-left align-top; }
+  .cmp thead th { @apply border-b-ink bg-paper-2 font-serif text-lg font-semibold; }
+
+  /* Walkthrough slot buttons */
+  .slot { @apply min-h-11 min-w-[6.5rem] whitespace-nowrap border border-rule-strong bg-card px-3 text-[15px] font-semibold text-ink transition hover:border-ink disabled:cursor-not-allowed disabled:border-rule disabled:bg-transparent disabled:font-normal disabled:text-muted disabled:line-through; }
+  .slot[aria-pressed="true"] { @apply border-mulberry bg-mulberry text-card; }
+  .day-btn { @apply grid min-h-16 min-w-0 shrink-0 place-items-center border border-rule bg-card px-1 py-1.5 text-center whitespace-nowrap transition hover:border-ink sm:min-w-[5rem] sm:px-2; }
+  .day-btn[aria-pressed="true"] { @apply border-ink bg-ink text-card; }
+
+  /* Scroll reveal: only when JS runs and motion is allowed. */
+  .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .7s var(--ease-quiet), transform .7s var(--ease-quiet); }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@keyframes flash-row { from { background-color: var(--color-mulberry-soft); } to { background-color: transparent; } }
+.flash { animation: flash-row 1.2s var(--ease-quiet); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .flash { animation: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+}
