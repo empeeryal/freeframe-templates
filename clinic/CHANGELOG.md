@@ -7,6 +7,14 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.1.14] - 2026-12-07
+
+### Fixed
+
+- The newsletter form's error message in the footer was dark red on dark green (about 1.7:1) and hard to read; it
+  is now a light coral that meets WCAG AA contrast on the footer.
+- README.md showed an old version number.
+
 ## [1.1.13] - 2026-11-19
 
 ### Fixed

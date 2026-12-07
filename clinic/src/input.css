@@ -166,6 +166,8 @@
 
 /* Footer variant of the hours list */
 .site-footer .hours-row[data-today="true"] { background: rgb(255 255 255 / .1); color: #fff; }
+/* Field errors on the dark footer (the default red is too dark to read there) */
+.site-footer .field-error { color: #ffc2b3; }
 .toast.is-visible { opacity: 1; }
 
 /* Booking progress: on phones show only the current step's name */
