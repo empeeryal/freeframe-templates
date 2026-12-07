@@ -1,0 +1,212 @@
+/* Tumbletree — Tailwind CSS v4 source.
+   Edit the tokens in @theme below, then rebuild with `npm run build` (writes assets/css/style.css). */
+@import "tailwindcss";
+
+/* Docs and metadata are not markup: keep their words out of the generated CSS. */
+@source not "../*.md";
+@source not "../*.json";
+
+@theme {
+  /* Warm paper and oat: the page and its soft panels. */
+  --color-paper: #fbf7f1;        /* page background */
+  --color-oat: #f3eadb;          /* alternate sections */
+  --color-sand: #e9dcc6;         /* deeper panels */
+  --color-card: #fffdf9;         /* cards and form fields */
+  --color-ink: #3b2f2b;          /* cocoa: text and outlines */
+  --color-ink-soft: #54463f;     /* secondary text */
+  --color-muted: #6d5f58;        /* captions and meta (AA on paper, oat and card) */
+  --color-line: #e6dccd;         /* hairlines */
+  --color-line-strong: #a89482;  /* input borders (3:1 on card) */
+
+  /* Sage: the main brand color (buttons, links, the tree). */
+  --color-sage: #8fa98c;
+  --color-sage-mid: #b7c9a8;
+  --color-sage-soft: #e1eadb;
+  --color-sage-deep: #4e6b52;
+  --color-sage-ink: #34503a;
+
+  /* Clay: warm accent (highlights, "now", errors). */
+  --color-clay: #c9785a;
+  --color-clay-soft: #f6e0d3;
+  --color-clay-deep: #9a4f36;
+
+  /* Sky and butter: soft secondary tones. */
+  --color-sky: #9dbccb;
+  --color-sky-soft: #e2edf1;
+  --color-sky-deep: #3d6577;
+  --color-butter: #edcf8a;
+  --color-butter-soft: #f8edd0;
+
+  --font-display: "Baloo 2", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-sans: "Andika", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radius-blob: 2.25rem;
+  --ease-soft: cubic-bezier(.3, .7, .2, 1);
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-paper font-sans text-[18px] leading-relaxed text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-display; }
+  ::selection { background: var(--color-butter); color: var(--color-ink); }
+  :focus-visible { outline: 3px solid var(--color-sky-deep); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  [id] { scroll-margin-top: 6.5rem; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  input, select, textarea { min-width: 0; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-display text-[17px] font-bold whitespace-nowrap transition duration-200 select-none disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[76rem] px-4 sm:px-6 lg:px-8; }
+
+  /* Buttons: soft pills. */
+  .btn-sage { @apply btn bg-sage-deep text-card shadow-[0_4px_0_0_#34503a] hover:bg-sage-ink active:translate-y-[2px] active:shadow-[0_2px_0_0_#34503a]; }
+  .btn-clay { @apply btn bg-clay-deep text-card shadow-[0_4px_0_0_#7a3c28] hover:bg-[#86432d] active:translate-y-[2px] active:shadow-[0_2px_0_0_#7a3c28]; }
+  .btn-soft { @apply btn border-2 border-ink/15 bg-card text-ink hover:border-sage-deep hover:bg-sage-soft; }
+  .btn-sm { @apply min-h-10 px-4 text-[15.5px]; }
+
+  /* Type */
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-sage-soft px-3.5 py-1 font-display text-[15px] font-bold text-sage-ink; }
+  .eyebrow-clay { @apply bg-clay-soft text-clay-deep; }
+  .eyebrow-sky { @apply bg-sky-soft text-sky-deep; }
+  .eyebrow-butter { @apply bg-butter-soft text-[#6b5320]; }
+  .h-display { @apply font-display text-[2.55rem] leading-[1.05] font-extrabold tracking-[-0.01em] text-balance sm:text-[3.4rem] lg:text-[4.1rem]; }
+  .h-page { @apply font-display text-[2.4rem] leading-[1.08] font-extrabold text-balance sm:text-[3.1rem]; }
+  .h-section { @apply font-display text-[2rem] leading-[1.1] font-extrabold text-balance sm:text-[2.5rem]; }
+  .h-card { @apply font-display text-[1.4rem] leading-tight font-bold; }
+  .lead { @apply text-[1.18rem] leading-relaxed text-ink-soft text-pretty; }
+  .link { @apply font-bold text-sage-ink underline decoration-sage/60 decoration-2 underline-offset-4 hover:text-sage-deep hover:decoration-sage-deep; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .prose-tt p { @apply mt-4 first:mt-0; }
+  .ticks { @apply grid gap-2; }
+  .ticks li { @apply relative pl-7; }
+  .ticks li::before { content: ""; @apply absolute top-[0.55em] left-1 size-3 rounded-full bg-sage; box-shadow: 0 0 0 3px var(--color-sage-soft); }
+  .ticks-clay li::before { @apply bg-clay; box-shadow: 0 0 0 3px var(--color-clay-soft); }
+
+  /* Soft surfaces */
+  .card { @apply rounded-[1.75rem] bg-card p-6 shadow-[0_1px_0_0_rgb(59_47_43/0.06),0_12px_30px_-18px_rgb(59_47_43/0.35)] ring-1 ring-ink/[0.06] sm:p-7; }
+  .blob { border-radius: 46% 54% 52% 48% / 55% 45% 55% 45%; }
+  .blob-b { border-radius: 58% 42% 45% 55% / 45% 55% 45% 55%; }
+  .art-frame { @apply overflow-hidden rounded-[2rem] ring-1 ring-ink/10; }
+  .dots { background-image: radial-gradient(rgb(78 107 82 / .16) 1.5px, transparent 1.6px); background-size: 18px 18px; }
+  .wave-top { @apply relative; }
+  .wave-top::before { content: ""; @apply absolute inset-x-0 -top-[23px] h-6; background: inherit; mask: radial-gradient(18px 14px at 50% 100%, #000 98%, transparent) 0 0 / 36px 24px repeat-x; }
+
+  /* Header navigation */
+  #site-header.is-scrolled { @apply shadow-[0_6px_20px_-14px_rgb(59_47_43/0.45)]; }
+  .nav-link { @apply rounded-full px-3 py-2 font-display text-[16.5px] font-semibold text-ink-soft transition hover:bg-sage-soft hover:text-ink; }
+  .nav-link[aria-current="page"] { @apply bg-sage-soft text-sage-ink; }
+  .m-link { @apply flex items-center justify-between border-b border-line py-3.5 font-display text-[1.3rem] font-bold text-ink; }
+  .m-link[aria-current="page"] { @apply text-sage-deep; }
+  .foot-link { @apply text-ink-soft hover:text-sage-ink hover:underline; }
+
+  /* Right now at Tumbletree */
+  .now-row { @apply flex items-start gap-3 rounded-2xl bg-card px-3.5 py-3 ring-1 ring-ink/[0.06]; }
+  .now-icon { @apply grid size-10 shrink-0 place-items-center rounded-full; }
+  .now-icon-acorns { @apply bg-clay-soft text-clay-deep; }
+  .now-icon-saplings { @apply bg-sage-soft text-sage-ink; }
+  .now-icon-birches { @apply bg-butter-soft text-[#6b5320]; }
+  .now-icon-oaks { @apply bg-sky-soft text-sky-deep; }
+  .now-icon-treehouse { @apply bg-oat text-ink-soft; }
+  .is-closed .now-icon { @apply bg-oat text-muted; }
+  .now-dot { @apply relative inline-block size-2.5 rounded-full bg-sage-deep; }
+  .is-closed .now-dot { @apply bg-clay-deep; }
+  .now-badge { @apply ml-1 inline-block rounded-full bg-clay-deep px-2 py-0.5 align-middle font-sans text-[12.5px] leading-tight font-bold tracking-wide text-card; }
+
+  /* Schedule switcher */
+  .room-btn { @apply flex min-h-12 flex-col items-start justify-center rounded-2xl border-2 border-transparent bg-card px-4 py-2 text-left ring-1 ring-ink/10 transition hover:ring-sage-deep; }
+  .room-btn[aria-pressed="true"] { @apply border-sage-deep bg-sage-soft ring-0; }
+  .sched-row { @apply grid grid-cols-[5.6rem_2.5rem_1fr] items-start gap-3 rounded-2xl px-3 py-3.5 sm:grid-cols-[6.5rem_2.75rem_1fr] sm:gap-4; }
+  .sched-row + .sched-row { @apply border-t border-dashed border-line; }
+  .sched-row.is-now { @apply border-transparent bg-clay-soft ring-2 ring-clay; }
+  .sched-row.is-now + .sched-row { @apply border-transparent; }
+  .sched-row.is-away { @apply opacity-80; }
+  .sched-time { @apply pt-1 text-[15.5px] leading-tight font-bold text-ink; }
+  .sched-icon { @apply grid size-10 place-items-center rounded-full bg-sage-soft text-sage-ink sm:size-11; }
+  .is-now .sched-icon { @apply bg-card text-clay-deep; }
+
+  /* Forms */
+  .field-label { @apply mb-1.5 block font-display text-[16.5px] font-bold text-ink; }
+  .field { @apply block min-h-12 w-full rounded-2xl border-2 border-line-strong bg-card px-4 py-2 text-[17px] text-ink placeholder:text-muted focus:border-sky-deep focus:outline-3 focus:outline-offset-0 focus:outline-sky-deep/25; }
+  .field[aria-invalid="true"] { @apply border-clay-deep bg-clay-soft/40; }
+  .field-error { @apply mt-1.5 text-[15px] font-bold text-clay-deep; }
+  .field-hint { @apply mt-1.5 text-[15px] text-muted; }
+  .choice { @apply flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl border-2 border-line bg-card px-3.5 py-2.5 text-[16.5px] transition hover:border-sage has-[:checked]:border-sage-deep has-[:checked]:bg-sage-soft has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-55 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-sky-deep; }
+  .choice input { @apply mt-1 size-[1.15rem] shrink-0 accent-sage-deep; }
+  .pill-choice { @apply inline-flex min-h-11 cursor-pointer items-center rounded-full border-2 border-line bg-card px-4 font-display text-[16px] font-bold text-ink-soft transition hover:border-sage has-[:checked]:border-sage-deep has-[:checked]:bg-sage-deep has-[:checked]:text-card has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-sky-deep; }
+  .slot-day-name { @apply font-display text-[16px] font-bold text-ink; }
+  .slot { @apply inline-flex min-h-11 cursor-pointer items-center rounded-full border-2 border-line bg-card px-4 text-[16px] font-bold text-ink transition hover:border-sage-deep has-[:checked]:border-sage-deep has-[:checked]:bg-sage-deep has-[:checked]:text-card has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-sky-deep; }
+  .slot.is-full { @apply cursor-not-allowed border-dashed bg-oat font-normal text-muted hover:border-line; }
+  .slot-day { @apply rounded-2xl bg-paper p-3 ring-1 ring-ink/[0.06]; }
+  [data-tour-slots]:has([aria-invalid="true"]) .slot-day { @apply ring-clay-deep/60; }
+
+  /* Waitlist outlook */
+  .outlook { @apply rounded-2xl p-4 ring-1; }
+  .outlook[data-outlook="likely"] { @apply bg-sage-soft ring-sage; }
+  .outlook[data-outlook="possible"] { @apply bg-butter-soft ring-butter; }
+  .outlook[data-outlook="waitlist"] { @apply bg-clay-soft ring-clay; }
+  .outlook-label { @apply inline-block rounded-full px-3 py-0.5 font-display text-[16px] font-extrabold text-card; }
+  [data-outlook="likely"] .outlook-label { @apply bg-sage-ink; }
+  [data-outlook="possible"] .outlook-label { @apply bg-[#7a5c1e]; }
+  [data-outlook="waitlist"] .outlook-label { @apply bg-clay-deep; }
+
+  /* Menu and calendar */
+  .menu-day { @apply rounded-3xl bg-card p-5 ring-1 ring-ink/[0.07]; }
+  .menu-day.is-today { @apply ring-2 ring-sage-deep; }
+  .menu-day.is-closed { @apply bg-oat; }
+  .meal-label { @apply font-display text-[13.5px] font-bold tracking-[0.08em] text-sage-ink uppercase; }
+  .veg-tag { @apply ml-1 rounded-full bg-sage-soft px-2 py-0.5 font-sans text-[12px] font-bold tracking-normal text-sage-ink normal-case; }
+  .cal-item { @apply grid grid-cols-[3.75rem_1fr] items-start gap-4 rounded-2xl bg-card p-3.5 ring-1 ring-ink/[0.06]; }
+  .cal-date { @apply rounded-2xl bg-clay-soft py-2 text-center text-clay-deep; }
+  .cal-event .cal-date { @apply bg-sky-soft text-sky-deep; }
+  .cal-tag { @apply mr-1 inline-block rounded-full bg-clay-soft px-2 py-0.5 text-[13px] font-bold text-clay-deep; }
+  .cal-tag-event { @apply bg-sky-soft text-sky-deep; }
+  .filter-btn { @apply inline-flex min-h-11 items-center rounded-full border-2 border-line bg-card px-4 font-display text-[16px] font-bold text-ink-soft transition hover:border-sage-deep; }
+  .filter-btn[aria-pressed="true"] { @apply border-sage-deep bg-sage-deep text-card; }
+
+  /* Handbook questions */
+  .faq { @apply rounded-2xl bg-card ring-1 ring-ink/[0.07]; }
+  .faq summary { @apply flex min-h-14 items-center justify-between gap-4 px-5 py-3 font-display text-[1.1rem] leading-snug font-bold; }
+  .faq summary::after { content: "+"; @apply grid size-8 shrink-0 place-items-center rounded-full bg-sage-soft font-sans text-[1.25rem] leading-none text-sage-ink transition; }
+  .faq[open] summary::after { content: "–"; @apply bg-sage-deep text-card; }
+  .faq-body { @apply px-5 pb-5 text-[17px] text-ink-soft; }
+  .faq-body p + p { @apply mt-3; }
+
+  /* Tables */
+  .rates { @apply w-full min-w-[40rem] border-collapse text-left; }
+  .rates th, .rates td { @apply border-b border-line px-3 py-3 align-top; }
+  .rates thead th { @apply border-b-2 border-ink/20 font-display text-[14.5px] font-bold text-muted; }
+  .rates td { @apply text-[17px]; }
+
+  /* Scroll reveal: only when JS runs and motion is allowed. */
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease-soft), transform .7s var(--ease-soft); }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.sway { transform-origin: 50% 0; animation: sway 6s ease-in-out infinite; }
+@keyframes pulse-dot { 0% { box-shadow: 0 0 0 0 rgb(78 107 82 / .45); } 70% { box-shadow: 0 0 0 9px rgb(78 107 82 / 0); } 100% { box-shadow: 0 0 0 0 rgb(78 107 82 / 0); } }
+.now-dot { animation: pulse-dot 2.4s ease-out infinite; }
+.is-closed .now-dot { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .sway, .now-dot { animation: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+@media print {
+  body { background: #fff; }
+  #site-header, footer, .no-print { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}

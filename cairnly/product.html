@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product: pipeline, contacts, calls, automations and reports | Cairnly</title>
+    <meta name="description" content="See how Cairnly works: a drag-free pipeline board, contact and company records, email and call logging, automations, reports and a forecast and quota calculator." />
+    <meta name="theme-color" content="#f6f7fb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cairnly" />
+    <meta property="og:title" content="Product: pipeline, contacts, calls, automations and reports | Cairnly" />
+    <meta property="og:description" content="See how Cairnly works: a drag-free pipeline board, contact and company records, email and call logging, automations, reports and a forecast and quota calculator." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;family=Parkinsans:wght@500;600;700;800&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body data-page="product" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-line/70 bg-mist/85 backdrop-blur-md transition-shadow">
+      <div class="wrap flex min-h-[4.5rem] items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Cairnly home"><svg viewBox="0 0 36 36" class="size-9 shrink-0" aria-hidden="true"><defs><linearGradient id="logo-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".45" stop-color="#38bdf8"/><stop offset="1" stop-color="#7c6cf6"/></linearGradient></defs><ellipse cx="18" cy="28.5" rx="14" ry="5.2" fill="#131a33"/><ellipse cx="16.6" cy="19.6" rx="10" ry="4.6" fill="url(#logo-h)"/><ellipse cx="19" cy="11.6" rx="6.4" ry="3.7" fill="#ff9b7d"/><ellipse cx="17.6" cy="5.4" rx="3.2" ry="2.3" fill="#ffc857"/></svg><span class="font-display text-[1.55rem] leading-none font-bold tracking-[-0.035em]">Cairnly</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="product.html" aria-current="page">Product</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="customers.html">Customers</a></li>
+            <li><a class="nav-link" href="integrations.html">Integrations</a></li>
+            <li><a class="nav-link" href="resources.html">Resources</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="demo.html" class="btn-grad btn-sm hidden sm:inline-flex">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center rounded-full bg-card ring-1 ring-line lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.5rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="product.html" aria-current="page">Product<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="pricing.html">Pricing<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="customers.html">Customers<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="integrations.html">Integrations<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="resources.html">Resources<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="company.html">Company<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+        </ul>
+        <a href="demo.html" class="btn-grad mt-5 w-full">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="mesh-soft border-b border-line">
+        <div class="wrap pt-14 pb-14 sm:pt-16">
+          <div class="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+            <div>
+              <p class="eyebrow">Product tour</p>
+              <h1 class="h-display mt-5">One CRM, five jobs <span class="grad-text">done well.</span></h1>
+            </div>
+            <p class="lead">Cairnly is built around how small teams really sell: a few people, a lot of calls, and a boss who needs a number by Monday. Here’s each part, and a calculator for the number.</p>
+          </div>
+          <nav class="mt-10" aria-label="On this page">
+            <ul class="flex flex-wrap gap-2">
+              <li><a class="filter-btn" href="#pipeline">Pipeline</a></li>
+              <li><a class="filter-btn" href="#contacts">Contacts and companies</a></li>
+              <li><a class="filter-btn" href="#activity">Email and calls</a></li>
+              <li><a class="filter-btn" href="#automations">Automations</a></li>
+              <li><a class="filter-btn" href="#reports">Reports</a></li>
+              <li><a class="filter-btn" href="#forecast">Forecast calculator</a></li>
+            </ul>
+          </nav>
+        </div>
+      </section>
+
+      <section id="pipeline" class="py-20 sm:py-24" aria-labelledby="pipeline-title">
+        <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:items-center">
+          <div class="reveal">
+            <p class="chip chip-iris">01 · Pipeline</p>
+            <h2 id="pipeline-title" class="h-section mt-4">A board that tells the truth.</h2>
+            <p class="lead mt-4">Every deal sits in one stage with a value, a close date and an owner. Moving it takes one tap, on a laptop or a phone with one bar of signal.</p>
+            <ul class="mt-6 grid gap-3 text-ink-soft">
+              <li class="flex gap-3"><svg viewBox="0 0 20 20" class="mt-1 size-5 shrink-0 text-mint-deep" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span><strong class="font-semibold text-ink">Exit rules per stage.</strong> “Proposal” means a price was sent, for everyone, so the forecast means something.</span></li>
+              <li class="flex gap-3"><svg viewBox="0 0 20 20" class="mt-1 size-5 shrink-0 text-mint-deep" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span><strong class="font-semibold text-ink">Close dates that speak up.</strong> A date in the past turns the card orange and asks the owner for a new one.</span></li>
+              <li class="flex gap-3"><svg viewBox="0 0 20 20" class="mt-1 size-5 shrink-0 text-mint-deep" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span><strong class="font-semibold text-ink">More than one pipeline.</strong> New business, renewals and bids can each have their own stages and odds.</span></li>
+              <li class="flex gap-3"><svg viewBox="0 0 20 20" class="mt-1 size-5 shrink-0 text-mint-deep" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span><strong class="font-semibold text-ink">Keyboard first.</strong> Every move works with keys and a stage menu, never only by dragging.</span></li>
+            </ul>
+            <a href="index.html" class="link mt-6 inline-block">Try the live board on the home page</a>
+          </div>
+          <figure class="reveal card overflow-hidden p-3 sm:p-4">
+            <svg viewBox="0 0 640 420" class="block h-auto w-full" role="img" aria-labelledby="pipe-art-title">
+              <title id="pipe-art-title">A Cairnly pipeline board with deals in four stages and a forecast bar</title>
+              <rect width="640" height="420" rx="18" fill="#f6f7fb"/>
+              <rect x="20" y="18" width="600" height="40" rx="12" fill="#fff" stroke="#e2e6f0"/>
+              <circle cx="44" cy="38" r="10" fill="#7c6cf6"/><rect x="62" y="33" width="140" height="10" rx="5" fill="#131a33" opacity=".8"/>
+              <rect x="430" y="28" width="80" height="20" rx="10" fill="#ece9ff"/><rect x="520" y="28" width="86" height="20" rx="10" fill="#131a33"/><rect x="534" y="35" width="58" height="6" rx="3" fill="#fff"/>
+              <g font-family="Heebo, sans-serif" font-size="13" font-weight="700" fill="#131a33"><text x="34" y="92">Lead</text><text x="184" y="92">Qualified</text><text x="334" y="92">Proposal</text><text x="484" y="92">Negotiation</text></g>
+              <g font-family="Heebo, sans-serif" font-size="11" fill="#5a6280"><text x="34" y="108">3 · $21,400</text><text x="184" y="108">3 · $33,300</text><text x="334" y="108">2 · $25,100</text><text x="484" y="108">2 · $24,600</text></g>
+              <g fill="#eceff7"><rect x="24" y="118" width="140" height="232" rx="14"/><rect x="174" y="118" width="140" height="232" rx="14"/><rect x="324" y="118" width="140" height="232" rx="14"/><rect x="474" y="118" width="140" height="232" rx="14"/></g>
+              <g fill="#fff" stroke="#e2e6f0">
+                <rect x="32" y="128" width="124" height="64" rx="10"/><rect x="32" y="200" width="124" height="64" rx="10"/><rect x="32" y="272" width="124" height="64" rx="10"/>
+                <rect x="182" y="128" width="124" height="64" rx="10"/><rect x="182" y="200" width="124" height="64" rx="10"/><rect x="182" y="272" width="124" height="64" rx="10"/>
+                <rect x="332" y="128" width="124" height="64" rx="10"/><rect x="332" y="200" width="124" height="64" rx="10"/>
+                <rect x="482" y="128" width="124" height="64" rx="10"/>
+              </g>
+              <rect x="482" y="200" width="124" height="64" rx="10" fill="#fff" stroke="#ff9b7d" stroke-width="2"/>
+              <g fill="#131a33" opacity=".75"><rect x="42" y="140" width="84" height="7" rx="3.5"/><rect x="42" y="212" width="70" height="7" rx="3.5"/><rect x="42" y="284" width="92" height="7" rx="3.5"/><rect x="192" y="140" width="90" height="7" rx="3.5"/><rect x="192" y="212" width="76" height="7" rx="3.5"/><rect x="192" y="284" width="64" height="7" rx="3.5"/><rect x="342" y="140" width="80" height="7" rx="3.5"/><rect x="342" y="212" width="96" height="7" rx="3.5"/><rect x="492" y="140" width="86" height="7" rx="3.5"/><rect x="492" y="212" width="74" height="7" rx="3.5"/></g>
+              <g fill="#8a92aa"><rect x="42" y="153" width="56" height="5" rx="2.5"/><rect x="42" y="225" width="64" height="5" rx="2.5"/><rect x="42" y="297" width="48" height="5" rx="2.5"/><rect x="192" y="153" width="60" height="5" rx="2.5"/><rect x="192" y="225" width="50" height="5" rx="2.5"/><rect x="192" y="297" width="66" height="5" rx="2.5"/><rect x="342" y="153" width="58" height="5" rx="2.5"/><rect x="342" y="225" width="44" height="5" rx="2.5"/><rect x="492" y="153" width="62" height="5" rx="2.5"/><rect x="492" y="225" width="58" height="5" rx="2.5"/></g>
+              <g font-family="Parkinsans, sans-serif" font-size="12" font-weight="700" fill="#131a33"><text x="42" y="180">$11,500</text><text x="42" y="252">$5,300</text><text x="42" y="324">$4,600</text><text x="192" y="180">$22,000</text><text x="192" y="252">$7,400</text><text x="192" y="324">$3,900</text><text x="342" y="180">$18,900</text><text x="342" y="252">$6,200</text><text x="492" y="180">$14,800</text><text x="492" y="252">$9,800</text></g>
+              <g><circle cx="144" cy="176" r="8" fill="#0b6aa8"/><circle cx="144" cy="248" r="8" fill="#5136d6"/><circle cx="144" cy="320" r="8" fill="#b8461f"/><circle cx="294" cy="176" r="8" fill="#b8461f"/><circle cx="294" cy="248" r="8" fill="#0b6aa8"/><circle cx="294" cy="320" r="8" fill="#5136d6"/><circle cx="444" cy="176" r="8" fill="#5136d6"/><circle cx="444" cy="248" r="8" fill="#0b6aa8"/><circle cx="594" cy="176" r="8" fill="#5136d6"/><circle cx="594" cy="248" r="8" fill="#b8461f"/></g>
+              <rect x="540" y="272" width="62" height="18" rx="9" fill="#ffe9e1"/><text x="571" y="285" font-family="Heebo, sans-serif" font-size="10" font-weight="700" fill="#b8461f" text-anchor="middle">Date passed</text>
+              <rect x="24" y="364" width="592" height="40" rx="12" fill="#fff" stroke="#e2e6f0"/>
+              <text x="40" y="389" font-family="Heebo, sans-serif" font-size="12" font-weight="600" fill="#5a6280">Weighted forecast</text>
+              <g><rect x="160" y="379" width="18" height="10" rx="5" fill="#38bdf8"/><rect x="180" y="379" width="80" height="10" fill="#2dd4bf"/><rect x="262" y="379" width="120" height="10" fill="#7c6cf6"/><rect x="384" y="379" width="140" height="10" rx="5" fill="#ff9b7d"/></g>
+              <text x="600" y="389" font-family="Parkinsans, sans-serif" font-size="13" font-weight="700" fill="#131a33" text-anchor="end">$41,465</text>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <section id="contacts" class="border-y border-line bg-card py-20 sm:py-24" aria-labelledby="contacts-title">
+        <div class="wrap grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+          <figure class="reveal order-last rounded-3xl bg-mist p-3 ring-1 ring-line sm:p-4 lg:order-first">
+            <svg viewBox="0 0 640 420" class="block h-auto w-full" role="img" aria-labelledby="contact-art-title">
+              <title id="contact-art-title">A company record with its people, open deals and a timeline of activity</title>
+              <rect width="640" height="420" rx="18" fill="#fff"/>
+              <rect x="20" y="20" width="600" height="96" rx="16" fill="#f6f7fb"/>
+              <rect x="38" y="38" width="60" height="60" rx="16" fill="#d9f7f1"/><path d="M52 84l15-24 10 13 8-9 11 20z" fill="#0b7a6e"/>
+              <text x="116" y="62" font-family="Parkinsans, sans-serif" font-size="20" font-weight="700" fill="#131a33">Haybale Farm &amp; Feed Supply</text>
+              <text x="116" y="86" font-family="Heebo, sans-serif" font-size="13" fill="#5a6280">Rapid City, SD · Distributor · 48 people</text>
+              <rect x="470" y="46" width="128" height="26" rx="13" fill="#131a33"/><text x="534" y="64" font-family="Heebo, sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Log a call</text>
+              <text x="38" y="150" font-family="Heebo, sans-serif" font-size="12" font-weight="700" fill="#5a6280" letter-spacing="1">PEOPLE</text>
+              <g font-family="Heebo, sans-serif">
+                <circle cx="54" cy="182" r="16" fill="#fff4d6"/><circle cx="54" cy="178" r="6" fill="#b8461f"/><path d="M42 192c3-5 7-7 12-7s9 2 12 7" fill="#b8461f"/>
+                <text x="80" y="179" font-size="14" font-weight="600" fill="#131a33">Owner, buys fencing</text><text x="80" y="196" font-size="12" fill="#5a6280">Prefers calls before 8 a.m.</text>
+                <circle cx="54" cy="232" r="16" fill="#ece9ff"/><circle cx="54" cy="228" r="6" fill="#5136d6"/><path d="M42 242c3-5 7-7 12-7s9 2 12 7" fill="#5136d6"/>
+                <text x="80" y="229" font-size="14" font-weight="600" fill="#131a33">Office manager, pays bills</text><text x="80" y="246" font-size="12" fill="#5a6280">Net 30, card on file</text>
+                <circle cx="54" cy="282" r="16" fill="#d9f7f1"/><circle cx="54" cy="278" r="6" fill="#0b7a6e"/><path d="M42 292c3-5 7-7 12-7s9 2 12 7" fill="#0b7a6e"/>
+                <text x="80" y="279" font-size="14" font-weight="600" fill="#131a33">Yard lead, takes deliveries</text><text x="80" y="296" font-size="12" fill="#5a6280">Text before you arrive</text>
+              </g>
+              <text x="38" y="338" font-family="Heebo, sans-serif" font-size="12" font-weight="700" fill="#5a6280" letter-spacing="1">OPEN DEALS</text>
+              <rect x="38" y="350" width="130" height="48" rx="12" fill="#f6f7fb"/><text x="52" y="370" font-family="Heebo, sans-serif" font-size="12" fill="#5a6280">Spring fencing</text><text x="52" y="388" font-family="Parkinsans, sans-serif" font-size="14" font-weight="700" fill="#131a33">$8,400</text>
+              <rect x="178" y="350" width="130" height="48" rx="12" fill="#f6f7fb"/><text x="192" y="370" font-family="Heebo, sans-serif" font-size="12" fill="#5a6280">Mineral tubs</text><text x="192" y="388" font-family="Parkinsans, sans-serif" font-size="14" font-weight="700" fill="#131a33">$3,150</text>
+              <path d="M360 140v260" stroke="#e2e6f0" stroke-width="2"/>
+              <text x="384" y="150" font-family="Heebo, sans-serif" font-size="12" font-weight="700" fill="#5a6280" letter-spacing="1">TIMELINE</text>
+              <g font-family="Heebo, sans-serif" font-size="12">
+                <circle cx="360" cy="182" r="8" fill="#2f55d4"/><text x="384" y="178" font-weight="600" fill="#131a33">Email: quote for spring fencing</text><text x="384" y="194" fill="#5a6280">Opened twice · Tuesday</text>
+                <circle cx="360" cy="232" r="8" fill="#b8461f"/><text x="384" y="228" font-weight="600" fill="#131a33">Call, 6 min · recording</text><text x="384" y="244" fill="#5a6280">“Wants delivery before calving”</text>
+                <circle cx="360" cy="282" r="8" fill="#0b7a6e"/><text x="384" y="278" font-weight="600" fill="#131a33">Visit at the yard</text><text x="384" y="294" fill="#5a6280">Logged from a phone</text>
+                <circle cx="360" cy="332" r="8" fill="#7c6cf6"/><text x="384" y="328" font-weight="600" fill="#131a33">Invoice 2231 paid</text><text x="384" y="344" fill="#5a6280">From Tallyhawk</text>
+              </g>
+            </svg>
+          </figure>
+          <div class="reveal">
+            <p class="chip chip-mint">02 · Contacts and companies</p>
+            <h2 id="contacts-title" class="h-section mt-4">The whole account, on one page.</h2>
+            <p class="lead mt-4">People belong to companies, deals belong to both, and every email, call, visit and invoice shows up on the same timeline.</p>
+            <ul class="mt-6 grid gap-3 text-ink-soft">
+              <li class="flex gap-3"><svg viewBox="0 0 20 20" class="mt-1 size-5 shrink-0 text-mint-deep" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Roles on each contact: who signs, who pays, who uses it.</span></li>
+              <li class="flex gap-3"><svg viewBox="0 0 20 20" class="mt-1 size-5 shrink-0 text-mint-deep" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Duplicate checks on import and when someone types a company that already exists.</span></li>
+              <li class="flex gap-3"><svg viewBox="0 0 20 20" class="mt-1 size-5 shrink-0 text-mint-deep" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Custom fields for the things your trade cares about, from fleet size to bid deadline.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="activity" class="py-20 sm:py-24" aria-labelledby="activity-title">
+        <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:items-center">
+          <div class="reveal">
+            <p class="chip chip-sky">03 · Email and calls</p>
+            <h2 id="activity-title" class="h-section mt-4">Logged without anyone logging.</h2>
+            <p class="lead mt-4">Connect your mailbox and calendar once. Cairnly files each email and meeting under the right contact and deal, and the built-in dialer records calls with a short summary.</p>
+            <dl class="mt-7 grid grid-cols-3 gap-3">
+              <div class="card p-4"><dt class="text-[13px] text-muted">Emails matched automatically</dt><dd class="mt-1 font-display text-[1.6rem] font-bold tnum">96%</dd></div>
+              <div class="card p-4"><dt class="text-[13px] text-muted">Typing saved a seller a week</dt><dd class="mt-1 font-display text-[1.6rem] font-bold tnum">3.5 h</dd></div>
+              <div class="card p-4"><dt class="text-[13px] text-muted">Call summary ready in</dt><dd class="mt-1 font-display text-[1.6rem] font-bold tnum">1 min</dd></div>
+            </dl>
+            <p class="mt-4 text-[14px] text-muted">Private emails stay private: sellers can mark a thread as personal, and it’s never shared.</p>
+          </div>
+          <figure class="reveal card overflow-hidden p-3 sm:p-4">
+            <svg viewBox="0 0 640 400" class="block h-auto w-full" role="img" aria-labelledby="activity-art-title">
+              <title id="activity-art-title">A deal timeline with a logged email, a recorded call with its summary, and a meeting</title>
+              <rect width="640" height="400" rx="18" fill="#f6f7fb"/>
+              <path d="M58 40v330" stroke="#e2e6f0" stroke-width="3"/>
+              <circle cx="58" cy="58" r="18" fill="#2f55d4"/><path d="M49 52h18v12H49zM49 52l9 7 9-7" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="94" y="30" width="520" height="70" rx="14" fill="#fff" stroke="#e2e6f0"/>
+              <text x="114" y="56" font-family="Heebo, sans-serif" font-size="14" font-weight="700" fill="#131a33">Re: Proposal for spring fencing</text>
+              <text x="114" y="78" font-family="Heebo, sans-serif" font-size="12.5" fill="#5a6280">“Looks right. Can you hold the price through March 1?” · matched to deal</text>
+              <rect x="508" y="44" width="88" height="22" rx="11" fill="#dff3fe"/><text x="552" y="59" font-family="Heebo, sans-serif" font-size="11" font-weight="700" fill="#0b6aa8" text-anchor="middle">Replied</text>
+              <circle cx="58" cy="160" r="18" fill="#b8461f"/><path d="M51 152c2 0 3.5 4 3.5 5.5s-3 1.5-3 3 4.5 6.5 6.5 6.5 1.5-3 3-3 5.5 1.5 5.5 3-2 3.5-4.5 3.5c-7 0-14-7-14-14 0-2 1.5-4.5 3-4.5z" fill="#fff"/>
+              <rect x="94" y="120" width="520" height="150" rx="14" fill="#fff" stroke="#e2e6f0"/>
+              <text x="114" y="146" font-family="Heebo, sans-serif" font-size="14" font-weight="700" fill="#131a33">Call with the owner · 6 min 12 s</text>
+              <g stroke="#38bdf8" stroke-width="4" stroke-linecap="round"><path d="M116 176v-2M124 180v-10M132 178v-6M140 184v-18M148 179v-8M156 186v-22M164 178v-6M172 182v-14M180 176v-2M188 184v-18M196 180v-10M204 178v-6M212 186v-22M220 180v-10M228 176v-2M236 182v-14M244 179v-8M252 185v-20M260 177v-4"/></g>
+              <g stroke="#e2e6f0" stroke-width="4" stroke-linecap="round"><path d="M268 182v-14M276 179v-8M284 184v-18M292 177v-4M300 181v-12M308 178v-6M316 185v-20M324 177v-4M332 180v-10M340 183v-16M348 178v-6M356 176v-2"/></g>
+              <circle cx="600" cy="176" r="0" fill="none"/>
+              <text x="114" y="214" font-family="Heebo, sans-serif" font-size="12" font-weight="700" fill="#5a6280" letter-spacing="1">SUMMARY</text>
+              <text x="114" y="236" font-family="Heebo, sans-serif" font-size="13" fill="#131a33">Wants delivery before calving season. Asked about a 2% early-pay discount.</text>
+              <text x="114" y="256" font-family="Heebo, sans-serif" font-size="13" fill="#131a33">Next step: send revised quote by Thursday.</text>
+              <rect x="470" y="160" width="126" height="28" rx="14" fill="#ffe9e1"/><text x="533" y="178" font-family="Heebo, sans-serif" font-size="11.5" font-weight="700" fill="#b8461f" text-anchor="middle">Task created</text>
+              <circle cx="58" cy="320" r="18" fill="#0b7a6e"/><rect x="49" y="311" width="18" height="18" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M49 317h18" stroke="#fff" stroke-width="2"/>
+              <rect x="94" y="290" width="520" height="62" rx="14" fill="#fff" stroke="#e2e6f0"/>
+              <text x="114" y="316" font-family="Heebo, sans-serif" font-size="14" font-weight="700" fill="#131a33">Meeting at the yard · from Datewise</text>
+              <text x="114" y="337" font-family="Heebo, sans-serif" font-size="12.5" fill="#5a6280">2 attendees · notes added from a phone</text>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <section id="automations" class="border-y border-line bg-card py-20 sm:py-24" aria-labelledby="automations-title">
+        <div class="wrap grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+          <figure class="reveal order-last rounded-3xl bg-mist p-3 ring-1 ring-line sm:p-4 lg:order-first">
+            <svg viewBox="0 0 640 400" class="block h-auto w-full" role="img" aria-labelledby="auto-art-title">
+              <title id="auto-art-title">An automation: when a deal is won, create onboarding tasks, send an invoice and post in team chat</title>
+              <rect width="640" height="400" rx="18" fill="#fff"/>
+              <rect x="170" y="24" width="300" height="70" rx="16" fill="#131a33"/>
+              <circle cx="206" cy="59" r="16" fill="#ffc857"/><path d="M203 50l-5 10h7l-3 9 9-12h-7l3-7z" fill="#131a33"/>
+              <text x="234" y="54" font-family="Heebo, sans-serif" font-size="11" font-weight="700" fill="#ffffffb3" letter-spacing="1">WHEN</text>
+              <text x="234" y="74" font-family="Heebo, sans-serif" font-size="15" font-weight="600" fill="#fff">A deal moves to Won</text>
+              <path d="M320 94v30M110 124h420M110 124v24M320 124v24M530 124v24" fill="none" stroke="#8a92aa" stroke-width="2" stroke-dasharray="4 5"/>
+              <g font-family="Heebo, sans-serif">
+                <rect x="24" y="148" width="172" height="104" rx="16" fill="#f6f7fb" stroke="#e2e6f0"/><circle cx="52" cy="176" r="14" fill="#2dd4bf"/><path d="M45 176l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="40" y="214" font-size="14" font-weight="700" fill="#131a33">Create 6 tasks</text><text x="40" y="234" font-size="12" fill="#5a6280">Onboarding checklist</text>
+                <rect x="234" y="148" width="172" height="104" rx="16" fill="#f6f7fb" stroke="#e2e6f0"/><circle cx="262" cy="176" r="14" fill="#10805a"/><path d="M256 170h12v14l-3-2-3 2-3-2-3 2z" fill="#fff"/>
+                <text x="250" y="214" font-size="14" font-weight="700" fill="#131a33">Draft the invoice</text><text x="250" y="234" font-size="12" fill="#5a6280">In Tallyhawk</text>
+                <rect x="444" y="148" width="172" height="104" rx="16" fill="#f6f7fb" stroke="#e2e6f0"/><circle cx="472" cy="176" r="14" fill="#7c3aed"/><path d="M465 170h14v10h-8l-6 4z" fill="#fff"/>
+                <text x="460" y="214" font-size="14" font-weight="700" fill="#131a33">Post in #wins</text><text x="460" y="234" font-size="12" fill="#5a6280">Threadline Chat</text>
+              </g>
+              <rect x="24" y="284" width="592" height="92" rx="16" fill="#f6f7fb" stroke="#e2e6f0"/>
+              <text x="44" y="314" font-family="Heebo, sans-serif" font-size="12" font-weight="700" fill="#5a6280" letter-spacing="1">LAST 30 DAYS</text>
+              <text x="44" y="352" font-family="Parkinsans, sans-serif" font-size="30" font-weight="700" fill="#131a33">27 runs</text>
+              <text x="210" y="352" font-family="Heebo, sans-serif" font-size="13" fill="#5a6280">0 failed · 162 tasks created</text>
+              <g><rect x="440" y="336" width="12" height="20" rx="3" fill="#2dd4bf"/><rect x="458" y="326" width="12" height="30" rx="3" fill="#38bdf8"/><rect x="476" y="330" width="12" height="26" rx="3" fill="#2dd4bf"/><rect x="494" y="318" width="12" height="38" rx="3" fill="#7c6cf6"/><rect x="512" y="328" width="12" height="28" rx="3" fill="#38bdf8"/><rect x="530" y="314" width="12" height="42" rx="3" fill="#7c6cf6"/><rect x="548" y="322" width="12" height="34" rx="3" fill="#ff9b7d"/><rect x="566" y="310" width="12" height="46" rx="3" fill="#ff9b7d"/></g>
+            </svg>
+          </figure>
+          <div class="reveal">
+            <p class="chip chip-peach">04 · Automations</p>
+            <h2 id="automations-title" class="h-section mt-4">The follow-up nobody forgets.</h2>
+            <p class="lead mt-4">Write a rule in plain words: when this happens, do that. No code, and a log that shows every run.</p>
+            <ul class="mt-6 grid gap-3 text-ink-soft">
+              <li class="flex gap-3"><svg viewBox="0 0 20 20" class="mt-1 size-5 shrink-0 text-mint-deep" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Route new leads by ZIP code, industry or round-robin.</span></li>
+              <li class="flex gap-3"><svg viewBox="0 0 20 20" class="mt-1 size-5 shrink-0 text-mint-deep" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Nudge the owner of a deal nobody has touched in 14 days.</span></li>
+              <li class="flex gap-3"><svg viewBox="0 0 20 20" class="mt-1 size-5 shrink-0 text-mint-deep" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Hand won deals to onboarding with the promises made on the calls.</span></li>
+              <li class="flex gap-3"><svg viewBox="0 0 20 20" class="mt-1 size-5 shrink-0 text-mint-deep" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Ask for a reason when a deal is lost, so Reports can show why.</span></li>
+            </ul>
+            <p class="mt-5 text-[15px] text-muted">5 automations on Starter, 50 on Team and no limit on Growth.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="reports" class="py-20 sm:py-24" aria-labelledby="reports-title">
+        <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:items-center">
+          <div class="reveal">
+            <p class="chip chip-iris">05 · Reports</p>
+            <h2 id="reports-title" class="h-section mt-4">Answers, not dashboards.</h2>
+            <p class="lead mt-4">Six reports cover what most small teams ask every week. Each one answers a question in a sentence before it shows you a chart.</p>
+            <ul class="mt-6 grid gap-2 sm:grid-cols-2">
+              <li class="rounded-2xl bg-card px-4 py-3 text-[15px] font-semibold ring-1 ring-line">Forecast by month</li>
+              <li class="rounded-2xl bg-card px-4 py-3 text-[15px] font-semibold ring-1 ring-line">Win rate by seller</li>
+              <li class="rounded-2xl bg-card px-4 py-3 text-[15px] font-semibold ring-1 ring-line">Time in each stage</li>
+              <li class="rounded-2xl bg-card px-4 py-3 text-[15px] font-semibold ring-1 ring-line">Why deals are lost</li>
+              <li class="rounded-2xl bg-card px-4 py-3 text-[15px] font-semibold ring-1 ring-line">Activity by seller</li>
+              <li class="rounded-2xl bg-card px-4 py-3 text-[15px] font-semibold ring-1 ring-line">Lead sources that close</li>
+            </ul>
+          </div>
+          <figure class="reveal card overflow-hidden p-3 sm:p-4">
+            <svg viewBox="0 0 640 400" class="block h-auto w-full" role="img" aria-labelledby="reports-art-title">
+              <title id="reports-art-title">A forecast report: a sentence summary, monthly bars against quota, and win rate by seller</title>
+              <rect width="640" height="400" rx="18" fill="#f6f7fb"/>
+              <rect x="20" y="20" width="600" height="64" rx="14" fill="#fff" stroke="#e2e6f0"/>
+              <circle cx="50" cy="52" r="14" fill="#ece9ff"/><path d="M44 56l4-6 4 3 5-7" fill="none" stroke="#5136d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="76" y="48" font-family="Heebo, sans-serif" font-size="14" font-weight="700" fill="#131a33">You’re on track for 94% of this quarter’s number.</text>
+              <text x="76" y="68" font-family="Heebo, sans-serif" font-size="12" fill="#5a6280">Two deals in Negotiation would close the gap.</text>
+              <rect x="20" y="100" width="380" height="280" rx="14" fill="#fff" stroke="#e2e6f0"/>
+              <text x="40" y="128" font-family="Heebo, sans-serif" font-size="12" font-weight="700" fill="#5a6280" letter-spacing="1">CLOSED AND FORECAST, BY MONTH</text>
+              <path d="M44 340h336" stroke="#e2e6f0" stroke-width="2"/>
+              <path d="M44 196h336" stroke="#131a33" stroke-width="1.5" stroke-dasharray="5 5"/><text x="380" y="190" font-family="Heebo, sans-serif" font-size="11" font-weight="600" fill="#131a33" text-anchor="end">Quota</text>
+              <g><rect x="62" y="214" width="44" height="126" rx="8" fill="#2dd4bf"/><rect x="132" y="184" width="44" height="156" rx="8" fill="#2dd4bf"/><rect x="202" y="200" width="44" height="140" rx="8" fill="#2dd4bf"/><rect x="272" y="226" width="44" height="114" rx="8" fill="#7c6cf6"/><rect x="272" y="196" width="44" height="30" rx="8" fill="#7c6cf6" opacity=".35"/><rect x="342" y="252" width="30" height="88" rx="8" fill="#ff9b7d" opacity=".6"/></g>
+              <rect x="416" y="100" width="204" height="280" rx="14" fill="#fff" stroke="#e2e6f0"/>
+              <text x="434" y="128" font-family="Heebo, sans-serif" font-size="12" font-weight="700" fill="#5a6280" letter-spacing="1">WIN RATE</text>
+              <g font-family="Heebo, sans-serif" font-size="12" fill="#131a33">
+                <circle cx="446" cy="162" r="11" fill="#ece9ff"/><text x="466" y="166">MD</text><rect x="500" y="156" width="80" height="12" rx="6" fill="#eceff7"/><rect x="500" y="156" width="62" height="12" rx="6" fill="#5136d6"/>
+                <circle cx="446" cy="204" r="11" fill="#dff3fe"/><text x="466" y="208">ET</text><rect x="500" y="198" width="80" height="12" rx="6" fill="#eceff7"/><rect x="500" y="198" width="48" height="12" rx="6" fill="#0b6aa8"/>
+                <circle cx="446" cy="246" r="11" fill="#ffe9e1"/><text x="466" y="250">WP</text><rect x="500" y="240" width="80" height="12" rx="6" fill="#eceff7"/><rect x="500" y="240" width="56" height="12" rx="6" fill="#b8461f"/>
+              </g>
+              <text x="434" y="310" font-family="Parkinsans, sans-serif" font-size="30" font-weight="700" fill="#131a33">27%</text>
+              <text x="434" y="334" font-family="Heebo, sans-serif" font-size="12" fill="#5a6280">team average, last 90 days</text>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <section id="forecast" class="mesh-soft border-t border-line py-20 sm:py-24" aria-labelledby="fc-title" data-forecast>
+        <div class="wrap">
+          <div class="reveal max-w-3xl">
+            <p class="eyebrow">Forecast and quota calculator</p>
+            <h2 id="fc-title" class="h-section mt-4">Work back from the number.</h2>
+            <p class="lead mt-4">Enter your team and its numbers. The calculator shows how many deals and new opportunities you need each month, how much pipeline to carry, and when each month’s opportunities have to be in.</p>
+          </div>
+          <div class="mt-10 grid gap-6 lg:grid-cols-[22rem_1fr] lg:items-start">
+            <form class="card grid gap-5 p-6" aria-label="Your team" novalidate>
+              <div>
+                <label class="field-label" for="fc-reps">Sales reps</label>
+                <div class="flex gap-2">
+                  <button type="button" class="btn-ghost w-12 shrink-0 px-0" data-fc-step="-1" data-fc-key="reps" aria-label="One fewer rep">−</button>
+                  <input id="fc-reps" class="field text-center tnum" type="text" inputmode="numeric" autocomplete="off" value="8" data-fc-field="reps" aria-describedby="fc-reps-error" />
+                  <button type="button" class="btn-ghost w-12 shrink-0 px-0" data-fc-step="1" data-fc-key="reps" aria-label="One more rep">+</button>
+                </div>
+                <p id="fc-reps-error" class="field-error" data-error-for="reps" hidden></p>
+              </div>
+              <div>
+                <label class="field-label" for="fc-quota">Monthly quota per rep ($)</label>
+                <div class="flex gap-2">
+                  <button type="button" class="btn-ghost w-12 shrink-0 px-0" data-fc-step="-1000" data-fc-key="quota" aria-label="$1,000 less quota">−</button>
+                  <input id="fc-quota" class="field text-center tnum" type="text" inputmode="numeric" autocomplete="off" value="30,000" data-fc-field="quota" aria-describedby="fc-quota-error" />
+                  <button type="button" class="btn-ghost w-12 shrink-0 px-0" data-fc-step="1000" data-fc-key="quota" aria-label="$1,000 more quota">+</button>
+                </div>
+                <p id="fc-quota-error" class="field-error" data-error-for="quota" hidden></p>
+              </div>
+              <div>
+                <label class="field-label" for="fc-deal">Average deal size ($)</label>
+                <div class="flex gap-2">
+                  <button type="button" class="btn-ghost w-12 shrink-0 px-0" data-fc-step="-500" data-fc-key="deal" aria-label="$500 smaller deals">−</button>
+                  <input id="fc-deal" class="field text-center tnum" type="text" inputmode="numeric" autocomplete="off" value="6,000" data-fc-field="deal" aria-describedby="fc-deal-error" />
+                  <button type="button" class="btn-ghost w-12 shrink-0 px-0" data-fc-step="500" data-fc-key="deal" aria-label="$500 larger deals">+</button>
+                </div>
+                <p id="fc-deal-error" class="field-error" data-error-for="deal" hidden></p>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="field-label" for="fc-win">Win rate (%)</label>
+                  <input id="fc-win" class="field text-center tnum" type="text" inputmode="numeric" autocomplete="off" value="25" data-fc-field="winRate" aria-describedby="fc-win-hint fc-win-error" />
+                  <p id="fc-win-hint" class="field-hint">Opportunities you win</p>
+                  <p id="fc-win-error" class="field-error" data-error-for="winRate" hidden></p>
+                </div>
+                <div>
+                  <label class="field-label" for="fc-cycle">Sales cycle (days)</label>
+                  <input id="fc-cycle" class="field text-center tnum" type="text" inputmode="numeric" autocomplete="off" value="45" data-fc-field="cycle" aria-describedby="fc-cycle-hint fc-cycle-error" />
+                  <p id="fc-cycle-hint" class="field-hint">First call to signed</p>
+                  <p id="fc-cycle-error" class="field-error" data-error-for="cycle" hidden></p>
+                </div>
+              </div>
+              <button type="button" class="btn-ghost btn-sm justify-self-start" data-fc-reset>Reset to the example team</button>
+            </form>
+
+            <div class="grid min-w-0 gap-5" aria-live="polite">
+              <dl class="grid grid-cols-2 gap-3 xl:grid-cols-4">
+                <div class="card p-5"><dt class="text-[14px] text-muted">Team number a month</dt><dd class="mt-1 font-display text-[1.6rem] font-bold tnum [overflow-wrap:anywhere]" data-fc-team>$240,000</dd></div>
+                <div class="card p-5"><dt class="text-[14px] text-muted">Deals to close a month</dt><dd class="mt-1 font-display text-[1.6rem] font-bold tnum [overflow-wrap:anywhere]" data-fc-deals>40</dd></div>
+                <div class="card p-5"><dt class="text-[14px] text-muted">New opportunities a month</dt><dd class="mt-1 font-display text-[1.6rem] font-bold tnum [overflow-wrap:anywhere]" data-fc-opps>160</dd></div>
+                <div class="rounded-3xl bg-grad p-5 text-ink shadow-soft"><dt class="text-[14px] font-semibold">Pipeline to carry</dt><dd class="mt-1 font-display text-[1.6rem] font-bold tnum [overflow-wrap:anywhere]" data-fc-pipeline>$960,000</dd><dd class="text-[14px] font-semibold"><span data-fc-coverage>4.0×</span> coverage</dd></div>
+              </dl>
+              <p class="text-[15px] font-semibold text-ink" data-fc-per-rep>Each rep: 5 signed deals and 20 new opportunities a month.</p>
+              <div class="card overflow-hidden">
+                <div class="border-b border-line p-5">
+                  <h3 class="font-display text-lg font-bold">The next three months you can still fill</h3>
+                  <p class="mt-1 text-[15px] text-ink-soft" data-fc-start-note>With a 45-day sales cycle, a deal you start today closes around Wednesday, January 20. The plan starts with February, the first month you can still fill from scratch.</p>
+                </div>
+                <div class="relative overflow-x-auto" role="region" aria-label="Monthly breakdown" tabindex="0">
+                  <table class="cmp w-full min-w-[36rem] text-[15px]">
+                    <caption class="sr-only">Quota, deals, opportunities and deadlines for each month</caption>
+                    <thead><tr><th scope="col">Month</th><th scope="col">Team number</th><th scope="col">Deals</th><th scope="col">New opportunities</th><th scope="col">In the pipeline by</th><th scope="col">Selling days</th></tr></thead>
+                    <tbody data-fc-months>
+                      <tr><th scope="row" class="font-semibold text-ink">February 2027</th><td class="tnum">$240,000</td><td class="tnum">40</td><td class="tnum">160</td><td class="tnum whitespace-nowrap">Fri, Dec 18</td><td class="tnum">19</td></tr>
+                      <tr><th scope="row" class="font-semibold text-ink">March 2027</th><td class="tnum">$240,000</td><td class="tnum">40</td><td class="tnum">160</td><td class="tnum whitespace-nowrap">Fri, Jan 15</td><td class="tnum">23</td></tr>
+                      <tr><th scope="row" class="font-semibold text-ink">April 2027</th><td class="tnum">$240,000</td><td class="tnum">40</td><td class="tnum">160</td><td class="tnum whitespace-nowrap">Fri, Feb 12</td><td class="tnum">22</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card p-6">
+                <h3 class="font-display text-lg font-bold">Recommended plan</h3>
+                <ol class="mt-4 grid gap-3 text-ink-soft" data-fc-plan>
+                  <li class="flex gap-3"><span class="grid size-6 shrink-0 place-items-center rounded-full bg-ink text-[12px] font-bold text-white">1</span><span>Add 160 new opportunities a month: 20 per rep, or about 5 a week.</span></li>
+                  <li class="flex gap-3"><span class="grid size-6 shrink-0 place-items-center rounded-full bg-ink text-[12px] font-bold text-white">2</span><span>Carry $960,000 of open pipeline, 4.0× the team’s monthly number, so one slow month doesn’t sink the quarter.</span></li>
+                  <li class="flex gap-3"><span class="grid size-6 shrink-0 place-items-center rounded-full bg-ink text-[12px] font-bold text-white">3</span><span>These numbers are in a healthy range for a small team. Compare them with your real win rate in Reports at the end of each month.</span></li>
+                </ol>
+                <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-5">
+                  <a href="pricing.html?plan=team&amp;seats=8" class="btn-grad btn-sm" data-fc-pricing>Price 8 seats on Team</a>
+                  <p class="text-[14px] text-muted">Selling days skip weekends and US federal holidays. Deadlines fall on the business day before.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-20" aria-labelledby="cta-title">
+        <div class="wrap">
+          <div class="dark-panel reveal grid gap-8 rounded-[2rem] p-8 text-white sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+            <div>
+              <h2 id="cta-title" class="h-section text-white">See it with your own pipeline.</h2>
+              <p class="mt-4 text-[1.1rem] text-white/80">Send us a spreadsheet before the demo and we’ll load it, so you see your own deals in Cairnly on the call.</p>
+            </div>
+            <div class="flex flex-wrap gap-3 lg:justify-end">
+              <a href="demo.html" class="btn bg-white text-ink hover:bg-mist">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+              <a href="integrations.html" class="btn text-white ring-1 ring-white/30 ring-inset hover:bg-white/10">Browse integrations</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="dark-panel mt-auto text-white">
+      <div class="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr]">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Cairnly home"><span class="grid size-11 place-items-center rounded-2xl bg-white"><svg viewBox="0 0 36 36" class="size-8 shrink-0" aria-hidden="true"><defs><linearGradient id="logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".45" stop-color="#38bdf8"/><stop offset="1" stop-color="#7c6cf6"/></linearGradient></defs><ellipse cx="18" cy="28.5" rx="14" ry="5.2" fill="#131a33"/><ellipse cx="16.6" cy="19.6" rx="10" ry="4.6" fill="url(#logo-f)"/><ellipse cx="19" cy="11.6" rx="6.4" ry="3.7" fill="#ff9b7d"/><ellipse cx="17.6" cy="5.4" rx="3.2" ry="2.3" fill="#ffc857"/></svg></span><span class="font-display text-[1.5rem] leading-none font-bold tracking-[-0.035em]">Cairnly</span></a>
+          <p class="mt-5 max-w-xs text-[15px] leading-relaxed text-white/75">The CRM and sales pipeline for teams of 5 to 50 sellers. Made in Syracuse, New York.</p>
+        </div>
+        <div>
+          <h2 class="text-[13px] font-semibold tracking-[0.12em] text-white/65 uppercase">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="text-white/85 hover:text-white hover:underline" href="product.html">How it works</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="product.html#forecast">Forecast calculator</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="pricing.html">Pricing</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="integrations.html">Integrations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-[13px] font-semibold tracking-[0.12em] text-white/65 uppercase">Cairnly</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="text-white/85 hover:text-white hover:underline" href="customers.html">Customer stories</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="resources.html">Resources</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="company.html">About us</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="company.html#roles">Open roles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-[13px] font-semibold tracking-[0.12em] text-white/65 uppercase">Talk to us</h2>
+          <address class="mt-4 grid gap-2.5 text-[15px] text-white/80 not-italic">
+            <span>220 Walton Street, Suite 400<br />Syracuse, NY 13202</span>
+            <a class="text-white/85 tnum hover:text-white hover:underline" href="tel:+13155550164">(315) 555-0164</a>
+            <a class="text-white/85 hover:text-white hover:underline" href="mailto:hello@cairnly.example">hello@cairnly.example</a>
+            <span>Support weekdays, 8:00 a.m. to 6:00 p.m. Eastern</span>
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div class="wrap flex flex-col gap-2 py-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Cairnly, Inc. All rights reserved.</p>
+          <p>Cairnly, its customers and their stories are fictional.</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

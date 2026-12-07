@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cairnly: the CRM and sales pipeline for small sales teams</title>
+    <meta name="description" content="Cairnly is the CRM for sales teams of 5 to 50: a pipeline everyone keeps up to date, email and calls logged on their own, automations and a forecast you can trust." />
+    <meta name="theme-color" content="#f6f7fb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cairnly" />
+    <meta property="og:title" content="Cairnly: every deal, one clear path to closed" />
+    <meta property="og:description" content="Cairnly is the CRM for sales teams of 5 to 50: a pipeline everyone keeps up to date, email and calls logged on their own, automations and a forecast you can trust." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;family=Parkinsans:wght@500;600;700;800&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body data-page="index" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-line/70 bg-mist/85 backdrop-blur-md transition-shadow">
+      <div class="wrap flex min-h-[4.5rem] items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Cairnly home"><svg viewBox="0 0 36 36" class="size-9 shrink-0" aria-hidden="true"><defs><linearGradient id="logo-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".45" stop-color="#38bdf8"/><stop offset="1" stop-color="#7c6cf6"/></linearGradient></defs><ellipse cx="18" cy="28.5" rx="14" ry="5.2" fill="#131a33"/><ellipse cx="16.6" cy="19.6" rx="10" ry="4.6" fill="url(#logo-h)"/><ellipse cx="19" cy="11.6" rx="6.4" ry="3.7" fill="#ff9b7d"/><ellipse cx="17.6" cy="5.4" rx="3.2" ry="2.3" fill="#ffc857"/></svg><span class="font-display text-[1.55rem] leading-none font-bold tracking-[-0.035em]">Cairnly</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="product.html">Product</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="customers.html">Customers</a></li>
+            <li><a class="nav-link" href="integrations.html">Integrations</a></li>
+            <li><a class="nav-link" href="resources.html">Resources</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="demo.html" class="btn-grad btn-sm hidden sm:inline-flex">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center rounded-full bg-card ring-1 ring-line lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.5rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="product.html">Product<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="pricing.html">Pricing<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="customers.html">Customers<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="integrations.html">Integrations<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="resources.html">Resources<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="company.html">Company<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+        </ul>
+        <a href="demo.html" class="btn-grad mt-5 w-full">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="mesh relative overflow-hidden">
+        <div class="wrap pt-12 pb-16 sm:pt-16 sm:pb-20">
+          <div class="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-14">
+            <div>
+              <p class="eyebrow">The CRM for sales teams of 5 to 50</p>
+              <h1 class="h-display mt-5">Every deal, one clear <span class="grad-text">path to closed.</span></h1>
+            </div>
+            <div>
+              <p class="lead">Cairnly gives a small sales team one pipeline everyone keeps current, email and calls that log themselves, and a forecast you can say out loud on Monday morning.</p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a href="demo.html" class="btn-grad">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+                <a href="pricing.html" class="btn-ghost">Start a free trial</a>
+              </div>
+              <p class="mt-4 text-[15px] text-muted">Try Team free for <span data-trial-days>14</span> days, through <span class="font-semibold text-ink-soft" data-trial-end>Sunday, December 20</span>. No card needed.</p>
+            </div>
+          </div>
+
+          <div class="card mt-10 p-4 sm:p-5" data-board>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-mist ring-1 ring-line" data-logo="keelson" data-logo-class="size-7"></span>
+                <div class="min-w-0">
+                  <h2 class="font-display text-[1.15rem] leading-tight font-bold">Try the pipeline: Keelson Payroll Partners</h2>
+                  <p class="text-[14px] text-muted">Move deals with the arrows or the stage menu, add your own, and watch the forecast change.</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="btn-ink btn-sm" data-deal-toggle aria-expanded="false" aria-controls="deal-form"><svg viewBox="0 0 20 20" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>Add a deal</button>
+                <button type="button" class="btn-ghost btn-sm" data-board-reset>Reset sample data</button>
+              </div>
+            </div>
+
+            <form id="deal-form" class="mt-4 rounded-2xl bg-mist p-4 ring-1 ring-line" data-deal-form aria-labelledby="deal-form-title" hidden>
+              <h3 id="deal-form-title" class="font-display text-base font-bold">Add a deal</h3>
+              <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.35fr_1.35fr_1fr_1fr_1fr]">
+                <div>
+                  <label class="field-label text-[14px]" for="deal-name">Deal name</label>
+                  <input id="deal-name" name="dealName" class="field min-h-11" type="text" maxlength="60" autocomplete="off" placeholder="Payroll for 25 staff" aria-describedby="deal-name-error" />
+                  <p id="deal-name-error" class="field-error" data-error-for="dealName" hidden></p>
+                </div>
+                <div>
+                  <label class="field-label text-[14px]" for="deal-company">Company</label>
+                  <input id="deal-company" name="dealCompany" class="field min-h-11" type="text" maxlength="60" autocomplete="off" placeholder="Company name" aria-describedby="deal-company-error" />
+                  <p id="deal-company-error" class="field-error" data-error-for="dealCompany" hidden></p>
+                </div>
+                <div>
+                  <label class="field-label text-[14px]" for="deal-value">Value ($)</label>
+                  <input id="deal-value" name="dealValue" class="field min-h-11 tnum" type="text" inputmode="numeric" autocomplete="off" placeholder="12,500" aria-describedby="deal-value-error" />
+                  <p id="deal-value-error" class="field-error" data-error-for="dealValue" hidden></p>
+                </div>
+                <div>
+                  <label class="field-label text-[14px]" for="deal-close">Expected close</label>
+                  <input id="deal-close" name="dealClose" class="field min-h-11 tnum" type="date" aria-describedby="deal-close-error" />
+                  <p id="deal-close-error" class="field-error" data-error-for="dealClose" hidden></p>
+                </div>
+                <div>
+                  <label class="field-label text-[14px]" for="deal-stage">Stage</label>
+                  <select id="deal-stage" name="dealStage" class="field min-h-11">
+                    <option value="lead" selected>Lead</option>
+                    <option value="qualified">Qualified</option>
+                    <option value="proposal">Proposal</option>
+                    <option value="negotiation">Negotiation</option>
+                    <option value="won">Won</option>
+                    <option value="lost">Lost</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <button type="submit" class="btn-grad btn-sm">Add to pipeline</button>
+                <button type="button" class="btn-ghost btn-sm" data-deal-cancel>Cancel</button>
+              </div>
+            </form>
+
+            <dl class="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+              <div class="rounded-2xl bg-mist p-3.5 ring-1 ring-line sm:p-4">
+                <dt class="text-[13px] font-semibold text-muted">Open pipeline</dt>
+                <dd class="mt-1 font-display text-[1.35rem] leading-none font-bold tnum sm:text-[1.6rem]" data-board-open>$104,400</dd>
+                <dd class="mt-1.5 text-[13px] text-muted" data-board-open-count>10 open deals</dd>
+              </div>
+              <div class="rounded-2xl bg-mist p-3.5 ring-1 ring-line sm:p-4">
+                <dt class="text-[13px] font-semibold text-muted">Weighted forecast</dt>
+                <dd class="mt-1 font-display text-[1.35rem] leading-none font-bold tnum sm:text-[1.6rem]" data-board-weighted>$41,465</dd>
+                <dd class="mt-2.5"><span class="flex h-2 overflow-hidden rounded-full bg-cloud" data-board-bar></span></dd>
+              </div>
+              <div class="rounded-2xl bg-mist p-3.5 ring-1 ring-line sm:p-4">
+                <dt class="text-[13px] font-semibold text-muted" data-board-month-label>Closing by December 31</dt>
+                <dd class="mt-1 font-display text-[1.35rem] leading-none font-bold tnum sm:text-[1.6rem]" data-board-month-value>$30,800</dd>
+                <dd class="mt-1.5 text-[13px] text-muted" data-board-month>3 deals</dd>
+              </div>
+              <div class="rounded-2xl bg-mist p-3.5 ring-1 ring-line sm:p-4">
+                <dt class="text-[13px] font-semibold text-muted">Won</dt>
+                <dd class="mt-1 font-display text-[1.35rem] leading-none font-bold text-mint-deep tnum sm:text-[1.6rem]" data-board-won>$15,400</dd>
+                <dd class="mt-1.5 text-[13px] text-muted" data-board-won-count>2 deals won</dd>
+              </div>
+            </dl>
+
+            <p class="mt-4 text-[13px] text-muted lg:hidden">Swipe sideways to see every stage.</p>
+            <div class="relative mt-2 overflow-x-auto pb-1 lg:mt-4" role="region" aria-label="Pipeline stages" tabindex="0">
+              <div class="grid min-w-[66rem] grid-cols-5 gap-2.5 lg:min-w-0">
+                <section class="min-w-0 rounded-2xl bg-cloud/70 p-2" data-stage-col="lead" aria-labelledby="col-lead">
+                  <div class="px-1.5 pt-1 pb-2.5">
+                    <div class="flex items-center justify-between gap-2"><h3 id="col-lead" class="flex items-center gap-2 font-display text-[15px] font-bold"><span class="size-2.5 rounded-full bg-sky" aria-hidden="true"></span>Lead</h3><span class="chip bg-card text-ink-soft ring-1 ring-line"><span class="sr-only">Chance of closing: </span>10%</span></div>
+                    <p class="mt-1 flex justify-between gap-2 text-[13px] text-muted"><span data-stage-count="lead">3 deals</span><span class="font-semibold text-ink tnum" data-stage-total="lead">$21,400</span></p>
+                  </div>
+                  <ol class="grid gap-2" data-stage-list="lead"></ol>
+                </section>
+                <section class="min-w-0 rounded-2xl bg-cloud/70 p-2" data-stage-col="qualified" aria-labelledby="col-qualified">
+                  <div class="px-1.5 pt-1 pb-2.5">
+                    <div class="flex items-center justify-between gap-2"><h3 id="col-qualified" class="flex items-center gap-2 font-display text-[15px] font-bold"><span class="size-2.5 rounded-full bg-mint" aria-hidden="true"></span>Qualified</h3><span class="chip bg-card text-ink-soft ring-1 ring-line"><span class="sr-only">Chance of closing: </span>25%</span></div>
+                    <p class="mt-1 flex justify-between gap-2 text-[13px] text-muted"><span data-stage-count="qualified">3 deals</span><span class="font-semibold text-ink tnum" data-stage-total="qualified">$33,300</span></p>
+                  </div>
+                  <ol class="grid gap-2" data-stage-list="qualified"></ol>
+                </section>
+                <section class="min-w-0 rounded-2xl bg-cloud/70 p-2" data-stage-col="proposal" aria-labelledby="col-proposal">
+                  <div class="px-1.5 pt-1 pb-2.5">
+                    <div class="flex items-center justify-between gap-2"><h3 id="col-proposal" class="flex items-center gap-2 font-display text-[15px] font-bold"><span class="size-2.5 rounded-full bg-iris" aria-hidden="true"></span>Proposal</h3><span class="chip bg-card text-ink-soft ring-1 ring-line"><span class="sr-only">Chance of closing: </span>50%</span></div>
+                    <p class="mt-1 flex justify-between gap-2 text-[13px] text-muted"><span data-stage-count="proposal">2 deals</span><span class="font-semibold text-ink tnum" data-stage-total="proposal">$25,100</span></p>
+                  </div>
+                  <ol class="grid gap-2" data-stage-list="proposal"></ol>
+                </section>
+                <section class="min-w-0 rounded-2xl bg-cloud/70 p-2" data-stage-col="negotiation" aria-labelledby="col-negotiation">
+                  <div class="px-1.5 pt-1 pb-2.5">
+                    <div class="flex items-center justify-between gap-2"><h3 id="col-negotiation" class="flex items-center gap-2 font-display text-[15px] font-bold"><span class="size-2.5 rounded-full bg-peach" aria-hidden="true"></span>Negotiation</h3><span class="chip bg-card text-ink-soft ring-1 ring-line"><span class="sr-only">Chance of closing: </span>75%</span></div>
+                    <p class="mt-1 flex justify-between gap-2 text-[13px] text-muted"><span data-stage-count="negotiation">2 deals</span><span class="font-semibold text-ink tnum" data-stage-total="negotiation">$24,600</span></p>
+                  </div>
+                  <ol class="grid gap-2" data-stage-list="negotiation"></ol>
+                </section>
+                <section class="min-w-0 rounded-2xl bg-cloud/70 p-2" data-stage-col="closed" aria-label="Closed deals">
+                  <div class="px-1.5 pt-1 pb-2.5">
+                    <div class="flex items-center justify-between gap-2"><h3 class="flex items-center gap-2 font-display text-[15px] font-bold"><span class="size-2.5 rounded-full bg-emerald" aria-hidden="true"></span>Won</h3><span class="chip bg-mint-soft text-mint-deep">Closed</span></div>
+                    <p class="mt-1 flex justify-between gap-2 text-[13px] text-muted"><span data-stage-count="won">2 deals</span><span class="font-semibold text-ink tnum" data-stage-total="won">$15,400</span></p>
+                  </div>
+                  <ol class="grid gap-2" data-stage-list="won"></ol>
+                  <div class="mt-3 border-t border-line-strong/30 px-1.5 pt-3 pb-2.5">
+                    <h3 class="flex items-center gap-2 font-display text-[15px] font-bold"><span class="size-2.5 rounded-full bg-line-strong" aria-hidden="true"></span>Lost</h3>
+                    <p class="mt-1 flex justify-between gap-2 text-[13px] text-muted"><span data-stage-count="lost">1 deal</span><span class="font-semibold text-ink tnum" data-stage-total="lost">$8,600</span></p>
+                  </div>
+                  <ol class="grid gap-2" data-stage-list="lost"></ol>
+                </section>
+              </div>
+            </div>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line pt-4 text-[13.5px] text-muted">
+              <p class="flex items-center gap-2"><svg viewBox="0 0 20 20" class="size-4 shrink-0 text-mint-deep" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span data-board-status>Your changes are saved in this browser.</span> <span data-board-limit>13 deals on the board.</span></p>
+              <p>Weighted forecast = open deals × stage odds: Lead 10%, Qualified 25%, Proposal 50%, Negotiation 75%.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y border-line bg-card py-10" aria-labelledby="logos-title">
+        <div class="wrap">
+          <h2 id="logos-title" class="text-center text-[15px] font-semibold text-muted">Small teams that sell for a living run on Cairnly</h2>
+          <ul class="mt-6 grid grid-cols-2 items-center gap-x-6 gap-y-5 sm:grid-cols-3 lg:grid-cols-6">
+            <li class="flex items-center justify-center gap-2.5"><span class="size-8" data-logo="lanternfish"></span><span class="font-display text-[15px] font-bold tracking-[-0.01em] text-ink-soft">Lanternfish</span></li>
+            <li class="flex items-center justify-center gap-2.5"><span class="size-8" data-logo="haybale"></span><span class="font-display text-[15px] font-bold tracking-[-0.01em] text-ink-soft">Haybale Supply</span></li>
+            <li class="flex items-center justify-center gap-2.5"><span class="size-8" data-logo="copperline"></span><span class="font-display text-[15px] font-bold tracking-[-0.01em] text-ink-soft">Copperline</span></li>
+            <li class="flex items-center justify-center gap-2.5"><span class="size-8" data-logo="stonebridge"></span><span class="font-display text-[15px] font-bold tracking-[-0.01em] text-ink-soft">Stonebridge IT</span></li>
+            <li class="flex items-center justify-center gap-2.5"><span class="size-8" data-logo="sparrowhawk"></span><span class="font-display text-[15px] font-bold tracking-[-0.01em] text-ink-soft">Sparrowhawk</span></li>
+            <li class="flex items-center justify-center gap-2.5"><span class="size-8" data-logo="tidewell"></span><span class="font-display text-[15px] font-bold tracking-[-0.01em] text-ink-soft">Tidewell</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="py-20 sm:py-24" aria-labelledby="tools-title">
+        <div class="wrap">
+          <div class="reveal max-w-3xl">
+            <p class="eyebrow">What’s inside</p>
+            <h2 id="tools-title" class="h-section mt-4">Five things a sales team needs. Nothing it doesn’t.</h2>
+            <p class="lead mt-4">No marketing suite bolted on, no forty-tab setup. Cairnly does the daily work of selling and keeps the record straight.</p>
+          </div>
+          <div class="reveal mt-12 grid gap-4 md:grid-cols-6">
+            <article class="card flex flex-col overflow-hidden md:col-span-4">
+              <div class="p-6 sm:p-7">
+                <p class="chip chip-iris">Pipeline</p>
+                <h3 class="h-card mt-3">A board everyone actually updates</h3>
+                <p class="mt-2 max-w-lg text-ink-soft">Stages with plain exit rules, close dates that nag when they slip, and moves you can make from a phone between visits.</p>
+                <a class="link mt-4 inline-block text-[15px]" href="product.html#pipeline">How the pipeline works<span class="sr-only"> in Cairnly</span></a>
+              </div>
+              <svg viewBox="0 0 560 170" class="mt-auto block h-auto w-full" aria-hidden="true">
+                <rect x="0" y="0" width="560" height="170" fill="#f6f7fb"/>
+                <g font-family="Heebo, sans-serif" font-size="11" font-weight="600" fill="#5a6280"><text x="28" y="28">Lead</text><text x="160" y="28">Qualified</text><text x="292" y="28">Proposal</text><text x="424" y="28">Negotiation</text></g>
+                <g fill="#fff" stroke="#e2e6f0"><rect x="24" y="40" width="116" height="52" rx="10"/><rect x="24" y="100" width="116" height="52" rx="10"/><rect x="156" y="40" width="116" height="52" rx="10"/><rect x="288" y="40" width="116" height="52" rx="10"/><rect x="288" y="100" width="116" height="52" rx="10"/><rect x="420" y="40" width="116" height="52" rx="10"/></g>
+                <g fill="#131a33" opacity=".75"><rect x="36" y="53" width="70" height="7" rx="3.5"/><rect x="36" y="113" width="56" height="7" rx="3.5"/><rect x="168" y="53" width="80" height="7" rx="3.5"/><rect x="300" y="53" width="64" height="7" rx="3.5"/><rect x="300" y="113" width="76" height="7" rx="3.5"/><rect x="432" y="53" width="72" height="7" rx="3.5"/></g>
+                <g><rect x="36" y="70" width="34" height="9" rx="4.5" fill="#38bdf8"/><rect x="36" y="130" width="40" height="9" rx="4.5" fill="#38bdf8"/><rect x="168" y="70" width="40" height="9" rx="4.5" fill="#2dd4bf"/><rect x="300" y="70" width="30" height="9" rx="4.5" fill="#7c6cf6"/><rect x="300" y="130" width="44" height="9" rx="4.5" fill="#7c6cf6"/><rect x="432" y="70" width="38" height="9" rx="4.5" fill="#ff9b7d"/></g>
+                <g transform="translate(160 104) rotate(-4)"><rect width="116" height="52" rx="10" fill="#fff" stroke="#7c6cf6" stroke-width="2"/><rect x="12" y="13" width="62" height="7" rx="3.5" fill="#131a33" opacity=".75"/><rect x="12" y="30" width="36" height="9" rx="4.5" fill="#2dd4bf"/></g>
+                <path d="M276 126c6 0 8-4 8-4" fill="none" stroke="#7c6cf6" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4"/>
+                <circle cx="520" cy="120" r="14" fill="#10b981"/><path d="M513 120l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </article>
+            <article class="card flex flex-col overflow-hidden md:col-span-2">
+              <div class="p-6 sm:p-7">
+                <p class="chip chip-mint">Contacts and companies</p>
+                <h3 class="h-card mt-3">The whole account on one page</h3>
+                <p class="mt-2 text-ink-soft">People, deals, invoices and every conversation, under the company they belong to.</p>
+                <a class="link mt-4 inline-block text-[15px]" href="product.html#contacts">See a company record</a>
+              </div>
+              <svg viewBox="0 0 280 170" class="mt-auto block h-auto w-full" aria-hidden="true">
+                <rect width="280" height="170" fill="#f6f7fb"/>
+                <rect x="24" y="24" width="232" height="150" rx="14" fill="#fff" stroke="#e2e6f0"/>
+                <rect x="40" y="40" width="34" height="34" rx="9" fill="#d9f7f1"/><path d="M48 66l9-14 6 8 5-6 6 12z" fill="#0b7a6e"/>
+                <rect x="84" y="44" width="96" height="8" rx="4" fill="#131a33" opacity=".8"/><rect x="84" y="60" width="62" height="6" rx="3" fill="#8a92aa"/>
+                <g><circle cx="52" cy="100" r="11" fill="#ffe9e1"/><circle cx="52" cy="97" r="4.5" fill="#b8461f"/><path d="M44 107c2-4 5-5 8-5s6 1 8 5" fill="#b8461f"/><rect x="72" y="94" width="70" height="6" rx="3" fill="#131a33" opacity=".7"/><rect x="72" y="104" width="44" height="5" rx="2.5" fill="#8a92aa"/></g>
+                <g><circle cx="52" cy="130" r="11" fill="#ece9ff"/><circle cx="52" cy="127" r="4.5" fill="#5136d6"/><path d="M44 137c2-4 5-5 8-5s6 1 8 5" fill="#5136d6"/><rect x="72" y="124" width="58" height="6" rx="3" fill="#131a33" opacity=".7"/><rect x="72" y="134" width="52" height="5" rx="2.5" fill="#8a92aa"/></g>
+                <rect x="186" y="92" width="54" height="22" rx="11" fill="#ece9ff"/><rect x="196" y="100" width="34" height="6" rx="3" fill="#5136d6"/>
+              </svg>
+            </article>
+            <article class="card flex flex-col overflow-hidden md:col-span-2">
+              <div class="p-6 sm:p-7">
+                <p class="chip chip-sky">Email and calls</p>
+                <h3 class="h-card mt-3">Logged without anyone logging</h3>
+                <p class="mt-2 text-ink-soft">Emails, meetings and calls land on the right deal on their own, with recordings and notes.</p>
+                <a class="link mt-4 inline-block text-[15px]" href="product.html#activity">How logging works</a>
+              </div>
+              <svg viewBox="0 0 280 150" class="mt-auto block h-auto w-full" aria-hidden="true">
+                <rect width="280" height="150" fill="#f6f7fb"/>
+                <path d="M44 20v120" stroke="#e2e6f0" stroke-width="2"/>
+                <circle cx="44" cy="34" r="12" fill="#2f55d4"/><path d="M38 30h12v8H38zM38 30l6 5 6-5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+                <rect x="66" y="22" width="190" height="26" rx="8" fill="#fff" stroke="#e2e6f0"/><rect x="76" y="31" width="110" height="7" rx="3.5" fill="#131a33" opacity=".7"/>
+                <circle cx="44" cy="80" r="12" fill="#b8461f"/><path d="M39 75c1.5 0 2.5 3 2.5 4s-2 1-2 2 3 4.5 4.5 4.5 1-2 2-2 4 1 4 2-1.5 2.5-3 2.5c-5 0-10-5-10-10 0-1.5 1-3 2-3z" fill="#fff"/>
+                <rect x="66" y="62" width="190" height="38" rx="8" fill="#fff" stroke="#e2e6f0"/><rect x="76" y="71" width="80" height="7" rx="3.5" fill="#131a33" opacity=".7"/>
+                <g stroke="#38bdf8" stroke-width="3" stroke-linecap="round"><path d="M78 89v-1M84 92v-7M90 90v-3M96 93v-9M102 91v-5M108 94v-11M114 90v-3M120 92v-7M126 89v-1M132 93v-9M138 91v-5M144 90v-3"/></g><text x="230" y="93" font-family="Heebo, sans-serif" font-size="10" font-weight="600" fill="#5a6280" text-anchor="end">12:04</text>
+                <circle cx="44" cy="124" r="12" fill="#0b7a6e"/><rect x="38" y="118" width="12" height="12" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M38 122h12" stroke="#fff" stroke-width="1.6"/>
+                <rect x="66" y="112" width="150" height="26" rx="8" fill="#fff" stroke="#e2e6f0"/><rect x="76" y="121" width="90" height="7" rx="3.5" fill="#131a33" opacity=".7"/>
+              </svg>
+            </article>
+            <article class="card flex flex-col overflow-hidden md:col-span-2">
+              <div class="p-6 sm:p-7">
+                <p class="chip chip-peach">Automations</p>
+                <h3 class="h-card mt-3">The follow-up nobody forgets</h3>
+                <p class="mt-2 text-ink-soft">Rules that assign leads, nudge stale deals and hand won deals to onboarding.</p>
+                <a class="link mt-4 inline-block text-[15px]" href="product.html#automations">See the rule builder</a>
+              </div>
+              <svg viewBox="0 0 280 150" class="mt-auto block h-auto w-full" aria-hidden="true">
+                <rect width="280" height="150" fill="#f6f7fb"/>
+                <rect x="24" y="18" width="232" height="34" rx="10" fill="#fff" stroke="#e2e6f0"/><circle cx="44" cy="35" r="9" fill="#ffc857"/><path d="M42 30l-3 6h5l-2 6 6-8h-5l2-4z" fill="#131a33"/><rect x="62" y="31" width="120" height="7" rx="3.5" fill="#131a33" opacity=".7"/>
+                <path d="M140 52v14M140 100v14" stroke="#8a92aa" stroke-width="2" stroke-dasharray="3 4"/>
+                <rect x="24" y="66" width="232" height="34" rx="10" fill="#fff" stroke="#e2e6f0"/><circle cx="44" cy="83" r="9" fill="#2dd4bf"/><path d="M40 83l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="62" y="79" width="140" height="7" rx="3.5" fill="#131a33" opacity=".7"/>
+                <rect x="24" y="114" width="232" height="34" rx="10" fill="#fff" stroke="#e2e6f0"/><circle cx="44" cy="131" r="9" fill="#7c6cf6"/><path d="M40 128h8v6h-5l-3 2z" fill="#fff"/><rect x="62" y="127" width="100" height="7" rx="3.5" fill="#131a33" opacity=".7"/>
+              </svg>
+            </article>
+            <article class="card flex flex-col overflow-hidden md:col-span-2">
+              <div class="p-6 sm:p-7">
+                <p class="chip chip-iris">Reports</p>
+                <h3 class="h-card mt-3">Answers, not dashboards</h3>
+                <p class="mt-2 text-ink-soft">Win rates, cycle times and the forecast by month, ready for Monday without a spreadsheet.</p>
+                <a class="link mt-4 inline-block text-[15px]" href="product.html#reports">See the reports</a>
+              </div>
+              <svg viewBox="0 0 280 150" class="mt-auto block h-auto w-full" aria-hidden="true">
+                <rect width="280" height="150" fill="#f6f7fb"/>
+                <path d="M28 130h226" stroke="#e2e6f0" stroke-width="2"/>
+                <g><rect x="40" y="92" width="26" height="38" rx="6" fill="#38bdf8"/><rect x="80" y="74" width="26" height="56" rx="6" fill="#2dd4bf"/><rect x="120" y="82" width="26" height="48" rx="6" fill="#38bdf8"/><rect x="160" y="56" width="26" height="74" rx="6" fill="#7c6cf6"/><rect x="200" y="40" width="26" height="90" rx="6" fill="#ff9b7d" opacity=".55"/></g>
+                <path d="M53 84l40-22 40 8 40-28 40-14" fill="none" stroke="#131a33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="213" cy="28" r="5" fill="#131a33"/>
+                <rect x="196" y="8" width="54" height="14" rx="7" fill="#131a33"/><rect x="204" y="13" width="38" height="4" rx="2" fill="#fff"/>
+              </svg>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="pb-20 sm:pb-24" aria-labelledby="forecast-title">
+        <div class="wrap">
+          <div class="dark-panel reveal grid gap-10 overflow-hidden rounded-[2rem] p-7 text-white sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:p-14">
+            <div>
+              <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white/85 ring-1 ring-white/15">Forecasting</p>
+              <h2 id="forecast-title" class="h-section mt-4 text-white">Know the number before Monday.</h2>
+              <p class="mt-4 text-[1.1rem] leading-relaxed text-white/80">Tell the calculator your team’s quota, deal size, win rate and sales cycle. It works out the deals you need, the pipeline to carry and when each month’s opportunities have to be in.</p>
+              <a href="product.html#forecast" class="btn mt-7 bg-white text-ink hover:bg-mist">Try the forecast calculator <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+            </div>
+            <div>
+            <dl class="grid grid-cols-2 gap-3">
+              <div class="rounded-3xl bg-white/[.07] p-5 ring-1 ring-white/10"><dt class="text-[14px] text-white/70">Team quota a month</dt><dd class="mt-1 font-display text-[1.45rem] font-bold tnum sm:text-[1.9rem]">$240,000</dd></div>
+              <div class="rounded-3xl bg-white/[.07] p-5 ring-1 ring-white/10"><dt class="text-[14px] text-white/70">Win rate</dt><dd class="mt-1 font-display text-[1.45rem] font-bold tnum sm:text-[1.9rem]">25%</dd></div>
+              <div class="rounded-3xl bg-white/[.07] p-5 ring-1 ring-white/10"><dt class="text-[14px] text-white/70">Deals needed</dt><dd class="mt-1 font-display text-[1.45rem] font-bold tnum sm:text-[1.9rem]">40</dd></div>
+              <div class="rounded-3xl bg-grad p-5 text-ink"><dt class="text-[14px] font-semibold">Pipeline to carry</dt><dd class="mt-1 font-display text-[1.45rem] font-bold tnum sm:text-[1.9rem]">$960,000</dd></div>
+            </dl>
+            <p class="mt-3 text-[14px] text-white/70">Example: 8 reps at $30,000 a month each, $6,000 average deal.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pb-20 sm:pb-24" aria-labelledby="quote-title">
+        <div class="wrap">
+          <h2 id="quote-title" class="sr-only">From a customer</h2>
+          <figure class="reveal mx-auto grid max-w-5xl gap-8 md:grid-cols-[1fr_13rem] md:items-center">
+            <blockquote class="font-display text-[1.85rem] leading-[1.18] font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]">
+              <p>“Nine sellers, nine spreadsheets. We moved to Cairnly on a Friday afternoon, and on Monday the forecast was <span class="grad-text">one number everyone believed.</span>”</p>
+            </blockquote>
+            <figcaption class="flex items-center gap-4 md:block">
+              <span class="block size-20 shrink-0 rounded-full bg-grad p-1 md:size-44"><span class="block size-full rounded-full bg-card" data-avatar="mirabel"></span></span>
+              <span class="md:mt-4 md:block"><span class="block font-semibold">Mirabel Draxler</span><span class="block text-[15px] text-muted">Director of sales, Keelson Payroll Partners, Scranton, PA</span><a class="link mt-1 inline-block text-[15px]" href="customers.html?industry=services">Read Keelson’s story</a></span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="border-y border-line bg-card" aria-labelledby="numbers-title">
+        <h2 id="numbers-title" class="sr-only">Cairnly in numbers</h2>
+        <dl class="wrap grid grid-cols-2 lg:grid-cols-4">
+          <div class="border-r border-b border-line py-9 pr-4 lg:border-b-0"><dt class="text-[15px] text-muted">Sales teams on Cairnly</dt><dd class="mt-1 font-display text-[1.9rem] leading-none font-bold tracking-[-0.03em] tnum sm:text-[2.4rem]">3,140</dd></div>
+          <div class="border-b border-line py-9 pl-4 lg:border-r lg:border-b-0 lg:pr-4"><dt class="text-[15px] text-muted">Median team size</dt><dd class="mt-1 font-display text-[1.9rem] leading-none font-bold tracking-[-0.03em] tnum sm:text-[2.4rem]">11 sellers</dd></div>
+          <div class="border-r border-line py-9 pr-4 lg:pl-4"><dt class="text-[15px] text-muted">Calls and emails logged last year</dt><dd class="mt-1 font-display text-[1.9rem] leading-none font-bold tracking-[-0.03em] tnum sm:text-[2.4rem]">58M</dd></div>
+          <div class="py-9 pl-4"><dt class="text-[15px] text-muted">Average time to set up</dt><dd class="mt-1 font-display text-[1.9rem] leading-none font-bold tracking-[-0.03em] tnum sm:text-[2.4rem]">2 days</dd></div>
+        </dl>
+      </section>
+
+      <section class="py-20 sm:py-24" aria-labelledby="int-title">
+        <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+          <div class="reveal">
+            <p class="eyebrow">Integrations</p>
+            <h2 id="int-title" class="h-section mt-4">Plugs into the tools your team already opens.</h2>
+            <p class="lead mt-4">Email, calendar, phones, invoicing, forms, e-signature and team chat. Most connect in a few minutes, with nothing to install.</p>
+            <a href="integrations.html" class="btn-ghost mt-7">See all 23 integrations <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          </div>
+          <ul class="reveal grid grid-cols-4 gap-3 sm:gap-4" aria-label="Some of the tools Cairnly connects to">
+            <li class="card grid place-items-center gap-2 p-3 text-center sm:p-4"><span data-tile="quillbox" data-tile-class="size-12 sm:size-14"></span><span class="text-[12.5px] font-semibold text-ink-soft sm:text-[13.5px]">Quillbox Mail</span></li>
+            <li class="card grid place-items-center gap-2 p-3 text-center sm:p-4"><span data-tile="datewise" data-tile-class="size-12 sm:size-14"></span><span class="text-[12.5px] font-semibold text-ink-soft sm:text-[13.5px]">Datewise</span></li>
+            <li class="card grid place-items-center gap-2 p-3 text-center sm:p-4"><span data-tile="ringwell" data-tile-class="size-12 sm:size-14"></span><span class="text-[12.5px] font-semibold text-ink-soft sm:text-[13.5px]">Ringwell Voice</span></li>
+            <li class="card grid place-items-center gap-2 p-3 text-center sm:p-4"><span data-tile="tallyhawk" data-tile-class="size-12 sm:size-14"></span><span class="text-[12.5px] font-semibold text-ink-soft sm:text-[13.5px]">Tallyhawk</span></li>
+            <li class="card grid place-items-center gap-2 p-3 text-center sm:p-4"><span data-tile="formstead" data-tile-class="size-12 sm:size-14"></span><span class="text-[12.5px] font-semibold text-ink-soft sm:text-[13.5px]">Formstead</span></li>
+            <li class="card grid place-items-center gap-2 p-3 text-center sm:p-4"><span data-tile="paperkite" data-tile-class="size-12 sm:size-14"></span><span class="text-[12.5px] font-semibold text-ink-soft sm:text-[13.5px]">Paperkite Sign</span></li>
+            <li class="card grid place-items-center gap-2 p-3 text-center sm:p-4"><span data-tile="threadline" data-tile-class="size-12 sm:size-14"></span><span class="text-[12.5px] font-semibold text-ink-soft sm:text-[13.5px]">Threadline</span></li>
+            <li class="card grid place-items-center gap-2 p-3 text-center sm:p-4"><span data-tile="hookworks" data-tile-class="size-12 sm:size-14"></span><span class="text-[12.5px] font-semibold text-ink-soft sm:text-[13.5px]">Hookworks</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="pb-20 sm:pb-24" aria-labelledby="cta-title">
+        <div class="wrap">
+          <div class="reveal relative overflow-hidden rounded-[2rem] bg-grad p-[2px]">
+            <div class="mesh grid gap-8 rounded-[calc(2rem-2px)] p-8 sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+              <div>
+                <h2 id="cta-title" class="h-section">Your pipeline, clear by Friday.</h2>
+                <p class="lead mt-4">Book a half-hour demo with our Syracuse team and we’ll build a pipeline that looks like yours while you watch. Or start a trial and import your spreadsheet tonight.</p>
+              </div>
+              <div class="flex flex-wrap gap-3 lg:justify-end">
+                <a href="demo.html" class="btn-grad">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+                <a href="pricing.html" class="btn-ghost">See pricing</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="dark-panel mt-auto text-white">
+      <div class="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr]">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Cairnly home"><span class="grid size-11 place-items-center rounded-2xl bg-white"><svg viewBox="0 0 36 36" class="size-8 shrink-0" aria-hidden="true"><defs><linearGradient id="logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".45" stop-color="#38bdf8"/><stop offset="1" stop-color="#7c6cf6"/></linearGradient></defs><ellipse cx="18" cy="28.5" rx="14" ry="5.2" fill="#131a33"/><ellipse cx="16.6" cy="19.6" rx="10" ry="4.6" fill="url(#logo-f)"/><ellipse cx="19" cy="11.6" rx="6.4" ry="3.7" fill="#ff9b7d"/><ellipse cx="17.6" cy="5.4" rx="3.2" ry="2.3" fill="#ffc857"/></svg></span><span class="font-display text-[1.5rem] leading-none font-bold tracking-[-0.035em]">Cairnly</span></a>
+          <p class="mt-5 max-w-xs text-[15px] leading-relaxed text-white/75">The CRM and sales pipeline for teams of 5 to 50 sellers. Made in Syracuse, New York.</p>
+        </div>
+        <div>
+          <h2 class="text-[13px] font-semibold tracking-[0.12em] text-white/65 uppercase">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="text-white/85 hover:text-white hover:underline" href="product.html">How it works</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="product.html#forecast">Forecast calculator</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="pricing.html">Pricing</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="integrations.html">Integrations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-[13px] font-semibold tracking-[0.12em] text-white/65 uppercase">Cairnly</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="text-white/85 hover:text-white hover:underline" href="customers.html">Customer stories</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="resources.html">Resources</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="company.html">About us</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="company.html#roles">Open roles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-[13px] font-semibold tracking-[0.12em] text-white/65 uppercase">Talk to us</h2>
+          <address class="mt-4 grid gap-2.5 text-[15px] text-white/80 not-italic">
+            <span>220 Walton Street, Suite 400<br />Syracuse, NY 13202</span>
+            <a class="text-white/85 tnum hover:text-white hover:underline" href="tel:+13155550164">(315) 555-0164</a>
+            <a class="text-white/85 hover:text-white hover:underline" href="mailto:hello@cairnly.example">hello@cairnly.example</a>
+            <span>Support weekdays, 8:00 a.m. to 6:00 p.m. Eastern</span>
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div class="wrap flex flex-col gap-2 py-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Cairnly, Inc. All rights reserved.</p>
+          <p>Cairnly, its customers and their stories are fictional.</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

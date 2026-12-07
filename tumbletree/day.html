@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A day at Tumbletree | Daily schedule by room</title>
+    <meta name="description" content="The daily rhythm in every room at Tumbletree in Ames, Iowa, from arrival at 6:45 a.m. to pickup at 5:45 p.m., with meals, naps, time outside, daily reports and potty learning." />
+    <meta name="theme-color" content="#fbf7f1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tumbletree" />
+    <meta property="og:title" content="A day at Tumbletree" />
+    <meta property="og:description" content="The daily rhythm in every room at Tumbletree in Ames, Iowa, from arrival at 6:45 a.m. to pickup at 5:45 p.m., with meals, naps, time outside, daily reports and potty learning." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&amp;family=Baloo+2:wght@500;600;700;800&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-bold text-card focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+    <header id="site-header" class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm transition-shadow">
+      <div class="hidden bg-sage-ink text-sage-soft md:block">
+        <div class="wrap flex items-center justify-between gap-4 py-1.5 text-[15px]">
+          <p class="flex items-center gap-2.5"><span class="now-dot" aria-hidden="true"></span><span data-open-today>Open weekdays, 6:45 a.m. to 5:45 p.m.</span></p>
+          <p>1418 Kellogg Avenue, Ames · <a class="font-bold text-card hover:underline" href="tel:+15155550148">(515) 555-0148</a></p>
+        </div>
+      </div>
+      <div class="wrap flex min-h-[4.75rem] items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-2.5 rounded-2xl"><svg viewBox="0 0 48 48" class="size-11 shrink-0" aria-hidden="true"><path d="M21 44c1-7 1-12 2-18h3c1 6 1 11 2 18z" fill="#8a6a54" stroke="#3b2f2b" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15" cy="21" r="10" fill="#c9785a" stroke="#3b2f2b" stroke-width="1.6"/><circle cx="33" cy="21" r="10" fill="#edcf8a" stroke="#3b2f2b" stroke-width="1.6"/><circle cx="24" cy="13" r="11" fill="#8fa98c" stroke="#3b2f2b" stroke-width="1.6"/></svg><span class="flex flex-col"><span class="font-display text-[1.7rem] leading-none font-extrabold tracking-[-0.01em] text-ink">Tumbletree</span><span class="mt-0.5 hidden text-[13.5px] leading-tight text-muted sm:block">Child care and preschool · Ames, Iowa</span></span></a>
+        <nav class="hidden xl:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="programs.html">Programs</a></li>
+            <li><a class="nav-link" href="day.html" aria-current="page">A day here</a></li>
+            <li><a class="nav-link" href="tuition.html">Tuition</a></li>
+            <li><a class="nav-link" href="families.html">Families</a></li>
+            <li><a class="nav-link" href="calendar.html">Menu &amp; calendar</a></li>
+            <li><a class="nav-link" href="teachers.html">Teachers</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="visit.html" class="btn-clay btn-sm hidden sm:inline-flex">Book a tour</a>
+          <button id="menu-toggle" type="button" class="grid size-12 place-items-center rounded-full bg-card ring-1 ring-ink/15 xl:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.75rem)] overflow-y-auto pb-6 xl:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="programs.html">Programs</a></li>
+          <li><a class="m-link" href="day.html" aria-current="page">A day here</a></li>
+          <li><a class="m-link" href="tuition.html">Tuition</a></li>
+          <li><a class="m-link" href="families.html">Families</a></li>
+          <li><a class="m-link" href="calendar.html">Menu &amp; calendar</a></li>
+          <li><a class="m-link" href="teachers.html">Teachers</a></li>
+          <li><a class="m-link" href="visit.html">Tours and waitlist</a></li>
+        </ul>
+        <p class="mt-4 text-[15.5px] text-ink-soft" data-open-today>Open weekdays, 6:45 a.m. to 5:45 p.m.</p>
+        <a href="visit.html" class="btn-clay mt-4 w-full">Book a tour <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+      </nav>
+    </header>
+
+    <main id="main" class="flex-1 overflow-x-clip">
+      <section class="relative">
+        <div class="dots absolute inset-0 opacity-60" aria-hidden="true"></div>
+        <div class="wrap relative grid gap-8 py-12 sm:py-16 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div>
+            <p class="eyebrow eyebrow-butter">A day at Tumbletree</p>
+            <h1 class="h-page mt-5 max-w-3xl">Same rhythm every day, so little ones know what comes next</h1>
+            <p class="lead mt-5 max-w-2xl">Arrivals, breakfast, play, outside, lunch, rest, more play and outside again. The times shift a little by age. Pick a room to see its day hour by hour.</p>
+          </div>
+          <div class="art-frame mx-auto w-full max-w-md" data-art="dayarc" data-art-label="The day as an arc from 6:45 a.m. to 5:45 p.m., with stops for arrival, breakfast, outdoor play, nap, art, more outdoor play and home time"></div>
+        </div>
+      </section>
+
+      <section class="pb-12" aria-label="Right now at Tumbletree">
+        <div class="wrap">
+
+          <div class="card relative overflow-hidden" data-now>
+            <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+              <div>
+                <p class="flex items-center gap-2 text-[15px] font-bold text-muted"><span class="now-dot" aria-hidden="true"></span><span data-now-time>Tuesday, 10:15 a.m.</span></p>
+                <h2 id="now-title" class="mt-1 font-display text-[1.75rem] leading-tight font-extrabold sm:text-[2rem]">Right now at Tumbletree</h2>
+              </div>
+              <p class="text-[16px] text-ink-soft" data-now-status>Open today until 5:45 p.m.</p>
+            </div>
+            <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" data-now-list>
+              <li class="now-row"><span class="min-w-0"><span class="block font-display font-bold">Acorns</span><span class="block text-[15.5px] text-ink-soft">Infants on their own schedule</span></span></li>
+              <li class="now-row"><span class="min-w-0"><span class="block font-display font-bold">Saplings</span><span class="block text-[15.5px] text-ink-soft">Toddlers</span></span></li>
+              <li class="now-row"><span class="min-w-0"><span class="block font-display font-bold">Birches</span><span class="block text-[15.5px] text-ink-soft">Preschool</span></span></li>
+              <li class="now-row"><span class="min-w-0"><span class="block font-display font-bold">Big Oaks</span><span class="block text-[15.5px] text-ink-soft">Pre-K</span></span></li>
+              <li class="now-row"><span class="min-w-0"><span class="block font-display font-bold">Treehouse Club</span><span class="block text-[15.5px] text-ink-soft">School-age</span></span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="pb-16 sm:pb-20" aria-labelledby="sched-heading">
+        <div class="wrap" data-schedule>
+          <h2 id="sched-heading" class="h-section">The day, room by room</h2>
+          <div class="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5" role="group" aria-label="Choose a room">
+            <button type="button" class="room-btn" data-sched-pick="acorns" aria-pressed="true"><span class="font-display text-[1.1rem] font-bold">Acorns</span><span class="text-[14px] text-muted">Infants</span></button>
+            <button type="button" class="room-btn" data-sched-pick="saplings" aria-pressed="false"><span class="font-display text-[1.1rem] font-bold">Saplings</span><span class="text-[14px] text-muted">Toddlers</span></button>
+            <button type="button" class="room-btn" data-sched-pick="birches" aria-pressed="false"><span class="font-display text-[1.1rem] font-bold">Birches</span><span class="text-[14px] text-muted">Preschool</span></button>
+            <button type="button" class="room-btn" data-sched-pick="oaks" aria-pressed="false"><span class="font-display text-[1.1rem] font-bold">Big Oaks</span><span class="text-[14px] text-muted">Pre-K</span></button>
+            <button type="button" class="room-btn col-span-2 sm:col-span-1" data-sched-pick="treehouse" aria-pressed="false"><span class="font-display text-[1.1rem] font-bold">Treehouse Club</span><span class="text-[14px] text-muted">School-age</span></button>
+          </div>
+          <div class="card mt-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 class="font-display text-[1.5rem] font-extrabold" data-sched-title>A day in Acorns (infants)</h3>
+              <p class="text-[15.5px] text-muted" data-sched-meta>6 weeks to 15 months · 1 teacher for every 4 children · groups of up to 8</p>
+            </div>
+            <p class="mt-2 text-[16.5px] text-ink-soft" data-sched-note>Infants eat and sleep on their own schedule; this is the room’s rhythm.</p>
+            <ol class="mt-5 grid" data-sched-list></ol>
+          </div>
+          <p class="mt-4 text-[15.5px] text-muted">Babies in Acorns eat and nap on their own schedule; the times there are the room’s usual rhythm. Half days run 7:30 a.m. to 12:30 p.m. and include lunch.</p>
+        </div>
+      </section>
+
+      <section class="wave-top bg-oat py-16 sm:py-20" aria-labelledby="parts-title">
+        <div class="wrap">
+          <h2 id="parts-title" class="h-section reveal max-w-2xl">How the parts of the day work</h2>
+          <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <article class="reveal card" id="goodbyes"><span class="grid size-12 place-items-center rounded-full bg-clay-soft text-clay-deep" data-icon="arrive" data-icon-class="size-6"></span><h3 class="h-card mt-4">Drop-off and goodbyes</h3><div class="prose-tt mt-2 text-[16.5px] text-ink-soft"><p>Keep goodbyes short, warm and the same every day: a hug, a wave at the window, “I’ll be back after nap.” Then go, even if there are tears. A teacher stays with your child, and most children are playing within minutes.</p><p>If you want to know, message the room ten minutes later. We’ll tell you the truth.</p></div></article>
+            <article class="reveal card"><span class="grid size-12 place-items-center rounded-full bg-sage-soft text-sage-ink" data-icon="meal" data-icon-class="size-6"></span><h3 class="h-card mt-4">Meals together</h3><div class="prose-tt mt-2 text-[16.5px] text-ink-soft"><p>Breakfast until 8:15, lunch late morning and a snack after rest, all made in our kitchen. Teachers sit and eat with the children, and from the Saplings up children serve themselves.</p><p><a class="link" href="calendar.html">This week’s menu</a></p></div></article>
+            <article class="reveal card"><span class="grid size-12 place-items-center rounded-full bg-sky-soft text-sky-deep" data-icon="nap" data-icon-class="size-6"></span><h3 class="h-card mt-4">Naps and rest</h3><div class="prose-tt mt-2 text-[16.5px] text-ink-soft"><p>Babies sleep when they’re tired, always on their backs in their own crib. Toddlers and preschoolers nap on cots with their own blanket. Big Oaks rest for thirty minutes, then children who are awake read and do puzzles.</p></div></article>
+            <article class="reveal card"><span class="grid size-12 place-items-center rounded-full bg-butter-soft text-[#6b5320]" data-icon="outdoor" data-icon-class="size-6"></span><h3 class="h-card mt-4">Outside, most weather</h3><div class="prose-tt mt-2 text-[16.5px] text-ink-soft"><p>Twice a day, every room. Before each trip out we check the wind chill and the heat index; when it’s too cold, too hot or storming, we use the play gym instead. Pack clothes for the weather and we’ll handle the zippers.</p></div></article>
+            <article class="reveal card"><span class="grid size-12 place-items-center rounded-full bg-sage-soft text-sage-ink" data-icon="story" data-icon-class="size-6"></span><h3 class="h-card mt-4">Your daily report</h3><div class="prose-tt mt-2 text-[16.5px] text-ink-soft"><p>Through the day, teachers log meals, naps, diapers or potty trips and add a photo and a short note. It’s in the family app by pickup, and you can message the room any time.</p></div></article>
+            <article class="reveal card" id="potty"><span class="grid size-12 place-items-center rounded-full bg-clay-soft text-clay-deep" data-icon="home" data-icon-class="size-6"></span><h3 class="h-card mt-4">Potty learning</h3><div class="prose-tt mt-2 text-[16.5px] text-ink-soft"><p>Usually in the Saplings, when a child shows they’re ready: staying dry longer, telling us, curious about the potty. We plan it with you, use the same words as home and keep it low-key. Accidents are no big deal; extra clothes help.</p></div></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wave-top mt-auto bg-oat">
+      <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5 rounded-2xl"><svg viewBox="0 0 48 48" class="size-11 shrink-0" aria-hidden="true"><path d="M21 44c1-7 1-12 2-18h3c1 6 1 11 2 18z" fill="#8a6a54" stroke="#3b2f2b" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15" cy="21" r="10" fill="#c9785a" stroke="#3b2f2b" stroke-width="1.6"/><circle cx="33" cy="21" r="10" fill="#edcf8a" stroke="#3b2f2b" stroke-width="1.6"/><circle cx="24" cy="13" r="11" fill="#8fa98c" stroke="#3b2f2b" stroke-width="1.6"/></svg><span class="font-display text-[1.6rem] leading-none font-extrabold">Tumbletree</span></a>
+          <p class="mt-4 max-w-xs text-[16px] text-ink-soft">A state-licensed child care center and preschool in Ames, Iowa, for children from 6 weeks to 8 years old.</p>
+          <div class="mt-5 flex gap-3" aria-hidden="true"><span class="block w-14" data-art="doodle-sun"></span><span class="block w-14" data-art="doodle-house"></span><span class="block w-14" data-art="doodle-flower"></span></div>
+        </div>
+        <div>
+          <h2 class="font-display text-[1.15rem] font-bold">Visit</h2>
+          <address class="mt-3 text-[16px] leading-relaxed text-ink-soft not-italic">1418 Kellogg Avenue<br />Ames, IA 50010<br /><a class="foot-link" href="tel:+15155550148">(515) 555-0148</a><br /><a class="foot-link" href="mailto:hello@tumbletree.example">hello@tumbletree.example</a></address>
+          <p class="mt-3 text-[16px] text-ink-soft">Monday to Friday<br />6:45 a.m. to 5:45 p.m.</p>
+        </div>
+        <div>
+          <h2 class="font-display text-[1.15rem] font-bold">Explore</h2>
+          <ul class="mt-3 grid gap-2 text-[16px]">
+            <li><a class="foot-link" href="programs.html">Programs</a></li>
+            <li><a class="foot-link" href="day.html">A day at Tumbletree</a></li>
+            <li><a class="foot-link" href="tuition.html">Tuition and enrollment</a></li>
+            <li><a class="foot-link" href="teachers.html">Our teachers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-display text-[1.15rem] font-bold">Families</h2>
+          <ul class="mt-3 grid gap-2 text-[16px]">
+            <li><a class="foot-link" href="families.html">Parent handbook</a></li>
+            <li><a class="foot-link" href="families.html#sick">Sick policy</a></li>
+            <li><a class="foot-link" href="calendar.html">Menu and calendar</a></li>
+            <li><a class="foot-link" href="visit.html">Tours and waitlist</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-ink/10">
+        <div class="wrap flex flex-col gap-2 py-6 text-[15px] text-ink-soft sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Tumbletree Early Learning, Ames, Iowa.</p>
+          <p>Tumbletree, its teachers and its families are fictional.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

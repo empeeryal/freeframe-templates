@@ -1,0 +1,187 @@
+/* Cairnly — Tailwind CSS v4 source.
+   Edit the tokens in @theme below, then rebuild with `npm run build` (writes assets/css/style.css). */
+@import "tailwindcss";
+
+/* Docs and metadata are not markup: keep their words out of the generated CSS. */
+@source not "../*.md";
+@source not "../*.json";
+
+@theme {
+  /* Surfaces: a cool, airy page with white cards. */
+  --color-mist: #f6f7fb;         /* page background */
+  --color-cloud: #eceff7;        /* alternate sections, bars, table heads */
+  --color-card: #ffffff;         /* cards, inputs */
+  --color-ink: #131a33;          /* headings, body text, dark panels */
+  --color-ink-2: #1d2547;        /* raised parts of dark panels */
+  --color-ink-soft: #424a66;     /* secondary text */
+  --color-muted: #5a6280;        /* captions and meta (AA on mist and cloud) */
+  --color-line: #e2e6f0;         /* hairlines and card rings */
+  --color-line-strong: #8a92aa;  /* input borders (3:1 on white) */
+
+  /* The gradient: mint, sky, iris and peach. Light tones are for art and washes; -deep tones pass AA as text. */
+  --color-mint: #2dd4bf;
+  --color-mint-deep: #0b7a6e;
+  --color-mint-soft: #d9f7f1;
+  --color-sky: #38bdf8;
+  --color-sky-deep: #0b6aa8;
+  --color-sky-soft: #dff3fe;
+  --color-iris: #7c6cf6;
+  --color-iris-deep: #5136d6;
+  --color-iris-soft: #ece9ff;
+  --color-peach: #ff9b7d;
+  --color-peach-deep: #b8461f;
+  --color-peach-soft: #ffe9e1;
+  --color-sun: #ffc857;
+  --color-sun-soft: #fff4d6;
+  --color-cobalt: #2f55d4;       /* links and the middle of the button gradient */
+  --color-emerald: #10b981;      /* won, open now */
+
+  --font-display: "Parkinsans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Heebo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(19 26 51 / .05), 0 10px 30px -14px rgb(19 26 51 / .18);
+  --shadow-lift: 0 2px 4px rgb(19 26 51 / .06), 0 22px 44px -18px rgb(47 85 212 / .35);
+
+  --ease-soft: cubic-bezier(.2, .7, .2, 1);
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-mist font-sans text-[17px] leading-relaxed text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-display; }
+  ::selection { background: var(--color-iris-soft); color: var(--color-ink); }
+  :focus-visible { outline: 2.5px solid var(--color-cobalt); outline-offset: 3px; border-radius: 6px; }
+  [hidden] { display: none !important; }
+  [id] { scroll-margin-top: 6rem; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  dialog { @apply m-auto; }
+  dialog::backdrop { background: rgb(19 26 51 / .5); backdrop-filter: blur(2px); }
+  input, select, textarea { min-width: 0; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15.5px] font-semibold whitespace-nowrap transition duration-200 select-none disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility bg-grad {
+  background-image: linear-gradient(115deg, #2dd4bf 0%, #38bdf8 34%, #7c6cf6 68%, #ff9b7d 100%);
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[76rem] px-4 sm:px-6 lg:px-8; }
+
+  /* Buttons: pills. The primary one wears the deep gradient (white text passes AA across it). */
+  .btn-grad { @apply btn text-white shadow-[0_10px_24px_-10px_rgb(47_85_212/.7)] hover:-translate-y-px hover:shadow-[0_14px_30px_-10px_rgb(81_54_214/.75)]; background-image: linear-gradient(110deg, #0b7a6e 0%, #2f55d4 52%, #5136d6 100%); }
+  .btn-ink { @apply btn bg-ink text-white hover:bg-ink-2; }
+  .btn-ghost { @apply btn bg-card text-ink ring-1 ring-line ring-inset hover:ring-line-strong; }
+  .btn-sm { @apply min-h-10 px-4 text-[14.5px]; }
+  .icon-btn { @apply grid size-8 shrink-0 place-items-center rounded-full border border-line bg-card text-ink-soft transition hover:border-line-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-line; }
+
+  /* Type */
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-[13px] font-semibold text-ink-soft shadow-soft ring-1 ring-line; }
+  .eyebrow::before { content: ""; @apply size-2 rounded-full bg-grad; }
+  .h-display { @apply text-[2.6rem] leading-[1.04] font-bold tracking-[-0.025em] text-balance sm:text-[3.6rem] lg:text-[4.4rem]; }
+  .h-section { @apply text-[2.05rem] leading-[1.08] font-bold tracking-[-0.02em] text-balance sm:text-[2.7rem]; }
+  .h-card { @apply text-[1.3rem] leading-tight font-bold tracking-[-0.01em]; }
+  .lead { @apply text-[1.15rem] leading-relaxed text-ink-soft text-pretty sm:text-[1.2rem]; }
+  .grad-text { @apply bg-clip-text text-transparent; background-image: linear-gradient(105deg, #0b7a6e 0%, #2f55d4 45%, #5136d6 75%, #b8461f 100%); }
+  .link { @apply font-semibold text-cobalt underline decoration-cobalt/30 decoration-2 underline-offset-4 hover:decoration-cobalt; }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* Surfaces */
+  .card { @apply rounded-3xl bg-card shadow-soft ring-1 ring-line; }
+  .mesh {
+    background:
+      radial-gradient(38rem 26rem at 8% 0%, rgb(45 212 191 / .28), transparent 60%),
+      radial-gradient(34rem 26rem at 48% -8%, rgb(56 189 248 / .24), transparent 62%),
+      radial-gradient(36rem 28rem at 88% 4%, rgb(124 108 246 / .26), transparent 60%),
+      radial-gradient(30rem 22rem at 100% 40%, rgb(255 155 125 / .24), transparent 60%),
+      var(--color-mist);
+  }
+  .mesh-soft {
+    background:
+      radial-gradient(30rem 20rem at 0% 0%, rgb(45 212 191 / .16), transparent 60%),
+      radial-gradient(30rem 22rem at 100% 0%, rgb(124 108 246 / .16), transparent 60%),
+      var(--color-mist);
+  }
+  .dark-panel {
+    background:
+      radial-gradient(28rem 20rem at 100% 0%, rgb(124 108 246 / .35), transparent 60%),
+      radial-gradient(26rem 18rem at 0% 100%, rgb(45 212 191 / .25), transparent 60%),
+      var(--color-ink);
+  }
+
+  /* Header navigation */
+  #site-header.is-scrolled { @apply shadow-[0_8px_24px_-16px_rgb(19_26_51/.35)]; }
+  .nav-link { @apply rounded-full px-3.5 py-2 text-[15.5px] font-medium text-ink-soft transition hover:bg-card hover:text-ink; }
+  .nav-link[aria-current="page"] { @apply bg-card text-ink shadow-soft ring-1 ring-line; }
+  .m-link { @apply flex items-center justify-between border-b border-line py-3.5 font-display text-xl font-semibold text-ink; }
+  .m-link[aria-current="page"] { @apply text-iris-deep; }
+  .foot-link { @apply text-ink-soft hover:text-cobalt; }
+
+  /* Small labels */
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold whitespace-nowrap; }
+  .chip-mint, .chip-template { @apply bg-mint-soft text-mint-deep; }
+  .chip-sky, .chip-guide { @apply bg-sky-soft text-sky-deep; }
+  .chip-iris, .chip-talk { @apply bg-iris-soft text-iris-deep; }
+  .chip-peach, .chip-checklist { @apply bg-peach-soft text-peach-deep; }
+
+  /* Form fields */
+  .field-label { @apply mb-1.5 block text-[15px] font-semibold text-ink; }
+  .field { @apply block min-h-12 w-full rounded-xl border border-line-strong/70 bg-card px-3.5 py-2 text-base text-ink placeholder:text-muted focus:border-cobalt focus:outline-2 focus:outline-offset-0 focus:outline-cobalt; }
+  .field[aria-invalid="true"] { @apply border-peach-deep bg-peach-soft/50; }
+  .field-error { @apply mt-1.5 text-sm font-semibold text-peach-deep; }
+  .field-hint { @apply mt-1.5 text-sm text-muted; }
+
+  /* Segmented control and filters */
+  .seg { @apply inline-flex rounded-full bg-card p-1 shadow-soft ring-1 ring-line; }
+  .seg button { @apply min-h-10 rounded-full px-4 text-[14.5px] font-semibold text-ink-soft transition hover:text-ink; }
+  .seg button[aria-pressed="true"] { @apply bg-ink text-white; }
+  .filter-btn { @apply inline-flex min-h-11 items-center gap-2 rounded-full bg-card px-4 text-[15px] font-semibold text-ink-soft ring-1 ring-line transition ring-inset hover:text-ink hover:ring-line-strong; }
+  .filter-btn[aria-pressed="true"] { @apply bg-ink text-white ring-ink; }
+  .filter-btn .count { @apply rounded-full bg-cloud px-2 text-[12.5px] text-ink-soft tabular-nums; }
+  .filter-btn[aria-pressed="true"] .count { @apply bg-white/15 text-white; }
+
+  /* Pipeline board */
+  .deal-card { @apply rounded-2xl bg-card p-3 shadow-[0_1px_2px_rgb(19_26_51/.06)] ring-1 ring-line; }
+  .deal-card.is-lost { @apply bg-cloud/60; }
+  .deal-card.is-lost > p:first-of-type, .deal-card.is-lost .font-display { @apply line-through decoration-line-strong; }
+  .stage-select { @apply h-8 min-w-0 flex-1 appearance-none rounded-full border border-line bg-card bg-[length:14px] bg-[right_8px_center] bg-no-repeat pr-6 pl-3 text-[13px] font-semibold text-ink-soft hover:border-line-strong focus:border-cobalt; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23424a66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E"); }
+
+  /* Comparison and forecast tables */
+  .cmp th, .cmp td { @apply border-b border-line px-4 py-3.5 text-left align-top; }
+  .cmp thead th { @apply bg-cloud font-display text-[15px] font-bold text-ink; }
+  .cmp tbody th { @apply font-normal text-ink-soft; }
+
+  /* Demo slot buttons */
+  .slot { @apply min-h-11 min-w-[6.75rem] rounded-full border border-line-strong/60 bg-card px-3 text-[15px] font-semibold whitespace-nowrap text-ink transition hover:border-cobalt disabled:cursor-not-allowed disabled:border-line disabled:bg-transparent disabled:font-normal disabled:text-muted disabled:line-through; }
+  .slot[aria-pressed="true"] { @apply border-transparent bg-ink text-white; }
+  .day-btn { @apply grid min-h-16 min-w-0 shrink-0 place-items-center rounded-2xl border border-line bg-card px-1 py-1.5 text-center whitespace-nowrap text-ink transition hover:border-line-strong sm:min-w-[5.25rem] sm:px-2; }
+  .day-btn[aria-pressed="true"] { @apply border-transparent bg-ink text-white; }
+
+  /* Pricing cards */
+  [data-plan-card].is-picked { @apply ring-2 ring-cobalt; }
+
+  /* Scroll reveal: only when JS runs and motion is allowed. */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease-soft), transform .7s var(--ease-soft); }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@keyframes flash-card { from { box-shadow: 0 0 0 3px var(--color-iris); } to { box-shadow: 0 0 0 3px transparent; } }
+.flash { animation: flash-card 1.2s var(--ease-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .flash { animation: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+}

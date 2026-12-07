@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About Cairnly: a CRM company in Syracuse, New York</title>
+    <meta name="description" content="Cairnly was started in Syracuse in 2019 by a former sales manager and an engineer. Meet the team, read how we work and see our open roles." />
+    <meta name="theme-color" content="#f6f7fb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cairnly" />
+    <meta property="og:title" content="About Cairnly: a CRM company in Syracuse, New York" />
+    <meta property="og:description" content="Cairnly was started in Syracuse in 2019 by a former sales manager and an engineer. Meet the team, read how we work and see our open roles." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;family=Parkinsans:wght@500;600;700;800&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body data-page="company" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-line/70 bg-mist/85 backdrop-blur-md transition-shadow">
+      <div class="wrap flex min-h-[4.5rem] items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Cairnly home"><svg viewBox="0 0 36 36" class="size-9 shrink-0" aria-hidden="true"><defs><linearGradient id="logo-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".45" stop-color="#38bdf8"/><stop offset="1" stop-color="#7c6cf6"/></linearGradient></defs><ellipse cx="18" cy="28.5" rx="14" ry="5.2" fill="#131a33"/><ellipse cx="16.6" cy="19.6" rx="10" ry="4.6" fill="url(#logo-h)"/><ellipse cx="19" cy="11.6" rx="6.4" ry="3.7" fill="#ff9b7d"/><ellipse cx="17.6" cy="5.4" rx="3.2" ry="2.3" fill="#ffc857"/></svg><span class="font-display text-[1.55rem] leading-none font-bold tracking-[-0.035em]">Cairnly</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="product.html">Product</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="customers.html">Customers</a></li>
+            <li><a class="nav-link" href="integrations.html">Integrations</a></li>
+            <li><a class="nav-link" href="resources.html">Resources</a></li>
+            <li><a class="nav-link" href="company.html" aria-current="page">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="demo.html" class="btn-grad btn-sm hidden sm:inline-flex">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center rounded-full bg-card ring-1 ring-line lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.5rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="product.html">Product<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="pricing.html">Pricing<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="customers.html">Customers<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="integrations.html">Integrations<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="resources.html">Resources<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+          <li><a class="m-link" href="company.html" aria-current="page">Company<svg viewBox="0 0 20 20" class="size-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></a></li>
+        </ul>
+        <a href="demo.html" class="btn-grad mt-5 w-full">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="mesh border-b border-line">
+        <div class="wrap grid gap-10 pt-14 pb-16 sm:pt-16 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+          <div>
+            <p class="eyebrow">About Cairnly</p>
+            <h1 class="h-display mt-5">Built by people who <span class="grad-text">carried a quota.</span></h1>
+          </div>
+          <p class="lead">Cairnly started in 2019 in a Syracuse office above a print shop. Today 46 of us build and support it from the same street, for teams who sell for a living.</p>
+        </div>
+      </section>
+
+      <section class="py-20 sm:py-24" aria-labelledby="story-title">
+        <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+          <div class="reveal">
+            <h2 id="story-title" class="h-section">Why we built it</h2>
+            <div class="mt-6 grid gap-4 text-[1.08rem] leading-relaxed text-ink-soft">
+              <p>Zofia Merriwether ran sales for an office-equipment dealer in Central New York. Eleven sellers, three spreadsheets and one big CRM nobody opened, because it took twelve clicks to log a call.</p>
+              <p>Josiah Thibodaux was the engineer two desks over who kept the spreadsheets from breaking. One winter they sketched what the team actually needed on a whiteboard: one board, calls that log themselves, and a number for Monday. The sketch looked like a pile of stones, each stage stacked on the last. They called it Cairnly.</p>
+              <p>We still build for that team. Every feature has to work for a seller in a truck between visits, and for the manager who has to stand up on Monday and say a number.</p>
+            </div>
+          </div>
+          <figure class="reveal card overflow-hidden">
+            <svg viewBox="0 0 560 380" class="block h-auto w-full" role="img" aria-labelledby="office-art-title">
+              <title id="office-art-title">Cairnly’s brick office on Walton Street in Syracuse, with a cairn painted in the window</title>
+              <defs><linearGradient id="sky-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff3fe"/><stop offset=".6" stop-color="#ece9ff"/><stop offset="1" stop-color="#ffe9e1"/></linearGradient></defs>
+              <rect width="560" height="380" fill="url(#sky-g)"/>
+              <circle cx="470" cy="72" r="30" fill="#ffc857" opacity=".85"/>
+              <path d="M0 300h560v80H0z" fill="#d3d8e6"/>
+              <path d="M0 312h560" stroke="#fff" stroke-width="3" stroke-dasharray="26 18"/>
+              <rect x="40" y="110" width="150" height="190" fill="#b8664a"/><rect x="40" y="100" width="150" height="14" fill="#8f4a33"/>
+              <rect x="370" y="130" width="150" height="170" fill="#9aa3bd"/><rect x="370" y="120" width="150" height="14" fill="#7a839e"/>
+              <rect x="176" y="70" width="210" height="230" fill="#c2714f"/><rect x="170" y="58" width="222" height="16" fill="#8f4a33"/>
+              <g fill="#8f4a33" opacity=".35"><path d="M176 96h210M176 122h210M176 148h210M176 174h210M176 200h210M176 226h210"/></g>
+              <g fill="#f6f7fb"><rect x="196" y="88" width="40" height="48" rx="4"/><rect x="261" y="88" width="40" height="48" rx="4"/><rect x="326" y="88" width="40" height="48" rx="4"/><rect x="196" y="156" width="40" height="48" rx="4"/><rect x="261" y="156" width="40" height="48" rx="4"/><rect x="326" y="156" width="40" height="48" rx="4"/></g>
+              <g><ellipse cx="281" cy="196" rx="13" ry="4" fill="#131a33"/><ellipse cx="280" cy="187" rx="9" ry="3.6" fill="#38bdf8"/><ellipse cx="282" cy="179" rx="6" ry="3" fill="#ff9b7d"/><ellipse cx="281" cy="172" rx="3.4" ry="2.2" fill="#ffc857"/></g>
+              <rect x="190" y="226" width="182" height="74" fill="#131a33"/>
+              <rect x="200" y="236" width="74" height="54" rx="3" fill="#2dd4bf" opacity=".55"/><rect x="288" y="236" width="74" height="54" rx="3" fill="#7c6cf6" opacity=".55"/>
+              <text x="281" y="223" font-family="Parkinsans, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">CAIRNLY · 220</text>
+              <g fill="#f6f7fb" opacity=".9"><rect x="56" y="130" width="34" height="40" rx="3"/><rect x="106" y="130" width="34" height="40" rx="3"/><rect x="56" y="196" width="34" height="40" rx="3"/><rect x="106" y="196" width="34" height="40" rx="3"/><rect x="386" y="150" width="34" height="36" rx="3"/><rect x="436" y="150" width="34" height="36" rx="3"/><rect x="386" y="210" width="34" height="36" rx="3"/><rect x="436" y="210" width="34" height="36" rx="3"/></g>
+              <path d="M150 300v-58" stroke="#131a33" stroke-width="3"/><circle cx="150" cy="236" r="7" fill="#ffc857"/>
+              <path d="M410 300v-58" stroke="#131a33" stroke-width="3"/><circle cx="410" cy="236" r="7" fill="#ffc857"/>
+              <g transform="translate(470 250)"><path d="M0 50c0-26 8-46 18-46s18 20 18 46z" fill="#0b7a6e"/><path d="M18 50v12" stroke="#7a4a1f" stroke-width="4"/></g>
+              <g transform="translate(14 262)"><path d="M0 40c0-22 7-38 15-38s15 16 15 38z" fill="#10805a"/><path d="M15 40v10" stroke="#7a4a1f" stroke-width="4"/></g>
+            </svg>
+            <figcaption class="border-t border-line px-5 py-3 text-[14px] text-muted">220 Walton Street, Armory Square, Syracuse</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="border-y border-line bg-card py-20 sm:py-24" aria-labelledby="values-title">
+        <div class="wrap">
+          <h2 id="values-title" class="h-section reveal max-w-2xl">Four things we won’t trade away</h2>
+          <ul class="reveal mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <li class="rounded-3xl bg-mist p-6 ring-1 ring-line"><span class="grid size-11 place-items-center rounded-2xl bg-mint-soft text-mint-deep"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg></span><h3 class="h-card mt-4">Fast beats clever</h3><p class="mt-2 text-[15px] text-ink-soft">If logging a call takes more than two taps, we’ve failed, however smart the feature behind it.</p></li>
+            <li class="rounded-3xl bg-mist p-6 ring-1 ring-line"><span class="grid size-11 place-items-center rounded-2xl bg-sky-soft text-sky-deep"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><h3 class="h-card mt-4">Your data is yours</h3><p class="mt-2 text-[15px] text-ink-soft">Export everything, any day, in plain CSV. We never sell or share it, and we don’t train anything on it.</p></li>
+            <li class="rounded-3xl bg-mist p-6 ring-1 ring-line"><span class="grid size-11 place-items-center rounded-2xl bg-iris-soft text-iris-deep"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h10M7 14h6"/><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span><h3 class="h-card mt-4">People answer the phone</h3><p class="mt-2 text-[15px] text-ink-soft">Support is a team in Syracuse, not a chatbot. Most calls are picked up in under two minutes.</p></li>
+            <li class="rounded-3xl bg-mist p-6 ring-1 ring-line"><span class="grid size-11 place-items-center rounded-2xl bg-peach-soft text-peach-deep"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><h3 class="h-card mt-4">Prices you can read</h3><p class="mt-2 text-[15px] text-ink-soft">Per seat, on one page, with volume discounts anyone can work out. Up to 50 seats, you never have to ask for a quote.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="py-20 sm:py-24" aria-labelledby="team-title">
+        <div class="wrap">
+          <div class="reveal flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="eyebrow">The team</p>
+              <h2 id="team-title" class="h-section mt-4">Some of the 46 people behind Cairnly</h2>
+            </div>
+            <a href="#roles" class="link">We’re hiring</a>
+          </div>
+          <ul class="reveal mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+            <li class="card p-5 text-center"><span class="mx-auto block size-24" data-avatar="zofia"></span><h3 class="mt-4 font-display text-[1.05rem] font-bold">Zofia Merriwether</h3><p class="text-[14px] text-muted">Co-founder and CEO</p></li>
+            <li class="card p-5 text-center"><span class="mx-auto block size-24" data-avatar="josiah"></span><h3 class="mt-4 font-display text-[1.05rem] font-bold">Josiah Thibodaux</h3><p class="text-[14px] text-muted">Co-founder and CTO</p></li>
+            <li class="card p-5 text-center"><span class="mx-auto block size-24" data-avatar="gwendolyn"></span><h3 class="mt-4 font-display text-[1.05rem] font-bold">Gwendolyn Prokop</h3><p class="text-[14px] text-muted">Head of sales</p></li>
+            <li class="card p-5 text-center"><span class="mx-auto block size-24" data-avatar="yewande"></span><h3 class="mt-4 font-display text-[1.05rem] font-bold">Yewande Adeyemo</h3><p class="text-[14px] text-muted">Head of customer success</p></li>
+            <li class="card p-5 text-center"><span class="mx-auto block size-24" data-avatar="ludmila"></span><h3 class="mt-4 font-display text-[1.05rem] font-bold">Ludmila Vandermolen</h3><p class="text-[14px] text-muted">Engineering manager</p></li>
+            <li class="card p-5 text-center"><span class="mx-auto block size-24" data-avatar="oriel"></span><h3 class="mt-4 font-display text-[1.05rem] font-bold">Oriel Tamaki</h3><p class="text-[14px] text-muted">Design lead</p></li>
+            <li class="card p-5 text-center"><span class="mx-auto block size-24" data-avatar="dashel"></span><h3 class="mt-4 font-display text-[1.05rem] font-bold">Dashel Hollander</h3><p class="text-[14px] text-muted">Support lead</p></li>
+            <li class="card p-5 text-center"><span class="mx-auto block size-24" data-avatar="nakoma"></span><h3 class="mt-4 font-display text-[1.05rem] font-bold">Nakoma Sunderland</h3><p class="text-[14px] text-muted">Onboarding lead</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="border-y border-line bg-card py-20 sm:py-24" aria-labelledby="timeline-title">
+        <div class="wrap grid gap-10 lg:grid-cols-[20rem_1fr] lg:gap-16">
+          <h2 id="timeline-title" class="h-section reveal">How we got here</h2>
+          <ol class="reveal relative grid gap-8 border-l-2 border-line pl-8">
+            <li class="relative"><span class="absolute top-1.5 -left-[2.45rem] size-4 rounded-full bg-mint ring-4 ring-card" aria-hidden="true"></span><p class="font-display text-lg font-bold">2019</p><p class="mt-1 text-ink-soft">Zofia and Josiah start Cairnly above a print shop on Walton Street. The first customer is the dealer Zofia used to sell for.</p></li>
+            <li class="relative"><span class="absolute top-1.5 -left-[2.45rem] size-4 rounded-full bg-sky ring-4 ring-card" aria-hidden="true"></span><p class="font-display text-lg font-bold">2021</p><p class="mt-1 text-ink-soft">The phone app ships, built for route sellers with poor signal. Haybale Farm &amp; Feed Supply becomes customer number 500.</p></li>
+            <li class="relative"><span class="absolute top-1.5 -left-[2.45rem] size-4 rounded-full bg-iris ring-4 ring-card" aria-hidden="true"></span><p class="font-display text-lg font-bold">2023</p><p class="mt-1 text-ink-soft">Built-in calling and automations. We move one floor up and hire our first support team outside the founders.</p></li>
+            <li class="relative"><span class="absolute top-1.5 -left-[2.45rem] size-4 rounded-full bg-peach ring-4 ring-card" aria-hidden="true"></span><p class="font-display text-lg font-bold">2025</p><p class="mt-1 text-ink-soft">Forecasts and territories arrive with the Growth plan. More than 3,000 teams now sell on Cairnly.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="roles" class="py-20 sm:py-24" aria-labelledby="roles-title">
+        <div class="wrap grid gap-10 lg:grid-cols-[20rem_1fr] lg:gap-16">
+          <div>
+            <p class="eyebrow">Open roles</p>
+            <h2 id="roles-title" class="h-section mt-4">Work with us</h2>
+            <p class="mt-4 text-ink-soft">In the Syracuse office three days a week, or remote anywhere in the Eastern or Central time zones. Every role lists its salary range.</p>
+          </div>
+          <div class="grid gap-3">
+            <details class="group card p-0">
+              <summary class="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-1 px-6 py-4"><span class="font-display text-[1.1rem] font-bold">Senior product engineer, pipeline</span><span class="text-[14px] text-muted">Engineering · Hybrid or remote · $142,000 to $168,000</span></summary>
+              <p class="px-6 pb-6 text-ink-soft">Own the board, the stage rules and the phone app’s offline sync. You’ve shipped a web app people use all day and you care about how fast it feels on a bad connection. Write to <a class="link" href="mailto:jobs@cairnly.example">jobs@cairnly.example</a> with “Pipeline engineer” in the subject.</p>
+            </details>
+            <details class="group card p-0">
+              <summary class="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-1 px-6 py-4"><span class="font-display text-[1.1rem] font-bold">Onboarding specialist</span><span class="text-[14px] text-muted">Customer success · Syracuse · $64,000 to $76,000</span></summary>
+              <p class="px-6 pb-6 text-ink-soft">Run the first two weeks for new teams: imports, stage setup and training calls. Sales or operations experience at a small company helps more than CRM certificates. Write to <a class="link" href="mailto:jobs@cairnly.example">jobs@cairnly.example</a> with “Onboarding” in the subject.</p>
+            </details>
+            <details class="group card p-0">
+              <summary class="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-1 px-6 py-4"><span class="font-display text-[1.1rem] font-bold">Account executive, distribution</span><span class="text-[14px] text-muted">Sales · Hybrid or remote · $70,000 base, $130,000 on target</span></summary>
+              <p class="px-6 pb-6 text-ink-soft">Sell Cairnly to distributors and wholesalers with 5 to 50 route sellers. You’ll use Cairnly to sell Cairnly, and your pipeline is visible to the whole company. Write to <a class="link" href="mailto:jobs@cairnly.example">jobs@cairnly.example</a> with “Distribution AE” in the subject.</p>
+            </details>
+            <details class="group card p-0">
+              <summary class="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-1 px-6 py-4"><span class="font-display text-[1.1rem] font-bold">Support specialist, evenings</span><span class="text-[14px] text-muted">Support · Remote, Central time · $54,000 to $62,000</span></summary>
+              <p class="px-6 pb-6 text-ink-soft">Answer calls and email from 12:00 to 8:00 p.m. Central, Monday to Friday. Patience and clear writing matter more than technical background. Write to <a class="link" href="mailto:jobs@cairnly.example">jobs@cairnly.example</a> with “Evening support” in the subject.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="pb-20 sm:pb-24" aria-labelledby="visit-title">
+        <div class="wrap">
+          <div class="dark-panel grid gap-8 rounded-[2rem] p-8 text-white sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+            <div>
+              <h2 id="visit-title" class="h-section text-white">Come by, or call.</h2>
+              <p class="mt-4 text-[1.1rem] text-white/80">220 Walton Street, Suite 400, Syracuse, NY 13202. Customers in Central New York are welcome to drop in for coffee and a look at the roadmap; call ahead so someone’s free.</p>
+            </div>
+            <div class="grid gap-3 text-[15px]">
+              <a class="flex items-center justify-between gap-3 rounded-2xl bg-white/[.07] px-5 py-4 ring-1 ring-white/10 hover:bg-white/10" href="tel:+13155550164"><span class="text-white/70">Phone</span><span class="font-semibold tnum">(315) 555-0164</span></a>
+              <a class="flex items-center justify-between gap-3 rounded-2xl bg-white/[.07] px-5 py-4 ring-1 ring-white/10 hover:bg-white/10" href="mailto:hello@cairnly.example"><span class="text-white/70">Email</span><span class="font-semibold">hello@cairnly.example</span></a>
+              <p class="flex items-center gap-2.5 rounded-2xl bg-white/[.07] px-5 py-4 ring-1 ring-white/10"><span class="size-2.5 shrink-0 rounded-full bg-emerald" data-support-dot aria-hidden="true"></span><span data-support-status>Support is open weekdays, 8:00 a.m. to 6:00 p.m. Eastern.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="dark-panel mt-auto text-white">
+      <div class="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr]">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Cairnly home"><span class="grid size-11 place-items-center rounded-2xl bg-white"><svg viewBox="0 0 36 36" class="size-8 shrink-0" aria-hidden="true"><defs><linearGradient id="logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".45" stop-color="#38bdf8"/><stop offset="1" stop-color="#7c6cf6"/></linearGradient></defs><ellipse cx="18" cy="28.5" rx="14" ry="5.2" fill="#131a33"/><ellipse cx="16.6" cy="19.6" rx="10" ry="4.6" fill="url(#logo-f)"/><ellipse cx="19" cy="11.6" rx="6.4" ry="3.7" fill="#ff9b7d"/><ellipse cx="17.6" cy="5.4" rx="3.2" ry="2.3" fill="#ffc857"/></svg></span><span class="font-display text-[1.5rem] leading-none font-bold tracking-[-0.035em]">Cairnly</span></a>
+          <p class="mt-5 max-w-xs text-[15px] leading-relaxed text-white/75">The CRM and sales pipeline for teams of 5 to 50 sellers. Made in Syracuse, New York.</p>
+        </div>
+        <div>
+          <h2 class="text-[13px] font-semibold tracking-[0.12em] text-white/65 uppercase">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="text-white/85 hover:text-white hover:underline" href="product.html">How it works</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="product.html#forecast">Forecast calculator</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="pricing.html">Pricing</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="integrations.html">Integrations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-[13px] font-semibold tracking-[0.12em] text-white/65 uppercase">Cairnly</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="text-white/85 hover:text-white hover:underline" href="customers.html">Customer stories</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="resources.html">Resources</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="company.html">About us</a></li>
+            <li><a class="text-white/85 hover:text-white hover:underline" href="company.html#roles">Open roles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-[13px] font-semibold tracking-[0.12em] text-white/65 uppercase">Talk to us</h2>
+          <address class="mt-4 grid gap-2.5 text-[15px] text-white/80 not-italic">
+            <span>220 Walton Street, Suite 400<br />Syracuse, NY 13202</span>
+            <a class="text-white/85 tnum hover:text-white hover:underline" href="tel:+13155550164">(315) 555-0164</a>
+            <a class="text-white/85 hover:text-white hover:underline" href="mailto:hello@cairnly.example">hello@cairnly.example</a>
+            <span>Support weekdays, 8:00 a.m. to 6:00 p.m. Eastern</span>
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div class="wrap flex flex-col gap-2 py-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Cairnly, Inc. All rights reserved.</p>
+          <p>Cairnly, its customers and their stories are fictional.</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>
