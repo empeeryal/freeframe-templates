@@ -7,6 +7,13 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.1.17] - 2026-12-07
+
+### Fixed
+
+- The new-listings sign-up's error message in the footer was dark red on dark green (about 2:1) and hard to read;
+  it is now a light coral that stands out against the footer.
+
 ## [1.1.16] - 2026-12-04
 
 ### Fixed

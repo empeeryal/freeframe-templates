@@ -7,6 +7,14 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.11] - 2026-12-07
+
+### Fixed
+
+- The briefing sign-up's error message on the insights page was dark red on navy (about 2.4:1) and hard to read; it
+  is now a light red that meets WCAG AA contrast on the navy sections.
+- README.md showed an old version number.
+
 ## [1.0.10] - 2026-11-19
 
 ### Fixed
