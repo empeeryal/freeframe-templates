@@ -7,6 +7,14 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.10] - 2026-12-08
+
+### Fixed
+
+- On tablets and wider screens, the message under the footer's Monday letter sign-up (for example, an email address
+  that doesn't look right) now shows below the email field and the Sign up button, instead of squeezing between
+  them and shrinking the field.
+
 ## [1.0.9] - 2026-11-19
 
 ### Fixed

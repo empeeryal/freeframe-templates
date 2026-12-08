@@ -7,6 +7,13 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.1.13] - 2026-12-08
+
+### Fixed
+
+- Messages under the email field in the home page's dark sign-up band are a lighter peach, so they are easier to
+  read against the green.
+
 ## [1.1.12] - 2026-11-19
 
 ### Fixed

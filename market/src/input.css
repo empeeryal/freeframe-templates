@@ -58,7 +58,7 @@
   .field[aria-invalid="true"] { @apply border-clay ring-2 ring-clay/15; }
   .field-error { @apply mt-1.5 text-sm text-clay; }
   .field-error:empty { display: none; }
-  .on-dark .field-error { color: #ffc9ad; }
+  .on-dark .field-error { color: #ffdcc8; }
 
   .chip { @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-medium text-stone; }
 

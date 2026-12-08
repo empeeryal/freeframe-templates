@@ -7,6 +7,12 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.1.13] - 2026-12-08
+
+### Fixed
+
+- Messages under the email field of the footer sign-up are a light coral, so they can be read on the dark footer.
+
 ## [1.1.12] - 2026-11-23
 
 ### Fixed

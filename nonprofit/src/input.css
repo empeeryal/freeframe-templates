@@ -86,6 +86,8 @@
   .field[aria-invalid="true"] { border-color: #c2410c; }
   .label { display: block; margin-bottom: .4rem; font-size: .9rem; font-weight: 600; }
   .field-error { margin-top: .4rem; font-size: .85rem; color: #b42318; }
+  /* On the dark footer, the error red is too dark to read: a light coral instead. */
+  footer .field-error { color: #fecdca; }
 
   .chip { border-radius: 999px; border: 1.5px solid var(--color-line); background: #fff; padding: .5rem 1rem; font-size: .9rem; font-weight: 600; color: var(--color-muted); transition: all .2s; }
   .chip:hover { border-color: var(--color-sea-400); color: var(--color-ink); }
