@@ -149,30 +149,30 @@
               <div class="flex justify-between gap-4 text-sm"><dt class="text-muted">Deposit to confirm</dt><dd data-q="deposit">$800</dd></div>
             </dl>
             <p class="mt-4 rounded-xl bg-sand px-4 py-3 text-sm" data-q="note">Runs with 4 or more travelers.</p>
-            <a href="#enquire" class="btn-primary mt-5 w-full py-4">Inquire about these dates</a>
+            <a href="#inquire" class="btn-primary mt-5 w-full py-4">Inquire about these dates</a>
             <p class="mt-4 text-center text-sm text-muted">Questions first? <a href="contact.html?tour=atlas-sahara" class="text-link" data-tour-link="contact">Ask a travel expert</a></p>
           </div>
         </aside>
 
-        <section id="enquire" aria-labelledby="enquire-title" class="min-w-0 scroll-mt-28 lg:col-start-1">
+        <section id="inquire" aria-labelledby="inquire-title" class="min-w-0 scroll-mt-28 lg:col-start-1">
           <div class="airmail">
             <div class="rounded-[1.6rem] bg-postcard p-6 sm:p-10">
-              <h2 id="enquire-title" class="display text-4xl sm:text-5xl">Send an inquiry</h2>
+              <h2 id="inquire-title" class="display text-4xl sm:text-5xl">Send an inquiry</h2>
               <p class="mt-4 max-w-xl text-muted">No payment and no commitment. A travel expert who has done this trip replies within one business day to hold your places.</p>
-              <p class="mt-6 rounded-2xl bg-sand px-5 py-4 font-semibold" data-enquiry-summary>Choose a departure above.</p>
+              <p class="mt-6 rounded-2xl bg-sand px-5 py-4 font-semibold" data-inquiry-summary>Choose a departure above.</p>
               <!-- Demo form: validates and shows a success state but sends nothing.
                    To receive inquiries, post it to a form service in onValid() in assets/js/main.js, e.g.
                    fetch('https://formspree.io/f/your-id', { method: 'POST', body: new FormData(form) }). -->
-              <form id="enquiry-form" data-validate data-success="enquiry-success" novalidate class="mt-8 grid gap-5 sm:grid-cols-2">
-                <input type="hidden" name="tour" value=""><input type="hidden" name="departure" value=""><input type="hidden" name="travellers" value=""><input type="hidden" name="room" value=""><input type="hidden" name="total" value="">
-                <div><label class="field-label" for="enq-name">Full name</label><input class="field" id="enq-name" name="name" type="text" autocomplete="name" required data-label="your name" aria-describedby="enq-name-error"><p class="field-error" id="enq-name-error" aria-live="polite"></p></div>
-                <div><label class="field-label" for="enq-email">Email</label><input class="field" id="enq-email" name="email" type="email" autocomplete="email" required aria-describedby="enq-email-error"><p class="field-error" id="enq-email-error" aria-live="polite"></p></div>
-                <div class="sm:col-span-2"><label class="field-label" for="enq-phone">Phone <span class="font-normal text-muted">(optional)</span></label><input class="field" id="enq-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="enq-phone-error"><p class="field-error" id="enq-phone-error" aria-live="polite"></p></div>
-                <div class="sm:col-span-2"><label class="field-label" for="enq-message">Anything we should know? <span class="font-normal text-muted">(optional)</span></label><textarea class="field min-h-28" id="enq-message" name="message" rows="4" placeholder="Dietary needs, a birthday on the trip, questions about fitness…"></textarea></div>
-                <div class="sm:col-span-2"><label class="flex items-start gap-3 text-[0.95rem]"><input type="checkbox" class="check mt-0.5" id="enq-terms" name="terms" required data-msg="Please confirm you understand this is an inquiry." aria-describedby="enq-terms-error"><span>I understand this is an inquiry, not a booking, and nothing is charged.</span></label><p class="field-error" id="enq-terms-error" aria-live="polite"></p></div>
+              <form id="inquiry-form" data-validate data-success="inquiry-success" novalidate class="mt-8 grid gap-5 sm:grid-cols-2">
+                <input type="hidden" name="tour" value=""><input type="hidden" name="departure" value=""><input type="hidden" name="travelers" value=""><input type="hidden" name="room" value=""><input type="hidden" name="total" value="">
+                <div><label class="field-label" for="inq-name">Full name</label><input class="field" id="inq-name" name="name" type="text" autocomplete="name" required data-label="your name" aria-describedby="inq-name-error"><p class="field-error" id="inq-name-error" aria-live="polite"></p></div>
+                <div><label class="field-label" for="inq-email">Email</label><input class="field" id="inq-email" name="email" type="email" autocomplete="email" required aria-describedby="inq-email-error"><p class="field-error" id="inq-email-error" aria-live="polite"></p></div>
+                <div class="sm:col-span-2"><label class="field-label" for="inq-phone">Phone <span class="font-normal text-muted">(optional)</span></label><input class="field" id="inq-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="inq-phone-error"><p class="field-error" id="inq-phone-error" aria-live="polite"></p></div>
+                <div class="sm:col-span-2"><label class="field-label" for="inq-message">Anything we should know? <span class="font-normal text-muted">(optional)</span></label><textarea class="field min-h-28" id="inq-message" name="message" rows="4" placeholder="Dietary needs, a birthday on the trip, questions about fitness…"></textarea></div>
+                <div class="sm:col-span-2"><label class="flex items-start gap-3 text-[0.95rem]"><input type="checkbox" class="check mt-0.5" id="inq-terms" name="terms" required data-msg="Please confirm you understand this is an inquiry." aria-describedby="inq-terms-error"><span>I understand this is an inquiry, not a booking, and nothing is charged.</span></label><p class="field-error" id="inq-terms-error" aria-live="polite"></p></div>
                 <div class="sm:col-span-2"><button type="submit" class="btn-primary w-full py-4 sm:w-auto sm:px-10">Send inquiry <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
               </form>
-              <div id="enquiry-success" data-success-box hidden role="status" class="mt-8 rounded-2xl border-2 border-sea/30 bg-sea/10 p-6 sm:p-8">
+              <div id="inquiry-success" data-success-box hidden role="status" class="mt-8 rounded-2xl border-2 border-sea/30 bg-sea/10 p-6 sm:p-8">
                 <p class="flex items-center gap-3 font-display text-3xl"><span class="grid h-10 w-10 place-items-center rounded-full bg-sea text-foam"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Inquiry received<span data-first-name></span>.</p>
                 <p class="mt-3 font-semibold" data-success-summary></p>
                 <p class="mt-3 text-muted">A travel expert who has done this trip will reply within one business day to hold your places. Your reference is <span class="font-semibold text-ink" data-ref></span>.</p>

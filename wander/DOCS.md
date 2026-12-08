@@ -8,7 +8,7 @@ the Aegean, Japan and Tanzania. It has a trip finder, a filterable tours page, t
 day-by-day itinerary, a route map, departure dates and a live-priced booking inquiry, a destinations page
 with a seasonality chart, a journal with an article, an about page and a contact page. It is plain HTML
 with Tailwind CSS v4 and one vanilla JavaScript file, with no build step needed to use it. This guide
-covers version 1.0.6. See it live at [freeframe.dev/templates/wander](https://freeframe.dev/templates/wander).
+covers version 1.0.7. See it live at [freeframe.dev/templates/wander](https://freeframe.dev/templates/wander).
 
 ## Quick start
 
@@ -116,7 +116,7 @@ constants in section 1 of `assets/js/main.js`:
 | `PRICE_MIN`, `PRICE_MAX` | Range of the budget slider on `tours.html` |
 | `PEAK_SUPPLEMENT` | Added per person to departures in a region's best months |
 | `DEPOSIT` | Deposit per person shown in the booking widget |
-| `MAX_TRAVELLERS` | Most travelers in one inquiry |
+| `MAX_TRAVELERS` | Most travelers in one inquiry |
 | `BOOKING_CUTOFF` | Departures sooner than this many days from today are not offered |
 | `DEPARTURE_DAYS` | Days of the month after which each departure's Saturday is chosen |
 
@@ -239,12 +239,12 @@ left", and four or more travelers booked shows "Guaranteed". Replace `departures
 ### Booking widget and inquiry
 
 The `#booking-widget` card has a departure select (`#dep-select`), a travelers stepper (1 to
-`MAX_TRAVELLERS`, never more than the places left) and a room choice. `quote(tour, departure, travelers,
+`MAX_TRAVELERS`, never more than the places left) and a room choice. `quote(tour, departure, travelers,
 room)` returns the price per person, the own-room supplement, the total and the deposit, shown live in an
 `aria-live` list. "Choose" buttons in the dates table select a departure. The current choice is written to
-the summary above the inquiry form and to its hidden fields (`tour`, `departure`, `travellers`, `room`,
+the summary above the inquiry form and to its hidden fields (`tour`, `departure`, `travelers`, `room`,
 `total`), so a connected form receives everything. On phones a fixed bar at the bottom shows the total and
-links to the widget. `?date=YYYY-MM-DD`, `?month=5` and `?travellers=3` preselect choices.
+links to the widget. `?date=YYYY-MM-DD`, `?month=5` and `?travelers=3` preselect choices.
 
 ### Seasonality
 
@@ -285,7 +285,7 @@ submit, the first invalid field is focused, and each error is in the element `<f
 | Form | Where | Success state |
 |------|-------|---------------|
 | Newsletter (`#newsletter-form`) | `index.html` | `#newsletter-success` |
-| Inquiry (`#enquiry-form`) | `tour.html#enquire` | `#enquiry-success`, repeating the booking summary |
+| Inquiry (`#inquiry-form`) | `tour.html#inquire` | `#inquiry-success`, repeating the booking summary |
 | Contact (`#contact-form`) | `contact.html` | `#contact-success` |
 
 The form's `data-success` attribute names its success box. **The forms don't send anything** until you

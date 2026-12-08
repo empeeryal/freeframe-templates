@@ -81,7 +81,7 @@
   var PRICE_MAX = 6500;
   var PEAK_SUPPLEMENT = 200;     // added per person to departures in a region's best months
   var DEPOSIT = 400;             // per person, shown in the booking summary
-  var MAX_TRAVELLERS = 8;        // most travelers in one inquiry
+  var MAX_TRAVELERS = 8;        // most travelers in one inquiry
   var BOOKING_CUTOFF = 21;       // departures closer than this many days are not offered
   var DEPARTURE_DAYS = [4, 18];  // tours leave on the first Saturday on or after these dates
 
@@ -611,11 +611,11 @@
     return { text: dep.left + ' places', cls: 'badge-open' };
   }
   // The live price for an inquiry. room: 'share' or 'own'.
-  function quote(tour, dep, travellers, room) {
-    var n = Math.max(1, Math.min(MAX_TRAVELLERS, travellers | 0));
+  function quote(tour, dep, travelers, room) {
+    var n = Math.max(1, Math.min(MAX_TRAVELERS, travelers | 0));
     var base = dep.price * n;
     var supplement = room === 'own' ? tour.single * n : 0;
-    return { travellers: n, perPerson: dep.price, base: base, supplement: supplement, total: base + supplement, deposit: DEPOSIT * n };
+    return { travelers: n, perPerson: dep.price, base: base, supplement: supplement, total: base + supplement, deposit: DEPOSIT * n };
   }
 
   /* ------------------------------------------------------------------
@@ -964,21 +964,21 @@
     var month = parseInt(params.get('month'), 10);
     var first = open.filter(function (d) { return d.start === wanted; })[0] ||
       open.filter(function (d) { return d.month === month; })[0] || open[0];
-    var travellers = Math.max(1, Math.min(MAX_TRAVELLERS, parseInt(params.get('travellers'), 10) || 2));
+    var travelers = Math.max(1, Math.min(MAX_TRAVELERS, parseInt(params.get('travelers'), 10) || 2));
     if (first) sel.value = first.start;
 
     function current() { return deps.filter(function (d) { return d.start === sel.value; })[0] || first; }
     function update() {
       var dep = current();
       if (!dep) return;
-      var max = Math.min(MAX_TRAVELLERS, dep.left);
-      travellers = Math.max(1, Math.min(max, travellers));
+      var max = Math.min(MAX_TRAVELERS, dep.left);
+      travelers = Math.max(1, Math.min(max, travelers));
       var room = (widget.querySelector('input[name="room"]:checked') || {}).value || 'share';
-      var q = quote(tour, dep, travellers, room);
-      out.textContent = travellers;
-      minus.disabled = travellers <= 1;
-      plus.disabled = travellers >= max;
-      $('[data-q="pp"]', widget).textContent = money(q.perPerson) + ' × ' + q.travellers;
+      var q = quote(tour, dep, travelers, room);
+      out.textContent = travelers;
+      minus.disabled = travelers <= 1;
+      plus.disabled = travelers >= max;
+      $('[data-q="pp"]', widget).textContent = money(q.perPerson) + ' × ' + q.travelers;
       $('[data-q="base"]', widget).textContent = money(q.base);
       $('[data-q="supp-row"]', widget).hidden = !q.supplement;
       $('[data-q="supp"]', widget).textContent = money(q.supplement);
@@ -988,13 +988,13 @@
         ? 'Only ' + plural(dep.left, 'place', 'places') + ' left on this departure.'
         : (dep.guaranteed ? 'This departure is guaranteed to run.' : 'Runs with 4 or more travelers. We confirm 8 weeks before.');
       $$('[data-dep]', tbody).forEach(function (r) { r.classList.toggle('is-selected', r.getAttribute('data-dep') === dep.start); });
-      var sum = $('[data-enquiry-summary]');
-      if (sum) sum.textContent = tour.name + ' · ' + departureLabel(dep) + ' · ' + plural(q.travellers, 'traveler', 'travelers') + (room === 'own' ? ', own rooms' : ', sharing') + ' · ' + money(q.total);
-      var form = $('#enquiry-form');
+      var sum = $('[data-inquiry-summary]');
+      if (sum) sum.textContent = tour.name + ' · ' + departureLabel(dep) + ' · ' + plural(q.travelers, 'traveler', 'travelers') + (room === 'own' ? ', own rooms' : ', sharing') + ' · ' + money(q.total);
+      var form = $('#inquiry-form');
       if (form) {
         form.elements.tour.value = tour.name;
         form.elements.departure.value = dep.start;
-        form.elements.travellers.value = q.travellers;
+        form.elements.travelers.value = q.travelers;
         form.elements.room.value = room;
         form.elements.total.value = q.total;
       }
@@ -1003,8 +1003,8 @@
     }
     sel.addEventListener('change', update);
     widget.addEventListener('change', function (e) { if (e.target.name === 'room') update(); });
-    minus.addEventListener('click', function () { travellers--; update(); });
-    plus.addEventListener('click', function () { travellers++; update(); });
+    minus.addEventListener('click', function () { travelers--; update(); });
+    plus.addEventListener('click', function () { travelers++; update(); });
     if (tbody) tbody.addEventListener('click', function (e) {
       var b = e.target.closest('[data-pick]');
       if (!b) return;
@@ -1015,7 +1015,7 @@
       toast('Departure ' + departureLabel(current()) + ' selected');
     });
     update();
-    // The departure and room are the ones the page started with, and the party size is the one in `travellers`,
+    // The departure and room are the ones the page started with, and the party size is the one in `travelers`,
     // whatever the browser puts back.
     afterRestore(function () {
       if (first) sel.value = first.start;
@@ -1124,7 +1124,7 @@
     var first = (form.elements.name && form.elements.name.value.trim().split(/\s+/)[0]) || '';
     if (box) {
       $$('[data-first-name]', box).forEach(function (el) { el.textContent = first ? ', ' + first : ''; });
-      var sum = $('[data-enquiry-summary]');
+      var sum = $('[data-inquiry-summary]');
       $$('[data-success-summary]', box).forEach(function (el) { el.textContent = sum ? sum.textContent : ''; });
       var ref = makeRef('SJ');
       $$('[data-ref]', box).forEach(function (el) { el.textContent = ref; });

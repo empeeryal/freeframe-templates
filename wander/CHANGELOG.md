@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-08
+
+### Fixed
+
+- US spelling in the tour inquiry: the form now sends the party size as `travelers` (it was `travellers`), the
+  link to the form is `tour.html#inquire` (it was `#enquire`), a tour link takes `?travelers=3` to preselect the
+  party size, and the form's ids are `inquiry-form` and `inquiry-success`. If your form service or your own links
+  use the old names, update them. The page looks and works the same.
+
 ## [1.0.6] - 2026-11-19
 
 ### Fixed

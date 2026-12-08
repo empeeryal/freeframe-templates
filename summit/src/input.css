@@ -112,6 +112,8 @@
     background-repeat: no-repeat; background-position: right .8rem center; background-size: 1.1rem; }
   .label { display: block; margin-bottom: .45rem; font-size: .85rem; font-weight: 600; color: var(--color-ink); }
   .field-error { margin-top: .4rem; font-size: .82rem; color: #fda4af; }
+  /* On the bright gradient band (the sign-up), the light pink is unreadable: use the night color (4.7:1 or more). */
+  .gradient-bg .field-error { color: var(--color-night); }
 
   .stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--color-edge); border-radius: 999px; overflow: hidden; }
   .stepper button { width: 2.4rem; height: 2.4rem; display: grid; place-items: center; font-size: 1.15rem; color: var(--color-ink); transition: background-color .2s; }

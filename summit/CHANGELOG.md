@@ -7,6 +7,13 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.1.14] - 2026-12-08
+
+### Fixed
+
+- The sign-up's error message on the bright gradient band of the home page was light pink on pink and orange (about
+  1.5:1). It now uses the night color there (4.7:1 or more).
+
 ## [1.1.13] - 2026-11-10
 
 ### Fixed
