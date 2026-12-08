@@ -7,7 +7,7 @@ site with projects, drawings, the team, the process and a way to start a project
 Architecture is a six-person practice at 206 Winnebago Street in Decorah, Iowa, working in Central time
 (`America/Chicago`) on houses, renovations, cabins and small civic buildings across northeast Iowa and the
 Driftless. The site is plain HTML5 with Tailwind CSS v4 and vanilla JavaScript, with no dependencies and no build
-step needed to view it. This guide covers version 1.0.0. The template page, with a link to the live demo, is at
+step needed to view it. This guide covers version 1.0.1. The template page, with a link to the live demo, is at
 [freeframe.dev/templates/lintel](https://freeframe.dev/templates/lintel).
 
 The look is an architect's drawing set: warm drafting paper with a measured 12-pixel grid, graphite linework,
@@ -287,7 +287,7 @@ Below the result. Slots (`meetingSlots()`): `CONSULT.days` (Tuesday to Thursday)
 3:00 p.m. Central), from today + `leadDays` (3), skipping federal holidays, the first `count` (6). On Nov 29, 2026
 they are Wed, Dec 2 and Thu, Dec 3 at both times, then Tue, Dec 8 at both times. The form needs a slot, a place to
 meet, a name and an email (the phone is optional, 10 digits if given). The success panel repeats the time, the place
-and the brief reference and says Astrid will confirm by the next working day.
+and the brief reference and says Astrid will confirm by the next business day.
 
 ### US federal holidays
 
@@ -300,7 +300,7 @@ studio, skip meeting slots and move design starts.
 
 `initHours()` shows "Open now, until 5:30 p.m. Central" or "Closed now. Opens tomorrow at 8:30 a.m. Central" in the
 footer and on `contact.html`, the next holiday closure ("Closed Friday, Dec 25 for Christmas Day.") and the
-contact reply date (two working days ahead, `[data-reply-by]`). Hours come from `STUDIO.hours`.
+contact reply date (two business days ahead, `[data-reply-by]`). Hours come from `STUDIO.hours`.
 
 ### Journal
 

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-08
+
+### Fixed
+
+- DOCS.md says "business day" instead of "working day", as American readers expect.
+
 ## [1.0.0] - 2026-11-29
 
 ### Added

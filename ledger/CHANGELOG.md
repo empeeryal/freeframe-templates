@@ -7,6 +7,14 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.1.12] - 2026-12-08
+
+### Fixed
+
+- The newsletter card on the contact page (dark in light mode, light in dark mode) shows its error message in a
+  color that stays readable on it (it was dark red on near-black, and pink on cream), and its thank-you message in
+  the page's text color (it had the card's, which nearly matched the panel behind it).
+
 ## [1.1.11] - 2026-12-04
 
 ### Fixed

@@ -118,6 +118,11 @@
   .dark .input[aria-invalid="true"] { border-color: #f07178; }
   .error { margin-top: .4rem; font-size: .82rem; color: #b42318; }
   .dark .error { color: #f49a9a; }
+  /* On the dark newsletter card (bg-ink, light in dark mode) the error color flips so it stays readable, and the
+     thank-you panel (bg-accent-soft) keeps the page's text color instead of the card's. */
+  .bg-ink .error { color: #f49a9a; }
+  .dark .bg-ink .error { color: #b42318; }
+  .bg-ink [data-form-success] { color: var(--ink); }
 
   /* Scroll reveal: only hidden when JS is running */
   .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
