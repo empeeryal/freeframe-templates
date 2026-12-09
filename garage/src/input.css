@@ -27,7 +27,7 @@
   --color-card: #ffffff;
 
   /* Signals */
-  --color-go: #17803a;        /* open, in date */
+  --color-go: #17803a;        /* open, up to date */
   --color-go-light: #5be287;  /* the same on dark */
   --color-stop: #c01b14;      /* overdue, errors */
   --color-stop-light: #ff8f87;
@@ -269,10 +269,10 @@
   .rating-fill { @apply block h-full bg-ink; }
 
   /* Inspection timeline */
-  .mot-status { @apply inline-flex items-center gap-2 border-2 px-3 py-1 font-gauge text-xs font-semibold uppercase tracking-[0.14em]; }
-  .mot-status[data-state="ok"] { @apply border-go bg-go text-white; }
-  .mot-status[data-state="soon"] { @apply border-ink bg-plate text-ink; }
-  .mot-status[data-state="overdue"] { @apply border-stop bg-stop text-white; }
+  .inspection-status { @apply inline-flex items-center gap-2 border-2 px-3 py-1 font-gauge text-xs font-semibold uppercase tracking-[0.14em]; }
+  .inspection-status[data-state="ok"] { @apply border-go bg-go text-white; }
+  .inspection-status[data-state="soon"] { @apply border-ink bg-plate text-ink; }
+  .inspection-status[data-state="overdue"] { @apply border-stop bg-stop text-white; }
 
   /* Footer */
   .footer-heading { @apply font-display text-xl font-extrabold uppercase tracking-[0.06em] text-plate; }

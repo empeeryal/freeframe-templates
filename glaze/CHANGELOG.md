@@ -7,6 +7,15 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-09
+
+### Fixed
+
+- US spelling in checkout: the ZIP code field is now named `zip` (it was `postcode`), with the ids `c-zip` and
+  `c-zip-hint`, and the list of Alaska and Hawaii ZIP prefixes in the script is `REMOTE_ZIPS` (it was
+  `REMOTE_POSTCODES`). If you connect the checkout to a form or payment service that used the old name, update it.
+  The pages look and work the same.
+
 ## [1.0.6] - 2026-11-19
 
 ### Fixed

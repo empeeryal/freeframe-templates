@@ -7,6 +7,15 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.1.13] - 2026-12-09
+
+### Fixed
+
+- US spelling in the private dining inquiry: the link to the form is now `events.html#inquire` (it was
+  `#enquire`), and the form's ids are `inquiry-form`, `inquiry-success` and `inquire-title`, with
+  `data-validate="inquiry"` (they were `enquiry-…`/`enquire-…`). The form sends the same fields as before. If
+  your own links or styles use the old names, update them. The page looks and works the same.
+
 ## [1.1.12] - 2026-11-19
 
 ### Fixed

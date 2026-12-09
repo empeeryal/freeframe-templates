@@ -6,7 +6,7 @@ Roast is a shop for a specialty coffee roaster, built for **First Crack Coffee**
 Baltimore. It has a filterable coffee shop, product pages with bag sizes and grinds, a subscription builder,
 a cart drawer, a three-step checkout, brew guides, a wholesale page and a sourcing page. It is plain
 HTML with Tailwind CSS v4 and one vanilla JavaScript file, with no build step needed to use it. This guide
-covers version 1.0.10. See it live at [freeframe.dev/templates/roast](https://freeframe.dev/templates/roast).
+covers version 1.0.11. See it live at [freeframe.dev/templates/roast](https://freeframe.dev/templates/roast).
 
 ## Quick start
 
@@ -263,7 +263,7 @@ errors appear on blur and submit, the first invalid field is focused, and each e
 |------|-------|-----------|
 | Newsletter (`data-form="newsletter"`) | Every footer | Replaced with a thank-you message |
 | Subscription sign-up (`data-form="subscribe"`) | `subscribe.html#start` | Confirms the saved plan, first delivery date and a reference |
-| Wholesale (`data-form="wholesale"`) | `wholesale.html#enquiry` | Replaced with a thank-you message and a reference |
+| Wholesale (`data-form="wholesale"`) | `wholesale.html#inquiry` | Replaced with a thank-you message and a reference |
 | Contact (`data-form="contact"`) | `contact.html` | Replaced with a thank-you message and a reference |
 | Checkout (`#checkout-form`) | `checkout.html` | Shows the order confirmation |
 

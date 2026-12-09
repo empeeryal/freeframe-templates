@@ -950,7 +950,7 @@
           `<article class="min-w-0"><img src="assets/img/${person.image}.svg" width="560" height="440" class="w-full border border-rule" alt="Illustrated portrait of ${escape(person.name)}" loading="lazy"><p class="eyebrow mt-6 text-oxblood">${escape(person.role)}</p><h3 class="mt-3 font-display text-2xl">${escape(person.name)}</h3><p class="mt-4 leading-relaxed text-muted">${escape(person.copy)}</p><p class="mt-5 border-t border-rule pt-4 text-sm font-semibold">${escape(person.focus)}</p></article>`,
       ).join("");
   }
-  function londonToday() {
+  function localToday() {
     const parts = new Intl.DateTimeFormat("en-CA", {
       timeZone: TIME_ZONE,
       year: "numeric",
@@ -998,7 +998,7 @@
   function consultationDates() {
     if (!CONSULTATIONS_ENABLED) return [];
     const result = [];
-    let date = addDays(londonToday(), 1);
+    let date = addDays(localToday(), 1);
     for (let scanned = 0; result.length < CONSULTATION_DAYS && scanned < 370; scanned++, date = addDays(date, 1)) {
       if (![0, 6].includes(date.getUTCDay()) && !bankHolidays(date.getUTCFullYear()).has(dateKey(date)))
         result.push(date);
@@ -1093,7 +1093,7 @@
       success.hidden = false;
       success.focus();
     });
-    $("[data-new-enquiry]").addEventListener("click", () => {
+    $("[data-new-inquiry]").addEventListener("click", () => {
       form.reset();
       clearErrors();
       fields.hidden = true;
@@ -1144,7 +1144,7 @@
       });
     });
     $$("[data-year]").forEach((element) => {
-      element.textContent = String(londonToday().getUTCFullYear());
+      element.textContent = String(localToday().getUTCFullYear());
     });
     const reveals = $$(".reveal");
     if ("IntersectionObserver" in window && reveals.length) {

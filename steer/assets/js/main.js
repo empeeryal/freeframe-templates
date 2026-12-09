@@ -6,7 +6,7 @@
  *  3. Availability    free lesson times worked out from today for each instructor
  *  4. Header          sticky header, accessible mobile menu, next free lesson in the top strip
  *  5. Reveal          fade content in as it scrolls into view
- *  6. ZIP code check  every [data-postcode-form] and the booking form's ZIP code
+ *  6. ZIP code check  every [data-zip-form] and the booking form's ZIP code
  *  7. Home            next free lesson card, instructor strip, latest passes
  *  8. Lessons         block price table, intensive courses, price calculator
  *  9. Instructors     filters, cards, choose an instructor (saved)
@@ -90,42 +90,42 @@
   const INSTRUCTORS = {
     lowri: {
       name: 'Lowri Pennick', short: 'Lowri', role: 'Founder · instructor since 2009', t: 'manual',
-      car: { body: 'hatch', colour: '#0b4f6c', label: 'Blue five-door hatchback', fuel: 'Gas' },
+      car: { body: 'hatch', color: '#0b4f6c', label: 'Blue five-door hatchback', fuel: 'Gas' },
       areas: ['54703', '54729', '54739'], languages: ['English', 'Spanish'], days: [1, 2, 3, 4, 5], hours: ['09:00', '17:00'],
       firstTime: 72, good: ['Nervous learners', 'Refresher lessons'],
       bio: 'Started Brayline after ten years as a paramedic. Calm, methodical and known for getting nervous drivers around their first big roundabout.'
     },
     kwabena: {
       name: 'Kwabena Frimpong', short: 'Kwabena', role: 'Instructor since 2016', t: 'automatic',
-      car: { body: 'suv', colour: '#f2ae00', label: 'Yellow compact SUV', fuel: 'Electric' },
+      car: { body: 'suv', color: '#f2ae00', label: 'Yellow compact SUV', fuel: 'Electric' },
       areas: ['54729', '54720', '54742'], languages: ['English', 'Twi'], days: [2, 3, 4, 5, 6], hours: ['08:00', '16:00'],
       firstTime: 69, good: ['Electric cars', 'Later starters'],
       bio: 'Drove city buses in Eau Claire for twelve years and still enjoys Clairemont Avenue at rush hour. His electric car is quiet enough to talk everything through.'
     },
     agnieszka: {
       name: 'Agnieszka Wolny', short: 'Agnieszka', role: 'Instructor since 2014', t: 'manual',
-      car: { body: 'estate', colour: '#b42318', label: 'Red station wagon', fuel: 'Gas' },
+      car: { body: 'estate', color: '#b42318', label: 'Red station wagon', fuel: 'Gas' },
       areas: ['54742', '54701', '54739'], languages: ['English', 'Polish'], days: [1, 2, 3, 4, 6], hours: ['07:00', '15:00'],
       firstTime: 70, good: ['Early mornings', 'Lessons in Polish'],
       bio: 'Teaches in English or Polish and happily explains anything twice. Early starts suit her, so she’s ideal before school, college or a shift.'
     },
     rhona: {
       name: 'Rhona Tealby', short: 'Rhona', role: 'Instructor since 2018', t: 'automatic',
-      car: { body: 'saloon', colour: '#0c6e78', label: 'Teal hybrid sedan', fuel: 'Hybrid' },
+      car: { body: 'saloon', color: '#0c6e78', label: 'Teal hybrid sedan', fuel: 'Hybrid' },
       areas: ['54703', '54701', '54739'], languages: ['English', 'American Sign Language'], days: [1, 3, 5, 6], hours: ['10:00', '18:00'],
       firstTime: 66, good: ['Neurodivergent learners', 'Deaf learners'],
       bio: 'Trained to teach autistic, ADHD and dyslexic learners, and signs in ASL. Breaks every drive into small steps with a picture-based lesson plan.'
     },
     fergal: {
       name: 'Fergal Brackenbury', short: 'Fergal', role: 'Intensive courses and Winter & Highway', t: 'manual',
-      car: { body: 'hatch', colour: '#062536', label: 'Black five-door hatchback', fuel: 'Gas' },
+      car: { body: 'hatch', color: '#062536', label: 'Black five-door hatchback', fuel: 'Gas' },
       areas: ['54703', '54729', '54720', '54742', '54701', '54739'], languages: ['English'], days: [1, 2, 3, 4, 5, 6], hours: ['08:00', '16:00'],
       firstTime: 65, good: ['Intensive courses', 'Winter & Highway'],
       bio: 'Runs our intensive courses and Winter & Highway. A former rally co-driver who is very relaxed about speed and very strict about mirrors.'
     },
     harpreet: {
       name: 'Harpreet Dhaliwal', short: 'Harpreet', role: 'Instructor since 2020', t: 'automatic',
-      car: { body: 'hatch', colour: '#5b3f8c', label: 'Purple hybrid hatchback', fuel: 'Hybrid' },
+      car: { body: 'hatch', color: '#5b3f8c', label: 'Purple hybrid hatchback', fuel: 'Hybrid' },
       areas: ['54703', '54729', '54720'], languages: ['English', 'Punjabi', 'Hindi'], days: [1, 2, 3, 4, 5], hours: ['13:00', '20:00'],
       firstTime: 67, good: ['Evening lessons', 'Older learners'],
       bio: 'Teaches afternoons and evenings, so lessons fit around college and shifts. Speaks Punjabi and Hindi and is great with older learners.'
@@ -397,7 +397,7 @@
 
   // US ZIP codes: five digits ("54701"), with or without the +4 ("54701-1234", "547011234").
   // Returns { outward: the five digits, text } or null.
-  function parsePostcode(raw) {
+  function parseZip(raw) {
     const m = /^(\d{5})(?:-?(\d{4}))?$/.exec(String(raw || '').replace(/\s+/g, ''));
     if (!m) return null;
     return { outward: m[1], text: m[2] ? m[1] + '-' + m[2] : m[1] };
@@ -448,7 +448,7 @@
     return '<svg viewBox="0 0 220 110" class="block w-full" role="img" aria-label="' + esc(title) + '">' +
       '<ellipse cx="110" cy="102" rx="96" ry="6" fill="#0d2230" opacity=".12"/>' +
       '<rect x="' + (b.roof - 22) + '" y="' + (top - 11) + '" width="44" height="11" rx="4" fill="#ffc531"/>' +
-      '<path d="' + b.body + '" fill="' + car.colour + '"/>' +
+      '<path d="' + b.body + '" fill="' + car.color + '"/>' +
       '<path d="' + b.glass + '" fill="#dcf0f1"/>' +
       '<rect x="' + (car.body === 'saloon' || car.body === 'estate' ? 196 : 192) + '" y="62" width="10" height="7" rx="2" fill="#fff3d0"/>' +
       '<rect x="' + (car.body === 'saloon' ? 14 : 18) + '" y="62" width="7" height="8" rx="2" fill="#b42318"/>' +
@@ -620,7 +620,7 @@
       const who = eligible({ area: c.outward }).map((id) => INSTRUCTORS[id].short);
       return '<div class="mt-3 rounded-2xl bg-go-soft p-4 text-sm"><p class="font-display text-base font-semibold text-go">Yes, we pick up from ' + esc(c.text) + '.</p>' +
         '<p class="mt-1 text-ink">' + esc(AREAS[c.outward].places.join(', ')) + '. ' + plural(who.length, 'instructor') + ' teach' + (who.length === 1 ? 'es' : '') + ' there: ' + esc(who.join(', ')) + '.</p>' +
-        (withBook ? '<a class="text-link mt-2 inline-block" href="book.html?postcode=' + encodeURIComponent(c.text) + '">Book a lesson from ' + esc(c.outward) + '</a>' : '') + '</div>';
+        (withBook ? '<a class="text-link mt-2 inline-block" href="book.html?zip=' + encodeURIComponent(c.text) + '">Book a lesson from ' + esc(c.outward) + '</a>' : '') + '</div>';
     }
     if (c.status === 'nearby') {
       return '<div class="mt-3 rounded-2xl bg-sun-soft p-4 text-sm"><p class="font-display text-base font-semibold text-ink">' + esc(c.outward) + ' (' + esc(NEARBY[c.outward]) + ') is by arrangement.</p>' +
@@ -629,21 +629,21 @@
     return '<div class="mt-3 rounded-2xl bg-cloud p-4 text-sm"><p class="font-display text-base font-semibold text-route">We don’t cover ' + esc(c.outward) + ' yet.</p>' +
       '<p class="mt-1 text-ink">Our instructors teach in 54701, 54703, 54720, 54729, 54739 and 54742. If you work or study in one of those, we can pick you up from there instead.</p></div>';
   }
-  const POSTCODE_ERROR = 'Enter a 5-digit ZIP code, like 54701.';
+  const ZIP_ERROR = 'Enter a 5-digit ZIP code, like 54701.';
 
-  $$('[data-postcode-form]').forEach((form) => {
-    const input = $('[name="postcode"]', form), out = $('[data-postcode-result]', form);
+  $$('[data-zip-form]').forEach((form) => {
+    const input = $('[name="zip"]', form), out = $('[data-zip-result]', form);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const pc = parsePostcode(input.value);
-      if (!pc) { setError(form, 'postcode', POSTCODE_ERROR); out.innerHTML = ''; input.focus(); return; }
-      setError(form, 'postcode', '');
+      const pc = parseZip(input.value);
+      if (!pc) { setError(form, 'zip', ZIP_ERROR); out.innerHTML = ''; input.focus(); return; }
+      setError(form, 'zip', '');
       input.value = pc.text;
       const c = coverage(pc);
       out.innerHTML = coverageHtml(c, true);
-      document.dispatchEvent(new CustomEvent('steer:postcode', { detail: c }));
+      document.dispatchEvent(new CustomEvent('steer:zip', { detail: c }));
     });
-    input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') setError(form, 'postcode', ''); });
+    input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') setError(form, 'zip', ''); });
   });
 
   /* ------------------------------------------------------------------
@@ -677,14 +677,14 @@
     .filter((p) => p.date <= TODAY)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 
-  const PASS_COLOURS = [
+  const PASS_COLORS = [
     { card: 'bg-route text-white', sub: 'text-mist', ring: 'bg-sun text-ink' },
     { card: 'bg-sun-soft text-ink', sub: 'text-slate', ring: 'bg-route text-white' },
     { card: 'bg-teal-soft text-ink', sub: 'text-slate', ring: 'bg-teal text-white' },
     { card: 'bg-night text-white', sub: 'text-mist', ring: 'bg-sun text-ink' }
   ];
   function passCard(p, i) {
-    const c = PASS_COLOURS[i % PASS_COLOURS.length], ins = INSTRUCTORS[p.instructor];
+    const c = PASS_COLORS[i % PASS_COLORS.length], ins = INSTRUCTORS[p.instructor];
     return '<li class="reveal"><article class="flex h-full flex-col rounded-[1.75rem] p-6 ' + c.card + '">' +
       '<div class="flex items-start justify-between gap-3"><div><h3 class="font-display text-2xl font-bold">' + esc(p.name) + '</h3>' +
       '<p class="mt-1 text-sm ' + c.sub + '"><time datetime="' + p.date + '">' + fullDate(p.date) + '</time> · ' + ago(p.date) + '</p></div>' +
@@ -935,14 +935,14 @@
    * ------------------------------------------------------------------ */
   const booking = $('[data-booking]');
   if (booking) {
-    const st = { t: 'automatic', d: 120, instructor: 'any', area: null, postcode: null, week: 0, slot: null };
-    const insSel = $('[name="instructor"]', booking), pcInput = $('[name="postcode"]', booking), pcOut = $('[data-postcode-result]', booking);
+    const st = { t: 'automatic', d: 120, instructor: 'any', area: null, zip: null, week: 0, slot: null };
+    const insSel = $('[name="instructor"]', booking), pcInput = $('[name="zip"]', booking), pcOut = $('[data-zip-result]', booking);
     const weekEl = $('[data-week]');
     // The week view shows seven days at a time, starting tomorrow.
     const maxWeek = Math.floor((BOOK_AHEAD_DAYS - 1) / 7);
     const weekIndex = (key) => Math.min(maxWeek, Math.max(0, Math.floor(daysBetween(FIRST_BOOKABLE, key) / 7)));
 
-    // URL: ?i=, ?t=, ?d=, ?slot=YYYY-MM-DDTHH:MM, ?postcode=; then the saved instructor.
+    // URL: ?i=, ?t=, ?d=, ?slot=YYYY-MM-DDTHH:MM, ?zip=; then the saved instructor.
     const pi = params.get('i'), ptr = params.get('t'), pd = params.get('d'), ps = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})$/.exec(params.get('slot') || '');
     const saved = savedInstructor();
     if (hasOwn(TRANSMISSIONS, ptr)) st.t = ptr;
@@ -1008,7 +1008,7 @@
     }
     function summary() {
       const set = (k, v) => { $('[data-sum="' + k + '"]').textContent = v; };
-      set('area', st.postcode ? st.postcode : 'ZIP code not checked');
+      set('area', st.zip ? st.zip : 'ZIP code not checked');
       set('lesson', TRANSMISSIONS[st.t].name + ', ' + LESSON_LENGTHS[st.d]);
       set('instructor', st.slot ? INSTRUCTORS[st.slot.id].name : st.instructor === 'any' ? 'Whoever is free first' : INSTRUCTORS[st.instructor].name);
       set('when', st.slot ? shortDate(st.slot.key) + ', ' + clock(st.slot.mins) + '–' + clock(st.slot.mins + st.d) : 'Not picked yet');
@@ -1034,23 +1034,23 @@
       if (s) st.slot = { key: ps[1], mins: mins, id: pickInstructor(s.ids, filterNow()) };
     }
 
-    function checkPostcode(focusOnError) {
-      const pc = parsePostcode(pcInput.value);
-      if (!pc) { setError(booking, 'postcode', POSTCODE_ERROR); pcOut.innerHTML = ''; if (focusOnError) pcInput.focus(); return null; }
-      setError(booking, 'postcode', '');
+    function checkZip(focusOnError) {
+      const pc = parseZip(pcInput.value);
+      if (!pc) { setError(booking, 'zip', ZIP_ERROR); pcOut.innerHTML = ''; if (focusOnError) pcInput.focus(); return null; }
+      setError(booking, 'zip', '');
       pcInput.value = pc.text;
       const c = coverage(pc);
       pcOut.innerHTML = coverageHtml(c, false);
       st.area = c.status === 'covered' ? c.outward : null;
-      st.postcode = c.status === 'covered' ? pc.text : null;
+      st.zip = c.status === 'covered' ? pc.text : null;
       refresh(true);
       return c;
     }
-    $('[data-postcode-check]').addEventListener('click', () => checkPostcode(true));
-    pcInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); checkPostcode(true); } });
-    pcInput.addEventListener('input', () => { if (pcInput.getAttribute('aria-invalid') === 'true') setError(booking, 'postcode', ''); });
-    const ppc = params.get('postcode');
-    if (ppc && parsePostcode(ppc)) { pcInput.value = ppc; }
+    $('[data-zip-check]').addEventListener('click', () => checkZip(true));
+    pcInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); checkZip(true); } });
+    pcInput.addEventListener('input', () => { if (pcInput.getAttribute('aria-invalid') === 'true') setError(booking, 'zip', ''); });
+    const ppc = params.get('zip');
+    if (ppc && parseZip(ppc)) { pcInput.value = ppc; }
 
     $$('[name="t"]', booking).forEach((r) => r.addEventListener('change', () => { st.t = r.value; refresh(true); }));
     $$('[name="d"]', booking).forEach((r) => r.addEventListener('change', () => { st.d = +r.value; refresh(true); }));
@@ -1085,7 +1085,7 @@
       if (first) first.focus();
     });
 
-    if (ppc && parsePostcode(ppc)) checkPostcode(false); else refresh(true);
+    if (ppc && parseZip(ppc)) checkZip(false); else refresh(true);
 
     // To connect a real booking system, send the request in the submit handler below (for example
     // fetch() to Formspree or your booking API, with the slot fields added to the FormData) and show
@@ -1093,10 +1093,10 @@
     booking.addEventListener('submit', (e) => {
       e.preventDefault();
       let ok = true;
-      const c = parsePostcode(pcInput.value) ? coverage(parsePostcode(pcInput.value)) : null;
-      if (!c) ok = setError(booking, 'postcode', POSTCODE_ERROR) && ok;
-      else if (c.status !== 'covered') ok = setError(booking, 'postcode', 'We don’t pick up from ' + c.outward + ' for weekly lessons. Call ' + SCHOOL.phone + ' and we’ll find a way.') && ok;
-      else if (st.area !== c.outward) checkPostcode(false);
+      const c = parseZip(pcInput.value) ? coverage(parseZip(pcInput.value)) : null;
+      if (!c) ok = setError(booking, 'zip', ZIP_ERROR) && ok;
+      else if (c.status !== 'covered') ok = setError(booking, 'zip', 'We don’t pick up from ' + c.outward + ' for weekly lessons. Call ' + SCHOOL.phone + ' and we’ll find a way.') && ok;
+      else if (st.area !== c.outward) checkZip(false);
       if (!st.slot) {
         $('[data-error="slot"]').textContent = 'Pick a free time from the week view.';
         ok = false;
@@ -1105,8 +1105,8 @@
       ok = setError(booking, 'name', name.length >= 2 ? '' : 'Enter your name.') && ok;
       ok = setError(booking, 'phone', validPhone(phone) ? '' : 'Enter a 10-digit US cell number, like (715) 555-0199.') && ok;
       ok = setError(booking, 'email', EMAIL.test(email) ? '' : 'Enter an email address, like sam@example.com.') && ok;
-      const lic = $('[name="licence"]:checked', booking);
-      ok = setError(booking, 'licence', lic ? '' : 'Tell us whether you have your instruction permit.') && ok;
+      const lic = $('[name="license"]:checked', booking);
+      ok = setError(booking, 'license', lic ? '' : 'Tell us whether you have your instruction permit.') && ok;
       if (!ok) {
         const bad = $('[aria-invalid="true"]', booking);
         if (bad) bad.focus(); else if (!st.slot) weekEl.scrollIntoView({ block: 'center' });
@@ -1130,7 +1130,7 @@
       panel.focus({ preventScroll: true });
     });
     ['name', 'phone', 'email'].forEach((n) => $('[name="' + n + '"]', booking).addEventListener('input', (ev) => { if (ev.target.getAttribute('aria-invalid') === 'true') setError(booking, n, ''); }));
-    $$('[name="licence"]', booking).forEach((r) => r.addEventListener('change', () => setError(booking, 'licence', '')));
+    $$('[name="license"]', booking).forEach((r) => r.addEventListener('change', () => setError(booking, 'license', '')));
   }
 
   /* ------------------------------------------------------------------
@@ -1295,10 +1295,10 @@
         ids.map((id) => {
           const ins = INSTRUCTORS[id], nx = nextFree({ instructor: id }, 60);
           return '<li class="flex items-center gap-3">' + portrait(id, 'size-11 shrink-0 rounded-full bg-cloud') + '<span class="min-w-0 text-sm"><a href="instructors.html#' + id + '" class="text-link">' + esc(ins.name) + '</a><span class="block text-slate">' + TRANSMISSIONS[ins.t].name + (nx ? ' · next free ' + shortDate(nx.key) + ', ' + clock(nx.mins) : '') + '</span></span></li>';
-        }).join('') + '</ul><a href="book.html?postcode=' + a + '" class="btn-sun btn-sm mt-6">Book from ' + a + '</a>';
+        }).join('') + '</ul><a href="book.html?zip=' + a + '" class="btn-sun btn-sm mt-6">Book from ' + a + '</a>';
     }
     districtBtns.addEventListener('click', (e) => { const b = e.target.closest('[data-pick-district]'); if (b) pick(b.getAttribute('data-pick-district')); });
-    document.addEventListener('steer:postcode', (e) => {
+    document.addEventListener('steer:zip', (e) => {
       const c = e.detail;
       $$('.map-pill', map).forEach((g) => g.removeAttribute('data-active'));
       if (c.status === 'covered') pick(c.outward);

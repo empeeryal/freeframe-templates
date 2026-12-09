@@ -92,14 +92,14 @@
             <legend class="sr-only">Pick-up ZIP code</legend>
             <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-route"><span class="num-dot">1</span>Where should we pick you up?</h2>
             <div class="mt-5 grid gap-2 sm:max-w-md">
-              <label for="b-postcode" class="label">Pick-up ZIP code</label>
+              <label for="b-zip" class="label">Pick-up ZIP code</label>
               <div class="flex gap-2">
-                <input id="b-postcode" name="postcode" class="field uppercase placeholder:normal-case" placeholder="e.g. 54729" autocomplete="postal-code" maxlength="10" aria-describedby="b-postcode-hint b-postcode-error b-postcode-result">
-                <button type="button" class="btn-route shrink-0" data-postcode-check>Check</button>
+                <input id="b-zip" name="zip" class="field uppercase placeholder:normal-case" placeholder="e.g. 54729" autocomplete="postal-code" maxlength="10" aria-describedby="b-zip-hint b-zip-error b-zip-result">
+                <button type="button" class="btn-route shrink-0" data-zip-check>Check</button>
               </div>
-              <p id="b-postcode-hint" class="hint">Home, school, college or work. We cover six ZIP codes around Eau Claire.</p>
-              <p id="b-postcode-error" class="field-error" data-error="postcode"></p>
-              <div id="b-postcode-result" role="status" aria-live="polite" data-postcode-result></div>
+              <p id="b-zip-hint" class="hint">Home, school, college or work. We cover six ZIP codes around Eau Claire.</p>
+              <p id="b-zip-error" class="field-error" data-error="zip"></p>
+              <div id="b-zip-result" role="status" aria-live="polite" data-zip-result></div>
             </div>
           </fieldset>
 
@@ -170,10 +170,10 @@
               <fieldset class="sm:col-span-2">
                 <legend class="label">Instruction permit</legend>
                 <div class="grid gap-3 sm:grid-cols-2">
-                  <label class="check"><input type="radio" name="licence" value="have" aria-describedby="b-licence-error"><span><span class="font-semibold">I have my permit</span><span class="block text-sm text-slate">Bring it to your first lesson</span></span></label>
-                  <label class="check"><input type="radio" name="licence" value="applied" aria-describedby="b-licence-error"><span><span class="font-semibold">I’m still getting it</span><span class="block text-sm text-slate">You need it in hand before the lesson</span></span></label>
+                  <label class="check"><input type="radio" name="license" value="have" aria-describedby="b-license-error"><span><span class="font-semibold">I have my permit</span><span class="block text-sm text-slate">Bring it to your first lesson</span></span></label>
+                  <label class="check"><input type="radio" name="license" value="applied" aria-describedby="b-license-error"><span><span class="font-semibold">I’m still getting it</span><span class="block text-sm text-slate">You need it in hand before the lesson</span></span></label>
                 </div>
-                <p id="b-licence-error" class="field-error" data-error="licence"></p>
+                <p id="b-license-error" class="field-error" data-error="license"></p>
               </fieldset>
               <label class="check sm:col-span-2"><input type="checkbox" name="first" checked><span><span class="font-semibold">This is my first lesson with Brayline</span><span class="block text-sm text-slate">New students pay $55 an hour for their first two hours</span></span></label>
               <div class="sm:col-span-2">

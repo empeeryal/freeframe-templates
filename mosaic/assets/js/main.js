@@ -29,7 +29,7 @@
      ====================================================================== */
   var DATA = window.MOSAIC_DATA;
   if (!DATA) return;
-  var CENTRE = DATA.CENTRE;
+  var CENTER = DATA.CENTER;
   var TIMEZONE = 'America/New_York';
   var LOCALE = 'en-US';
   // localStorage key. Validated on every read: an array of listing ids from LISTINGS.
@@ -703,16 +703,16 @@
   function icsStamp(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
   function icsFor(o) {
     var l = o.l, room = has(DATA.ROOMS, l.room) ? DATA.ROOMS[l.room].name : '';
-    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' + CENTRE.name + '//Program//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
-      'UID:' + l.id + '-' + o.kind + '-' + isoOf(o.kind === 'run' ? o.runStart : o.day) + '@' + CENTRE.uidDomain,
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' + CENTER.name + '//Program//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+      'UID:' + l.id + '-' + o.kind + '-' + isoOf(o.kind === 'run' ? o.runStart : o.day) + '@' + CENTER.uidDomain,
       'DTSTAMP:' + icsStamp(new Date())];
     if (o.kind === 'run') {
       lines.push('DTSTART;VALUE=DATE:' + isoOf(o.runStart).replace(/-/g, ''), 'DTEND;VALUE=DATE:' + isoOf(o.runEnd + 1).replace(/-/g, ''));
     } else {
       lines.push('DTSTART:' + icsStamp(zonedToDate(o.day, o.start)), 'DTEND:' + icsStamp(zonedToDate(o.day, o.end)));
     }
-    lines.push('SUMMARY:' + icsText((o.kind === 'preview' ? 'Preview evening: ' : '') + l.title + ' at ' + CENTRE.name),
-      'LOCATION:' + icsText(room + ', ' + CENTRE.address),
+    lines.push('SUMMARY:' + icsText((o.kind === 'preview' ? 'Preview evening: ' : '') + l.title + ' at ' + CENTER.name),
+      'LOCATION:' + icsText(room + ', ' + CENTER.address),
       'DESCRIPTION:' + icsText(l.summary), 'END:VEVENT', 'END:VCALENDAR');
     return lines.map(icsFold).join('\r\n') + '\r\n';
   }

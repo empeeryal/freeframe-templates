@@ -2,7 +2,7 @@
 
 ## Overview
 
-Guardmere is an HTML and Tailwind CSS v4 website for a fictional independent cybersecurity practice in Huntsville, Alabama. Version 1.0.4 includes nine pages, twelve illustrated assessment areas, a scope calculator, saved readiness evidence notes and a consultation request form. See the [template page](https://freeframe.dev/templates/guardmere) for the live preview.
+Guardmere is an HTML and Tailwind CSS v4 website for a fictional independent cybersecurity practice in Huntsville, Alabama. Version 1.0.5 includes nine pages, twelve illustrated assessment areas, a scope calculator, saved readiness evidence notes and a consultation request form. See the [template page](https://freeframe.dev/templates/guardmere) for the live preview.
 
 ## Quick start
 
@@ -223,7 +223,7 @@ The mobile menu updates `aria-expanded`, closes with Escape and returns focus to
 
 ### Consultation calendar
 
-`consultationDates()` offers the next ten eligible business days, starting tomorrow. It derives today through `londonToday()` (the function keeps its original name) in `America/Chicago`, avoiding the visitor's local time zone for business-day selection.
+`consultationDates()` offers the next ten eligible business days, starting tomorrow. It derives today through `localToday()` in `America/Chicago`, avoiding the visitor's local time zone for business-day selection.
 
 Weekends are excluded. `bankHolidays()` (also keeping its original name) calculates the US federal holidays for any year: New Year's Day, Martin Luther King Jr. Day, Washington's Birthday, Memorial Day, Juneteenth, Independence Day, Labor Day, Columbus Day, Veterans Day, Thanksgiving and Christmas Day.
 

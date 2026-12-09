@@ -64,7 +64,7 @@
 
             <!-- Demo only: nothing is sent. To receive inquiries, post this form to a form service such as Formspree
                  (see DOCS.md, "Forms") and handle the submit in assets/js/main.js. -->
-            <form class="px-5 pt-8 pb-6 sm:px-8 sm:pb-8" data-enquiry novalidate>
+            <form class="px-5 pt-8 pb-6 sm:px-8 sm:pb-8" data-inquiry novalidate>
               <section data-step data-title="Project" aria-labelledby="step1-title">
                 <h2 id="step1-title" class="text-2xl font-medium tracking-[-0.02em] focus:outline-none" tabindex="-1" data-step-heading>What are you working on?</h2>
                 <fieldset class="mt-6" data-group="services">
@@ -79,8 +79,8 @@
                   </div>
                 </fieldset>
                 <div class="mt-8" data-field>
-                  <label for="organisation" class="field-label">Organization</label>
-                  <input id="organisation" name="organisation" type="text" class="input" autocomplete="organization" placeholder="Company, institution or project name" required>
+                  <label for="organization" class="field-label">Organization</label>
+                  <input id="organization" name="organization" type="text" class="input" autocomplete="organization" placeholder="Company, institution or project name" required>
                 </div>
                 <div class="mt-10 flex justify-end border-t border-rule pt-6"><button type="button" class="btn btn-ink" data-next>Next: budget<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11.5M9 3.5 13.5 8 9 12.5"/></svg></button></div>
               </section>
@@ -165,7 +165,7 @@
             </form>
           </div>
 
-          <div class="border border-ink bg-sheet p-6 focus:outline-none sm:p-10" data-enquiry-success tabindex="-1" hidden>
+          <div class="border border-ink bg-sheet p-6 focus:outline-none sm:p-10" data-inquiry-success tabindex="-1" hidden>
             <p class="label flex items-center gap-2"><span class="dot"></span>Inquiry received</p>
             <h2 class="display mt-6 text-4xl sm:text-5xl">Thank you, <span data-success-name>there</span>.</h2>
             <p class="mt-5 max-w-lg text-lg leading-relaxed">Your inquiry is with us. We read every one ourselves and will reply within two business days, usually to suggest a 30-minute call.</p>

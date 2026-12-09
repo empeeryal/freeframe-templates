@@ -7,7 +7,7 @@ built for Rillmark, the fictional studio of Marika Drever on Arch Street in Worc
 title sequences, brand motion, explainer animation and music videos. It is plain HTML5, Tailwind CSS v4
 and vanilla JavaScript with no dependencies: a showreel drawn live in SVG, fifteen projects with their own
 case studies and artwork, a fee estimator in dollars, a journal, an about page and a project inquiry. This
-guide covers version 1.0.5 (see `template.json` and [CHANGELOG.md](CHANGELOG.md)). The template page,
+guide covers version 1.0.6 (see `template.json` and [CHANGELOG.md](CHANGELOG.md)). The template page,
 with a link to the live demo, is at https://freeframe.dev/templates/rillmark.
 
 American spelling, US dollars and Eastern time (America/New_York) are used throughout.
@@ -125,7 +125,7 @@ Static text lives in the HTML files. Everything that is listed, filtered or comp
 | `REEL` | The showreel: `scenes` (project ids in order), `sceneSeconds` (4), `fps` (24) |
 | `SERVICES`, `STYLES`, `ROUNDS`, `RUSH`, `ADD_ONS`, `DEPOSIT` | The estimator's prices (see [The fee estimator](#the-fee-estimator)) |
 | `TOPICS`, `JOURNAL` | Journal topics and the notes, newest first |
-| `PEOPLE` | Collaborators on the about page: name, role, base, a mark `shape` and `colour`, a note |
+| `PEOPLE` | Collaborators on the about page: name, role, base, a mark `shape` and `color`, a note |
 
 And at the top of `assets/js/main.js`:
 
@@ -241,7 +241,7 @@ To use real stills instead, replace the `.frame` contents with an `<img>` at 16:
 
 Other images: `assets/img/marika.svg` (400 x 480 portrait), `assets/img/studio.svg` (640 x 480), the
 collaborator marks drawn by `personMark()` from each person's `shape` (`wave`, `cube`, `line`, `bars`,
-`grid`) and `colour`, and the 404 film strip inline in `404.html`.
+`grid`) and `color`, and the 404 film strip inline in `404.html`.
 
 The social image is `assets/img/og-image.png` (1200 x 630), generated from `og-image.svg`. After editing
 the SVG, export a PNG at the same size with any SVG editor and replace the file. The favicon is
@@ -366,7 +366,7 @@ no-preference)` in `src/input.css`).
 
 ## Forms
 
-The project inquiry (`[data-enquiry-form]` on `contact.html`) checks, in the browser:
+The project inquiry (`[data-inquiry-form]` on `contact.html`) checks, in the browser:
 
 - name: required; email: required and shaped like an address;
 - what you need and budget: a choice is required;
@@ -396,7 +396,7 @@ form.addEventListener('submit', function (e) {
 });
 ```
 
-The form posts `name`, `email`, `organisation`, `service`, `budget`, `deadline`, `message`, `estimate` and
+The form posts `name`, `email`, `organization`, `service`, `budget`, `deadline`, `message`, `estimate` and
 one `references` value per checked project id.
 
 ## Saved data (localStorage)

@@ -6,7 +6,7 @@ Flow is a multi-page website template for an independent yoga studio, built for 
 studio above the harbor in Santa Cruz, California. It is plain HTML5, Tailwind CSS v4 and one vanilla JavaScript
 file, with no framework and no build step needed to run it. The home page lists today's classes from the weekly
 schedule, the schedule can be filtered and shows what's on now and next, and visitors can reserve a specific mat
-and see it under My bookings. This guide covers version 1.0.8 (see `template.json`). Live demo:
+and see it under My bookings. This guide covers version 1.0.9 (see `template.json`). Live demo:
 [freeframe.dev/templates/flow](https://freeframe.dev/templates/flow).
 
 ## Quick start
@@ -230,7 +230,7 @@ Each card in `workshops.html` has `data-event="<id>"`. Dates come from `EVENTS` 
 [Workshop dates](#workshop-dates-rolling-or-fixed)) and the cards are sorted by date. Events whose end date is before
 today are hidden, and their option is removed from the inquiry form. The "Everything / Workshops / Retreats" buttons
 in `[data-kind-filter]` use `aria-pressed`. An "Inquire" button preselects the event in the form, and
-`workshops.html?event=scilly#enquire` does the same from another page (only ids in `EVENTS` are accepted).
+`workshops.html?event=scilly#inquire` does the same from another page (only ids in `EVENTS` are accepted).
 
 ### FAQ search
 
@@ -253,7 +253,7 @@ There are two forms, both with `novalidate`, `data-validate-form`, inline errors
 
 | Form | Page | Validates |
 |------|------|-----------|
-| Booking inquiry (`[data-enquiry-form]`) | `workshops.html` | Event chosen, name, valid email, optional phone format, terms checked |
+| Booking inquiry (`[data-inquiry-form]`) | `workshops.html` | Event chosen, name, valid email, optional phone format, terms checked |
 | Message (`[data-contact-form]`) | `contact.html` | Name, valid email, topic chosen, message of at least 10 characters |
 
 Each field names its error element with `data-error-id` and is linked to it with `aria-describedby`. On submit, the

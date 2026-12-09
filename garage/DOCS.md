@@ -12,13 +12,12 @@ strips and technical SVG line drawings of cars and parts. This is the **HTML + T
 plain HTML files, one stylesheet and one vanilla JavaScript file, with no build step needed to run it.
 
 Nothing on the site goes out of date: opening status, drop-off days, federal holidays, review dates and inspection
-dates are all worked out from today's date in Eastern time. File names, ids, classes and `data-*` attributes keep their
-original names, so `mot.html` is the inspection reminder page and `?service=mot` is the safety inspection.
+dates are all worked out from today's date in Eastern time.
 
 **Inspection rules:** the sample copy doesn't say New Hampshire requires an inspection, because the state's rules have
 been changing. The dates are the shop's suggested yearly schedule, and the site tells people to check with the NH
 Division of Motor Vehicles. Before you publish, check the current rules for your own state and change the wording on
-`mot.html`, in `faq.html` and in `INCLUDED` in `assets/js/main.js` to match, especially if your shop does official state
+`inspection.html`, in `faq.html` and in `INCLUDED` in `assets/js/main.js` to match, especially if your shop does official state
 inspections.
 
 Live demo: [freeframe.dev/templates/garage](https://freeframe.dev/templates/garage)
@@ -45,7 +44,7 @@ You only need Node.js 24 (for `npm`) if you change `src/input.css` or add Tailwi
 | `services.html` | Services | 22 jobs in six categories with guide prices, times and what's included; category filter (`?cat=`); price promise |
 | `prices.html` | Price checker | Service type, fuel and engine size give a fixed guide price, an optional inspection add-on, what's included and time in the shop; full price table |
 | `book.html` | Booking request | License plate with live formatting, jobs with a running total, drop-off calendar and time slots, leave / wait / loaner car, contact details, confirmation |
-| `mot.html` | Inspection reminder | Due date from the last inspection or a new registration, earliest keep-your-date day, countdown, timeline, saved reminders, three things worth knowing about the dates |
+| `inspection.html` | Inspection reminder | Due date from the last inspection or a new registration, earliest keep-your-date day, countdown, timeline, saved reminders, three things worth knowing about the dates |
 | `reviews.html` | Reviews | Rating gauge, breakdown of the latest 12 reviews, job filter, sort, replies from the shop |
 | `about.html` | About and team | Shop elevation drawing, shop rules, seven team members, history timeline, numbers |
 | `faq.html` | FAQ | 16 questions in five groups with live search and highlighted matches (`?q=`) |
@@ -88,7 +87,7 @@ All colors are tokens in the `@theme` block of `src/input.css`:
 | `--color-steel` | `#545961` | Secondary text on paper and white (AA) |
 | `--color-chrome` | `#b9bcc2` | Secondary text on dark (AA) |
 | `--color-paper` / `--color-card` | `#f3f2ee` / `#ffffff` | Page background / cards and inputs |
-| `--color-go`, `--color-stop`, `--color-ev` | green, red, plate green | Open and in-date, overdue and errors, EV badges |
+| `--color-go`, `--color-stop`, `--color-ev` | green, red, plate green | Open and up to date, overdue and errors, EV badges |
 
 Yellow is always a fill behind black text or an accent on black; never use it as text on white. To re-skin, change
 the tokens and rebuild:
@@ -132,19 +131,19 @@ Text lives in the HTML pages. Data the scripts use lives at the top of `assets/j
 | `CLOSE_ON_BANK_HOLIDAYS` | `true`: closed on US federal holidays |
 | `DEMO_SLOTS_TAKEN` | Share of drop-off slots the demo shows as taken (35%) |
 | `JOBS` | Jobs on the booking form: `name`, `price`, `from`, `mins`, `level` (a service level), `needsNotes` |
-| `MOT_WITH_SERVICE` | Inspection price when booked with a service ($35) |
+| `INSPECTION_WITH_SERVICE` | Inspection price when booked with a service ($35) |
 | `CATEGORIES` | Service filter ids and labels (must match `data-cat` and `data-filter` in `services.html`) |
 | `ENGINE_BANDS`, `FUELS`, `SERVICE_TYPES` | The price checker's options and prices |
 | `INCLUDED` | What each service includes, per service (`levels`) and fuel (`fuels`) |
 | `REMINDER_LEADS`, `REMINDER_VIA`, `MAX_REMINDERS`, `DUE_SOON_DAYS`, `FIRST_INSPECTION_DAYS` | Inspection reminder options |
 
 Service prices for the checker are `[small, mid, large]` engine bands per fuel; electric cars have one number. The
-`petrol` key shows as "Gas":
+`gas` key shows as "Gas":
 
 ```js
 full: {
   name: 'Full service',
-  price: { petrol: [229, 259, 299], diesel: [279, 319, 359], hybrid: [249, 279, 319], electric: 179 },
+  price: { gas: [229, 259, 299], diesel: [279, 319, 359], hybrid: [249, 279, 319], electric: 179 },
   mins: { engine: 180, electric: 120 }
 },
 ```
@@ -163,14 +162,14 @@ const JOBS = {
 ```
 
 To add a service card, copy an `<li data-cat="…">` in `services.html`; the filter counts update themselves. Reviews
-are `<li data-review data-rating="5" data-service="mot">` items in `reviews.html`; their dates are relative
+are `<li data-review data-rating="5" data-service="inspection">` items in `reviews.html`; their dates are relative
 (`<time data-days-ago="16">`), so they never look old. FAQ entries are `<details class="faq" data-faq>` blocks in
 `faq.html`.
 
 ### Images and artwork
 
 Every picture is SVG drawn for this template: the safety inspection car on the home page, the brake assembly
-(`services.html`), the tire tread section (`prices.html`), the calendar and inspection report (`mot.html`), the rating gauge
+(`services.html`), the tire tread section (`prices.html`), the calendar and inspection report (`inspection.html`), the rating gauge
 (`reviews.html`), the shop elevation (`about.html`), the map (`contact.html`) and the broken-down car (`404.html`)
 are inline in the pages; the team portraits are `assets/img/team/*.svg` (square, 200×200). To use photos instead, keep
 a square crop for portraits and replace the inline drawings with `<img>` elements of a similar aspect ratio (roughly
@@ -191,7 +190,7 @@ mobile menu.
 
 ### Open status, today's hours and closures
 
-`paintStatus()` runs on load and every minute. It reads the time in `TIME_ZONE` (`nowLondon()`) and `hoursOn(date)`
+`paintStatus()` runs on load and every minute. It reads the time in `TIME_ZONE` (`nowLocal()`) and `hoursOn(date)`
 (the weekday's `HOURS`, or `null` on Sundays, federal holidays and `EXTRA_CLOSED` days), then fills:
 
 - `[data-status]`: `data-state="open"` with "Open now · until 6pm" ("Closing soon · 6pm" in the last 30 minutes), or
@@ -201,7 +200,7 @@ mobile menu.
 - `[data-hours-day="0…6"]` rows on `contact.html`: today's row gets `data-today` and `aria-current="date"`.
 - `[data-rev]` (home page): a bar with one segment per half hour of today's opening, the current half hour lit, and
   a label ("3 hr 25 min of shop time left today", "Doors open at 7:30am", "Day off today · back Monday 7:30am").
-- `[data-next-mot]`: the first free drop-off from tomorrow ("Mon, Oct 19 · 7:30am").
+- `[data-next-inspection]`: the first free drop-off from tomorrow ("Mon, Oct 19 · 7:30am").
 - `[data-closures="4"]` (contact page): the next four federal holidays and extra closed days that fall on opening days.
 
 Times use the 12-hour clock: "7:30am", "6pm", "12:30pm". Dates read "Mon, Oct 19".
@@ -224,16 +223,16 @@ you type: seven digits become New Hampshire's usual "294 1086", and three letter
 
 ### Price checker
 
-`[data-price-checker]` on `prices.html`. Choose the service (`mot`, `interim`, `full`, `major`, shown as Inspection,
-Basic, Full and Major), fuel (`petrol`, `diesel`, `hybrid`, `electric`, shown as Gas, Diesel, Hybrid and Electric) and
+`[data-price-checker]` on `prices.html`. Choose the service (`inspection`, `interim`, `full`, `major`, shown as Inspection,
+Basic, Full and Major), fuel (`gas`, `diesel`, `hybrid`, `electric`, shown as Gas, Diesel, Hybrid and Electric) and
 engine band (`small`, `mid`, `large`). The price comes from `SERVICE_TYPES`; engine size is disabled for electric cars
-and the inspection. "Add an inspection for $35" adds `MOT_WITH_SERVICE`. The panel shows the total ("$319" for a full
+and the inspection. "Add an inspection for $35" adds `INSPECTION_WITH_SERVICE`. The panel shows the total ("$319" for a full
 service on a 1.4 to 2.0 liter diesel, "$354" with the inspection), the lines, the time in the shop, the "N items
-included" list from `INCLUDED`, and "Book this", which links to `book.html?service=full,mot`. The wording says it's a
+included" list from `INCLUDED`, and "Book this", which links to `book.html?service=full,inspection`. The wording says it's a
 guide price and that New Hampshire has no sales tax; if your state has one, change that wording to say prices exclude
 sales tax.
 
-URL parameters: `?service=`, `?fuel=`, `?engine=` (each checked with an own-key test against the data) and `?mot=1`.
+URL parameters: `?service=`, `?fuel=`, `?engine=` (each checked with an own-key test against the data) and `?inspection=1`.
 They override the saved choice (see [Saved data](#saved-data-localstorage)). The total is a polite live region.
 
 ### Booking request
@@ -256,33 +255,33 @@ They override the saved choice (see [Saved data](#saved-data-localstorage)). The
 
 On success it shows a reference (`BC-MMDD-` plus the plate's last three characters), the date and slot, and says
 Lorna will call within one business day to confirm the time and the fixed price (as the page already promises; change
-both if yours differs). `?service=mot,full` (job ids from `JOBS`, own-key checked) and `?reg=` prefill the form.
+both if yours differs). `?service=inspection,full` (job ids from `JOBS`, own-key checked) and `?plate=` prefill the form.
 
 ### Inspection reminder
 
-`[data-mot-form]` on `mot.html` works out the shop's suggested schedule. These dates aren't state law; see the note
+`[data-inspection-form]` on `inspection.html` works out the shop's suggested schedule. These dates aren't state law; see the note
 under [Overview](#overview).
 
-- **Due date**: from the last inspection, a year on through the end of the month (`motDueFromTest()`: inspected November
+- **Due date**: from the last inspection, a year on through the end of the month (`inspectionDueFromLast()`: inspected November
   3, 2025, due November 30, 2026); for a vehicle new to its owner, `FIRST_INSPECTION_DAYS` (10) after registering it
-  (`motDueFromRegistration()`).
+  (`inspectionDueFromRegistration()`).
 - **Earliest keep-your-date day**: the first of the month it's due (`earliestKeepDate()`: due May 31, earliest May 1). A
   newly registered vehicle can come in any day up to its date.
-- **Countdown and state**: "16 days to go", "1 day to go", "Due today", "Overdue by 3 days"; `In date`, `Due soon`
+- **Countdown and state**: "16 days to go", "1 day to go", "Due today", "Overdue by 3 days"; `Up to date`, `Due soon`
   (`DUE_SOON_DAYS` = 30 days or fewer) or `Overdue`, with a note when overdue.
 - **Reminder date**: the due date minus the chosen lead (`REMINDER_LEADS`: 7, 14 or 28 days).
 
 The date must be a real date, not in the future and not more than three years back (a registration date can't be much
 over a year back). "Save reminder" also needs a valid plate and an email or a US cell number, then adds the reminder to
-"Your reminders" (newest first, one per plate, at most `MAX_REMINDERS`). Remove buttons delete them. `?reg=` prefills the
+"Your reminders" (newest first, one per plate, at most `MAX_REMINDERS`). Remove buttons delete them. `?plate=` prefills the
 plate. The status line then says when the reminder will be sent ("We’ll remind you by email on …"), or to book now if
 that date has passed. To follow a rule of your own, such as your state's, change those three functions and the three
-cards at the bottom of `mot.html`.
+cards at the bottom of `inspection.html`.
 
 ### Services filter
 
 Buttons with `data-filter` filter the `[data-cat]` cards in `[data-services]`, update the counts, set
-`aria-pressed`, and keep the choice in the URL (`?cat=brakes-tyres`) with `history.replaceState`. Unknown `?cat=`
+`aria-pressed`, and keep the choice in the URL (`?cat=brakes-tires`) with `history.replaceState`. Unknown `?cat=`
 values are ignored (own-key check against `CATEGORIES`).
 
 ### Reviews
@@ -306,9 +305,9 @@ at the end of `main.js`; sticky panels marked `data-back-to-top-hide` hide it wh
 
 | Form | Where | Validates |
 |------|-------|-----------|
-| Quick inspection | `index.html` `[data-quick-mot]` | License plate; goes to `book.html?service=mot&reg=…` |
+| Quick inspection | `index.html` `[data-quick-inspection]` | License plate; goes to `book.html?service=inspection&plate=…` |
 | Booking request | `book.html` `[data-booking]` | Plate, jobs, notes for faults, day and slot, transport, name, US phone, email |
-| Inspection reminder | `mot.html` `[data-mot-form]` | Plate, date, email or US cell number |
+| Inspection reminder | `inspection.html` `[data-inspection-form]` | Plate, date, email or US cell number |
 | Contact | `contact.html` `[data-contact-form]` | Name, email, optional plate, message (10+ characters); `?topic=` preselects the subject |
 
 Errors appear under each field (`[data-error="name"]`) with `aria-invalid` and focus moves to the first problem. The
@@ -337,12 +336,12 @@ need a service that sends scheduled emails or texts (your CRM, or a form service
 
 | Key | Shape | Validated on read |
 |-----|-------|-------------------|
-| `garage:quote` | `{ "service": "full", "fuel": "diesel", "engine": "mid", "mot": true }` | Each value must be an own key of `SERVICE_TYPES`, `FUELS` or `ENGINE_BANDS`; `mot` must be a boolean. Anything else falls back to the defaults (full, gas, 1.4 to 2.0 liters, no inspection). |
-| `garage:reminders` | `[{ "reg": "2941086", "due": "2026-11-30", "lead": 14, "via": "email" }]` | Must be an array; each `reg` must pass `parsePlate()`, `due` must be a real `YYYY-MM-DD` date, `lead` an own key of `REMINDER_LEADS`, `via` of `REMINDER_VIA`; duplicates by plate are dropped and the list is cut to `MAX_REMINDERS`. The cleaned list is written back. |
+| `garage:quote` | `{ "service": "full", "fuel": "diesel", "engine": "mid", "inspection": true }` | Each value must be an own key of `SERVICE_TYPES`, `FUELS` or `ENGINE_BANDS`; `inspection` must be a boolean. Anything else falls back to the defaults (full, gas, 1.4 to 2.0 liters, no inspection). |
+| `garage:reminders` | `[{ "plate": "2941086", "due": "2026-11-30", "lead": 14, "via": "email" }]` | Must be an array; each `plate` must pass `parsePlate()`, `due` must be a real `YYYY-MM-DD` date, `lead` an own key of `REMINDER_LEADS`, `via` of `REMINDER_VIA`; duplicates by plate are dropped and the list is cut to `MAX_REMINDERS`. The cleaned list is written back. |
 
 Contact details are not stored. All storage goes through one `safeStorage` object: `localStorage`, or an in-memory
 stand-in when the browser blocks storage (a sandboxed iframe, strict privacy settings), so the checker and reminders
-keep working for the page view. To reset, remove the reminders on `mot.html` or run
+keep working for the page view. To reset, remove the reminders on `inspection.html` or run
 `localStorage.removeItem('garage:reminders')` in the browser console.
 
 ### URL parameters
@@ -351,11 +350,11 @@ keep working for the page view. To reset, remove the reminders on `mot.html` or 
 |-----------|------|--------|
 | `?at=2026-10-19T10:30` | every page | Preview the site at an Eastern date and time (status, slots, inspection countdowns) |
 | `?cat=` | `services.html` | A `CATEGORIES` id |
-| `?service=`, `?fuel=`, `?engine=`, `?mot=1` | `prices.html` | Price checker choices |
-| `?service=mot,full`, `?reg=2941086` | `book.html` | Jobs to check and the plate |
-| `?reg=` | `mot.html` | The plate |
+| `?service=`, `?fuel=`, `?engine=`, `?inspection=1` | `prices.html` | Price checker choices |
+| `?service=inspection,full`, `?plate=2941086` | `book.html` | Jobs to check and the plate |
+| `?plate=` | `inspection.html` | The plate |
 | `?q=` | `faq.html` | Search words (first 80 characters) |
-| `?topic=` | `contact.html` | `booking`, `quote`, `mot`, `collection` or `other` |
+| `?topic=` | `contact.html` | `booking`, `quote`, `inspection`, `pickup` or `other` |
 
 Ids are always checked with `Object.prototype.hasOwnProperty.call(...)`, so `?service=constructor` or
 `?cat=__proto__` are ignored.

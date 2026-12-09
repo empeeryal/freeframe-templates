@@ -52,7 +52,7 @@ window.SOLSTICE = {
       bio: 'Fiddle and banjo duo playing fast, foot-stomping folk with new words to very old tunes.', art: ['hills', '#9fd88a', '#0b6e66'] },
     { id: 'cardamom-collective', name: 'Cardamom Collective', day: 'fri', stage: 'meadow', start: '15:30', end: '16:15', genre: 'jazz', tier: 3, from: 'Traverse City',
       bio: 'Spiritual jazz with tabla, harmonium and a saxophone that sounds like a sunrise. Perfect for the first drink of the weekend.', art: ['rings', '#24122e', '#ff8a2b'] },
-    { id: 'harbour-lights-choir', name: 'Harbor Lights Choir', day: 'fri', stage: 'orchard', start: '18:30', end: '19:30', genre: 'soul', tier: 3, from: 'Traverse City',
+    { id: 'harbor-lights-choir', name: 'Harbor Lights Choir', day: 'fri', stage: 'orchard', start: '18:30', end: '19:30', genre: 'soul', tier: 3, from: 'Traverse City',
       bio: 'Sixty voices from Traverse City’s waterfront singing soul and Motown classics. Join in on the last song, everyone does.', art: ['waves', '#8fd0ee', '#24122e'] },
     { id: 'sol-navarro-trio', name: 'Sol Navarro Trio', day: 'fri', stage: 'orchard', start: '16:30', end: '17:30', genre: 'jazz', tier: 3, from: 'Seville via Ann Arbor',
       bio: 'Flamenco guitar meets upright bass and brushes. Sol Navarro writes instrumentals that feel like late afternoons in the shade.', art: ['sun', '#ffc53d', '#c73a1e'] },
@@ -61,7 +61,7 @@ window.SOLSTICE = {
     { id: 'kemi-sunday', name: 'Kemi Sunday', day: 'fri', stage: 'firefly', start: '22:30', end: '23:45', genre: 'electronic', tier: 2, from: 'Lagos & Detroit',
       bio: 'Afro-house DJ and producer whose Friday-night closing sets have become a Solstice tradition. Bring your dancing shoes.', art: ['burst', '#24122e', '#ffc53d'] },
     { id: 'neon-allotment', name: 'Neon Victory Garden', day: 'fri', stage: 'firefly', start: '21:00', end: '22:15', genre: 'electronic', tier: 3, from: 'Ypsilanti',
-      bio: 'Analogue synths, field recordings from actual community gardens and a kick drum you can feel in your chest.', art: ['stripes', '#9fd88a', '#24122e'] },
+      bio: 'Analog synths, field recordings from actual community gardens and a kick drum you can feel in your chest.', art: ['stripes', '#9fd88a', '#24122e'] },
 
     // ---------------------------------------------------------------- Saturday
     { id: 'kofi-brightwater', name: 'Kofi Brightwater & The Tidelines', day: 'sat', stage: 'sunhouse', start: '21:30', end: '23:00', genre: 'global', tier: 1, from: 'Accra & Detroit',

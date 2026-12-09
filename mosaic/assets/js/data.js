@@ -6,7 +6,7 @@
 window.MOSAIC_DATA = (function () {
   'use strict';
 
-  var CENTRE = {
+  var CENTER = {
     name: 'Mosaic',
     longName: 'Mosaic Community Arts Center',
     address: 'The Old Dyeworks, Race Street, Holyoke, MA 01040',
@@ -342,7 +342,7 @@ window.MOSAIC_DATA = (function () {
   };
 
   return {
-    CENTRE: CENTRE, HOURS: HOURS, WINTER_BREAK: WINTER_BREAK, HOLIDAYS: HOLIDAYS, CATEGORIES: CATEGORIES, AGES: AGES,
+    CENTER: CENTER, HOURS: HOURS, WINTER_BREAK: WINTER_BREAK, HOLIDAYS: HOLIDAYS, CATEGORIES: CATEGORIES, AGES: AGES,
     AGE_FILTERS: AGE_FILTERS, PRICE_FILTERS: PRICE_FILTERS, ROOMS: ROOMS, HIRE_EXTRAS: HIRE_EXTRAS, HIRE: HIRE,
     LISTINGS: LISTINGS, GALLERY: GALLERY
   };

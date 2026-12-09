@@ -5,7 +5,7 @@
 Mosaic is a multi-page website template for a community arts center, gallery or makers' space. The demo is
 Mosaic, a fictional arts center in an old dye works on Race Street, Holyoke, Massachusetts, with classes, gigs,
 film nights, family sessions, free exhibitions, room rental and volunteering. It is built with plain HTML,
-Tailwind CSS v4 and vanilla JavaScript (no frameworks, no build step needed to use it). This guide covers version 1.0.7.
+Tailwind CSS v4 and vanilla JavaScript (no frameworks, no build step needed to use it). This guide covers version 1.0.8.
 See the template page at [freeframe.dev/templates/mosaic](https://freeframe.dev/templates/mosaic), which links
 to the live demo.
 
@@ -110,7 +110,7 @@ Page text is in the HTML files. The program, rooms and settings are in `assets/j
 
 | Constant | What it holds |
 |----------|---------------|
-| `CENTRE` | Name, address, phone, email and `uidDomain` (used in .ics UIDs) |
+| `CENTER` | Name, address, phone, email and `uidDomain` (used in .ics UIDs) |
 | `HOURS` | Welcome desk hours by weekday (`0` = Sunday); `null` means closed |
 | `WINTER_BREAK` | The yearly closure, `{ from: { month: 12, day: 24 }, to: { month: 1, day: 1 } }` |
 | `HOLIDAYS` | Holidays the building also closes for, by rule: Thanksgiving (`{ month: 11, nth: 4, day: 4 }`, the fourth Thursday of November) and the Fourth of July (`{ month: 7, date: 4 }`) |

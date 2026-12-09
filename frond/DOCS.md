@@ -2,7 +2,7 @@
 
 ## Overview
 
-Frond is a complete HTML and Tailwind CSS v4 website for an independent houseplant shop on East 5th Avenue in Eugene, Oregon. Version 1.0.6 has nine pages and a 404: a catalog of fifteen illustrated plants with sizes and
+Frond is a complete HTML and Tailwind CSS v4 website for an independent houseplant shop on East 5th Avenue in Eugene, Oregon. Version 1.0.7 has nine pages and a 404: a catalog of fifteen illustrated plants with sizes and
 cover pots, a saved cart, a three-step checkout with gift options, a card step and an order confirmation, a
 four-question plant finder, per-plant care cards and a visit page with a map and live opening hours. The business and
 people are fictional. See the [template page](https://freeframe.dev/templates/frond) for the live demo and download.
@@ -240,7 +240,7 @@ from the catalog.
 | `GIFT_WRAP_PRICE` | `500`    | Gift wrapping at checkout, in cents                        |
 | `COUPON`          | `GROW10` | 10% off plants and cover pots                              |
 
-The delivery option label shows “free” once the cart qualifies. `postcodeResult` checks the ZIP code format (5 digits, optional +4) and refuses anything outside `DELIVERY_ZIPS`, the ZIP codes the courier reaches around Eugene: Eugene and Coburg (97401–97405, 97408), Springfield (97477, 97478), Pleasant Hill (97455), Creswell (97426), Cottage Grove (97424), Junction City (97448), Veneta (97487) and Harrisburg (97446). PO box ZIP codes are left out. Edit that list to match your courier.
+The delivery option label shows “free” once the cart qualifies. `zipResult` checks the ZIP code format (5 digits, optional +4) and refuses anything outside `DELIVERY_ZIPS`, the ZIP codes the courier reaches around Eugene: Eugene and Coburg (97401–97405, 97408), Springfield (97477, 97478), Pleasant Hill (97455), Creswell (97426), Cottage Grove (97424), Junction City (97448), Veneta (97487) and Harrisburg (97446). PO box ZIP codes are left out. Edit that list to match your courier.
 
 Prices exclude sales tax, and Oregon has none, so `totals` adds no tax line and the totals say “Oregon has no sales tax, so none is added.” If you sell from or into a state that has sales tax, check your obligations with that state, add the tax in `totals`, and change that sentence in `totalsHTML`.
 

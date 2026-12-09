@@ -9,7 +9,7 @@ seasons. The site has a home page with the latest episode, an episode archive, e
 show notes and a transcript, hosts, subscribe, advertise and be-a-guest pages, and an audio player that
 follows the visitor from page to page. It is plain HTML with Tailwind CSS v4 and one vanilla JavaScript file,
 with no build step needed to use it. The design is dark-first: a blackcurrant night background, wide Syne
-headlines, mono labels and colorful SVG cover art. This guide covers version 1.0.7. See it live at
+headlines, mono labels and colorful SVG cover art. This guide covers version 1.0.8. See it live at
 [freeframe.dev/templates/echo](https://freeframe.dev/templates/echo).
 
 ## Quick start
@@ -34,7 +34,7 @@ headlines, mono labels and colorful SVG cover art. This guide covers version 1.0
 | `episode.html` | One episode | Cover, full player with chapter markers, about and pull quote, chapters (`#chapters`), show notes (`#notes`), transcript (`#transcript`), guest card, share box (`#share`), related episodes. `episode.html?id=18&t=754` opens episode 18 at 12:34; without `id` it shows the latest episode |
 | `hosts.html` | Hosts and story | Host cards, numbers, timeline, how an episode is made, press quotes (`#press`), team |
 | `subscribe.html` | Subscribe | App links (`#apple-podcasts`, `#spotify`, `#youtube`, `#pocket-casts`, `#overcast`, `#rss`), copyable RSS feed, next release date, FAQ, newsletter form |
-| `sponsor.html` | Advertise | Audience stats, growth line chart, occupations donut, age and country bars, ad formats, rate card (`#rates`), inquiry form (`#enquire`; `sponsor.html?format=season` checks a format) |
+| `sponsor.html` | Advertise | Audience stats, growth line chart, occupations donut, age and country bars, ad formats, rate card (`#rates`), inquiry form (`#inquire`; `sponsor.html?format=season` checks a format) |
 | `guest.html` | Be a guest | What we look for, what happens next, pitch form |
 | `404.html` | Not found | "Dead air" page with links back into the site |
 

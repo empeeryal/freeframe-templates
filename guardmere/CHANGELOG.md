@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-09
+
+### Fixed
+
+- US spelling in the contact form: the organization field is now named `organization` (it was `organisation`),
+  with the id `contact-organization`. If your form service has a rule that used the old name, update it. The
+  helper that works out today in the practice's time zone is now `localToday()` (it was `londonToday()`). The pages
+  look and work the same.
+
 ## [1.0.4] - 2026-11-19
 
 ### Fixed

@@ -7,6 +7,14 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.1.15] - 2026-12-09
+
+### Fixed
+
+- US spelling in the sponsor inquiry: its section on `sponsors.html` now has the id `inquire` (it was `enquire`), so
+  link to it as `sponsors.html#inquire`. If your own links used `#enquire`, update them. The page looks and works
+  the same.
+
 ## [1.1.14] - 2026-12-08
 
 ### Fixed

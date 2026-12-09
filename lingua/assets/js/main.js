@@ -345,7 +345,7 @@
     $('[data-course-field="syllabus"]').innerHTML = syllabusHTML(c);
     $('[data-course-field="teacher-card"]').innerHTML = teacherHTML(t);
     $('[data-course-field="places"]').innerHTML = icon('users', 'size-4 shrink-0 text-brand') + '<span>' + placesLabel(c) + '</span>';
-    $('[data-course-enrol]').href = 'enroll.html?course=' + c.id + '#enrol';
+    $('[data-course-enrol]').href = 'enroll.html?course=' + c.id + '#enroll';
     $('[data-course-placement]').href = 'placement.html?lang=' + c.lang;
     root.dataset.courseId = c.id;
     $('[data-related-title]').textContent = 'More ' + l.name + ' courses';
@@ -533,7 +533,7 @@
         : 'We don\'t run a ' + lang.name + ' ' + lv.code + ' course this term. The closest is:';
       $('[data-result-courses]', result).innerHTML = recs.map(function (c) { return courseCardHTML(c, 'h3'); }).join('');
       var enrol = $('[data-result-enrol]', result);
-      enrol.href = 'enroll.html?course=' + recs[0].id + '#enrol';
+      enrol.href = 'enroll.html?course=' + recs[0].id + '#enroll';
       enrol.textContent = 'Enroll in ' + recs[0].title;
       var all = $('[data-result-all]', result);
       all.href = 'courses.html?lang=' + lang.id;

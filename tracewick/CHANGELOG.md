@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-09
+
+### Fixed
+
+- US spelling in the pricing estimate: the Organization plan's value is now `organization` (it was
+  `organisation`), in the plan menu and in `PLANS` in `main.js`. An estimate saved with the old value is still
+  read. The pages look and work the same.
+
 ## [1.0.3] - 2026-11-19
 
 ### Fixed

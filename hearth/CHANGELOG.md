@@ -4,6 +4,16 @@ All notable changes to the Hearth template (HTML + Tailwind CSS) are documented 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the template uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.9] - 2026-12-09
+
+### Fixed
+
+- US spelling in the booking inquiry on the rooms page: the form is `rooms.html#inquiry` (it was `#enquiry`), with
+  the ids `inquiry-title`, `inquiry-success` and `inquiry-name` and so on, and the room buttons use
+  `data-inquire` (it was `data-enquire`). If your own links point at the old anchor, update them. The helper that
+  works out the time at the inn is now `nowLocal()` (it was `nowLondon()`, though it always used Eastern time).
+  The page looks and works the same, and a half-written inquiry saved in the browser is kept.
+
 ## [1.0.8] - 2026-11-19
 
 ### Fixed

@@ -10,7 +10,7 @@ way a real school would write them. The look is a field notebook: cream paper, g
 rust accent, with Vollkorn headings and Commissioner text.
 
 It is plain HTML, Tailwind CSS v4 and one vanilla JavaScript file, with no dependencies. This guide covers version
-**1.0.6** of the HTML version. The template page, with a live demo, is at
+**1.0.7** of the HTML version. The template page, with a live demo, is at
 [freeframe.dev/templates/sprout](https://freeframe.dev/templates/sprout).
 
 ## Quick start
@@ -40,7 +40,7 @@ aren't already used (see [Building and deploying](#building-and-deploying)).
 | `planner.html` | Bed planner | Bed size and crop, plant count, scale drawing with one mark per plant, too-small and corner-only messages, suggested course with Save |
 | `saved.html` | Shortlist | Saved courses with their next dates, enrollment requests made on this device, clear and remove buttons |
 | `about.html` | About the school | Founder's note, map of the plot, numbers, instructor cards, values |
-| `visit.html` | Visit and contact | Inquiry form, address, hours, sketch map, travel notes, accessibility statement (`#access`), booking terms (`#terms`), student safety (`#safeguarding`), FAQ (`#faq`) |
+| `visit.html` | Visit and contact | Inquiry form, address, hours, sketch map, travel notes, accessibility statement (`#access`), booking terms (`#terms`), student safety (`#student-safety`), FAQ (`#faq`) |
 | `404.html` | Page not found | Links back to the home page, courses and schedule |
 
 ## Project structure
@@ -310,7 +310,7 @@ business day", the reply time the visit page already promises); change them to m
 | Form | Where | Validates |
 |------|-------|-----------|
 | Enrollment request | `enroll.html`, `[data-enrol-form]` | Course, date, people, experience, name, email, optional US phone, terms |
-| Inquiry | `visit.html`, `[data-enquiry-form]` | Name (2+ characters), email, message (10–1,500 characters); topic is a select |
+| Inquiry | `visit.html`, `[data-inquiry-form]` | Name (2+ characters), email, message (10–1,500 characters); topic is a select |
 | Bed planner | `planner.html`, `[data-planner]` | Width and length (0.5–30 ft), crop |
 
 `visit.html?topic=<course id>` (or `general`, `visit`, `access`, `group`) preselects the inquiry topic; course pages
@@ -326,13 +326,13 @@ const response = await fetch('https://formspree.io/f/your-id', {
   headers: { Accept: 'application/json' }
 });
 if (!response.ok) { /* show an error message and keep the form */ return; }
-// then hide the form and show [data-enquiry-done]
+// then hide the form and show [data-inquiry-done]
 ```
 
 Make the submit handler `async` to use `await`. The enrollment form works the same way (section 11, the submit
 handler): send `new FormData(form)` to your booking system or form service, and only show the confirmation and save
 the request once the response is OK. If your booking system or form service returns its own reference, put it in
-`[data-done-ref]` or `[data-enquiry-ref]` instead of the one made in the browser. If you take payment online, link to
+`[data-done-ref]` or `[data-inquiry-ref]` instead of the one made in the browser. If you take payment online, link to
 your payment page from the confirmation rather than collecting card details in this form.
 
 ## Saved data (localStorage)

@@ -149,7 +149,7 @@ A repair has this shape; add it to `SERVICES` and provide the named drawing:
   id: "chain",
   name: "Chain replacement",
   category: "Drivetrain",
-  labour: 2000,
+  labor: 2000,
   parts: 3500,
   minutes: 25,
   mechanic: "bertram",

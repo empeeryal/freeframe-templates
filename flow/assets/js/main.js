@@ -727,7 +727,7 @@
     var id = el.getAttribute('data-event-short');
     if (has(EVENTS, id)) el.textContent = eventShort(EVENT_DATES[id]);
   });
-  $$('[data-enquiry-form] select[name="event"] option').forEach(function (opt) {
+  $$('[data-inquiry-form] select[name="event"] option').forEach(function (opt) {
     var id = opt.value;
     if (!has(EVENTS, id)) return;
     if (isPast(id)) opt.remove();
@@ -767,14 +767,14 @@
       });
     });
   }
-  $$('[data-enquire]').forEach(function (a) {
+  $$('[data-inquire]').forEach(function (a) {
     a.addEventListener('click', function () {
-      var id = a.getAttribute('data-enquire'), sel = $('[data-enquiry-form] select[name="event"]');
+      var id = a.getAttribute('data-inquire'), sel = $('[data-inquiry-form] select[name="event"]');
       if (sel && has(EVENTS, id)) sel.value = id;
     });
   });
   (function () {
-    var sel = $('[data-enquiry-form] select[name="event"]');
+    var sel = $('[data-inquiry-form] select[name="event"]');
     var id = new URLSearchParams(window.location.search).get('event');
     if (sel && id && has(EVENTS, id) && $('option[value="' + id + '"]', sel)) sel.value = id;
   })();

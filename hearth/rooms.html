@@ -164,26 +164,26 @@
       </div>
     </section>
 
-    <section class="container-x grid gap-10 py-16 lg:grid-cols-[1.2fr_1fr] lg:py-20" aria-labelledby="enquiry-title">
+    <section class="container-x grid gap-10 py-16 lg:grid-cols-[1.2fr_1fr] lg:py-20" aria-labelledby="inquiry-title">
       <div>
         <p class="eyebrow">Book</p>
-        <h2 id="enquiry-title" class="display press mt-3 text-4xl sm:text-5xl">Send a booking inquiry</h2>
+        <h2 id="inquiry-title" class="display press mt-3 text-4xl sm:text-5xl">Send a booking inquiry</h2>
         <p class="mt-4 text-lg text-muted">We&rsquo;re a small inn, so a person reads every inquiry and replies within a day with a booking link. Nothing is charged until you confirm.</p>
-        <p class="panel mt-6 p-4 font-display font-semibold" data-enquiry-summary>No dates chosen yet: check your dates above first, or just ask us below.</p>
+        <p class="panel mt-6 p-4 font-display font-semibold" data-inquiry-summary>No dates chosen yet: check your dates above first, or just ask us below.</p>
         <!-- Demo form: nothing is sent. Connect it in assets/js/main.js (initForms), see DOCS.md "Forms". -->
-        <form id="enquiry" class="mt-6 grid gap-5 sm:grid-cols-2" data-validate data-success="enquiry-success" data-hide-on-success novalidate>
-          <div><label class="field-label" for="enquiry-name">Your name</label><input class="field" id="enquiry-name" name="name" type="text" autocomplete="name" required data-required-msg="Tell us your name." aria-describedby="enquiry-name-error"><p class="field-error" id="enquiry-name-error" aria-live="polite"></p></div>
-          <div><label class="field-label" for="enquiry-email">Email</label><input class="field" id="enquiry-email" name="email" type="email" autocomplete="email" required data-required-msg="We need an email address to reply." aria-describedby="enquiry-email-error"><p class="field-error" id="enquiry-email-error" aria-live="polite"></p></div>
-          <div><label class="field-label" for="enquiry-phone">Phone <span class="font-normal text-muted">(optional)</span></label><input class="field" id="enquiry-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="enquiry-phone-error"><p class="field-error" id="enquiry-phone-error" aria-live="polite"></p></div>
-          <div><label class="field-label" for="enquiry-arrival">Arriving around</label><select class="field" id="enquiry-arrival" name="arrival"><option>3pm &ndash; 5pm</option><option>5pm &ndash; 7pm</option><option>7pm &ndash; 9pm</option><option>After 9pm</option></select></div>
-          <div class="sm:col-span-2"><label class="field-label" for="enquiry-message">Anything we should know?</label><textarea class="field min-h-28" id="enquiry-message" name="message" rows="4" data-maxlength="1000" placeholder="Dietary needs, a celebration, the dog's name&hellip;" aria-describedby="enquiry-message-error"></textarea><p class="field-error" id="enquiry-message-error" aria-live="polite"></p></div>
+        <form id="inquiry" class="mt-6 grid gap-5 sm:grid-cols-2" data-validate data-success="inquiry-success" data-hide-on-success novalidate>
+          <div><label class="field-label" for="inquiry-name">Your name</label><input class="field" id="inquiry-name" name="name" type="text" autocomplete="name" required data-required-msg="Tell us your name." aria-describedby="inquiry-name-error"><p class="field-error" id="inquiry-name-error" aria-live="polite"></p></div>
+          <div><label class="field-label" for="inquiry-email">Email</label><input class="field" id="inquiry-email" name="email" type="email" autocomplete="email" required data-required-msg="We need an email address to reply." aria-describedby="inquiry-email-error"><p class="field-error" id="inquiry-email-error" aria-live="polite"></p></div>
+          <div><label class="field-label" for="inquiry-phone">Phone <span class="font-normal text-muted">(optional)</span></label><input class="field" id="inquiry-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="inquiry-phone-error"><p class="field-error" id="inquiry-phone-error" aria-live="polite"></p></div>
+          <div><label class="field-label" for="inquiry-arrival">Arriving around</label><select class="field" id="inquiry-arrival" name="arrival"><option>3pm &ndash; 5pm</option><option>5pm &ndash; 7pm</option><option>7pm &ndash; 9pm</option><option>After 9pm</option></select></div>
+          <div class="sm:col-span-2"><label class="field-label" for="inquiry-message">Anything we should know?</label><textarea class="field min-h-28" id="inquiry-message" name="message" rows="4" data-maxlength="1000" placeholder="Dietary needs, a celebration, the dog's name&hellip;" aria-describedby="inquiry-message-error"></textarea><p class="field-error" id="inquiry-message-error" aria-live="polite"></p></div>
           <div class="flex flex-wrap items-center gap-4 sm:col-span-2"><button type="submit" class="btn-primary">Send inquiry</button><button type="button" class="link font-display font-semibold" data-clear-draft>Clear saved details</button></div>
           <p class="text-[0.95rem] text-muted sm:col-span-2">Your dates and details are kept on this device only, so you can come back to them.</p>
         </form>
-        <div id="enquiry-success" class="card mt-6 p-6" tabindex="-1" role="status" hidden data-success-panel>
+        <div id="inquiry-success" class="card mt-6 p-6" tabindex="-1" role="status" hidden data-success-panel>
           <p class="font-display text-2xl font-bold">Thank you<span data-success-name></span>.</p>
           <p class="mt-2">Your inquiry is with us. A person reads every one and replies within a day with a booking link; nothing is charged until you confirm. Your reference is <strong class="font-display" data-success-ref></strong>.</p>
-          <button type="button" class="btn-paper btn-sm mt-4" data-form-again="enquiry">Send another</button>
+          <button type="button" class="btn-paper btn-sm mt-4" data-form-again="inquiry">Send another</button>
         </div>
       </div>
       <aside class="panel h-fit p-6" aria-labelledby="policy-title">

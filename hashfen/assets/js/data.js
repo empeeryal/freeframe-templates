@@ -18,7 +18,7 @@ window.HASHFEN_DATA = {
       use: "Payments and multi-party accounting",
       risk: "Validator concentration and token-price sensitivity",
       note: "Use the base transfer for a first pass, then add contract work separately.",
-      colour: "#c5f36d",
+      color: "#c5f36d",
       art: "assets/img/velcrux.svg",
       index: 1,
       checks: [
@@ -58,7 +58,7 @@ window.HASHFEN_DATA = {
       use: "Scheduled transfers and repeated contract calls",
       risk: "Challenge windows and sequencer availability",
       note: "Batching reduces the modeled execution fee; it does not remove settlement delay.",
-      colour: "#bea6f5",
+      color: "#bea6f5",
       art: "assets/img/orvenna.svg",
       index: 2,
       checks: [
@@ -98,7 +98,7 @@ window.HASHFEN_DATA = {
       use: "Treasury operations and reconciliation",
       risk: "Delegate selection and governance changes",
       note: "A shorter target is not a guarantee. Keep a separate exception route for delayed transfers.",
-      colour: "#f3b780",
+      color: "#f3b780",
       art: "assets/img/brontis.svg",
       index: 3,
       checks: [
@@ -138,7 +138,7 @@ window.HASHFEN_DATA = {
       use: "Large batches and application settlement",
       risk: "Proof-system complexity and bridge dependencies",
       note: "Record the proof publication cadence alongside the unit execution fee.",
-      colour: "#97d7cb",
+      color: "#97d7cb",
       art: "assets/img/kestrae.svg",
       index: 4,
       checks: [
@@ -178,7 +178,7 @@ window.HASHFEN_DATA = {
       use: "Closed business processes and partner networks",
       risk: "Operator trust and limited independent verification",
       note: "Decide who may change the validator set before comparing the cost line.",
-      colour: "#f3c96b",
+      color: "#f3c96b",
       art: "assets/img/varnode.svg",
       index: 5,
       checks: [
@@ -218,7 +218,7 @@ window.HASHFEN_DATA = {
       use: "Periodic accounting and settlement records",
       risk: "Fee movement and validator diversity",
       note: "Compare the end-to-end waiting allowance with the operational review time.",
-      colour: "#cbb5e8",
+      color: "#cbb5e8",
       art: "assets/img/eltaris.svg",
       index: 6,
       checks: [
@@ -258,7 +258,7 @@ window.HASHFEN_DATA = {
       use: "Metered application activity and grouped writes",
       risk: "Data availability and proof publication",
       note: "Measure payload sizes first. A single fee-unit figure can hide a very different data bill.",
-      colour: "#a3c9ec",
+      color: "#a3c9ec",
       art: "assets/img/quenvox.svg",
       index: 7,
       checks: [
@@ -298,7 +298,7 @@ window.HASHFEN_DATA = {
       use: "Shared ledgers and partner reporting",
       risk: "Membership rules and recovery procedures",
       note: "Write down the membership and exit rules before assigning a confidence label.",
-      colour: "#e9b7c8",
+      color: "#e9b7c8",
       art: "assets/img/nimbril.svg",
       index: 8,
       checks: [
@@ -338,7 +338,7 @@ window.HASHFEN_DATA = {
       use: "Cross-team research and cost baselines",
       risk: "Client diversity and workload competition",
       note: "Keep a common transfer assumption when comparing this profile with another layer.",
-      colour: "#b7df86",
+      color: "#b7df86",
       art: "assets/img/talvoro.svg",
       index: 9,
       checks: [
@@ -378,7 +378,7 @@ window.HASHFEN_DATA = {
       use: "Non-urgent grouped operations",
       risk: "Challenge duration and bridge exit timing",
       note: "Separate cheap execution from the time until an external counterparty will accept settlement.",
-      colour: "#d5a9f0",
+      color: "#d5a9f0",
       art: "assets/img/ivexel.svg",
       index: 10,
       checks: [
@@ -418,7 +418,7 @@ window.HASHFEN_DATA = {
       use: "Inventory records and internal service events",
       risk: "Permissioning and operator continuity",
       note: "A defined operating boundary can simplify planning, but also narrows independent access.",
-      colour: "#e8c388",
+      color: "#e8c388",
       art: "assets/img/solbrin.svg",
       index: 11,
       checks: [
@@ -458,7 +458,7 @@ window.HASHFEN_DATA = {
       use: "Repeatable research briefs and settlement comparison",
       risk: "Stake concentration and governance participation",
       note: "Treat the profile as an editable starting point. Record why each assumption changed.",
-      colour: "#b4d4cf",
+      color: "#b4d4cf",
       art: "assets/img/wyndra.svg",
       index: 12,
       checks: [

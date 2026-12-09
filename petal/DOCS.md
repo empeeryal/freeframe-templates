@@ -9,7 +9,7 @@ delivery calendar and a gift message, a cart saved in the browser with a ZIP cod
 charges, a demo checkout, a flower subscription builder with the savings worked out, a weddings and events
 page with an estimate and inquiry form, a day-by-day flower care guide, an about and contact page and a 404
 page. It is plain HTML with Tailwind CSS v4 and one vanilla JavaScript file, with no build step needed to use
-it. This guide covers version 1.0.7. See it live at
+it. This guide covers version 1.0.8. See it live at
 [freeframe.dev/templates/petal](https://freeframe.dev/templates/petal).
 
 ## Quick start
@@ -34,7 +34,7 @@ for example `index.html?now=2026-10-17T12:58` (two minutes before the cut-off) o
 | File | Purpose | Notable sections and features |
 |------|---------|-------------------------------|
 | `index.html` | Home | Seasonal hero with the bouquet drawn in the season's colors, live same-day countdown, "in season now" list, bestsellers (from the product data), shop by occasion with counts, how delivery works, ZIP code checker, subscription teaser, reviews |
-| `shop.html` | Shop | Occasion, color and price filters, sort, live result count, shareable links (`shop.html?occasion=birthday&colour=pink&price=under-60&sort=price-asc`), empty state |
+| `shop.html` | Shop | Occasion, color and price filters, sort, live result count, shareable links (`shop.html?occasion=birthday&color=pink&price=under-60&sort=price-asc`), empty state |
 | `product.html` | Product | `product.html?id=peony-blush&size=generous`: three sizes with prices, delivery calendar, gift message with counter and card preview, add to cart, related bouquets |
 | `basket.html` | Cart | Lines with delivery day, quantity and gift message, ZIP code check, delivery charge per delivery day, total, notice when a saved date has passed, last order when empty |
 | `checkout.html` | Checkout (demo) | Recipient, address, ZIP code check, your details, demo card, validation, order number and confirmation |
@@ -126,7 +126,7 @@ Text lives in the HTML files. Everything the scripts work from is at the top of 
 | `KEEP_DEMO_CURRENT`, `DEMO_ANCHOR`, `FULLY_BOOKED` | Fully booked days (see [Fully booked days](#fully-booked-days)) |
 | `ZONES` | Delivery zones: `id`, `label`, ZIP codes in `districts`, `fee` per delivery day, `sameDay` |
 | `SEASONS` | Months and "in season now" flowers for spring, summer, fall (the `autumn` key) and winter |
-| `OCCASIONS`, `COLOURS`, `PRICE_BANDS`, `SORTS` | Shop filter options (keys are what goes in the URL) |
+| `OCCASIONS`, `COLORS`, `PRICE_BANDS`, `SORTS` | Shop filter options (keys are what goes in the URL) |
 | `SIZES`, `SIZE_ORDER` | `classic`, `generous`, `abundant`: label, price on top of the classic price (`add`), stems text and extra flowers in the drawing |
 | `PRODUCTS` | Every bouquet |
 | `SUBSCRIPTION` | Plans (`perYear`, `discount`, `every` in days), sizes with their one-off price, delivery `days`, dates shown |
@@ -137,7 +137,7 @@ Add a bouquet by adding an object to `PRODUCTS`:
 
 ```js
 { id: 'sweet-pea-jar', name: 'Sweet Pea Jar', price: 50, tint: 'tint-purple',
-  occasions: ['thank-you', 'just-because'], colours: ['pink', 'purple'],
+  occasions: ['thank-you', 'just-because'], colors: ['pink', 'purple'],
   blurb: 'A mason jar of scented sweet peas, picked that morning.',
   details: 'March to May only. They last four or five days and smell wonderful.',
   art: { wrap: 'jug', jug: '#ffffff', rim: '#8e5bd6', shape: 'loose', foliage: 'fern',
@@ -150,7 +150,7 @@ Add a bouquet by adding an object to `PRODUCTS`:
 | `price` | Classic size, in dollars; the other sizes add `SIZES[size].add` |
 | `tint` | Card background: `tint-pink`, `tint-yellow`, `tint-blue`, `tint-green`, `tint-purple`, `tint-snow` or `tint-season` |
 | `bestseller` | Optional: 1 to 4, its place on the home page |
-| `occasions`, `colours` | Keys from `OCCASIONS` and `COLOURS` (the shop filters) |
+| `occasions`, `colors` | Keys from `OCCASIONS` and `COLORS` (the shop filters) |
 | `blurb`, `details` | Short and long descriptions |
 | `art` | How it's drawn (see [Images and artwork](#images-and-artwork)) |
 
@@ -219,8 +219,8 @@ your dates will be shifted too.
 
 ### Shop filters
 
-`initShop()` renders the filter buttons from `OCCASIONS`, `COLOURS` and `PRICE_BANDS` (classic price) and the
-sort menu from `SORTS`. Pressing a button again clears it. The URL is kept in step (`?occasion=`, `?colour=`,
+`initShop()` renders the filter buttons from `OCCASIONS`, `COLORS` and `PRICE_BANDS` (classic price) and the
+sort menu from `SORTS`. Pressing a button again clears it. The URL is kept in step (`?occasion=`, `?color=`,
 `?price=`, `?sort=`) so a filtered page can be shared. Values from the URL are only used if they are a key of
 the matching constant. The filters are buttons with `aria-pressed`, grouped and labeled, and the result count
 ("4 bouquets · birthday, pink") is a live region.
@@ -318,7 +318,7 @@ the `.back-to-top` styles in `src/input.css` to drop it.
 |------|-------|-----------|
 | Flower note sign-up (`data-form="newsletter"`) | Footer, every page | Email |
 | ZIP code checker (`data-form="zone-check"`) | `index.html` | ZIP code format, then the zone |
-| ZIP code (`#postcode-form`) | `basket.html` | ZIP code in a delivery zone |
+| ZIP code (`#zip-form`) | `basket.html` | ZIP code in a delivery zone |
 | Checkout (`#checkout-form`) | `checkout.html` | Recipient, address, city or town, ZIP code in a zone, optional phone, notes up to 150 characters, your name, email and phone, card, expiration, CVC, confirmation box |
 | Subscription (`#sub-form`) | `subscriptions.html` | Name, email, ZIP code in a zone |
 | Wedding inquiry (`#wedding-form`) | `weddings.html` | Names, email, optional phone, date at least 8 weeks and at most 2 years ahead, guests 1–400, venue, message up to 600 characters |

@@ -233,10 +233,10 @@
   }
 
   /* ------------------------------------------------------------------
-   * 3. Maine time and demo dates (londonParts keeps its old name; it reads TIME_ZONE). Calendar dates are 'YYYY-MM-DD' strings and day numbers
+   * 3. Maine time and demo dates (localParts reads TIME_ZONE). Calendar dates are 'YYYY-MM-DD' strings and day numbers
    *    (days since 1970-01-01), so daylight saving never shifts them.
    * ------------------------------------------------------------------ */
-  var londonParts = (function () {
+  var localParts = (function () {
     var fmt;
     try { fmt = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); } catch (e) { fmt = null; }
     return function (date) {
@@ -250,7 +250,7 @@
   function isoOf(day) { var d = new Date(day * 864e5); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
   function weekdayOf(day) { return (day + 4) % 7; } // 1970-01-01 was a Thursday
   function today() {
-    var p = londonParts(new Date());
+    var p = localParts(new Date());
     var iso = p.y + '-' + pad(p.m) + '-' + pad(p.d);
     return { iso: iso, day: dayNumber(iso), y: p.y, m: p.m, minutes: p.hh * 60 + p.mm };
   }
@@ -613,13 +613,13 @@
   /* ------------------------------------------------------------------
    * 9. Reserve: model, ZIP code check, contact; saved for returning visitors
    * ------------------------------------------------------------------ */
-  function districtOf(postcode) {
+  function districtOf(zip) {
     // A US ZIP code: 5 digits, with an optional +4. The district is the 5-digit ZIP.
-    var pc = String(postcode || '').replace(/\s+/g, '');
+    var pc = String(zip || '').replace(/\s+/g, '');
     if (!/^\d{5}(-\d{4})?$/.test(pc)) return null;
     return pc.slice(0, 5);
   }
-  function formatPostcode(postcode) { return String(postcode).replace(/\s+/g, ''); }
+  function formatZip(zip) { return String(zip).replace(/\s+/g, ''); }
   function surveyMonth() {
     var m = NOW.m - 1 + SURVEY_LEAD_MONTHS;
     return MONTHS[m % 12] + ' ' + (NOW.y + Math.floor(m / 12));
@@ -669,8 +669,8 @@
       if (err) err.textContent = msg || '';
       return !msg;
     }
-    function checkPostcode(show) {
-      var input = $('#res-postcode'), out = $('[data-postcode-result]');
+    function checkZip(show) {
+      var input = $('#res-zip'), out = $('[data-zip-result]');
       var d = districtOf(input.value);
       if (!input.value.trim()) { setError(input, 'Enter your ZIP code.'); out.hidden = true; return null; }
       if (!d) { setError(input, 'Enter a 5-digit ZIP code, like 04401.'); out.hidden = true; return null; }
@@ -693,7 +693,7 @@
         err.textContent = picked ? '' : 'Choose a model. Not sure? Pick the one for your home type; the home assessment confirms it.';
         return !!picked;
       }
-      if (i === 1) return !!checkPostcode(true);
+      if (i === 1) return !!checkZip(true);
       var ok = true;
       var name = $('#res-name'), email = $('#res-email'), phone = $('#res-phone');
       ok = setError(name, name.value.trim() ? '' : 'Enter your name.') && ok;
@@ -711,21 +711,21 @@
       });
     });
     $$('[data-back]', form).forEach(function (b) { b.addEventListener('click', function () { showStep(current - 1); $('legend', steps[current]).focus(); }); });
-    $('[data-check-postcode]', form).addEventListener('click', function () { checkPostcode(true); });
-    $('#res-postcode').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); checkPostcode(true); } });
+    $('[data-check-zip]', form).addEventListener('click', function () { checkZip(true); });
+    $('#res-zip').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); checkZip(true); } });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (current < steps.length - 1) { $('[data-next]', steps[current]).click(); return; }
       if (!validateStep(2)) { var bad = $('[aria-invalid="true"]', form); if (bad) bad.focus(); return; }
-      var pc = checkPostcode(false);
+      var pc = checkZip(false);
       // To connect a real backend, POST the form here (e.g. fetch('https://formspree.io/f/yourid',
       // { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })) and only
       // save and show the success state when it answers OK. See DOCS.md "Forms".
       var r = {
         ref: editing ? editing.ref : 'HL-' + pc.district.replace(/[^A-Z0-9]/g, '').slice(0, 5) + '-' + refCode('X').slice(2),
         model: $('input[name="model"]:checked', form).value,
-        postcode: formatPostcode($('#res-postcode').value),
+        postcode: formatZip($('#res-zip').value),
         name: $('#res-name').value.trim(),
         email: $('#res-email').value.trim(),
         phone: $('#res-phone').value.trim(),
@@ -750,7 +750,7 @@
       $('[data-res-place]', panel).textContent = num(r.place);
       $('[data-res-ref]', panel).textContent = r.ref;
       $('[data-res-model]', panel).textContent = MODELS[r.model].name;
-      $('[data-res-postcode]', panel).textContent = r.postcode;
+      $('[data-res-zip]', panel).textContent = r.postcode;
       $('[data-res-date]', panel).textContent = longDate(r.created);
       $('[data-res-next]', panel).textContent = c.covered
         ? 'We install in ' + r.district + '. Our team will email ' + r.email + ' to book a home assessment, with first slots from ' + surveyMonth() + '.'
@@ -762,7 +762,7 @@
         var r = loadReservation(); if (!r) return;
         editing = r;
         $('input[name="model"][value="' + r.model + '"]', form).checked = true;
-        $('#res-postcode').value = r.postcode; $('#res-name').value = r.name; $('#res-email').value = r.email; $('#res-phone').value = r.phone; $('#res-updates').checked = r.updates;
+        $('#res-zip').value = r.postcode; $('#res-name').value = r.name; $('#res-email').value = r.email; $('#res-phone').value = r.phone; $('#res-updates').checked = r.updates;
         savedPanel.hidden = true; success.hidden = true; form.hidden = false; showStep(0);
         $('legend', steps[0]).setAttribute('tabindex', '-1'); $('legend', steps[0]).focus();
       });

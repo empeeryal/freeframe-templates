@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.11] - 2026-12-09
+
+### Fixed
+
+- US spelling in the enrollment form: the link to the form is now `enroll.html?course=<id>#enroll` (it was
+  `#enrol`), from the course pages and the placement test result, and the form's ids are `enroll`, `enroll-title`
+  and `enroll-form`. If your own links use the old anchor, update them. Saved drafts are kept, and the page looks
+  and works the same.
+
 ## [1.0.10] - 2026-12-04
 
 ### Fixed

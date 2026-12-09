@@ -7,6 +7,15 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-09
+
+### Fixed
+
+- US spelling in the catering inquiry: the form now sends the delivery ZIP code as `zip` (it was `postcode`); update
+  any rule in your form service that used the old name. The link to the form is now `catering.html#inquiry` (it was
+  `#enquiry`), the form heading's id is `inquiry-title`, the ZIP code field's id is `c-zip` and its validation rule
+  is `data-validate="zip"`. The page looks and works the same.
+
 ## [1.0.8] - 2026-11-19
 
 ### Fixed

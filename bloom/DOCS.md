@@ -7,7 +7,7 @@ salon at 48 Burns Court, Sarasota, Florida. It's built with plain HTML5, Tailwin
 no dependencies. Highlights are a five-step booking wizard that works out real time slots from business hours, staff
 business days and treatment length, level-based pricing (stylist, senior, director), a gift card builder with a live
 preview, filterable service and team pages, a gallery with saved looks and a lightbox, a before/after slider and a live
-"Open now" status. This guide covers version 1.0.12. Live demo:
+"Open now" status. This guide covers version 1.0.13. Live demo:
 [freeframe.dev/templates/bloom](https://freeframe.dev/templates/bloom).
 
 ## Quick start
@@ -164,7 +164,7 @@ The checkbox `value` must equal the service `id`; the script reads name, duratio
 
 To add a team member, add an entry to `BLOOM.team` (`days` uses 0 for Sunday to 6 for Saturday; `cats` lists the
 categories they can do), add `assets/img/team/<id>.svg` (the booking wizard loads the portrait from that path), and add
-their card to `team.html` with `data-team-member data-cats="hair colour"`.
+their card to `team.html` with `data-team-member data-cats="hair color"`.
 
 Contact details are repeated in every page and in `BLOOM.salon`. Search and replace `(941) 555-0173`,
 `+19415550173` (used in `tel:` links), `hello@bloomhairspa.example` and `48 Burns Court`.
@@ -267,7 +267,7 @@ change the `21` in `renderDates()`.
 ### Level-based pricing
 
 `priceFor(service, levelId)` multiplies the base `price` by the team member's level `multiplier`, but only for the
-`hair` and `colour` categories. Nails, skin and massage cost the same with anyone. Results are rounded to whole dollars.
+`hair` and `color` categories. Nails, skin and massage cost the same with anyone. Results are rounded to whole dollars.
 
 | Treatment | Stylist | Senior (×1.2) | Director (×1.4) |
 |-----------|---------|---------------|-----------------|
@@ -291,22 +291,22 @@ their local time. The rows in the hours tables are HTML; keep them in step with 
 
 ### Services filter
 
-On `services.html`, `[data-services]` contains filter buttons with `data-filter` (`all`, `hair`, `colour`, `nails`,
+On `services.html`, `[data-services]` contains filter buttons with `data-filter` (`all`, `hair`, `color`, `nails`,
 `skin`, `massage`) and one `<section data-service-group="hair">` per category. Choosing a filter hides the other groups,
 sets `aria-pressed` and updates `[data-services-count]` ("5 treatments in Hair"), a polite live region. Link to
-`services.html?category=colour` to open with a category selected.
+`services.html?category=color` to open with a category selected.
 
 ### Team filter
 
 On `team.html`, `[data-team]` has buttons with `data-team-filter` and cards with `data-team-member` and
-`data-cats="hair colour"` (space-separated). The count (`[data-team-count]`) is a live region. Each card links to
+`data-cats="hair color"` (space-separated). The count (`[data-team-count]`) is a live region. Each card links to
 `book.html?stylist=<id>`.
 
 ### Gallery and saved looks
 
 On `gallery.html`, `[data-gallery]` contains:
 
-- filter buttons with `data-look-filter` (`all`, `colour`, `cuts`, `bridal`, `nails`, `skin`),
+- filter buttons with `data-look-filter` (`all`, `color`, `cuts`, `bridal`, `nails`, `skin`),
 - a "Saved" toggle (`data-saved-toggle`) and its count (`data-saved-count`),
 - one `<li data-look="<id>" data-cat="<cat>">` per look, with an open button (`data-look-open="N"`, the index into
   `BLOOM.looks`) and a heart button (`data-save="<id>"`, `aria-pressed`),

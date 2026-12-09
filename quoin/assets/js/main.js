@@ -644,21 +644,21 @@
     });
     $("[data-print-board]").addEventListener("click", () => window.print());
   }
-  function normalisePostcode(value) {
+  function normalizeZip(value) {
     return cleanText(value, 10).replace(/\s/g, "");
   }
   // A 5-digit ZIP code with an optional +4.
-  const POSTCODE_PATTERN = /^(?!000)\d{5}(-?\d{4})?$/;
+  const ZIP_PATTERN = /^(?!000)\d{5}(-?\d{4})?$/;
   // Routes without a guide price: Puerto Rico and the US Virgin Islands (006-009), Hawaii and the
   // Pacific territories (967-969), Alaska (995-999) and military addresses (090-098, 340, 962-966).
   // These get an individual carrier quote instead.
   const INDIVIDUAL_AREAS = ["006", "007", "008", "009", "340"];
   const INDIVIDUAL_DISTRICTS = /^(09[0-8]|96[2-9]|99[5-9])/;
   function deliveryQuote(value, weight) {
-    const postcode = normalisePostcode(value);
-    if (!POSTCODE_PATTERN.test(postcode)) return { error: "Enter a 5-digit ZIP code, such as 12180." };
-    const area = postcode.slice(0, 3);
-    const outward = postcode.slice(0, 5);
+    const zip = normalizeZip(value);
+    if (!ZIP_PATTERN.test(zip)) return { error: "Enter a 5-digit ZIP code, such as 12180." };
+    const area = zip.slice(0, 3);
+    const outward = zip.slice(0, 5);
     if (INDIVIDUAL_AREAS.includes(area) || INDIVIDUAL_DISTRICTS.test(outward))
       return {
         individual: true,
@@ -688,15 +688,15 @@
       event.preventDefault();
       const weights = { small: 20, medium: 100, heavy: 250 };
       const weight = own(weights, form.elements.load.value) ? weights[form.elements.load.value] : 10;
-      const result = deliveryQuote(form.elements.postcode.value, weight);
+      const result = deliveryQuote(form.elements.zip.value, weight);
       $("#delivery-error").textContent = result.error || "";
-      form.elements.postcode.setAttribute("aria-invalid", String(Boolean(result.error)));
+      form.elements.zip.setAttribute("aria-invalid", String(Boolean(result.error)));
       $("[data-delivery-result]").textContent = result.error
         ? ""
         : result.individual
           ? result.message
           : `${money(result.price)} guide price to ${result.area} for up to ${weight} lb. ${result.note}`;
-      if (result.error) form.elements.postcode.focus();
+      if (result.error) form.elements.zip.focus();
     });
   }
   function setFieldError(form, name, message, selector = "data-error") {
@@ -773,7 +773,7 @@
   // The checkout's delivery choice, for the summary and the confirmation.
   function checkoutDelivery(form) {
     if (form.elements.method.value !== "delivery") return { method: "collect" };
-    const quote = deliveryQuote(form.elements.postcode.value, basketWeight());
+    const quote = deliveryQuote(form.elements.zip.value, basketWeight());
     if (quote.error) return { method: "delivery" };
     return { method: "delivery", ...quote };
   }
@@ -824,18 +824,18 @@
             `<option value="${day.key}">${formatDate(day.date, { weekday: "long", day: "numeric", month: "long" })}</option>`,
         )
         .join("");
-    const postcodeField = $("[data-postcode-field]");
+    const zipField = $("[data-zip-field]");
     const dayField = $("[data-day-field]");
     function update() {
       const delivery = form.elements.method.value === "delivery";
-      postcodeField.hidden = !delivery;
+      zipField.hidden = !delivery;
       dayField.hidden = delivery;
       $("[data-checkout-summary]").innerHTML = summaryMarkup(checkoutDelivery(form));
     }
     form.addEventListener("change", (event) => {
       if (event.target.name === "method") update();
     });
-    form.elements.postcode.addEventListener("input", update);
+    form.elements.zip.addEventListener("input", update);
     form.addEventListener("input", (event) => {
       if (event.target.getAttribute("aria-invalid") === "true") setFieldError(form, event.target.name, "");
     });
@@ -878,10 +878,10 @@
       event.preventDefault();
       const phone = form.elements.phone.value.trim();
       const delivery = form.elements.method.value === "delivery";
-      const quote = delivery ? deliveryQuote(form.elements.postcode.value, basketWeight()) : {};
+      const quote = delivery ? deliveryQuote(form.elements.zip.value, basketWeight()) : {};
       const valid = validateContact(form, {
         phone: validPhone(phone) ? "" : "Enter a phone number we can call, such as (518) 555-0164.",
-        postcode: !delivery || !quote.error ? "" : "Enter the delivery ZIP code, such as 12180.",
+        zip: !delivery || !quote.error ? "" : "Enter the delivery ZIP code, such as 12180.",
       });
       if (!valid || !basket.length) return;
       const goods = basketCost();

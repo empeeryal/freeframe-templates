@@ -2251,7 +2251,7 @@ document.documentElement.classList.add('js');
       field.value = wholeNumber(guests.value, 10, 300, 10);
       showError(field, '');
       $('#c-message').value = $('#c-message').value || 'Roughly ' + $('#cat-pizzas').textContent + ' large pizzas (' + $('#cat-mix').textContent + ') and ' + $('#cat-sides').textContent + ' sides.';
-      $('#enquiry').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      $('#inquiry').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       $('#c-name').focus({ preventScroll: true });
     });
     paint();
@@ -2271,7 +2271,7 @@ document.documentElement.classList.add('js');
     const rule = el.getAttribute('data-validate') || el.type;
     if (rule === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Enter an email address like name@example.com.';
     if (rule === 'tel' && !/^[+()\d\s.-]{10,20}$/.test(v)) return 'Enter a phone number we can call, like (203) 555-0147.';
-    if (rule === 'postcode' && !postcodeDistrict(v)) return 'Enter a 5-digit ZIP code, like 06515.';
+    if (rule === 'zip' && !postcodeDistrict(v)) return 'Enter a 5-digit ZIP code, like 06515.';
     if (rule === 'card' && !/^\d{16}$/.test(v.replace(/\s/g, ''))) return 'Enter the 16-digit card number.';
     if (rule === 'expiry') {
       const m = v.match(/^(\d{2})\s*\/\s*(\d{2})$/);

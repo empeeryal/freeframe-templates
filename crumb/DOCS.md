@@ -8,7 +8,7 @@ oven" board, a preorder catalog with per-day availability and quantity limits, a
 pickup day, time slot and order cut-off, a pickup checkout with an order number and a calendar file, a
 celebration cake builder with a live drawing and price, a café menu with diet filters, an about page and a
 visit page with a wholesale form. It is plain HTML with Tailwind CSS v4 and one vanilla JavaScript file, with
-no build step needed to use it. This guide covers version 1.0.8. See it live at
+no build step needed to use it. This guide covers version 1.0.9. See it live at
 [freeframe.dev/templates/crumb](https://freeframe.dev/templates/crumb).
 
 ## Quick start
@@ -148,7 +148,7 @@ and, optionally, when it usually sells out:
 ```
 
 Café items are `{ name, price, desc, diet }` inside a `CAFE_MENU` section. The cake builder reads `CAKE.sizes`,
-`CAKE.sponges`, `CAKE.fillings`, `CAKE.finishes` and `CAKE.colours`; each option has an `id`, a `label` and a
+`CAKE.sponges`, `CAKE.fillings`, `CAKE.finishes` and `CAKE.colors`; each option has an `id`, a `label` and a
 `price` (a size has `serves`, `factor` and `tiers`, the diameters in inches used for the drawing).
 
 The footer hours, reviews and the café teaser on the home page are plain HTML: update them alongside
@@ -289,7 +289,7 @@ Checkout, Square, SumUp…) before showing the confirmation. Remove the test-mod
 
 | Key | Shape | Notes |
 |-----|-------|-------|
-| `crumb-basket` | `{ lines, date, time, notes }` | `lines` are `{ id, qty }` or `{ id: 'cake', key, cake: { size, sponge, filling, finish, colour, message }, qty: 1 }`; `date` is `YYYY-MM-DD`, `time` is `HH:MM` |
+| `crumb-basket` | `{ lines, date, time, notes }` | `lines` are `{ id, qty }` or `{ id: 'cake', key, cake: { size, sponge, filling, finish, color, message }, qty: 1 }`; `date` is `YYYY-MM-DD`, `time` is `HH:MM` |
 | `crumb-last-order` | `{ number, placedAt, date, time, notes, name, email, phone, payment, lines, total }` | Written at checkout; shown on the empty checkout page |
 
 Everything is checked on every read (`loadBasket()`, `readLastOrder()`): unknown products and cake options

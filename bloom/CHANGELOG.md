@@ -7,6 +7,16 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.13] - 2026-12-09
+
+### Fixed
+
+- US spelling for the Color category: the full color service is now `full-color` (it was `full-colour`), in the
+  booking form's checkbox and in links such as `book.html?service=full-color`, and the category is `color`
+  wherever it appears (`services.html?category=color`, `data-filter`, `data-look-filter`, `data-team-filter`,
+  `data-cats`, `data-cat` and the `cat-color` heading id; it was `colour`). If your own links use the old names,
+  update them. The pages look and work the same.
+
 ## [1.0.12] - 2026-11-19
 
 ### Fixed

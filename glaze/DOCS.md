@@ -7,7 +7,7 @@ JavaScript (no dependencies). The demo brand is **Vennick Clay**, a fictional st
 Las Cruces, New Mexico, run by Celandine Vennick and Tobi Akintola. It sells twelve stoneware pieces in five
 glazes, books workshops, and has a checkout with shipping or pickup. Every pot is drawn in SVG from the
 product data, so the drawing changes when a visitor picks another glaze or size. This guide is for version
-**1.0.6** (see `template.json` and [CHANGELOG.md](CHANGELOG.md)). The template page, with a link to the live
+**1.0.7** (see `template.json` and [CHANGELOG.md](CHANGELOG.md)). The template page, with a link to the live
 demo, is at [freeframe.dev/templates/glaze](https://freeframe.dev/templates/glaze).
 
 All dates and opening times use the studio’s time zone, **America/Denver** (Mountain time), whatever the visitor’s own clock
@@ -128,7 +128,7 @@ sections:
 | `MAX_QTY` | the most of one piece (one glaze and size) per order online: `6` |
 | `DELIVERY` | shipping fee, free-shipping threshold, remote fee, packing and transit days |
 | `MADE_TO_ORDER_DAYS` | business days to make a piece that isn’t in stock: `15` |
-| `REMOTE_POSTCODES`, `NO_POST` | ZIP code prefixes (first three digits) with the remote fee, and ones you can’t ship to |
+| `REMOTE_ZIPS`, `NO_POST` | ZIP code prefixes (first three digits) with the remote fee, and ones you can’t ship to |
 | `WORKSHOPS`, `WORKSHOP_ORDER` | the workshops and their date rules |
 | `RHYTHM_ANCHOR`, `BOOKING_LEAD_DAYS`, `WORKSHOP_HORIZON_DAYS`, `WORKSHOP_MAX_PLACES` | workshop date settings |
 | `DEMO_FULL_PERCENT` | demo availability (see [Workshops](#workshop-booking)) |
@@ -221,7 +221,7 @@ Dates are worked out from today in Mountain time:
 - A piece in stock ships `DELIVERY.dispatchDays` (2) business days from today and arrives 2 to 5
   business days later (`transitDays`). Business days are Monday to Friday, not closed dates.
 - Made-to-order pieces ship after `MADE_TO_ORDER_DAYS` (15) business days.
-- Alaska and Hawaii (`REMOTE_POSTCODES`) take up to three days longer (`remoteExtraDays`) and cost
+- Alaska and Hawaii (`REMOTE_ZIPS`) take up to three days longer (`remoteExtraDays`) and cost
   `DELIVERY.remoteFee` ($28).
 - Pickup is free from the first opening day at least `collectReadyDays` (2) days ahead, or after the
   made-to-order time.

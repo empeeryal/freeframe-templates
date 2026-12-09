@@ -184,7 +184,7 @@ anything else is ignored.
 
 `course.html?id=<course id>` shows that course: `initCoursePage()` fills every `[data-course-field]` (title, chips,
 schedule, start date, length in hours, place, teacher, fee, seats left, overview, outcomes, syllabus and teacher
-tab), points the enroll button to `enroll.html?course=<id>#enrol` and the placement link to
+tab), points the enroll button to `enroll.html?course=<id>#enroll` and the placement link to
 `placement.html?lang=<language>`, rebuilds the related courses (other courses in the same language first) and sets the
 page title. The id is matched in any case; an unknown or missing id shows the course in the markup (the first one).
 Seats left under four are shown in the accent color.
@@ -231,7 +231,7 @@ kept in the URL (`?lang=&format=&time=`, any case). Code: `initTimetable()`.
 
 ### Enrollment form
 
-`enroll.html#enrol` is a four-step form (`form[data-enrol-form]`):
+`enroll.html#enroll` is a four-step form (`form[data-enrol-form]`):
 
 1. **Course**: a required select grouped by language, with when, where, teacher and seats left below it.
 2. **Your details**: first and last name, email (checked for a valid address), an optional phone (digits, spaces,

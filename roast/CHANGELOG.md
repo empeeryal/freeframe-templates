@@ -7,6 +7,14 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.11] - 2026-12-09
+
+### Fixed
+
+- US spelling on the wholesale page: the link to the inquiry form is now `wholesale.html#inquiry` (it was
+  `#enquiry`), on the wholesale and contact pages, and the form heading's id is `inquiry-title`. If your own links
+  use the old anchor, update them. The page looks and works the same.
+
 ## [1.0.10] - 2026-12-08
 
 ### Fixed

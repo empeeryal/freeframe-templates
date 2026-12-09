@@ -4,6 +4,14 @@ All notable changes to Frond are documented here.
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-09
+
+### Fixed
+
+- US spelling in the cart and checkout: the ZIP code field is now named `zip` (it was `postcode`), with the ids
+  `basket-zip`, `zip-status`, `checkout-zip` and `checkout-zip-error`. If you connect the checkout to a form or
+  payment service that used the old name, update it. The pages look and work the same.
+
 ## [1.0.6] - 2026-12-04
 
 ### Fixed

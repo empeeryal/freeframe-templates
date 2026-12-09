@@ -1299,8 +1299,8 @@
     grid.innerHTML = PRODUCTS.map(function (p) {
       var c0 = p.colours ? p.colours[0] : null;
       var colours = p.colours && p.colours.length > 1
-        ? '<fieldset class="mt-4"><legend class="meta">Color: <span class="font-bold text-ink" data-colour-name>' + esc(c0.name) + '</span></legend><div class="mt-2 flex flex-wrap gap-2.5">' +
-          p.colours.map(function (c, i) { return '<label class="swatch" style="--sw:' + c.hex + '"><input type="radio" class="sr-only" name="colour" value="' + esc(c.name) + '"' + (i === 0 ? ' checked' : '') + '><span class="sr-only">' + esc(c.name) + '</span></label>'; }).join('') + '</div></fieldset>'
+        ? '<fieldset class="mt-4"><legend class="meta">Color: <span class="font-bold text-ink" data-color-name>' + esc(c0.name) + '</span></legend><div class="mt-2 flex flex-wrap gap-2.5">' +
+          p.colours.map(function (c, i) { return '<label class="swatch" style="--sw:' + c.hex + '"><input type="radio" class="sr-only" name="color" value="' + esc(c.name) + '"' + (i === 0 ? ' checked' : '') + '><span class="sr-only">' + esc(c.name) + '</span></label>'; }).join('') + '</div></fieldset>'
         : (c0 ? '<p class="meta mt-4">Color: <span class="font-bold text-ink">' + esc(c0.name) + '</span></p>' : '');
       var sizes = p.sizes
         ? '<fieldset class="mt-4"><legend class="meta">Size</legend><div class="mt-2 flex flex-wrap gap-2">' +
@@ -1339,10 +1339,10 @@
       var form = e.target.closest('[data-product]');
       if (!form) return;
       var p = getProduct(form.getAttribute('data-product'));
-      if (e.target.name === 'colour') {
+      if (e.target.name === 'color') {
         var c = p.colours.filter(function (x) { return x.name === e.target.value; })[0];
         form.closest('article').querySelector('[data-product-art]').innerHTML = productArt(p, c);
-        $('[data-colour-name]', form).textContent = c.name;
+        $('[data-color-name]', form).textContent = c.name;
       }
       if (e.target.name === 'size') $('#err-' + p.id).textContent = '';
     });
@@ -1358,7 +1358,7 @@
         if (first) first.focus();
         return;
       }
-      var colour = p.colours ? (form.elements.colour ? $('input[name="colour"]:checked', form).value : p.colours[0].name) : '';
+      var colour = p.colours ? (form.elements.color ? $('input[name="color"]:checked', form).value : p.colours[0].name) : '';
       addToCart({ id: p.id, colour: colour, size: size ? size.value : '', qty: 1 });
       openCart('bag');
       toast(p.name + ' added to your bag.');

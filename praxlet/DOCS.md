@@ -2,7 +2,7 @@
 
 ## Overview
 
-Praxlet is a fictional educational robotics and modular hardware company in Nashua, New Hampshire. This HTML and Tailwind CSS v4 template includes a sixteen-module catalog, a compatible kit planner, project guides, field notes and a business inquiry form. This is version 1.0.3. Visit the [template page](https://freeframe.dev/templates/praxlet) for the live preview.
+Praxlet is a fictional educational robotics and modular hardware company in Nashua, New Hampshire. This HTML and Tailwind CSS v4 template includes a sixteen-module catalog, a compatible kit planner, project guides, field notes and a business inquiry form. This is version 1.0.4. Visit the [template page](https://freeframe.dev/templates/praxlet) for the live preview.
 
 ## Quick start
 
@@ -177,7 +177,7 @@ There is no theme switch or saved dark-mode setting.
 
 ### Module search and sorting
 
-`initCatalogue` filters the sixteen records by search text, category and voltage.
+`initCatalog` filters the sixteen records by search text, category and voltage.
 Search covers the module name, code, description, category and interface.
 Sorting supports function, price ascending, current and name.
 The count is a live status and an explicit empty state appears when nothing matches.
@@ -207,7 +207,7 @@ The detail page also supports adding or removing its module.
 
 ### Kit compatibility
 
-`initBuilder` manages the current draft; `analyse` calculates every result.
+`initBuilder` manages the current draft; `analyze` calculates every result.
 `projectBuild` creates a preset from a project parts list.
 `addPart` replaces the previous controller when another controller is selected.
 The planner supports 3.3 V and 5 V systems and one Dockfin supply.

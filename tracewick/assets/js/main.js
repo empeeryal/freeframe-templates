@@ -385,7 +385,7 @@
       extraGB: 0.12,
       note: "Several service groups with shared engineering context.",
     },
-    organisation: {
+    organization: {
       name: "Organization",
       base: 359,
       ingestion: 1000,
@@ -731,8 +731,10 @@
   }
   function cleanEstimate(raw) {
     const value = isRecord(raw) ? raw : {};
+    // Estimates saved before 1.0.4 named the Organization plan "organisation"; keep them.
+    const plan = value.plan === "organisation" ? "organization" : value.plan;
     return {
-      plan: own(PLANS, value.plan) ? value.plan : DEFAULT_ESTIMATE.plan,
+      plan: own(PLANS, plan) ? plan : DEFAULT_ESTIMATE.plan,
       ingestion: clamp(value.ingestion ?? DEFAULT_ESTIMATE.ingestion, 1, 5000),
       seats: clamp(value.seats ?? DEFAULT_ESTIMATE.seats, 1, 250),
       retention:
@@ -1357,8 +1359,8 @@
         .map((span) => {
           const left = (span.start / total) * 100,
             width = Math.max(0.8, (span.duration / total) * 100),
-            colour = span.mark === "failed" ? "bg-rose" : span.mark === "slow" ? "bg-amber" : span.status === "error" ? "bg-cyan/50" : "bg-cyan";
-          return `<li class="border-b border-line"><button type="button" data-span="${span.index}" aria-pressed="false" tabindex="-1" class="grid w-full gap-2 px-2 py-2 text-left hover:bg-panel sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:items-center sm:gap-4" aria-label="${esc(span.name)}, ${esc(span.service.name)}, starts at ${ms(span.start)}, lasts ${ms(span.duration)}${span.mark === "failed" ? ", failed span" : span.mark === "slow" ? ", slowest span" : ""}"><span class="block min-w-0" style="padding-left:${span.depth * 0.85}rem"><span class="block truncate text-sm ${span.mark === "failed" ? "text-rose" : span.mark === "slow" ? "text-amber" : "text-ice"}">${esc(span.name)}</span><span class="block truncate text-xs text-muted">${esc(span.service.name)} · ${ms(span.duration)}</span></span><span class="relative block h-5 bg-[repeating-linear-gradient(90deg,#35515e_0_1px,transparent_1px_25%)]"><span class="absolute inset-y-0 ${colour}" style="left:${left.toFixed(2)}%;width:${Math.min(width, 100 - left).toFixed(2)}%"></span></span></button></li>`;
+            color = span.mark === "failed" ? "bg-rose" : span.mark === "slow" ? "bg-amber" : span.status === "error" ? "bg-cyan/50" : "bg-cyan";
+          return `<li class="border-b border-line"><button type="button" data-span="${span.index}" aria-pressed="false" tabindex="-1" class="grid w-full gap-2 px-2 py-2 text-left hover:bg-panel sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:items-center sm:gap-4" aria-label="${esc(span.name)}, ${esc(span.service.name)}, starts at ${ms(span.start)}, lasts ${ms(span.duration)}${span.mark === "failed" ? ", failed span" : span.mark === "slow" ? ", slowest span" : ""}"><span class="block min-w-0" style="padding-left:${span.depth * 0.85}rem"><span class="block truncate text-sm ${span.mark === "failed" ? "text-rose" : span.mark === "slow" ? "text-amber" : "text-ice"}">${esc(span.name)}</span><span class="block truncate text-xs text-muted">${esc(span.service.name)} · ${ms(span.duration)}</span></span><span class="relative block h-5 bg-[repeating-linear-gradient(90deg,#35515e_0_1px,transparent_1px_25%)]"><span class="absolute inset-y-0 ${color}" style="left:${left.toFixed(2)}%;width:${Math.min(width, 100 - left).toFixed(2)}%"></span></span></button></li>`;
         })
         .join("")}</ol></div><aside data-span-detail class="min-w-0 border border-line bg-panel p-5" aria-live="polite"></aside></div>`;
     if (!dialog.open) dialog.showModal();

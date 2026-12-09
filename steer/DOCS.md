@@ -5,7 +5,7 @@
 Steer is a website template for a driving school or an independent driving instructor. The demo brand is
 **Brayline Driving School**, a fictional school in Eau Claire, Wisconsin with six instructors teaching automatic and
 manual lessons across six ZIP codes around the city. It is built with plain HTML, Tailwind CSS v4 and one vanilla
-JavaScript file, with no build step needed to run it. This is version 1.0.8 (see `template.json` and
+JavaScript file, with no build step needed to run it. This is version 1.0.9 (see `template.json` and
 [CHANGELOG.md](CHANGELOG.md)). Live demo: [freeframe.dev/templates/steer](https://freeframe.dev/templates/steer).
 
 Copy uses American English, prices are in US dollars (USD) and every date and time is Central time
@@ -134,7 +134,7 @@ To add an instructor, add an entry to `INSTRUCTORS` and a portrait at `assets/im
 ```js
 sian: {
   name: 'Sian Example', short: 'Sian', role: 'Instructor since 2022', t: 'manual',
-  car: { body: 'hatch', colour: '#17734a', label: 'Green five-door hatchback', fuel: 'Gas' },
+  car: { body: 'hatch', color: '#17734a', label: 'Green five-door hatchback', fuel: 'Gas' },
   areas: ['54701', '54703'], languages: ['English'], days: [1, 2, 3, 4, 5], hours: ['09:00', '17:00'],
   firstTime: 70, good: ['Nervous learners'],
   bio: 'One or two sentences about how they teach.'
@@ -218,7 +218,7 @@ times in the next seven days. The instructor cards, home strip and areas panel s
 
 `book.html` (`[data-booking]`) has four parts:
 
-1. **ZIP code**: checked with `parsePostcode()` and `coverage()`. A covered ZIP code narrows the instructor list to
+1. **ZIP code**: checked with `parseZip()` and `coverage()`. A covered ZIP code narrows the instructor list to
    those who teach there; others in the list are disabled with "doesn't cover 54720".
 2. **Lesson**: transmission, length (`LESSON_LENGTHS`) and instructor. The instructor list only shows instructors for the
    chosen transmission. Picking one saves it (see [Saved data](#saved-data-localstorage)).
@@ -234,7 +234,7 @@ next. Changing the transmission, length or instructor drops a picked time that i
 
 ### ZIP code checker
 
-Every `[data-postcode-form]` (home and areas pages) and the booking form accept a 5-digit ZIP code (`54703`) or ZIP+4
+Every `[data-zip-form]` (home and areas pages) and the booking form accept a 5-digit ZIP code (`54703`) or ZIP+4
 (`54703-1234`). The answer is "covered" (ZIP codes in `AREAS`, listing neighborhoods, towns and instructors), "by
 arrangement" (`NEARBY`) or "not covered". On the areas page a covered result also selects that ZIP code on the map; a by-arrangement result highlights its pill.
 
@@ -317,7 +317,7 @@ block at the end of `main.js`; sticky panels marked `data-back-to-top-hide` hide
 
 | Form | Where | Validates |
 |------|-------|-----------|
-| ZIP code check | `index.html`, `areas.html` `[data-postcode-form]` | A 5-digit ZIP code, optionally with +4 |
+| ZIP code check | `index.html`, `areas.html` `[data-zip-form]` | A 5-digit ZIP code, optionally with +4 |
 | Booking request | `book.html` `[data-booking]` | Covered ZIP code, a picked time, name, US phone, email, instruction permit status |
 | Contact | `contact.html` `[data-contact-form]` | Name, email, optional US phone, message (10+ characters); `?topic=` preselects the subject |
 
@@ -359,7 +359,7 @@ permit test page, click your chosen instructor again, or run `localStorage.remov
 | Parameter | Page | Values |
 |-----------|------|--------|
 | `?at=2027-03-15T10:30` | every page | Preview the site at an Eau Claire date and time |
-| `?i=`, `?t=`, `?d=`, `?slot=`, `?postcode=` | `book.html` | Instructor id, `manual`/`automatic`, `60`/`90`/`120`, `YYYY-MM-DDTHH:MM`, a ZIP code |
+| `?i=`, `?t=`, `?d=`, `?slot=`, `?zip=` | `book.html` | Instructor id, `manual`/`automatic`, `60`/`90`/`120`, `YYYY-MM-DDTHH:MM`, a ZIP code |
 | `?mode=`, `?t=`, `?h=`, `?course=` | `lessons.html` | `weekly`/`intensive`, transmission, hours (1–45), an `INTENSIVES` id |
 | `?t=`, `?area=` | `instructors.html` | Transmission filter, an `AREAS` id |
 | `?mode=`, `?topic=` | `theory.html` | `quick`/`full`, a `TOPICS` id |
@@ -420,7 +420,7 @@ files and `assets/`.
   `DEMO_BUSY` in `assets/js/main.js`. A high `DEMO_BUSY` fills the demo schedule; set it to `0` to show every hour free.
 - **A holiday is missing.** `bankHolidays()` follows the US federal holidays; add state or one-off closures to
   `EXTRA_CLOSED` as `{ md: 'YYYY-MM-DD', label }`.
-- **A ZIP code is rejected.** `parsePostcode()` accepts 5 digits with an optional +4. Add ZIP codes to `AREAS` or
+- **A ZIP code is rejected.** `parseZip()` accepts 5 digits with an optional +4. Add ZIP codes to `AREAS` or
   `NEARBY` to cover them.
 - **Prices don't match between pages.** Prices live in `TRANSMISSIONS`, `BLOCK_TIERS`, `INTENSIVES` and the other
   price constants, and as text in `index.html` and `lessons.html`; update them together.

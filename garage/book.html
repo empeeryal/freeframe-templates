@@ -26,7 +26,7 @@
     <div class="topbar">
       <div class="wrap flex h-9 items-center justify-between gap-4">
         <p class="status" data-status data-status-short><span class="status-dot" aria-hidden="true"></span><span data-status-text>Mon–Fri 7:30am–6pm · Sat 8am–1pm</span></p>
-        <p class="hidden items-center gap-2 md:flex"><svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Unit 4, Spinners Yard, 118 Mill Race Rd, Keene, NH 03431</p>
+        <p class="hidden items-center gap-2 md:flex"><svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>118 Mill Race Rd, Suite 4, Keene, NH 03431</p>
         <a href="tel:+16035550164" class="flex items-center gap-2 font-gauge font-semibold text-white hover:text-plate"><svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>(603) 555-0164</a>
       </div>
     </div>
@@ -39,7 +39,7 @@
         <ul class="flex items-center gap-1">
           <li><a href="services.html" class="nav-link">Services</a></li>
           <li><a href="prices.html" class="nav-link">Prices</a></li>
-          <li><a href="mot.html" class="nav-link">Inspection reminder</a></li>
+          <li><a href="inspection.html" class="nav-link">Inspection reminder</a></li>
           <li><a href="reviews.html" class="nav-link">Reviews</a></li>
           <li><a href="about.html" class="nav-link">About</a></li>
           <li><a href="faq.html" class="nav-link">FAQ</a></li>
@@ -47,7 +47,7 @@
         </ul>
       </nav>
       <div class="flex items-center gap-3">
-        <a href="book.html?service=mot" class="btn-plate btn-sm hidden sm:inline-flex" aria-current="page">Book an inspection</a>
+        <a href="book.html?service=inspection" class="btn-plate btn-sm hidden sm:inline-flex" aria-current="page">Book an inspection</a>
         <button id="menu-toggle" type="button" class="menu-toggle xl:hidden" aria-expanded="false" aria-controls="mobile-menu">
           <span class="sr-only">Menu</span>
           <svg data-icon-open viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg data-icon-close viewBox="0 0 24 24" class="hidden size-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
@@ -59,13 +59,13 @@
         <ul>
           <li><a href="services.html" class="mobile-link">Services<span aria-hidden="true" class="text-plate">→</span></a></li>
           <li><a href="prices.html" class="mobile-link">Prices<span aria-hidden="true" class="text-plate">→</span></a></li>
-          <li><a href="mot.html" class="mobile-link">Inspection reminder<span aria-hidden="true" class="text-plate">→</span></a></li>
+          <li><a href="inspection.html" class="mobile-link">Inspection reminder<span aria-hidden="true" class="text-plate">→</span></a></li>
           <li><a href="reviews.html" class="mobile-link">Reviews<span aria-hidden="true" class="text-plate">→</span></a></li>
           <li><a href="about.html" class="mobile-link">About<span aria-hidden="true" class="text-plate">→</span></a></li>
           <li><a href="faq.html" class="mobile-link">FAQ<span aria-hidden="true" class="text-plate">→</span></a></li>
           <li><a href="contact.html" class="mobile-link">Contact<span aria-hidden="true" class="text-plate">→</span></a></li>
         </ul>
-        <a href="book.html?service=mot" class="btn-plate mt-8 w-full">Book an inspection</a>
+        <a href="book.html?service=inspection" class="btn-plate mt-8 w-full">Book an inspection</a>
         <p class="mt-6 flex items-center gap-2 text-chrome"><svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><a class="text-link" href="tel:+16035550164">(603) 555-0164</a></p>
       </nav>
     </div>
@@ -87,10 +87,10 @@
               <legend class="flex items-center gap-3 font-display text-3xl font-extrabold uppercase"><span class="grid size-10 place-items-center bg-ink font-gauge text-lg text-plate">1</span>Your car</legend>
               <div class="mt-5 grid gap-5 sm:grid-cols-2">
                 <div class="sm:col-span-2">
-                  <label for="b-reg" class="label">License plate</label>
-                  <div class="plate-field is-yellow max-w-sm"><span class="plate-band" aria-hidden="true"><span>✶</span>NH</span><input id="b-reg" name="reg" class="plate-input" placeholder="294 1086" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" data-plate-input aria-describedby="b-reg-note b-reg-error"></div>
-                  <p id="b-reg-note" class="hint" data-reg-note aria-live="polite">Plate number, spaces optional.</p>
-                  <p id="b-reg-error" class="field-error" data-error="reg"></p>
+                  <label for="b-plate" class="label">License plate</label>
+                  <div class="plate-field is-yellow max-w-sm"><span class="plate-band" aria-hidden="true"><span>✶</span>NH</span><input id="b-plate" name="plate" class="plate-input" placeholder="294 1086" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" data-plate-input aria-describedby="b-plate-note b-plate-error"></div>
+                  <p id="b-plate-note" class="hint" data-plate-note aria-live="polite">Plate number, spaces optional.</p>
+                  <p id="b-plate-error" class="field-error" data-error="plate"></p>
                 </div>
                 <div>
                   <label for="b-model" class="label">Make and model <span class="font-sans text-sm font-normal normal-case tracking-normal text-steel">(optional)</span></label>
@@ -107,12 +107,12 @@
               <legend class="flex items-center gap-3 font-display text-3xl font-extrabold uppercase"><span class="grid size-10 place-items-center bg-ink font-gauge text-lg text-plate">2</span>What needs doing?</legend>
               <p class="hint mt-2">Pick as many as you like (one service level). New Hampshire has no sales tax to add.</p>
               <div class="mt-5 grid gap-3 sm:grid-cols-2">
-                <label class="tile"><input type="checkbox" name="jobs" value="mot" class="tile-input"><span class="tile-body"><span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="min-w-0"><span class="block font-display text-xl font-bold uppercase leading-tight">Safety inspection</span><span class="block text-sm text-steel">$45, or $35 with a service · 1 hr</span></span></span></label>
+                <label class="tile"><input type="checkbox" name="jobs" value="inspection" class="tile-input"><span class="tile-body"><span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="min-w-0"><span class="block font-display text-xl font-bold uppercase leading-tight">Safety inspection</span><span class="block text-sm text-steel">$45, or $35 with a service · 1 hr</span></span></span></label>
                 <label class="tile"><input type="checkbox" name="jobs" value="interim" class="tile-input"><span class="tile-body"><span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="min-w-0"><span class="block font-display text-xl font-bold uppercase leading-tight">Basic service</span><span class="block text-sm text-steel">from $79 · 1.5 hrs</span></span></span></label>
                 <label class="tile"><input type="checkbox" name="jobs" value="full" class="tile-input"><span class="tile-body"><span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="min-w-0"><span class="block font-display text-xl font-bold uppercase leading-tight">Full service</span><span class="block text-sm text-steel">from $179 · 3 hrs</span></span></span></label>
                 <label class="tile"><input type="checkbox" name="jobs" value="major" class="tile-input"><span class="tile-body"><span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="min-w-0"><span class="block font-display text-xl font-bold uppercase leading-tight">Major service</span><span class="block text-sm text-steel">from $289 · 5 hrs</span></span></span></label>
                 <label class="tile"><input type="checkbox" name="jobs" value="brakes" class="tile-input"><span class="tile-body"><span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="min-w-0"><span class="block font-display text-xl font-bold uppercase leading-tight">Brake check</span><span class="block text-sm text-steel">Free, parts quoted · 30 min</span></span></span></label>
-                <label class="tile"><input type="checkbox" name="jobs" value="tyres" class="tile-input"><span class="tile-body"><span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="min-w-0"><span class="block font-display text-xl font-bold uppercase leading-tight">Tires &amp; alignment</span><span class="block text-sm text-steel">from $129 · 1 hr</span></span></span></label>
+                <label class="tile"><input type="checkbox" name="jobs" value="tires" class="tile-input"><span class="tile-body"><span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="min-w-0"><span class="block font-display text-xl font-bold uppercase leading-tight">Tires &amp; alignment</span><span class="block text-sm text-steel">from $129 · 1 hr</span></span></span></label>
                 <label class="tile"><input type="checkbox" name="jobs" value="diagnostics" class="tile-input"><span class="tile-body"><span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="min-w-0"><span class="block font-display text-xl font-bold uppercase leading-tight">Diagnostics</span><span class="block text-sm text-steel">$149 · 1 hr</span></span></span></label>
                 <label class="tile"><input type="checkbox" name="jobs" value="ev" class="tile-input"><span class="tile-body"><span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="min-w-0"><span class="block font-display text-xl font-bold uppercase leading-tight">EV &amp; hybrid check</span><span class="block text-sm text-steel">$99 · 1 hr</span></span></span></label>
                 <label class="tile"><input type="checkbox" name="jobs" value="aircon" class="tile-input"><span class="tile-body"><span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="min-w-0"><span class="block font-display text-xl font-bold uppercase leading-tight">A/C recharge</span><span class="block text-sm text-steel">$169 · 45 min</span></span></span></label>
@@ -195,7 +195,7 @@
             <div class="spec-row"><dt>Jobs</dt><dd data-done-jobs></dd></div>
           </dl>
           <p class="mt-6 text-steel">Lorna will call within one business day to confirm the time and the fixed price. Quote your reference if you call us before then.</p>
-          <div class="mt-7 flex flex-wrap gap-3"><a href="mot.html" class="btn-ink">Set an inspection reminder</a><a href="index.html" class="btn-line">Back to home</a></div>
+          <div class="mt-7 flex flex-wrap gap-3"><a href="inspection.html" class="btn-ink">Set an inspection reminder</a><a href="index.html" class="btn-line">Back to home</a></div>
         </div>
       </div>
     </section>
@@ -217,7 +217,7 @@
             <li><a href="book.html" class="footer-link">Book a job</a></li>
             <li><a href="services.html" class="footer-link">Services</a></li>
             <li><a href="prices.html" class="footer-link">Prices</a></li>
-            <li><a href="mot.html" class="footer-link">Inspection reminder</a></li>
+            <li><a href="inspection.html" class="footer-link">Inspection reminder</a></li>
           </ul>
       </nav>
       <nav aria-label="Footer: about us">
@@ -231,7 +231,7 @@
       </nav>
       <div>
         <h2 class="footer-heading">Find us</h2>
-        <address class="mt-4 text-sm not-italic leading-relaxed text-chrome">Unit 4, Spinners Yard, 118 Mill Race Rd<br>Keene, NH 03431</address>
+        <address class="mt-4 text-sm not-italic leading-relaxed text-chrome">118 Mill Race Rd, Suite 4<br>Keene, NH 03431</address>
         <p class="mt-3 text-sm"><a href="tel:+16035550164" class="footer-link font-gauge font-semibold text-white">(603) 555-0164</a><br><a href="mailto:workshop@bellcrank.example" class="footer-link">workshop@bellcrank.example</a></p>
         <p class="mt-4"><span class="status" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text>Mon–Fri 7:30am–6pm, Sat 8am–1pm</span></span></p>
       </div>

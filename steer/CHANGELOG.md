@@ -7,6 +7,17 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-09
+
+### Fixed
+
+- US spelling in the forms and links. The ZIP code checks on the home and areas pages and the booking form now
+  send `zip` (it was `postcode`), the booking form sends the permit answer as `license` (it was `licence`), and
+  links that preselect a pick-up area use `book.html?zip=54703` (it was `?postcode=`). Update any rule in your
+  form service, and any link of your own, that used the old names. The ids are now `hero-zip`, `area-zip` and
+  `b-zip` (with their `-error` and `-result`), the hooks `data-zip-form`, `data-zip-result` and `data-zip-check`,
+  and in `main.js` `parsePostcode()` is `parseZip()` and each car takes `color`. The pages look and work the same.
+
 ## [1.0.8] - 2026-11-24
 
 ### Fixed

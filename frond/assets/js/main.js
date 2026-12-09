@@ -821,7 +821,7 @@
   /* ------------------------------------------------------------------
    * Cart and ZIP codes
    * ------------------------------------------------------------------ */
-  function postcodeResult(raw) {
+  function zipResult(raw) {
     const match = String(raw)
       .replace(/\s+/g, "")
       .match(/^(\d{5})(?:-(\d{4}))?$/);
@@ -843,20 +843,20 @@
     const container = $("#basket-items");
     if (!container) return;
     const optionForm = $("#basket-options");
-    const postcode = $("#basket-postcode");
+    const zipInput = $("#basket-zip");
     const coupon = $("#coupon");
     const shippingInputs = $$('input[name="shipping"]', optionForm);
     shippingInputs.forEach((input) => {
       input.checked = input.value === options.shipping;
     });
-    postcode.value = options.postcode;
+    zipInput.value = options.postcode;
     coupon.value = options.coupon;
     // The delivery choice, ZIP code and coupon show the saved options, whatever the browser puts back.
     afterRestore(() => {
       shippingInputs.forEach((input) => {
         input.checked = input.value === options.shipping;
       });
-      postcode.value = options.postcode;
+      zipInput.value = options.postcode;
       coupon.value = options.coupon;
       drawTotals();
     });
@@ -867,12 +867,12 @@
       const deliveryFree = total.afterDiscount >= FREE_DELIVERY;
       $("[data-delivery-price]").textContent = deliveryFree ? "free" : money(DELIVERY_PRICE);
       const collection = options.shipping === "collect";
-      postcode.closest("div").hidden = collection;
-      if (!collection && postcode.value.trim()) {
-        const result = postcodeResult(postcode.value);
-        $("#postcode-status").textContent = result.text;
-        $("#postcode-status").className = `mt-2 text-sm ${result.valid ? "text-teal" : "text-rust"}`;
-      } else $("#postcode-status").textContent = "";
+      zipInput.closest("div").hidden = collection;
+      if (!collection && zipInput.value.trim()) {
+        const result = zipResult(zipInput.value);
+        $("#zip-status").textContent = result.text;
+        $("#zip-status").className = `mt-2 text-sm ${result.valid ? "text-teal" : "text-rust"}`;
+      } else $("#zip-status").textContent = "";
       if (options.coupon === COUPON)
         $("#coupon-status").textContent =
           "GROW10 applied: 10% off plants and pots. Delivery is calculated after the discount.";
@@ -931,9 +931,9 @@
         );
       }),
     );
-    postcode.addEventListener("input", () => {
-      options.postcode = postcode.value.trim().toUpperCase().slice(0, 10);
-      postcode.removeAttribute("aria-invalid");
+    zipInput.addEventListener("input", () => {
+      options.postcode = zipInput.value.trim().toUpperCase().slice(0, 10);
+      zipInput.removeAttribute("aria-invalid");
       persist();
       drawTotals();
     });
@@ -953,15 +953,15 @@
     });
     $("#checkout-link").addEventListener("click", (event) => {
       if (options.shipping !== "standard" || !basket.length) return;
-      const result = postcodeResult(postcode.value);
+      const result = zipResult(zipInput.value);
       if (!result.valid) {
         event.preventDefault();
-        $("#postcode-status").textContent = result.text;
-        $("#postcode-status").className = "mt-2 text-sm text-rust";
-        postcode.setAttribute("aria-invalid", "true");
-        postcode.focus();
+        $("#zip-status").textContent = result.text;
+        $("#zip-status").className = "mt-2 text-sm text-rust";
+        zipInput.setAttribute("aria-invalid", "true");
+        zipInput.focus();
       } else {
-        postcode.removeAttribute("aria-invalid");
+        zipInput.removeAttribute("aria-invalid");
         options.postcode = result.postcode;
         persist();
       }
@@ -1031,7 +1031,7 @@
     shippingInputs.forEach((input) => {
       input.checked = input.value === options.shipping;
     });
-    controls("postcode").value = options.postcode;
+    controls("zip").value = options.postcode;
     let step = 1;
     let completed = false;
     const gift = () => controls("gift").checked;
@@ -1054,7 +1054,7 @@
     const addressRules = [
       ["address", (value) => (value.length >= 5 ? "" : "Please enter a street address, at least 5 characters.")],
       ["town", (value) => (value.length >= 2 ? "" : "Please enter your city.")],
-      ["postcode", (value) => (postcodeResult(value).valid ? "" : postcodeResult(value).text)],
+      ["zip", (value) => (zipResult(value).valid ? "" : zipResult(value).text)],
     ];
     const giftRules = [
       [
@@ -1112,7 +1112,7 @@
       const collection = options.shipping === "collect";
       $("#delivery-fields").hidden = collection;
       $("#collection-info").hidden = !collection;
-      ["address", "town", "postcode"].forEach((name) => {
+      ["address", "town", "zip"].forEach((name) => {
         controls(name).disabled = collection;
       });
       $("#gift-fields").hidden = !gift();
@@ -1126,7 +1126,7 @@
       const destination =
         options.shipping === "collect"
           ? `Pick up at ${html(SHOP_ADDRESS)}, from ${fmtDate(collectionDate())}.`
-          : `${html(controls("address").value.trim())}, ${html(controls("town").value.trim())}, OR ${html(controls("postcode").value.trim())}. ${html(whenText())}.`;
+          : `${html(controls("address").value.trim())}, ${html(controls("town").value.trim())}, OR ${html(controls("zip").value.trim())}. ${html(whenText())}.`;
       const giftLine = gift()
         ? `<div><h3 class="text-sm font-bold">Gift</h3><p class="mt-2 break-words">${controls("wrap").checked ? "Gift wrapped, " : ""}no prices in the package.${controls("gift-message").value.trim() ? ` Card: “${html(controls("gift-message").value.trim())}”` : ""}</p></div>`
         : "";
@@ -1154,8 +1154,8 @@
         if (options.shipping !== "collect" && !validateFields(form, addressRules)) return false;
         if (!validateFields(form, giftRules)) return false;
         if (options.shipping !== "collect") {
-          options.postcode = postcodeResult(controls("postcode").value).postcode;
-          controls("postcode").value = options.postcode;
+          options.postcode = zipResult(controls("zip").value).postcode;
+          controls("zip").value = options.postcode;
           persist();
         }
         return true;

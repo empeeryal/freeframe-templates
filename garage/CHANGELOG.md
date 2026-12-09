@@ -7,6 +7,27 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-09
+
+### Fixed
+
+- US spelling in tire links and values: the booking form now sends the tire job as `tires` (it was `tyres`), the
+  Book buttons link to `book.html?service=tires`, and the brakes and tires category is `brakes-tires` in the
+  services filter (`services.html?cat=brakes-tires`) and the reviews filter. If your form service or your own
+  links use the old names, update them. The helper that reads the shop's local time is now `nowLocal()` (it was
+  `nowLondon()`). The pages look and work the same.
+- US names in page addresses and form fields: the inspection reminder page is now `inspection.html` (it was
+  `mot.html`), and the safety inspection is `inspection` everywhere it was `mot`: `book.html?service=inspection`,
+  `services.html?cat=inspection`, `contact.html?topic=inspection`, the price checker's `?inspection=1` add-on and the
+  service and reviews filters. The fuel type is `gas` (it was `petrol`, as in `prices.html?fuel=gas`), the license
+  plate field and parameter are `plate` (they were `reg`, as in `book.html?plate=2941086`), the reminder form's cell
+  number field is `cell` (it was `mobile`) and its date choices are `inspection` and `registration` (they were `test`
+  and `reg`), and the contact topic for pickups and loaner cars is `pickup` (it was `collection`). Update your own
+  links, bookmarks and form service rules (field names and values) to match. Price checker choices and inspection
+  reminders saved in the browser with the old names still load.
+- The address is written the US way: 118 Mill Race Rd, Suite 4 (it was Unit 4, Spinners Yard, 118 Mill Race Rd), and
+  a current inspection shows "Up to date" (it said "In date").
+
 ## [1.0.7] - 2026-11-19
 
 ### Fixed

@@ -75,16 +75,16 @@
           <h1 id="page-title" class="page-title mt-5">From your door, all over Eau Claire.</h1>
           <p class="lede mt-6 max-w-xl">We pick up and drop off anywhere in our six ZIP codes: home, school, college or work, and a different place each time if that helps. Lessons build up to the kinds of road you’ll meet on a road test from the Eau Claire DMV.</p>
         </div>
-        <form class="reveal card p-6 shadow-[0_30px_70px_-45px_rgb(6_37_54/.6)] sm:p-8" data-postcode-form novalidate>
+        <form class="reveal card p-6 shadow-[0_30px_70px_-45px_rgb(6_37_54/.6)] sm:p-8" data-zip-form novalidate>
           <h2 class="font-display text-xl font-semibold text-route">Check your ZIP code</h2>
           <p class="mt-1 text-sm text-slate">Five digits is all we need, like 54701 or 54720.</p>
-          <label for="area-postcode" class="label mt-5">ZIP code</label>
+          <label for="area-zip" class="label mt-5">ZIP code</label>
           <div class="flex gap-2">
-            <input id="area-postcode" name="postcode" class="field uppercase placeholder:normal-case" placeholder="e.g. 54720" autocomplete="postal-code" maxlength="10" aria-describedby="area-postcode-error area-postcode-result">
+            <input id="area-zip" name="zip" class="field uppercase placeholder:normal-case" placeholder="e.g. 54720" autocomplete="postal-code" maxlength="10" aria-describedby="area-zip-error area-zip-result">
             <button type="submit" class="btn-route shrink-0">Check</button>
           </div>
-          <p id="area-postcode-error" class="field-error" data-error="postcode"></p>
-          <div id="area-postcode-result" role="status" aria-live="polite" data-postcode-result></div>
+          <p id="area-zip-error" class="field-error" data-error="zip"></p>
+          <div id="area-zip-result" role="status" aria-live="polite" data-zip-result></div>
         </form>
       </div>
     </section>

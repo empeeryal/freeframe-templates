@@ -1017,11 +1017,11 @@
      PROJECT INQUIRY (contact.html): five steps with a review.
      Prefills from contact.html?services=identity,website&budget=60-120&timeline=priority
      ===================================================================== */
-  var enquiry = document.querySelector('[data-enquiry]');
-  if (enquiry) {
-    var steps = $$('[data-step]', enquiry);
-    var tabs = $$('[data-step-tab]', enquiry.parentElement);
-    var success = document.querySelector('[data-enquiry-success]');
+  var inquiry = document.querySelector('[data-inquiry]');
+  if (inquiry) {
+    var steps = $$('[data-step]', inquiry);
+    var tabs = $$('[data-step-tab]', inquiry.parentElement);
+    var success = document.querySelector('[data-inquiry-success]');
     var stepLive = document.querySelector('[data-step-live]');
     var current = 0, reached = 0;
 
@@ -1039,7 +1039,7 @@
       if (focus) {
         var heading = steps[n].querySelector('[data-step-heading]');
         heading.focus({ preventScroll: true });
-        var top = enquiry.parentElement.getBoundingClientRect().top + window.scrollY - 96;
+        var top = inquiry.parentElement.getBoundingClientRect().top + window.scrollY - 96;
         if (window.scrollY > top) window.scrollTo({ top: top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
       }
     };
@@ -1047,13 +1047,13 @@
     /* Review step: read every answer back from the form. */
     var buildSummary = function () {
       var labelOf = function (input) { return input.getAttribute('data-label') || input.value; };
-      var val = function (name) { var el = enquiry.elements[name]; return el ? (el.value || '').trim() : ''; };
-      var services = $$('input[name="services"]:checked', enquiry).map(labelOf).join(', ');
-      var budget = enquiry.querySelector('input[name="budget"]:checked');
-      var timeline = enquiry.querySelector('input[name="timeline"]:checked');
-      var src = enquiry.elements.source;
+      var val = function (name) { var el = inquiry.elements[name]; return el ? (el.value || '').trim() : ''; };
+      var services = $$('input[name="services"]:checked', inquiry).map(labelOf).join(', ');
+      var budget = inquiry.querySelector('input[name="budget"]:checked');
+      var timeline = inquiry.querySelector('input[name="timeline"]:checked');
+      var src = inquiry.elements.source;
       var rows = [
-        [1, 'Organization', val('organisation')],
+        [1, 'Organization', val('organization')],
         [1, 'Services', services],
         [2, 'Budget', budget ? labelOf(budget) : ''],
         [2, 'Timeline', timeline ? labelOf(timeline) : ''],
@@ -1063,13 +1063,13 @@
         [4, 'Name', val('name') + (val('role') ? ', ' + val('role') : '')],
         [4, 'Email', val('email')]
       ];
-      enquiry.querySelector('[data-summary]').innerHTML = rows.map(function (r) {
+      inquiry.querySelector('[data-summary]').innerHTML = rows.map(function (r) {
         return '<div class="grid gap-1 border-b border-rule py-4 sm:grid-cols-[10rem_1fr_auto] sm:gap-6"><dt class="label pt-1">' + r[1] + '</dt><dd class="min-w-0 break-words whitespace-pre-line text-ink">' + esc(r[2] || '—') + '</dd>' +
           '<dd><button type="button" class="link-under text-sm text-mute hover:text-ink" data-edit="' + (r[0] - 1) + '">Edit<span class="sr-only"> ' + r[1].toLowerCase() + '</span></button></dd></div>';
       }).join('');
     };
 
-    enquiry.addEventListener('click', function (e) {
+    inquiry.addEventListener('click', function (e) {
       var t = e.target.closest('[data-next], [data-back], [data-edit]');
       if (!t) return;
       if (t.hasAttribute('data-next')) { if (validate(steps[current])) goTo(current + 1, true); }
@@ -1079,8 +1079,8 @@
     tabs.forEach(function (t, i) { t.addEventListener('click', function () { if (i <= reached) goTo(i, true); }); });
 
     // Character counter for the details field
-    var details = enquiry.elements.details;
-    var counter = enquiry.querySelector('[data-counter]');
+    var details = inquiry.elements.details;
+    var counter = inquiry.querySelector('[data-counter]');
     var updateCounter = function () {
       var n = details.value.trim().length, min = details.minLength;
       counter.textContent = n < min ? (min - n) + ' more ' + plural(min - n, 'character', 'characters') + ' needed' : n + ' ' + plural(n, 'character', 'characters');
@@ -1092,17 +1092,17 @@
     var ep = new URLSearchParams(location.search);
     var filled = false;
     (ep.get('services') || '').split(',').forEach(function (k) {
-      var cb = enquiry.querySelector('input[name="services"][value="' + (SCOPE.hasOwnProperty(k) ? k : '') + '"]');
+      var cb = inquiry.querySelector('input[name="services"][value="' + (SCOPE.hasOwnProperty(k) ? k : '') + '"]');
       if (cb) { cb.checked = true; filled = true; }
     });
     ['budget', 'timeline'].forEach(function (name) {
       var v = ep.get(name);
-      $$('input[name="' + name + '"]', enquiry).forEach(function (r) { if (r.value === v) { r.checked = true; filled = true; } });
+      $$('input[name="' + name + '"]', inquiry).forEach(function (r) { if (r.value === v) { r.checked = true; filled = true; } });
     });
     if (filled) document.querySelector('[data-prefill-note]').hidden = false;
 
-    liveValidate(enquiry);
-    enquiry.addEventListener('submit', function (e) {
+    liveValidate(inquiry);
+    inquiry.addEventListener('submit', function (e) {
       e.preventDefault();
       // Re-check every step; jump to the first one with a problem.
       for (var i = 0; i < steps.length - 1; i++) {
@@ -1111,23 +1111,23 @@
         steps[i].hidden = true;
         if (!ok) { goTo(i, true); validate(steps[i]); return; }
       }
-      // Demo only: nothing is sent. To receive inquiries, POST new FormData(enquiry) to your
+      // Demo only: nothing is sent. To receive inquiries, POST new FormData(inquiry) to your
       // form service here (see DOCS.md, "Forms"), then show the success message.
-      enquiry.parentElement.hidden = true;
-      success.querySelector('[data-success-name]').textContent = enquiry.elements.name.value.trim().split(/\s+/)[0];
+      inquiry.parentElement.hidden = true;
+      success.querySelector('[data-success-name]').textContent = inquiry.elements.name.value.trim().split(/\s+/)[0];
       success.querySelector('[data-success-ref]').textContent = makeRef('RA');
       success.hidden = false;
       success.focus();
       window.scrollTo({ top: success.getBoundingClientRect().top + window.scrollY - 120, behavior: 'auto' });
     });
     success.querySelector('[data-success-reset]').addEventListener('click', function () {
-      enquiry.reset();
-      $$('[aria-invalid]', enquiry).forEach(function (f) { f.removeAttribute('aria-invalid'); });
-      $$('.field-error', enquiry).forEach(function (el) { el.remove(); });
+      inquiry.reset();
+      $$('[aria-invalid]', inquiry).forEach(function (f) { f.removeAttribute('aria-invalid'); });
+      $$('.field-error', inquiry).forEach(function (el) { el.remove(); });
       updateCounter();
       reached = 0;
       success.hidden = true;
-      enquiry.parentElement.hidden = false;
+      inquiry.parentElement.hidden = false;
       goTo(0, true);
     });
     goTo(0, false);

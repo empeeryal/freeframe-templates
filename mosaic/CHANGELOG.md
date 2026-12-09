@@ -5,6 +5,14 @@ All notable changes to the Mosaic HTML template are documented here. The format 
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-09
+
+### Fixed
+
+- US spelling in the room rental form: it now sends the group name as `organization` (it was `organisation`).
+  Update any rule in your form service that used the old name. In `data.js` the venue details are now `CENTER`
+  (it was `CENTRE`). The pages look and work the same.
+
 ## [1.0.7] - 2026-11-19
 
 ### Fixed

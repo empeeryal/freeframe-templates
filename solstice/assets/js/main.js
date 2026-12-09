@@ -364,9 +364,10 @@
   var PLAN_KEY = 'solstice-plan';
   function readPlan() {
     var raw = store(PLAN_KEY);
-    var list = Array.isArray(raw) ? raw : [];
+    // Harbor Lights Choir's id was "harbour-lights-choir" until Dec 2026: plans saved then keep that set.
+    var list = (Array.isArray(raw) ? raw : []).map(function (id) { return id === 'harbour-lights-choir' ? 'harbor-lights-choir' : id; });
     var clean = list.filter(function (id, i) { return typeof id === 'string' && artists.has(id) && list.indexOf(id) === i; });
-    if (raw !== null && (!Array.isArray(raw) || clean.length !== list.length)) store(PLAN_KEY, clean);
+    if (raw !== null && JSON.stringify(clean) !== JSON.stringify(raw)) store(PLAN_KEY, clean);
     return clean;
   }
   var plan = readPlan();

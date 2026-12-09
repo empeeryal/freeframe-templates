@@ -210,7 +210,7 @@
    * 3. Inn time (Eastern). Calendar dates are handled as 'YYYY-MM-DD' strings
    *    and day numbers (days since 1970-01-01), so DST never shifts them.
    * ------------------------------------------------------------------ */
-  var londonParts = (function () {
+  var localParts = (function () {
     var fmt;
     try {
       fmt = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
@@ -222,8 +222,8 @@
       return { y: +out.year, m: +out.month, d: +out.day, hh: +out.hour % 24, mm: +out.minute };
     };
   })();
-  function nowLondon() {
-    var p = londonParts(new Date());
+  function nowLocal() {
+    var p = localParts(new Date());
     var iso = p.y + '-' + pad(p.m) + '-' + pad(p.d);
     return { iso: iso, day: dayNumber(iso), weekday: weekdayOf(dayNumber(iso)), minutes: p.hh * 60 + p.mm };
   }
@@ -275,7 +275,7 @@
       detail: 'Inn guests, the night manager has your key. The bar opens at ' + clock(tomorrow.bar[0]) + ' tomorrow.' };
   }
   function initStatus() {
-    var now = nowLondon(), s = getStatus(now);
+    var now = nowLocal(), s = getStatus(now);
     $$('[data-status]').forEach(function (el) { el.setAttribute('data-state', s.state); });
     $$('[data-status-title]').forEach(function (el) { el.textContent = s.title; });
     $$('[data-status-short]').forEach(function (el) { el.textContent = s.short; });
@@ -356,7 +356,7 @@
     return { errors: errors, inDay: inDay, outDay: outDay };
   }
 
-  function cleanEnquiry(raw, today) {
+  function cleanInquiry(raw, today) {
     var out = {};
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
     if (isIsoDate(raw.checkin) && dayNumber(raw.checkin) >= today) out.checkin = raw.checkin;
@@ -375,15 +375,15 @@
   function initStayChecker() {
     var form = $('#stay-check');
     if (!form) return;
-    var results = $('#stay-results'), enquiry = $('#enquiry'), today = nowLondon().day;
-    var f = form.elements, ef = enquiry ? enquiry.elements : null;
+    var results = $('#stay-results'), inquiry = $('#inquiry'), today = nowLocal().day;
+    var f = form.elements, ef = inquiry ? inquiry.elements : null;
     var submitted = false;
 
     f.checkin.min = isoOf(today); f.checkout.min = isoOf(today + 1);
     f.checkin.max = isoOf(today + STAY_RULES.maxDaysAhead);
 
     // Restore the saved inquiry, then let URL parameters (from a room card or the home page) win.
-    var saved = cleanEnquiry(readJSON(ENQUIRY_KEY), today);
+    var saved = cleanInquiry(readJSON(ENQUIRY_KEY), today);
     var q = params();
     var fromUrl = {};
     if (isIsoDate(q.get('checkin'))) fromUrl.checkin = q.get('checkin');
@@ -391,7 +391,7 @@
     if (/^[1-4]$/.test(q.get('guests') || '')) fromUrl.guests = +q.get('guests');
     if (/^[0-2]$/.test(q.get('dogs') || '')) fromUrl.dogs = +q.get('dogs');
     if (has(ROOMS, q.get('room'))) fromUrl.room = q.get('room');
-    var start = cleanEnquiry(Object.assign({}, saved, fromUrl), today);
+    var start = cleanInquiry(Object.assign({}, saved, fromUrl), today);
     if (start.checkin) f.checkin.value = start.checkin;
     if (start.checkout) f.checkout.value = start.checkout;
     if (start.guests) f.guests.value = String(start.guests);
@@ -408,7 +408,7 @@
     function save() {
       var v = values(), data = { checkin: v.checkin, checkout: v.checkout, guests: v.guests, dogs: v.dogs, room: v.room };
       if (ef) ['name', 'email', 'phone', 'message'].forEach(function (k) { if (ef[k]) data[k] = ef[k].value; });
-      var clean = cleanEnquiry(data, today);
+      var clean = cleanInquiry(data, today);
       writeJSON(ENQUIRY_KEY, Object.keys(clean).length ? clean : null);
     }
     function showErrors(errors) {
@@ -445,7 +445,7 @@
           html += '<dl class="mt-3 grid gap-1 text-[0.98rem]">' + qd.lines.map(function (l) {
             return '<div class="flex justify-between gap-4"><dt>' + l.label + '</dt><dd class="tabular-nums">' + money(l.amount) + '</dd></div>';
           }).join('') + '<div class="mt-1 flex justify-between gap-4 border-t-2 border-ink pt-2 font-display text-lg font-bold"><dt>Total before tax</dt><dd class="tabular-nums" data-total>' + money(qd.total) + '</dd></div></dl>' +
-          '<button type="button" class="btn-green btn-sm mt-4" data-enquire="' + id + '">Inquire about ' + escapeHtml(room.name) + '</button>';
+          '<button type="button" class="btn-green btn-sm mt-4" data-inquire="' + id + '">Inquire about ' + escapeHtml(room.name) + '</button>';
         }
         html += '</li>';
       });
@@ -466,13 +466,13 @@
       if (submitted) render(false);
     });
     results.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-enquire]');
-      if (btn && enquiry) {
-        var id = btn.getAttribute('data-enquire');
+      var btn = e.target.closest('[data-inquire]');
+      if (btn && inquiry) {
+        var id = btn.getAttribute('data-inquire');
         if (!has(ROOMS, id)) return;
         f.room.value = id; save(); render(false);
-        $('[data-enquiry-summary]').textContent = summaryText();
-        enquiry.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        $('[data-inquiry-summary]').textContent = summaryText();
+        inquiry.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
         ef.name.focus({ preventScroll: true });
       }
       if (e.target.closest('[data-any-room]')) { f.room.value = ''; save(); render(false); }
@@ -484,20 +484,20 @@
       var total = v.room ? ' · ' + money(quote(v.room, r.inDay, r.outDay, v.dogs).total) + ' before tax' : '';
       return room + ' · ' + shortDate(r.inDay) + ' to ' + shortDate(r.outDay) + ' (' + plural(r.outDay - r.inDay, 'night') + ') · ' + plural(v.guests, 'guest') + (v.dogs ? ', ' + plural(v.dogs, 'dog') : '') + total;
     }
-    if (enquiry) {
-      $('[data-enquiry-summary]').textContent = summaryText();
-      form.addEventListener('change', function () { $('[data-enquiry-summary]').textContent = summaryText(); });
-      enquiry.addEventListener('input', save);
+    if (inquiry) {
+      $('[data-inquiry-summary]').textContent = summaryText();
+      form.addEventListener('change', function () { $('[data-inquiry-summary]').textContent = summaryText(); });
+      inquiry.addEventListener('input', save);
       var clear = $('[data-clear-draft]');
       if (clear) clear.addEventListener('click', function () {
         writeJSON(ENQUIRY_KEY, null);
-        form.reset(); enquiry.reset(); f.room.value = '';
+        form.reset(); inquiry.reset(); f.room.value = '';
         submitted = false; results.innerHTML = ''; showErrors({});
-        $('[data-enquiry-summary]').textContent = summaryText();
+        $('[data-inquiry-summary]').textContent = summaryText();
         if (note) note.hidden = true;
         announce('Saved details cleared.');
       });
-      enquiry.addEventListener('enquiry:sent', function () { writeJSON(ENQUIRY_KEY, null); if (note) note.hidden = true; });
+      inquiry.addEventListener('inquiry:sent', function () { writeJSON(ENQUIRY_KEY, null); if (note) note.hidden = true; });
     }
     // Arriving with dates in the URL: show prices straight away.
     if (fromUrl.checkin && fromUrl.checkout) { submitted = true; render(false); }
@@ -507,7 +507,7 @@
   function initQuickCheck() {
     var form = $('#quick-check');
     if (!form) return;
-    var today = nowLondon().day, f = form.elements;
+    var today = nowLocal().day, f = form.elements;
     f.checkin.min = isoOf(today); f.checkout.min = isoOf(today + 1);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -552,7 +552,7 @@
     }
     // Default tab: the hash if valid, otherwise whichever menu is being served now at the inn.
     function defaultTab() {
-      var now = nowLondon(), t = now.minutes;
+      var now = nowLocal(), t = now.minutes;
       if (t < 11 * 60) return 'breakfast';
       if (now.weekday === 0 && t < 16 * 60) return 'roast';
       if (t < 17 * 60) return now.weekday === 0 ? 'dinner' : 'lunch';
@@ -612,7 +612,7 @@
   function initSpecials() {
     var board = $('[data-specials]');
     if (!board) return;
-    var now = nowLondon(), list = SPECIALS[now.weekday];
+    var now = nowLocal(), list = SPECIALS[now.weekday];
     $$('[data-specials-day]').forEach(function (el) { el.textContent = WEEKDAYS[now.weekday]; });
     board.innerHTML = list.map(function (s) {
       return '<li class="flex items-baseline gap-3"><span class="min-w-0 flex-1">' + escapeHtml(s[0]) + '</span><span class="shrink-0 border-b border-dotted border-chalk/40 flex-[0_1_3rem]" aria-hidden="true"></span><span class="shrink-0">' + money(s[1]) + '</span></li>';
@@ -752,7 +752,7 @@
       '<p class="mt-1.5 text-muted">' + escapeHtml(e.text) + '</p><p class="mt-2 font-display text-sm font-semibold">' + escapeHtml(e.price) + '</p></div></li>';
   }
   function initEvents() {
-    var now = nowLondon();
+    var now = nowLocal();
     var next = $('[data-next-event]');
     if (next) {
       var first = upcomingEvents(now, EVENT_WINDOW_DAYS)[0];
@@ -909,7 +909,7 @@
           if (form.hasAttribute('data-hide-on-success')) form.hidden = true;
           success.focus();
         }
-        form.dispatchEvent(new CustomEvent('enquiry:sent'));
+        form.dispatchEvent(new CustomEvent('inquiry:sent'));
         form.reset();
         inputs.forEach(function (i) { i.removeAttribute('aria-invalid'); });
       });
@@ -949,7 +949,7 @@
     var onScroll = function () { header.toggleAttribute('data-scrolled', window.scrollY > 8); };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-    $$('[data-year]').forEach(function (el) { el.textContent = String(londonParts(new Date()).y); });
+    $$('[data-year]').forEach(function (el) { el.textContent = String(localParts(new Date()).y); });
 
     // Reveal on scroll. Revealing an element also reveals everything above it,
     // so fast jumps (End key, anchors) never leave content hidden.
@@ -999,5 +999,5 @@
   initBackToTop();
 
   // Exposed for tests and debugging.
-  window.Hearth = { getStatus: getStatus, quote: quote, checkStay: checkStay, upcomingEvents: upcomingEvents, seasonOf: seasonOf, isBooked: isBooked, dayNumber: dayNumber, nowLondon: nowLondon };
+  window.Hearth = { getStatus: getStatus, quote: quote, checkStay: checkStay, upcomingEvents: upcomingEvents, seasonOf: seasonOf, isBooked: isBooked, dayNumber: dayNumber, nowLocal: nowLocal };
 })();

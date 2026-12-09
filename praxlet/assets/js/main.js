@@ -37,7 +37,7 @@
     i2c: "I²C",
     pwm: "PWM",
     digital: "Digital",
-    analogue: "Analog",
+    analog: "Analog",
   };
   const CATEGORIES = ["Control", "Power", "Motion", "Sensing", "Output", "Structure"];
   const { modules: MODULES, projects: PROJECTS, guides: GUIDES, team: TEAM } = window.PRAXLET_DATA;
@@ -284,7 +284,7 @@
     });
     renderComparison();
   }
-  function initCatalogue() {
+  function initCatalog() {
     const form = $("[data-module-filters]");
     if (!form) return;
     const category = form.elements.category;
@@ -346,7 +346,7 @@
       .join("");
     renderComparison();
   }
-  function analyse(build) {
+  function analyze(build) {
     const parts = build.parts;
     const get = (id) => parts.find((part) => part.id === id)?.qty || 0;
     const controllers = parts.filter((part) => MODULE_MAP[part.id].interface === "core");
@@ -359,7 +359,7 @@
     const mounting = parts.reduce((sum, part) => sum + MODULE_MAP[part.id].slots * part.qty, 0);
     const availableMounting =
       get("tackrail") * MODULE_MAP.tackrail.slotCapacity + get("shelfwing") * MODULE_MAP.shelfwing.extraSlots;
-    const ports = { i2c: 0, pwm: 0, digital: 0, analogue: 0 };
+    const ports = { i2c: 0, pwm: 0, digital: 0, analog: 0 };
     const addresses = new Map();
     const issues = [];
     if (!parts.length) issues.push("Choose a controller, power board and chassis to begin a useful system check.");
@@ -445,7 +445,7 @@
     const target = $("[data-build-summary]");
     if (!target) return;
     const build = readBuild(),
-      result = analyse(build);
+      result = analyze(build);
     $("[data-build-count]").textContent = plural(result.count, "module");
     target.innerHTML = `<dl><div class="spec-line"><dt>One kit, before sales tax</dt><dd data-kit-total class="font-semibold">${money(result.cost)}</dd></div><div class="spec-line"><dt>${plural(build.kits, "kit")}</dt><dd data-class-total class="font-semibold">${money(result.classCost)}</dd></div><div class="spec-line"><dt>Working budget / kit</dt><dd>${money(build.budget)}</dd></div><div class="spec-line"><dt>Budget difference / kit</dt><dd data-budget-difference>${result.cost <= build.budget ? money(build.budget - result.cost) + " within" : money(result.cost - build.budget) + " above"}</dd></div><div class="spec-line"><dt>Mounting positions</dt><dd>${result.mounting} / ${result.availableMounting}</dd></div></dl>${
       result.controller
@@ -484,14 +484,14 @@
     target.innerHTML = saved.length
       ? saved
           .map((item) => {
-            const result = analyse(item.build);
+            const result = analyze(item.build);
             return `<article class="min-w-0 border border-line p-5" data-saved-build="${item.id}"><h3 class="break-words text-2xl uppercase">${escape(item.name)}</h3><p class="mt-2 text-sm text-muted">${plural(result.count, "module")} · ${item.build.voltage} V · ${money(result.cost)} / kit</p><div class="mt-4 flex flex-wrap gap-5"><button type="button" data-load-build="${item.id}" class="text-link text-sm" aria-label="Load ${escape(item.name)} build">Load</button><button type="button" data-delete-build="${item.id}" class="text-link text-sm" aria-label="Remove ${escape(item.name)} saved build">Remove</button></div></article>`;
           })
           .join("")
       : '<p class="text-sm text-muted">No named builds yet. Give the current kit a short name to keep a useful starting point.</p>';
   }
   function bomText(build) {
-    const result = analyse(build);
+    const result = analyze(build);
     return [
       "PRAXLET / BUILD RECORD",
       `Supply setting: ${build.voltage} V`,
@@ -690,7 +690,7 @@
   }
   function projectCard(project, details = false) {
     const build = projectBuild(project),
-      result = analyse(build);
+      result = analyze(build);
     return `<article class="min-w-0 border border-line"><img src="assets/img/project-${project.art}.svg" width="420" height="320" alt="Illustration for ${escape(project.title)}" class="w-full" loading="lazy"><div class="p-5"><p class="eyebrow text-red">${escape(project.level)} / ${project.minutes} MINUTES</p><h3 class="mt-3 text-3xl uppercase leading-none">${escape(project.title)}</h3><p class="mt-4 text-sm leading-relaxed text-muted">${escape(project.summary)}</p><p class="mt-4 text-sm font-semibold">${money(result.cost)} / kit · ${project.voltage} V</p>${details ? `<details class="mt-5 border-t border-line"><summary class="py-4 text-sm font-semibold">The question, the parts & the method</summary><p class="text-sm"><strong>Investigate:</strong> ${escape(project.learn)}</p><ul class="mt-4 list-disc space-y-2 pl-5 text-sm text-muted">${build.parts.map((part) => `<li>${part.qty} × <a class="underline" href="module.html?module=${part.id}">${escape(MODULE_MAP[part.id].name)}</a></li>`).join("")}</ul><ol class="mt-5 list-decimal space-y-3 pl-5 text-sm">${project.steps.map((value) => `<li>${escape(value)}</li>`).join("")}</ol></details>` : ""}<a href="configurator.html?project=${project.id}" class="btn btn-line mt-5 w-full">Build this parts list ${arrow}</a></div></article>`;
   }
   function initProjects() {
@@ -798,13 +798,13 @@
     }
     function renderAside() {
       const current = readBuild(),
-        result = analyse(current);
+        result = analyze(current);
       $("[data-contact-kit]").innerHTML =
         `<p class="eyebrow text-red">YOUR CURRENT KIT BENCH</p><h2 class="mt-3 text-3xl uppercase">A useful starting point.</h2><p class="mt-4 text-sm leading-relaxed">${result.count ? `${plural(result.count, "module")}, ${current.voltage} V, ${money(result.cost)} per kit. ${escape(kitLines(current))}.` : "No modules on the bench yet. That is fine: describe the question and we can start there."}</p>${result.count ? '<button type="button" data-use-quote class="btn btn-red btn-small mt-4">Request a quote for this kit</button>' : ""}<a href="configurator.html" class="text-link mt-4 block text-sm">Edit the parts list</a>`;
     }
     function renderQuote() {
       const current = readBuild(),
-        result = analyse(current);
+        result = analyze(current);
       const quoting = topicField.value === "quote";
       quoteBox.hidden = !quoting;
       $("[data-contact-kit]").hidden = quoting;
@@ -855,7 +855,7 @@
         message = cleanText(data.message, 2000);
       const quoting = data.topic === "quote";
       const current = readBuild(),
-        result = analyse(current);
+        result = analyze(current);
       const kits = Number(countField.value);
       if (name.length < 2) {
         errorField(form, "name", "Please enter your name, using at least two characters.");
@@ -990,7 +990,7 @@
       .map((item) => projectCard(item))
       .join("");
   initMenu();
-  initCatalogue();
+  initCatalog();
   initModule();
   initComparison();
   initBuilder();

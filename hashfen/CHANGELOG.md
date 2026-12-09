@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-09
+
+### Fixed
+
+- US spelling in the contact form on the company page: the organization field is now named `organization` (it
+  was `organisation`). If your form service has a rule that used the old name, update it. Each network in
+  `assets/js/data.js` now has a `color` field (it was `colour`). The pages look and work the same.
+
 ## [1.0.3] - 2026-11-19
 
 ### Fixed

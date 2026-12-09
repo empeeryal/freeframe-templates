@@ -193,7 +193,7 @@ document.documentElement.classList.add('js');
   };
   const MADE_TO_ORDER_DAYS = 15;
   // ZIP code prefixes (first three digits) we charge remoteFee for: Alaska and Hawaii.
-  const REMOTE_POSTCODES = ['995', '996', '997', '998', '999', '967', '968'];
+  const REMOTE_ZIPS = ['995', '996', '997', '998', '999', '967', '968'];
   // ZIP code prefixes we can't ship to yet: Puerto Rico, the territories and military addresses.
   const NO_POST = {
     '006': 'Puerto Rico', '007': 'Puerto Rico', '009': 'Puerto Rico', '008': 'the US Virgin Islands', '969': 'the Pacific territories',
@@ -482,15 +482,15 @@ document.documentElement.classList.add('js');
     return fmtDate(r[0], { month: 'short' }) + ' – ' + fmtDate(r[1], { month: 'short' });
   }
 
-  // ZIP code (5 digits, optional +4) → { valid, postcode, area, district, remote, blocked }
-  // postcode: the tidied ZIP; area: its first three digits; district: its first five.
-  function checkPostcode(v) {
+  // ZIP code (5 digits, optional +4) → { valid, zip, area, district, remote, blocked }
+  // zip: the tidied ZIP; area: its first three digits; district: its first five.
+  function checkZip(v) {
     const m = String(v || '').trim().match(/^(\d{5})(?:[-\s]?(\d{4}))?$/);
     if (!m || +m[1].slice(0, 3) < 5) return { valid: false }; // no ZIP codes start below 005
     const area = m[1].slice(0, 3);
     return {
-      valid: true, postcode: m[1] + (m[2] ? '-' + m[2] : ''), area: area, district: m[1],
-      remote: REMOTE_POSTCODES.indexOf(area) !== -1,
+      valid: true, zip: m[1] + (m[2] ? '-' + m[2] : ''), area: area, district: m[1],
+      remote: REMOTE_ZIPS.indexOf(area) !== -1,
       blocked: has(NO_POST, area) ? NO_POST[area] : ''
     };
   }
@@ -694,10 +694,10 @@ document.documentElement.classList.add('js');
   const piecesSubtotal = () => round2(pieceLines().reduce((t, l) => t + lineTotal(l), 0));
   const subtotal = () => round2(basket.lines.reduce((t, l) => t + lineTotal(l), 0));
   const madeToOrder = (l) => l.qty > inStock(findProduct(l.id), l.glaze);
-  // Shipping charge for the pieces. postcode: optional ZIP code, for the remote rate.
-  function deliveryCharge(method, postcode) {
+  // Shipping charge for the pieces. zip: optional ZIP code, for the remote rate.
+  function deliveryCharge(method, zip) {
     if (!pieceLines().length || method === 'collect') return 0;
-    const pc = checkPostcode(postcode);
+    const pc = checkZip(zip);
     if (pc.valid && pc.remote) return DELIVERY.remoteFee;
     return piecesSubtotal() >= DELIVERY.freeFrom ? 0 : DELIVERY.fee;
   }
@@ -1284,7 +1284,7 @@ document.documentElement.classList.add('js');
     const form = $('#checkout-form');
     if (!form) return;
     let placed = false;
-    const pc = $('#c-postcode');
+    const pc = $('#c-zip');
     function method() { return ($('input[name="c-method"]:checked', form) || { value: basket.method }).value === 'collect' ? 'collect' : 'delivery'; }
     function render() {
       if (placed) return;
@@ -1305,7 +1305,7 @@ document.documentElement.classList.add('js');
       const mto = pieceLines().some(madeToOrder);
       $('#c-collect-note').textContent = 'Ready for pickup starting ' + fmtDate(collectFrom(mto)) + ' at ' + SHOP.address + ', Thursday to Saturday, 10am to 5pm. We’ll email when it’s on the shelf.';
       const charge = deliveryCharge(method(), pc.value);
-      const pcRes = checkPostcode(pc.value);
+      const pcRes = checkZip(pc.value);
       $('#checkout-summary').innerHTML = '<ul class="divide-y divide-line">' + basket.lines.map((l) =>
         '<li class="flex gap-3 py-3">' + (l.kind === 'piece' ? '<span class="art block size-14 shrink-0 overflow-hidden rounded-xl ' + GLAZES[l.glaze].tile + '">' + potArt(findProduct(l.id), l.glaze, l.size) + '</span>' : '<span class="grid size-14 shrink-0 place-items-center rounded-xl bg-kiln text-[11px] font-semibold uppercase tracking-wider text-paper" aria-hidden="true">Class</span>') +
           '<span class="min-w-0 flex-1"><span class="block font-semibold leading-snug">' + (l.qty > 1 && l.kind === 'piece' ? l.qty + ' × ' : '') + escapeHtml(lineTitle(l)) + '</span>' +
@@ -1321,7 +1321,7 @@ document.documentElement.classList.add('js');
       if (e.target.name === 'c-method') { saveBasket({ lines: basket.lines, method: method() }); render(); }
     });
     pc.addEventListener('input', render);
-    pc.addEventListener('change', () => { const r = checkPostcode(pc.value); if (r.valid) pc.value = r.postcode; render(); });
+    pc.addEventListener('change', () => { const r = checkZip(pc.value); if (r.valid) pc.value = r.zip; render(); });
     setupValidation(form, () => {
       const hasPieces = pieceLines().length > 0;
       const m = method();
@@ -1330,10 +1330,10 @@ document.documentElement.classList.add('js');
       const number = 'VC-' + String(Math.floor(10000 + Math.random() * 90000));
       const name = cleanText($('#c-name').value, 80);
       const email = cleanText($('#c-email').value, 120);
-      const pcRes = checkPostcode(pc.value);
+      const pcRes = checkZip(pc.value);
       const mto = pieceLines().some(madeToOrder);
       const parts = [];
-      if (hasPieces) parts.push(plural(pieceLines().reduce((t, l) => t + l.qty, 0), 'piece', 'pieces') + (m === 'collect' ? ' for pickup starting ' + shortDate(collectFrom(mto)) : ' to ' + pcRes.postcode + ', arriving ' + shortDate(arrivalRange(mto, pcRes.remote)[0])));
+      if (hasPieces) parts.push(plural(pieceLines().reduce((t, l) => t + l.qty, 0), 'piece', 'pieces') + (m === 'collect' ? ' for pickup starting ' + shortDate(collectFrom(mto)) : ' to ' + pcRes.zip + ', arriving ' + shortDate(arrivalRange(mto, pcRes.remote)[0])));
       workshopLines().forEach((l) => parts.push(plural(l.qty, 'spot', 'spots') + ' on the ' + WORKSHOPS[l.id].name.toLowerCase() + ', ' + shortDate(l.date)));
       const summaryText = listText(parts) + '. Total ' + price(total) + ' plus applicable tax.';
       // A real shop sends the order to its backend and takes payment here, before confirming.
@@ -1424,8 +1424,8 @@ document.documentElement.classList.add('js');
       const digits = v.replace(/\D/g, '');
       if (!/^[+()\d\s.-]+$/.test(v) || digits.length < 10 || digits.length > 13) return 'Enter a phone number like (575) 555-0123.';
     }
-    if (rule === 'postcode') {
-      const res = checkPostcode(v);
+    if (rule === 'zip') {
+      const res = checkZip(v);
       if (!res.valid) return 'Enter a ZIP code like 88001.';
       if (res.blocked) return 'We can’t ship pottery to ' + res.blocked + ' yet. Email ' + SHOP.email + ' and we’ll find a way.';
     }

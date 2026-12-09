@@ -6,6 +6,16 @@ All notable changes to the Flow HTML template are documented here. The format fo
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-09
+
+### Fixed
+
+- US spelling in the workshop booking inquiry: the link to the form is now `workshops.html#inquire` (it was
+  `#enquire`), so links from other pages read `workshops.html?event=scilly#inquire`; the heading's id is
+  `inquire-heading`, the form is marked `data-inquiry-form` and the Inquire buttons `data-inquire` (they were
+  `enquire…`/`enquiry…`). The form sends the same fields as before. If your own links or scripts use the old
+  names, update them. The pages look and work the same.
+
 ## [1.0.8] - 2026-11-19
 
 ### Fixed

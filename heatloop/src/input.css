@@ -10,7 +10,7 @@
 /* Dark mode follows the .dark class on <html> (set in <head> and by the theme toggle). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---- Colour tokens: edit these to re-brand the whole site ---- */
+/* ---- Color tokens: edit these to re-brand the whole site ---- */
 :root {
   --paper: #f5f2ea;      /* page background, off-white paper */
   --paper-2: #ece7da;    /* panels, table stripes */
@@ -61,7 +61,7 @@
 }
 
 @theme {
-  /* Fixed colours that don't flip with the theme: the deep green band and the cream on it. */
+  /* Fixed colors that don't flip with the theme: the deep green band and the cream on it. */
   --color-pine: #163829;
   --color-pine-deep: #0f2a1e;
   --color-cream: #f5f2ea;

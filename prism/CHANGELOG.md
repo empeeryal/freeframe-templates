@@ -7,6 +7,14 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-09
+
+### Fixed
+
+- US spelling on the product page: the link to the analysis section is now `product.html#analyze` (it was
+  `#analyse`), and the section heading's id is `analyze-title`. If your own links use the old anchor, update them.
+  The page looks and works the same.
+
 ## [1.0.8] - 2026-11-19
 
 ### Fixed

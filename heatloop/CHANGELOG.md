@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-09
+
+### Fixed
+
+- US spelling in the contact and reservation forms: the ZIP code field is now named `zip` (it was `postcode`),
+  with the ids `contact-zip` and `res-zip`. If your form service has a rule that used the old name, update it. A
+  reservation saved in the browser is kept. The helper that reads the time in Maine is now `localParts()` (it was
+  `londonParts()`). The pages look and work the same.
+
 ## [1.0.6] - 2026-11-24
 
 ### Fixed

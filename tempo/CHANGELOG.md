@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.15] - 2026-12-09
+
+### Fixed
+
+- US spelling on the merch cards: the color swatches are now radio buttons named `color` (they were `colour`), and
+  the chosen color's label is `[data-color-name]` (it was `[data-colour-name]`). If your own code or shop
+  integration reads the choice by its old name, update it. Saved carts keep working: a cart line still stores its
+  color under `colour`, as before.
+
 ## [1.0.14] - 2026-12-04
 
 ### Fixed

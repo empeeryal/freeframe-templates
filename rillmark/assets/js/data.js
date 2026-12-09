@@ -579,13 +579,13 @@ window.RILLMARK = (function () {
     }
   ];
 
-  // Collaborators on the about page. `shape` and `colour` draw their portrait mark in main.js.
+  // Collaborators on the about page. `shape` and `color` draw their portrait mark in main.js.
   var PEOPLE = [
-    { name: 'Calum Torrance', role: 'Sound design and music', base: 'Shrewsbury', shape: 'wave', colour: '#7fb7c9', note: 'Has scored or sound-designed eight of the films in the index. Records foley in his stairwell.' },
-    { name: 'Jojo Dalgety', role: '3D, lighting and cloth', base: 'Auburn', shape: 'cube', colour: '#f2b84b', note: 'Cinema 4D and Houdini. Joins when a project needs things that are modeled, lit and rendered.' },
-    { name: 'Isabel Moncur', role: 'Cel animation and illustration', base: 'Leominster', shape: 'line', colour: '#ff9f5a', note: 'Draws frame by frame in TVPaint. The hand behind Paper Lanterns and Bookwren.' },
-    { name: 'Lucas Pacheco', role: 'Edit and color', base: 'Worcester', shape: 'bars', colour: '#8f6bd8', note: 'Cuts, grades and wrangles archive. Owns more VHS decks than anyone should.' },
-    { name: 'Rory Baird', role: 'Producer', base: 'Northborough', shape: 'grid', colour: '#5ce1b9', note: 'Schedules, budgets and the calm voice on the call when the deadline moves.' }
+    { name: 'Calum Torrance', role: 'Sound design and music', base: 'Shrewsbury', shape: 'wave', color: '#7fb7c9', note: 'Has scored or sound-designed eight of the films in the index. Records foley in his stairwell.' },
+    { name: 'Jojo Dalgety', role: '3D, lighting and cloth', base: 'Auburn', shape: 'cube', color: '#f2b84b', note: 'Cinema 4D and Houdini. Joins when a project needs things that are modeled, lit and rendered.' },
+    { name: 'Isabel Moncur', role: 'Cel animation and illustration', base: 'Leominster', shape: 'line', color: '#ff9f5a', note: 'Draws frame by frame in TVPaint. The hand behind Paper Lanterns and Bookwren.' },
+    { name: 'Lucas Pacheco', role: 'Edit and color', base: 'Worcester', shape: 'bars', color: '#8f6bd8', note: 'Cuts, grades and wrangles archive. Owns more VHS decks than anyone should.' },
+    { name: 'Rory Baird', role: 'Producer', base: 'Northborough', shape: 'grid', color: '#5ce1b9', note: 'Schedules, budgets and the calm voice on the call when the deadline moves.' }
   ];
 
   return {

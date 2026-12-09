@@ -90,7 +90,7 @@
         "blurb": "Precision cuts and soft, lived-in shapes, finished with a blowout."
       },
       {
-        "id": "colour",
+        "id": "color",
         "label": "Color",
         "blurb": "Hand-painted balayage, glossing and gray blending with low-ammonia color."
       },
@@ -154,7 +154,7 @@
       },
       {
         "id": "balayage",
-        "cat": "colour",
+        "cat": "color",
         "name": "Balayage",
         "mins": 180,
         "price": 260,
@@ -162,8 +162,8 @@
         "signature": true
       },
       {
-        "id": "full-colour",
-        "cat": "colour",
+        "id": "full-color",
+        "cat": "color",
         "name": "Full color",
         "mins": 105,
         "price": 145,
@@ -171,7 +171,7 @@
       },
       {
         "id": "root-touch-up",
-        "cat": "colour",
+        "cat": "color",
         "name": "Root touch-up",
         "mins": 75,
         "price": 95,
@@ -179,7 +179,7 @@
       },
       {
         "id": "half-highlights",
-        "cat": "colour",
+        "cat": "color",
         "name": "Partial highlights",
         "mins": 120,
         "price": 165,
@@ -187,7 +187,7 @@
       },
       {
         "id": "gloss",
-        "cat": "colour",
+        "cat": "color",
         "name": "Gloss & tone",
         "mins": 45,
         "price": 65,
@@ -321,7 +321,7 @@
         "level": "director",
         "cats": [
           "hair",
-          "colour"
+          "color"
         ],
         "days": [
           2,
@@ -344,7 +344,7 @@
         "level": "senior",
         "cats": [
           "hair",
-          "colour"
+          "color"
         ],
         "days": [
           0,
@@ -366,7 +366,7 @@
         "role": "Color Specialist",
         "level": "senior",
         "cats": [
-          "colour",
+          "color",
           "hair"
         ],
         "days": [
@@ -454,7 +454,7 @@
     "looks": [
       {
         "id": "honey-balayage",
-        "cat": "colour",
+        "cat": "color",
         "title": "Honey balayage",
         "by": "amara",
         "palette": [
@@ -466,7 +466,7 @@
       },
       {
         "id": "copper-gloss",
-        "cat": "colour",
+        "cat": "color",
         "title": "Copper gloss",
         "by": "amara",
         "palette": [
@@ -478,7 +478,7 @@
       },
       {
         "id": "ash-blonde",
-        "cat": "colour",
+        "cat": "color",
         "title": "Soft ash blonde",
         "by": "ines",
         "palette": [
@@ -599,7 +599,7 @@
     ],
     "lookCategories": [
       {
-        "id": "colour",
+        "id": "color",
         "label": "Color"
       },
       {
@@ -731,7 +731,7 @@
 
   // Price of a service with a team member of a given level (hair and color scale by level).
   function priceFor(service, levelId) {
-    var mult = (service.cat === 'hair' || service.cat === 'colour') ? levelById[levelId || 'stylist'].multiplier : 1;
+    var mult = (service.cat === 'hair' || service.cat === 'color') ? levelById[levelId || 'stylist'].multiplier : 1;
     return Math.round(service.price * mult);
   }
 
@@ -1115,7 +1115,7 @@
       var list = $('[data-summary-items]', booking);
       list.innerHTML = ids.length ? ids.map(function (id) {
         var s = serviceById[id];
-        var scaled = s.cat === 'hair' || s.cat === 'colour';
+        var scaled = s.cat === 'hair' || s.cat === 'color';
         return '<li class="flex justify-between gap-4"><span>' + esc(s.name) + '</span><span>' + (scaled && !level ? 'from ' : '') + money(priceFor(s, level)) + '</span></li>';
       }).join('') : '<li class="text-mute">No treatments chosen yet.</li>';
       var who = state.member ? memberById[state.member].name : state.stylist === 'any' ? 'Anyone available' : memberById[state.stylist].name;
@@ -1123,7 +1123,7 @@
       $('[data-summary-when]', booking).textContent = state.date && state.slot !== null ? longDate(state.date) + ', ' + hhmm(state.slot) : 'Not chosen';
       $('[data-summary-duration]', booking).textContent = duration(totalMins());
       var total = ids.reduce(function (sum, id) { return sum + priceFor(serviceById[id], level); }, 0);
-      var approx = !level && ids.some(function (id) { var c = serviceById[id].cat; return c === 'hair' || c === 'colour'; });
+      var approx = !level && ids.some(function (id) { var c = serviceById[id].cat; return c === 'hair' || c === 'color'; });
       $('[data-summary-total]', booking).textContent = (approx ? 'from ' : '') + money(total);
     };
 

@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-09
+
+### Fixed
+
+- US spelling in the estimate: the labor-only parts choice is now `labor` (it was `labour`) and the tire
+  installation page is `service.html?repair=tire` (it was `?repair=tyre`). If your own links use the old address,
+  update them. A repair plan saved in the browser with the old names still loads. The pages look and work the same.
+
 ## [1.0.4] - 2026-11-19
 
 ### Fixed

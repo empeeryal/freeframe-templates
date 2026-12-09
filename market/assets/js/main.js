@@ -1186,7 +1186,7 @@ document.documentElement.classList.add('js');
       if (end <= new Date()) return 'This card has expired.';
     }
     if (rule === 'cvc' && !/^\d{3,4}$/.test(v)) return 'Enter the 3 or 4 digit code.';
-    if (rule === 'postcode') {
+    if (rule === 'zip') {
       // US addresses need a ZIP code (5 digits, optional +4); other countries keep the looser check.
       var country = el.form && el.form.elements.country;
       if (!country || country.value === 'United States') {

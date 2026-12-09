@@ -677,7 +677,7 @@
       '</div>' +
       '<div class="col-start-2 sm:col-start-3">' + (left > 0
         ? '<a class="btn btn-primary btn-sm" href="enroll.html?course=' + c.id + '&amp;session=' + s.key + '" aria-label="Enroll in ' + esc(c.name) + ', ' + longDate(s.key) + '">Enroll</a>'
-        : '<a class="btn btn-ghost btn-sm" href="visit.html?topic=' + c.id + '#enquiry" aria-label="Ask about a waitlist for ' + esc(c.name) + ', ' + longDate(s.key) + '">Waitlist</a>') + '</div>' +
+        : '<a class="btn btn-ghost btn-sm" href="visit.html?topic=' + c.id + '#inquiry" aria-label="Ask about a waitlist for ' + esc(c.name) + ', ' + longDate(s.key) + '">Waitlist</a>') + '</div>' +
       '</li>';
   }
   function quoteBlock(q, cls) {
@@ -843,7 +843,7 @@
     set('[data-c-related]', related.map((x) => courseCard(x)).join(''));
     // Visit form link with the course preselected.
     const ask = $('[data-c-ask]');
-    if (ask) ask.href = 'visit.html?topic=' + c.id + '#enquiry';
+    if (ask) ask.href = 'visit.html?topic=' + c.id + '#inquiry';
     paintShortlist();
     revealNew();
   })();
@@ -1255,8 +1255,8 @@
   /* ------------------------------------------------------------------
    * 14. Inquiry form (visit.html?topic=<course id|visit|access|group>)
    * ------------------------------------------------------------------ */
-  (function enquiry() {
-    const form = $('[data-enquiry-form]');
+  (function inquiry() {
+    const form = $('[data-inquiry-form]');
     if (!form) return;
     const topic = form.elements.topic;
     const group = $('[data-topic-courses]', form);
@@ -1278,16 +1278,16 @@
       // body: new FormData(form), headers: { Accept: 'application/json' } }), then show the thanks
       // only when response.ok is true. See DOCS.md, Forms.
       form.hidden = true;
-      const done = $('[data-enquiry-done]');
-      $('[data-enquiry-name]').textContent = name.split(/\s+/)[0];
-      $('[data-enquiry-ref]').textContent = makeRef('LS');
+      const done = $('[data-inquiry-done]');
+      $('[data-inquiry-name]').textContent = name.split(/\s+/)[0];
+      $('[data-inquiry-ref]').textContent = makeRef('LS');
       done.hidden = false;
       done.focus();
     });
-    $('[data-enquiry-again]').addEventListener('click', () => {
+    $('[data-inquiry-again]').addEventListener('click', () => {
       form.reset();
       form.hidden = false;
-      $('[data-enquiry-done]').hidden = true;
+      $('[data-inquiry-done]').hidden = true;
       form.elements.name.focus();
     });
   })();

@@ -7,6 +7,14 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.1.14] - 2026-12-09
+
+### Fixed
+
+- US spelling on the checkout: the ZIP code field is now named `zip` (it was `postcode`), with the id `zip` and the
+  validation rule `data-validate="zip"`. If your own code or payment setup reads the old name, update it. The
+  checkout looks and works the same and still sends nothing.
+
 ## [1.1.13] - 2026-12-08
 
 ### Fixed

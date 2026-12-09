@@ -69,26 +69,26 @@
   // Jobs in the booking form. price: guide price in $ (0 = free check, quoted after);
   // from: true when the price depends on the car; mins: time in the shop.
   const JOBS = {
-    mot: { name: 'Safety inspection', price: 45, from: false, mins: 60 },
+    inspection: { name: 'Safety inspection', price: 45, from: false, mins: 60 },
     interim: { name: 'Basic service', price: 79, from: true, mins: 90, level: true },
     full: { name: 'Full service', price: 179, from: true, mins: 180, level: true },
     major: { name: 'Major service', price: 289, from: true, mins: 300, level: true },
     brakes: { name: 'Brake check', price: 0, from: false, mins: 30 },
-    tyres: { name: 'Tires and wheel alignment', price: 129, from: true, mins: 60 },
+    tires: { name: 'Tires and wheel alignment', price: 129, from: true, mins: 60 },
     diagnostics: { name: 'Diagnostics', price: 149, from: false, mins: 60 },
     ev: { name: 'EV and hybrid health check', price: 99, from: false, mins: 60 },
     aircon: { name: 'A/C recharge', price: 169, from: false, mins: 45 },
     fault: { name: 'A fault or a noise', price: 0, from: false, mins: 120, needsNotes: true }
   };
   // An inspection booked with any service costs this instead of the usual inspection price.
-  const MOT_WITH_SERVICE = 35;
+  const INSPECTION_WITH_SERVICE = 35;
 
   // Service filter categories on services.html (?cat=<id>).
   const CATEGORIES = {
     all: 'All work',
     servicing: 'Maintenance',
-    mot: 'Inspection',
-    'brakes-tyres': 'Brakes & tires',
+    inspection: 'Inspection',
+    'brakes-tires': 'Brakes & tires',
     diagnostics: 'Diagnostics',
     ev: 'EV & hybrid',
     repairs: 'Repairs'
@@ -97,34 +97,34 @@
   // Price checker. Prices in $ for engine bands [small, mid, large] (New Hampshire has no sales
   // tax); electric cars have one price. The inspection is the same for every car.
   const ENGINE_BANDS = { small: 'Up to 1.4 liters', mid: '1.4 to 2.0 liters', large: 'Over 2.0 liters' };
-  const FUELS = { petrol: 'Gas', diesel: 'Diesel', hybrid: 'Hybrid', electric: 'Electric' };
+  const FUELS = { gas: 'Gas', diesel: 'Diesel', hybrid: 'Hybrid', electric: 'Electric' };
   const SERVICE_TYPES = {
-    mot: { name: 'Safety inspection', price: 45, mins: { engine: 60, electric: 60 } },
+    inspection: { name: 'Safety inspection', price: 45, mins: { engine: 60, electric: 60 } },
     interim: {
       name: 'Basic service',
-      price: { petrol: [79, 89, 109], diesel: [129, 149, 169], hybrid: [89, 99, 119], electric: 79 },
+      price: { gas: [79, 89, 109], diesel: [129, 149, 169], hybrid: [89, 99, 119], electric: 79 },
       mins: { engine: 90, electric: 60 }
     },
     full: {
       name: 'Full service',
-      price: { petrol: [229, 259, 299], diesel: [279, 319, 359], hybrid: [249, 279, 319], electric: 179 },
+      price: { gas: [229, 259, 299], diesel: [279, 319, 359], hybrid: [249, 279, 319], electric: 179 },
       mins: { engine: 180, electric: 120 }
     },
     major: {
       name: 'Major service',
-      price: { petrol: [449, 499, 579], diesel: [529, 589, 659], hybrid: [479, 529, 609], electric: 289 },
+      price: { gas: [449, 499, 579], diesel: [529, 589, 659], hybrid: [479, 529, 609], electric: 289 },
       mins: { engine: 300, electric: 180 }
     }
   };
   // What each service includes. levels: the services it comes with; fuels: only for these fuels.
-  const ALL_FUELS = ['petrol', 'diesel', 'hybrid', 'electric'];
-  const ENGINES = ['petrol', 'diesel', 'hybrid'];
+  const ALL_FUELS = ['gas', 'diesel', 'hybrid', 'electric'];
+  const ENGINES = ['gas', 'diesel', 'hybrid'];
   const SERVICES_ALL = ['interim', 'full', 'major'];
   const INCLUDED = [
-    { t: 'Full safety inspection, bumper to bumper', levels: ['mot'], fuels: ALL_FUELS },
-    { t: 'Free reinspection within 10 business days', levels: ['mot'], fuels: ALL_FUELS },
-    { t: 'Written report the same day', levels: ['mot'], fuels: ALL_FUELS },
-    { t: 'Every concern explained, with photos', levels: ['mot'], fuels: ALL_FUELS },
+    { t: 'Full safety inspection, bumper to bumper', levels: ['inspection'], fuels: ALL_FUELS },
+    { t: 'Free reinspection within 10 business days', levels: ['inspection'], fuels: ALL_FUELS },
+    { t: 'Written report the same day', levels: ['inspection'], fuels: ALL_FUELS },
+    { t: 'Every concern explained, with photos', levels: ['inspection'], fuels: ALL_FUELS },
     { t: 'Engine oil and filter change', levels: SERVICES_ALL, fuels: ENGINES },
     { t: 'Washer fluid, coolant and brake fluid topped off', levels: SERVICES_ALL, fuels: ALL_FUELS },
     { t: 'Brake pads, rotors and lines checked', levels: SERVICES_ALL, fuels: ALL_FUELS },
@@ -144,7 +144,7 @@
     { t: 'Coolant strength tested', levels: ['full', 'major'], fuels: ALL_FUELS },
     { t: 'Inverter and battery cooling circuit checked', levels: ['full', 'major'], fuels: ['hybrid', 'electric'] },
     { t: 'Road test by your technician', levels: ['full', 'major'], fuels: ALL_FUELS },
-    { t: 'Spark plugs replaced', levels: ['major'], fuels: ['petrol', 'hybrid'] },
+    { t: 'Spark plugs replaced', levels: ['major'], fuels: ['gas', 'hybrid'] },
     { t: 'Brake fluid replaced', levels: ['major'], fuels: ALL_FUELS },
     { t: 'Auxiliary drive belt inspected', levels: ['major'], fuels: ENGINES },
     { t: 'Transmission fluid level checked', levels: ['major'], fuels: ENGINES },
@@ -259,7 +259,7 @@
   }
   // ?at=2026-10-19T10:30 previews the site at an Eastern date and time (for testing hours and slots).
   const AT = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})$/.exec(params.get('at') || '');
-  function nowLondon() {
+  function nowLocal() {
     if (AT && validKey(AT[1]) && +AT[2] < 24 && +AT[3] < 60) {
       return { key: AT[1], day: weekday(AT[1]), mins: +AT[2] * 60 + +AT[3] };
     }
@@ -449,7 +449,7 @@
   }
 
   function paintStatus() {
-    const now = nowLondon();
+    const now = nowLocal();
     const s = workshopStatus(now);
     $$('[data-status]').forEach((el) => {
       el.setAttribute('data-state', s.open ? 'open' : 'resting');
@@ -492,7 +492,7 @@
     });
     // Next free inspection drop-off
     const next = firstFreeSlot(now);
-    $$('[data-next-mot]').forEach((el) => {
+    $$('[data-next-inspection]').forEach((el) => {
       el.textContent = next ? shortDate(next.key) + ' · ' + clock(toMin(next.time)) : 'Call us';
     });
     // Upcoming closures (federal holidays and extra closed days)
@@ -537,13 +537,13 @@
   /* ------------------------------------------------------------------
    * 7. Quick inspection form (home page)
    * ------------------------------------------------------------------ */
-  const quick = $('[data-quick-mot]');
+  const quick = $('[data-quick-inspection]');
   if (quick) {
     quick.addEventListener('submit', (e) => {
       e.preventDefault();
-      const p = parsePlate($('[name="reg"]', quick).value);
-      if (!setError(quick, 'reg', p.ok ? '' : 'Enter a license plate, like 294 1086.')) { focusFirstError(quick); return; }
-      window.location.href = 'book.html?service=mot&reg=' + encodeURIComponent(p.compact);
+      const p = parsePlate($('[name="plate"]', quick).value);
+      if (!setError(quick, 'plate', p.ok ? '' : 'Enter a license plate, like 294 1086.')) { focusFirstError(quick); return; }
+      window.location.href = 'book.html?service=inspection&plate=' + encodeURIComponent(p.compact);
     });
   }
 
@@ -587,24 +587,32 @@
   const checker = $('[data-price-checker]');
   if (checker) {
     const saved = store.get(STORE_QUOTE);
-    const state = { service: 'full', fuel: 'petrol', engine: 'mid', mot: false };
-    // Saved choices, then URL parameters (?service=full&fuel=diesel&engine=mid&mot=1) win.
+    const state = { service: 'full', fuel: 'gas', engine: 'mid', inspection: false };
+    // Saved choices, then URL parameters (?service=full&fuel=diesel&engine=mid&inspection=1) win.
     const take = (src) => {
       if (!src) return;
       if (hasOwn(SERVICE_TYPES, src.service)) state.service = src.service;
       if (hasOwn(FUELS, src.fuel)) state.fuel = src.fuel;
       if (hasOwn(ENGINE_BANDS, src.engine)) state.engine = src.engine;
-      if (typeof src.mot === 'boolean') state.mot = src.mot;
+      if (typeof src.inspection === 'boolean') state.inspection = src.inspection;
     };
-    if (saved && typeof saved === 'object' && !Array.isArray(saved)) take(saved);
-    if (params.has('service') || params.has('fuel') || params.has('engine') || params.has('mot')) {
-      take({ service: params.get('service'), fuel: params.get('fuel'), engine: params.get('engine'), mot: params.has('mot') ? params.get('mot') === '1' : undefined });
+    // Choices saved before 1.0.8 used UK names: service and add-on "mot", fuel "petrol".
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+      take({
+        service: saved.service === 'mot' ? 'inspection' : saved.service,
+        fuel: saved.fuel === 'petrol' ? 'gas' : saved.fuel,
+        engine: saved.engine,
+        inspection: typeof saved.inspection === 'boolean' ? saved.inspection : saved.mot
+      });
+    }
+    if (params.has('service') || params.has('fuel') || params.has('engine') || params.has('inspection')) {
+      take({ service: params.get('service'), fuel: params.get('fuel'), engine: params.get('engine'), inspection: params.has('inspection') ? params.get('inspection') === '1' : undefined });
     }
 
     const out = {
       total: $('[data-quote-total]'), label: $('[data-quote-label]'), lines: $('[data-quote-lines]'),
       list: $('[data-quote-included]'), count: $('[data-quote-count]'), time: $('[data-quote-time]'),
-      book: $('[data-quote-book]'), summary: $('[data-quote-summary]'), motWrap: $('[data-mot-addon]'),
+      book: $('[data-quote-book]'), summary: $('[data-quote-summary]'), inspectionWrap: $('[data-inspection-addon]'),
       engineNote: $('[data-engine-note]')
     };
 
@@ -615,32 +623,32 @@
       return typeof row === 'number' ? row : row[['small', 'mid', 'large'].indexOf(s.engine)];
     }
     function render() {
-      const engineless = state.fuel === 'electric' || state.service === 'mot';
+      const engineless = state.fuel === 'electric' || state.service === 'inspection';
       $$('input[name="engine"]', checker).forEach((r) => { r.disabled = engineless; r.checked = r.value === state.engine; });
       $$('input[name="service"]', checker).forEach((r) => { r.checked = r.value === state.service; });
       $$('input[name="fuel"]', checker).forEach((r) => { r.checked = r.value === state.fuel; });
-      out.engineNote.textContent = state.service === 'mot' ? 'The inspection costs the same for every car.' : state.fuel === 'electric' ? 'Electric cars have one price: no engine size.' : '';
-      const withMot = state.mot && state.service !== 'mot';
-      out.motWrap.hidden = state.service === 'mot';
-      $('input[name="mot"]', checker).checked = state.mot;
+      out.engineNote.textContent = state.service === 'inspection' ? 'The inspection costs the same for every car.' : state.fuel === 'electric' ? 'Electric cars have one price: no engine size.' : '';
+      const withInspection = state.inspection && state.service !== 'inspection';
+      out.inspectionWrap.hidden = state.service === 'inspection';
+      $('input[name="inspection"]', checker).checked = state.inspection;
 
       const t = SERVICE_TYPES[state.service];
       const base = priceFor(state);
-      const total = base + (withMot ? MOT_WITH_SERVICE : 0);
+      const total = base + (withInspection ? INSPECTION_WITH_SERVICE : 0);
       out.total.textContent = money(total);
-      const what = t.name + (state.service === 'mot' ? '' : ' · ' + FUELS[state.fuel] + (state.fuel === 'electric' ? '' : ' · ' + ENGINE_BANDS[state.engine].toLowerCase()));
-      out.summary.textContent = what + (withMot ? ' + inspection' : '');
-      out.label.textContent = 'Guide price for ' + t.name.toLowerCase() + (withMot ? ' and inspection' : '') + '. No NH sales tax.';
+      const what = t.name + (state.service === 'inspection' ? '' : ' · ' + FUELS[state.fuel] + (state.fuel === 'electric' ? '' : ' · ' + ENGINE_BANDS[state.engine].toLowerCase()));
+      out.summary.textContent = what + (withInspection ? ' + inspection' : '');
+      out.label.textContent = 'Guide price for ' + t.name.toLowerCase() + (withInspection ? ' and inspection' : '') + '. No NH sales tax.';
       let lines = '<div class="spec-row"><dt>' + esc(t.name) + '</dt><dd class="gauge">' + money(base) + '</dd></div>';
-      if (withMot) lines += '<div class="spec-row"><dt>Inspection with a service (save ' + money(SERVICE_TYPES.mot.price - MOT_WITH_SERVICE) + ')</dt><dd class="gauge">' + money(MOT_WITH_SERVICE) + '</dd></div>';
+      if (withInspection) lines += '<div class="spec-row"><dt>Inspection with a service (save ' + money(SERVICE_TYPES.inspection.price - INSPECTION_WITH_SERVICE) + ')</dt><dd class="gauge">' + money(INSPECTION_WITH_SERVICE) + '</dd></div>';
       out.lines.innerHTML = lines;
 
-      const items = INCLUDED.filter((x) => x.fuels.indexOf(state.fuel) !== -1 && (x.levels.indexOf(state.service) !== -1 || (withMot && x.levels.indexOf('mot') !== -1)));
+      const items = INCLUDED.filter((x) => x.fuels.indexOf(state.fuel) !== -1 && (x.levels.indexOf(state.service) !== -1 || (withInspection && x.levels.indexOf('inspection') !== -1)));
       out.list.innerHTML = items.map((x) => '<li>' + esc(x.t) + '</li>').join('');
       out.count.textContent = plural(items.length, 'item') + ' included';
       const fuelKey = state.fuel === 'electric' ? 'electric' : 'engine';
-      out.time.textContent = 'About ' + duration(t.mins[fuelKey] + (withMot ? SERVICE_TYPES.mot.mins[fuelKey] : 0)) + ' in the shop';
-      out.book.href = 'book.html?service=' + state.service + (withMot ? ',mot' : '');
+      out.time.textContent = 'About ' + duration(t.mins[fuelKey] + (withInspection ? SERVICE_TYPES.inspection.mins[fuelKey] : 0)) + ' in the shop';
+      out.book.href = 'book.html?service=' + state.service + (withInspection ? ',inspection' : '');
       store.set(STORE_QUOTE, state);
     }
     checker.addEventListener('change', (e) => {
@@ -648,7 +656,7 @@
       if (el.name === 'service' && hasOwn(SERVICE_TYPES, el.value)) state.service = el.value;
       if (el.name === 'fuel' && hasOwn(FUELS, el.value)) state.fuel = el.value;
       if (el.name === 'engine' && hasOwn(ENGINE_BANDS, el.value)) state.engine = el.value;
-      if (el.name === 'mot') state.mot = el.checked;
+      if (el.name === 'inspection') state.inspection = el.checked;
       render();
     });
     render();
@@ -660,32 +668,32 @@
   const booking = $('[data-booking]');
   if (booking) {
     const form = booking;
-    const now = nowLondon();
+    const now = nowLocal();
     const first = firstBookable(now), last = lastBookable(now);
     const state = { date: null, slot: null, focus: null };
     const cal = $('[data-cal]', form), slotsBox = $('[data-slots]', form), slotNote = $('[data-slot-note]', form);
-    const regInput = $('[name="reg"]', form), regNote = $('[data-reg-note]', form);
+    const plateInput = $('[name="plate"]', form), plateNote = $('[data-plate-note]', form);
 
-    // Prefill from ?service=mot,full and ?reg=2941086
+    // Prefill from ?service=inspection,full and ?plate=2941086
     (params.get('service') || '').split(',').forEach((id) => {
       if (!hasOwn(JOBS, id)) return;
       const box = $('input[name="jobs"][value="' + id + '"]', form);
       if (box) box.checked = true;
     });
-    const preReg = parsePlate(params.get('reg') || '');
-    if (preReg.ok) regInput.value = preReg.text;
+    const prePlate = parsePlate(params.get('plate') || '');
+    if (prePlate.ok) plateInput.value = prePlate.text;
 
     const chosenJobs = () => $$('input[name="jobs"]:checked', form).map((i) => i.value).filter((id) => hasOwn(JOBS, id));
     const hasService = (ids) => ids.some((id) => JOBS[id].level);
-    function jobPrice(id, ids) { return id === 'mot' && hasService(ids) ? MOT_WITH_SERVICE : JOBS[id].price; }
+    function jobPrice(id, ids) { return id === 'inspection' && hasService(ids) ? INSPECTION_WITH_SERVICE : JOBS[id].price; }
     const totalMins = (ids) => ids.reduce((s, id) => s + JOBS[id].mins, 0);
 
-    function paintReg() {
-      const p = parsePlate(regInput.value);
-      regNote.textContent = p.ok && regInput.value.trim() ? 'Looks good: ' + p.text + '.' : 'Plate number, spaces optional.';
+    function paintPlate() {
+      const p = parsePlate(plateInput.value);
+      plateNote.textContent = p.ok && plateInput.value.trim() ? 'Looks good: ' + p.text + '.' : 'Plate number, spaces optional.';
       return p;
     }
-    regInput.addEventListener('input', paintReg);
+    plateInput.addEventListener('input', paintPlate);
 
     // Only one service level at a time (basic, full or major)
     $$('input[name="jobs"]', form).forEach((box) => {
@@ -711,7 +719,7 @@
       $('[data-summary-when]', form).textContent = state.date && state.slot ? shortDate(state.date) + ', drop off ' + clock(toMin(state.slot)) : 'Pick a day and drop-off time';
       const transport = $('input[name="transport"]:checked', form);
       $('[data-summary-transport]', form).textContent = transport ? $('[data-transport-name]', transport.parentNode).textContent : '';
-      const p = parsePlate(regInput.value);
+      const p = parsePlate(plateInput.value);
       const plate = $('[data-summary-plate]', form);
       plate.textContent = p.ok ? p.text : 'YOUR PLATE';
     }
@@ -733,7 +741,7 @@
     }
     $$('input[name="transport"]', form).forEach((r) => r.addEventListener('change', paintSummary));
     // Jobs, a plate and a way to get home that the browser puts back stay (it is a form to send), so the summary follows them.
-    afterRestore(() => { paintReg(); paintTransport(); paintSummary(); });
+    afterRestore(() => { paintPlate(); paintTransport(); paintSummary(); });
 
     // Calendar: from the Monday of this week to the Sunday after the last bookable day
     function dayInfo(key) {
@@ -832,9 +840,9 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const ids = chosenJobs();
-      const p = parsePlate(regInput.value);
+      const p = parsePlate(plateInput.value);
       let ok = true;
-      ok = setError(form, 'reg', !regInput.value.trim() ? 'Enter your license plate.' : p.ok ? '' : 'That doesn’t look like a license plate. Use 2 to 8 letters and numbers, like 294 1086.') && ok;
+      ok = setError(form, 'plate', !plateInput.value.trim() ? 'Enter your license plate.' : p.ok ? '' : 'That doesn’t look like a license plate. Use 2 to 8 letters and numbers, like 294 1086.') && ok;
       ok = setError(form, 'jobs', ids.length ? '' : 'Pick at least one job.') && ok;
       const notes = $('[name="notes"]', form).value.trim();
       ok = setError(form, 'notes', ids.indexOf('fault') !== -1 && notes.length < 10 ? 'Tell us a little about the fault or noise (at least 10 characters).' : '') && ok;
@@ -869,7 +877,7 @@
     });
     $$('input, textarea', form).forEach((el) => el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') setError(form, el.name, ''); }));
 
-    paintReg();
+    paintPlate();
     renderCal();
     renderSlots();
     paintTransport();
@@ -882,10 +890,10 @@
    *     suggestion, not a statement of state law; see DOCS.md.
    * ------------------------------------------------------------------ */
   // An inspection is good for a year, through the end of the month: Nov 3, 2025 -> Nov 30, 2026.
-  function motDueFromTest(key) { const d = addMonths(key, 12); return addDays(addMonths(d.slice(0, 8) + '01', 1), -1); }
+  function inspectionDueFromLast(key) { const d = addMonths(key, 12); return addDays(addMonths(d.slice(0, 8) + '01', 1), -1); }
   // A vehicle that's new to its owner: a first inspection within this many days of registering it.
   const FIRST_INSPECTION_DAYS = 10;
-  function motDueFromRegistration(key) { return addDays(key, FIRST_INSPECTION_DAYS); }
+  function inspectionDueFromRegistration(key) { return addDays(key, FIRST_INSPECTION_DAYS); }
   // Any day in the month it's due keeps the next one in that month.
   function earliestKeepDate(due) { return due.slice(0, 8) + '01'; }
 
@@ -896,46 +904,47 @@
     const list = [];
     raw.forEach((r) => {
       if (!r || typeof r !== 'object') return;
-      const p = parsePlate(r.reg);
+      // Reminders saved before 1.0.8 kept the plate as "reg".
+      const p = parsePlate(r.plate !== undefined ? r.plate : r.reg);
       if (!p.ok || seen[p.compact] || !validKey(r.due) || !hasOwn(REMINDER_LEADS, String(r.lead)) || !hasOwn(REMINDER_VIA, r.via)) return;
       seen[p.compact] = true;
-      list.push({ reg: p.compact, due: r.due, lead: +r.lead, via: r.via });
+      list.push({ plate: p.compact, due: r.due, lead: +r.lead, via: r.via });
     });
     return list.slice(0, MAX_REMINDERS);
   }
 
-  const motForm = $('[data-mot-form]');
-  if (motForm) {
-    const now = nowLondon();
-    const result = $('[data-mot-result]');
-    const dateInput = $('[name="date"]', motForm);
+  const inspectionForm = $('[data-inspection-form]');
+  if (inspectionForm) {
+    const now = nowLocal();
+    const result = $('[data-inspection-result]');
+    const dateInput = $('[name="date"]', inspectionForm);
     dateInput.max = now.key;
     let reminders = readReminders();
     store.set(STORE_REMINDERS, reminders);
 
-    const preReg = parsePlate(params.get('reg') || '');
-    if (preReg.ok) $('[name="reg"]', motForm).value = preReg.text;
+    const prePlate = parsePlate(params.get('plate') || '');
+    if (prePlate.ok) $('[name="plate"]', inspectionForm).value = prePlate.text;
 
-    const basis = () => ($('input[name="basis"]:checked', motForm) || { value: 'test' }).value;
+    const basis = () => ($('input[name="basis"]:checked', inspectionForm) || { value: 'inspection' }).value;
     function paintBasis() {
-      const isTest = basis() === 'test';
-      $('[data-date-label]', motForm).textContent = isTest ? 'Date of the last inspection' : 'Date registered';
-      $('[data-date-hint]', motForm).textContent = isTest ? 'It’s on your last inspection report, or on the sticker if your vehicle has one.' : 'It’s on your registration certificate. We suggest a first inspection within ' + FIRST_INSPECTION_DAYS + ' days.';
+      const isTest = basis() === 'inspection';
+      $('[data-date-label]', inspectionForm).textContent = isTest ? 'Date of the last inspection' : 'Date registered';
+      $('[data-date-hint]', inspectionForm).textContent = isTest ? 'It’s on your last inspection report, or on the sticker if your vehicle has one.' : 'It’s on your registration certificate. We suggest a first inspection within ' + FIRST_INSPECTION_DAYS + ' days.';
     }
     function dateProblem(key) {
       if (!key) return 'Enter a date.';
       if (!validKey(key)) return 'Enter a real date.';
       if (key > now.key) return 'That date is in the future.';
-      if (basis() === 'test' && key < addMonths(now.key, -36)) return 'That’s over three years ago. If it hasn’t been inspected since, it’s overdue: call us at ' + GARAGE.phone + '.';
-      if (basis() === 'reg' && motDueFromRegistration(key) < addMonths(now.key, -12)) return 'That’s over a year ago, so go by the last inspection instead. Choose “Date of the last inspection”.';
+      if (basis() === 'inspection' && key < addMonths(now.key, -36)) return 'That’s over three years ago. If it hasn’t been inspected since, it’s overdue: call us at ' + GARAGE.phone + '.';
+      if (basis() === 'registration' && inspectionDueFromRegistration(key) < addMonths(now.key, -12)) return 'That’s over a year ago, so go by the last inspection instead. Choose “Date of the last inspection”.';
       return '';
     }
     function compute() {
       const key = dateInput.value;
       if (dateProblem(key)) return null;
-      const due = basis() === 'test' ? motDueFromTest(key) : motDueFromRegistration(key);
-      const lead = +($('[name="lead"]', motForm).value);
-      return { from: key, due: due, days: daysBetween(now.key, due), earliest: basis() === 'test' ? earliestKeepDate(due) : key, remind: addDays(due, -(hasOwn(REMINDER_LEADS, String(lead)) ? lead : 14)) };
+      const due = basis() === 'inspection' ? inspectionDueFromLast(key) : inspectionDueFromRegistration(key);
+      const lead = +($('[name="lead"]', inspectionForm).value);
+      return { from: key, due: due, days: daysBetween(now.key, due), earliest: basis() === 'inspection' ? earliestKeepDate(due) : key, remind: addDays(due, -(hasOwn(REMINDER_LEADS, String(lead)) ? lead : 14)) };
     }
     function stateOf(days) { return days < 0 ? 'overdue' : days <= DUE_SOON_DAYS ? 'soon' : 'ok'; }
     function countdown(days) {
@@ -947,30 +956,30 @@
     function paintResult() {
       const r = compute();
       result.hidden = !r;
-      $('[data-mot-empty]').hidden = !!r;
+      $('[data-inspection-empty]').hidden = !!r;
       if (!r) return;
       const st = stateOf(r.days);
-      const badge = $('[data-mot-state]', result);
+      const badge = $('[data-inspection-state]', result);
       badge.setAttribute('data-state', st);
-      badge.textContent = st === 'overdue' ? 'Overdue' : st === 'soon' ? 'Due soon' : 'In date';
-      $('[data-mot-due]', result).textContent = longDate(r.due);
-      $('[data-mot-countdown]', result).textContent = countdown(r.days);
+      badge.textContent = st === 'overdue' ? 'Overdue' : st === 'soon' ? 'Due soon' : 'Up to date';
+      $('[data-inspection-due]', result).textContent = longDate(r.due);
+      $('[data-inspection-countdown]', result).textContent = countdown(r.days);
       const earliestPast = r.earliest <= now.key;
-      $('[data-mot-earliest]', result).textContent = r.days < 0 ? 'Book an inspection as soon as you can.'
-        : basis() !== 'test' ? 'Book any day up to ' + dayMonth(r.due) + '.'
+      $('[data-inspection-earliest]', result).textContent = r.days < 0 ? 'Book an inspection as soon as you can.'
+        : basis() !== 'inspection' ? 'Book any day up to ' + dayMonth(r.due) + '.'
           : earliestPast ? 'You can book now and keep ' + dayMonth(r.due) + ' as your due date.'
             : 'Come in from ' + longDate(r.earliest) + ' to keep ' + dayMonth(r.due) + ' as your due date.';
-      $('[data-mot-remind]', result).textContent = r.remind <= now.key ? 'The reminder date has passed: book now.' : 'Reminder on ' + longDate(r.remind) + '.';
-      $('[data-mot-warning]', result).hidden = r.days >= 0;
-      const p = parsePlate($('[name="reg"]', motForm).value);
-      $('[data-mot-book]', result).href = 'book.html?service=mot' + (p.ok ? '&reg=' + encodeURIComponent(p.compact) : '');
+      $('[data-inspection-remind]', result).textContent = r.remind <= now.key ? 'The reminder date has passed: book now.' : 'Reminder on ' + longDate(r.remind) + '.';
+      $('[data-inspection-warning]', result).hidden = r.days >= 0;
+      const p = parsePlate($('[name="plate"]', inspectionForm).value);
+      $('[data-inspection-book]', result).href = 'book.html?service=inspection' + (p.ok ? '&plate=' + encodeURIComponent(p.compact) : '');
       // Timeline: from the last inspection (or registration) to the due date, with today marked
       const span = Math.max(1, daysBetween(r.from, r.due));
       const pos = (k) => Math.max(0, Math.min(100, (daysBetween(r.from, k) / span) * 100));
       $('[data-tl-today]', result).style.left = pos(now.key) + '%';
       $('[data-tl-window]', result).style.left = pos(r.earliest) + '%';
       $('[data-tl-window]', result).style.right = '0%';
-      $('[data-tl-from]', result).textContent = (basis() === 'test' ? 'Inspected ' : 'Registered ') + shortDate(r.from) + ', ' + r.from.slice(0, 4);
+      $('[data-tl-from]', result).textContent = (basis() === 'inspection' ? 'Inspected ' : 'Registered ') + shortDate(r.from) + ', ' + r.from.slice(0, 4);
       $('[data-tl-to]', result).textContent = 'Due ' + shortDate(r.due) + ', ' + r.due.slice(0, 4);
     }
 
@@ -980,58 +989,58 @@
       $('[data-reminder-count]').textContent = plural(n, 'reminder');
       $('[data-reminders-empty]').hidden = n > 0;
       wrap.innerHTML = reminders.map((r) => {
-        const days = daysBetween(now.key, r.due), st = stateOf(days), p = parsePlate(r.reg);
+        const days = daysBetween(now.key, r.due), st = stateOf(days), p = parsePlate(r.plate);
         return '<li class="card flex flex-wrap items-center gap-x-5 gap-y-3 p-4">' +
           '<span class="plate text-2xl"><span class="plate-text">' + esc(p.text) + '</span></span>' +
           '<div class="min-w-0 flex-1"><p class="font-semibold">Inspection due ' + esc(longDate(r.due)) + '</p>' +
           '<p class="text-sm text-steel">' + esc(countdown(days)) + ' · reminder by ' + esc(REMINDER_VIA[r.via]) + ', ' + esc(REMINDER_LEADS[r.lead]) + '</p></div>' +
-          '<span class="mot-status" data-state="' + st + '">' + (st === 'overdue' ? 'Overdue' : st === 'soon' ? 'Due soon' : 'In date') + '</span>' +
-          '<button type="button" class="btn-line btn-sm" data-remove="' + esc(r.reg) + '">Remove<span class="sr-only"> reminder for ' + esc(p.text) + '</span></button></li>';
+          '<span class="inspection-status" data-state="' + st + '">' + (st === 'overdue' ? 'Overdue' : st === 'soon' ? 'Due soon' : 'Up to date') + '</span>' +
+          '<button type="button" class="btn-line btn-sm" data-remove="' + esc(r.plate) + '">Remove<span class="sr-only"> reminder for ' + esc(p.text) + '</span></button></li>';
       }).join('');
     }
     $('[data-reminders]').addEventListener('click', (e) => {
       const b = e.target.closest('[data-remove]');
       if (!b) return;
-      const reg = b.getAttribute('data-remove');
-      reminders = reminders.filter((r) => r.reg !== reg);
+      const plate = b.getAttribute('data-remove');
+      reminders = reminders.filter((r) => r.plate !== plate);
       store.set(STORE_REMINDERS, reminders);
       paintList();
-      $('[data-reminder-status]').textContent = 'Reminder for ' + parsePlate(reg).text + ' removed.';
+      $('[data-reminder-status]').textContent = 'Reminder for ' + parsePlate(plate).text + ' removed.';
     });
 
     function paintVia() {
-      const via = ($('input[name="via"]:checked', motForm) || { value: 'email' }).value;
-      $('[data-via-email]', motForm).hidden = via !== 'email';
-      $('[data-via-text]', motForm).hidden = via !== 'text';
+      const via = ($('input[name="via"]:checked', inspectionForm) || { value: 'email' }).value;
+      $('[data-via-email]', inspectionForm).hidden = via !== 'email';
+      $('[data-via-text]', inspectionForm).hidden = via !== 'text';
     }
 
-    motForm.addEventListener('change', (e) => {
-      if (e.target.name === 'basis') { paintBasis(); if (dateInput.value) setError(motForm, 'date', dateProblem(dateInput.value)); }
+    inspectionForm.addEventListener('change', (e) => {
+      if (e.target.name === 'basis') { paintBasis(); if (dateInput.value) setError(inspectionForm, 'date', dateProblem(dateInput.value)); }
       if (e.target.name === 'via') paintVia();
-      if (e.target.name === 'date') setError(motForm, 'date', dateProblem(dateInput.value));
+      if (e.target.name === 'date') setError(inspectionForm, 'date', dateProblem(dateInput.value));
       paintResult();
     });
     dateInput.addEventListener('input', paintResult);
 
-    motForm.addEventListener('submit', (e) => {
+    inspectionForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const p = parsePlate($('[name="reg"]', motForm).value);
-      let ok = setError(motForm, 'reg', !$('[name="reg"]', motForm).value.trim() ? 'Enter your license plate.' : p.ok ? '' : 'That doesn’t look like a license plate. Use 2 to 8 letters and numbers, like 294 1086.');
-      ok = setError(motForm, 'date', dateProblem(dateInput.value)) && ok;
-      const via = ($('input[name="via"]:checked', motForm) || { value: 'email' }).value;
+      const p = parsePlate($('[name="plate"]', inspectionForm).value);
+      let ok = setError(inspectionForm, 'plate', !$('[name="plate"]', inspectionForm).value.trim() ? 'Enter your license plate.' : p.ok ? '' : 'That doesn’t look like a license plate. Use 2 to 8 letters and numbers, like 294 1086.');
+      ok = setError(inspectionForm, 'date', dateProblem(dateInput.value)) && ok;
+      const via = ($('input[name="via"]:checked', inspectionForm) || { value: 'email' }).value;
       if (via === 'email') {
-        ok = setError(motForm, 'email', EMAIL.test($('[name="email"]', motForm).value.trim()) ? '' : 'Enter an email address, like you@example.com.') && ok;
-        setError(motForm, 'mobile', '');
+        ok = setError(inspectionForm, 'email', EMAIL.test($('[name="email"]', inspectionForm).value.trim()) ? '' : 'Enter an email address, like you@example.com.') && ok;
+        setError(inspectionForm, 'cell', '');
       } else {
-        const mob = $('[name="mobile"]', motForm).value.replace(/[\s().-]/g, '');
-        ok = setError(motForm, 'mobile', US_PHONE.test(mob) ? '' : 'Enter a US cell number, like (603) 555-0137.') && ok;
-        setError(motForm, 'email', '');
+        const mob = $('[name="cell"]', inspectionForm).value.replace(/[\s().-]/g, '');
+        ok = setError(inspectionForm, 'cell', US_PHONE.test(mob) ? '' : 'Enter a US cell number, like (603) 555-0137.') && ok;
+        setError(inspectionForm, 'email', '');
       }
-      if (!ok) { focusFirstError(motForm); return; }
+      if (!ok) { focusFirstError(inspectionForm); return; }
       const r = compute();
-      const lead = +$('[name="lead"]', motForm).value;
-      const entry = { reg: p.compact, due: r.due, lead: hasOwn(REMINDER_LEADS, String(lead)) ? lead : 14, via: via };
-      reminders = [entry].concat(reminders.filter((x) => x.reg !== p.compact)).slice(0, MAX_REMINDERS);
+      const lead = +$('[name="lead"]', inspectionForm).value;
+      const entry = { plate: p.compact, due: r.due, lead: hasOwn(REMINDER_LEADS, String(lead)) ? lead : 14, via: via };
+      reminders = [entry].concat(reminders.filter((x) => x.plate !== p.compact)).slice(0, MAX_REMINDERS);
       // To send real reminders, post the details to your endpoint here (e.g. Formspree or your CRM).
       // This demo only keeps them in this browser (localStorage).
       store.set(STORE_REMINDERS, reminders);
@@ -1059,7 +1068,7 @@
     if (days < 365) return plural(Math.floor(days / 30), 'month') + ' ago';
     return plural(Math.floor(days / 365), 'year') + ' ago';
   }
-  const todayKey = nowLondon().key;
+  const todayKey = nowLocal().key;
   $$('[data-days-ago]').forEach((el) => {
     const n = Math.max(0, parseInt(el.getAttribute('data-days-ago'), 10) || 0);
     el.textContent = ago(n);
@@ -1175,15 +1184,15 @@
    * ------------------------------------------------------------------ */
   const contact = $('[data-contact-form]');
   if (contact) {
-    const TOPICS = { booking: true, quote: true, mot: true, collection: true, other: true };
+    const TOPICS = { booking: true, quote: true, inspection: true, pickup: true, other: true };
     const topic = params.get('topic');
     if (hasOwn(TOPICS, topic)) $('[name="topic"]', contact).value = topic;
     contact.addEventListener('submit', (e) => {
       e.preventDefault();
       let ok = setError(contact, 'name', $('[name="name"]', contact).value.trim() ? '' : 'Enter your name.');
       ok = setError(contact, 'email', EMAIL.test($('[name="email"]', contact).value.trim()) ? '' : 'Enter an email address, like you@example.com.') && ok;
-      const regVal = $('[name="reg"]', contact).value.trim();
-      ok = setError(contact, 'reg', !regVal || parsePlate(regVal).ok ? '' : 'That doesn’t look like a license plate. Leave it blank if you’re not sure.') && ok;
+      const plateVal = $('[name="plate"]', contact).value.trim();
+      ok = setError(contact, 'plate', !plateVal || parsePlate(plateVal).ok ? '' : 'That doesn’t look like a license plate. Leave it blank if you’re not sure.') && ok;
       ok = setError(contact, 'message', $('[name="message"]', contact).value.trim().length >= 10 ? '' : 'Write a short message (at least 10 characters).') && ok;
       if (!ok) { focusFirstError(contact); return; }
       // Connect a real endpoint here, e.g. Formspree:
@@ -1202,7 +1211,7 @@
   }
 
   // Footer year
-  $$('[data-year]').forEach((el) => { el.textContent = nowLondon().key.slice(0, 4); });
+  $$('[data-year]').forEach((el) => { el.textContent = nowLocal().key.slice(0, 4); });
 })();
 
 /* ---------- Back to top ----------

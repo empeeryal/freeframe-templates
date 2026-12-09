@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-09
+
+### Fixed
+
+- US spelling in the project inquiry: the form now sends the company name as `organization` (it was
+  `organisation`). Update any rule in your form service that used the old name. The form's ids now start with
+  `inq-` (they were `enq-`), its hooks are `data-inquiry-form`, `data-inquiry-success` and so on (they were
+  `data-enquiry-…`), and each collaborator in `PEOPLE` takes `color` (it was `colour`). The pages look and work
+  the same.
+
 ## [1.0.5] - 2026-12-04
 
 ### Fixed

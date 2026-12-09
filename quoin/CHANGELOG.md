@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-09
+
+### Fixed
+
+- US spelling in the forms: the delivery guide on the visit page and the delivery ZIP code at checkout now send
+  `zip` (it was `postcode`), and the checkout's error message id is `zip-error`. Update any rule in your form
+  service that used the old name. The pages look and work the same.
+
 ## [1.0.3] - 2026-11-19
 
 ### Fixed

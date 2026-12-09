@@ -7,7 +7,7 @@ Saint Paul that works across identity, digital product, editorial and wayfinding
 a strict 12-column grid, one typeface family in several weights plus a mono face for labels, a monochrome palette and
 a single red accent. Project imagery is drawn in SVG, so there are no photos to license. It has a work index with
 filters and grid/list views, nine data-driven case studies, a services page with a brief estimator, a studio page, a
-journal and a five-step project inquiry. This is the HTML + Tailwind CSS v4 version, **version 1.0.9**. See it live at
+journal and a five-step project inquiry. This is the HTML + Tailwind CSS v4 version, **version 1.0.10**. See it live at
 [freeframe.dev/templates/studio](https://freeframe.dev/templates/studio).
 
 ## Quick start
@@ -292,7 +292,7 @@ defaults. Results are announced through a visually hidden `aria-live` region.
 
 ### Project inquiry
 
-The form on `contact.html` (`[data-enquiry]`) has five `<section data-step>` steps: Project, Budget and timeline,
+The form on `contact.html` (`[data-inquiry]`) has five `<section data-step>` steps: Project, Budget and timeline,
 Details, About you and Review. "Next" validates the current step before moving on; the step tabs above the form let
 visitors jump back to any step they have reached. Moving between steps focuses the new step's heading and announces
 "Step 2 of 5: Budget and timeline" through `[data-step-live]`. The Review step lists every answer with an "Edit"
@@ -346,7 +346,7 @@ visitor to look out for a confirmation email. Change either if yours differs.
 
 | Form | Page | Validates |
 |------|------|-----------|
-| Project inquiry (`[data-enquiry]`) | `contact.html` | At least one service; organization; a budget and a timeline; project details of at least 40 characters; an optional link that must start with `http://` or `https://`; name; a valid email; the consent box |
+| Project inquiry (`[data-inquiry]`) | `contact.html` | At least one service; organization; a budget and a timeline; project details of at least 40 characters; an optional link that must start with `http://` or `https://`; name; a valid email; the consent box |
 | Newsletter (`[data-newsletter]`) | `journal.html` | A valid email |
 
 Errors appear under each field (`.field-error`), are linked with `aria-describedby` and mark the field
@@ -362,12 +362,12 @@ Errors appear under each field (`.field-error`), are linked with `aria-described
    ```js
    fetch('https://formspree.io/f/abcdwxyz', {
      method: 'POST',
-     body: new FormData(enquiry),
+     body: new FormData(inquiry),
      headers: { Accept: 'application/json' }
    }).then(function (res) {
      if (!res.ok) throw new Error('Request failed');
-     enquiry.parentElement.hidden = true;
-     success.querySelector('[data-success-name]').textContent = enquiry.elements.name.value.trim().split(/\s+/)[0];
+     inquiry.parentElement.hidden = true;
+     success.querySelector('[data-success-name]').textContent = inquiry.elements.name.value.trim().split(/\s+/)[0];
      success.querySelector('[data-success-ref]').textContent = makeRef('RA');
      success.hidden = false;
      success.focus();
@@ -376,7 +376,7 @@ Errors appear under each field (`.field-error`), are linked with `aria-described
    });
    ```
 
-3. Check the success text in `contact.html` (`[data-enquiry-success]`) matches what really happens next. To show the
+3. Check the success text in `contact.html` (`[data-inquiry-success]`) matches what really happens next. To show the
    reference, keep the `[data-success-ref]` line from the original handler inside the `.then()`.
 
 The newsletter form works the same way: replace the lines after "Demo only: connect your newsletter provider here"

@@ -6,6 +6,16 @@ All notable changes to the Studio HTML template are documented here. The format 
 
 ## [Unreleased]
 
+## [1.0.10] - 2026-12-09
+
+### Fixed
+
+- US spelling in the project inquiry on `contact.html`: the organization field is now named `organization` (it was
+  `organisation`), with the id `organization`, and the form's hooks are `[data-inquiry]` and
+  `[data-inquiry-success]` (they were `[data-enquiry]` and `[data-enquiry-success]`). If you connected the form to
+  a form service or wrote your own code for it, update any rule or selector that used the old names. The page looks
+  and works the same.
+
 ## [1.0.9] - 2026-12-04
 
 ### Fixed

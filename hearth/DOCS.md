@@ -234,7 +234,7 @@ The results area (`#stay-results`) is a polite live region and receives focus af
 
 ### Booking inquiry
 
-`#enquiry` sits under the checker. `[data-enquiry-summary]` repeats the chosen stay and total. The checker and
+`#inquiry` sits under the checker. `[data-inquiry-summary]` repeats the chosen stay and total. The checker and
 the inquiry fields are saved as you type (see [Saved data](#saved-data-localstorage)); "Clear saved details"
 (`[data-clear-draft]`) empties both forms and the saved copy. A successful send also clears it.
 
@@ -315,7 +315,7 @@ success panel.
 |------|------|-----------|
 | `#stay-check` | `rooms.html` | Dates, Saturday minimum, guests and dogs for the room (see above) |
 | `#quick-check` | `index.html` | Arrival and departure dates |
-| `#enquiry` | `rooms.html` | Name, email, optional phone format, message length |
+| `#inquiry` | `rooms.html` | Name, email, optional phone format, message length |
 | `#voucher-form` | `vouchers.html` | Amount (dollar-amount certificate), to, from, message length, recipient email or mailing address, your email |
 | `#contact-form` | `contact.html` | Name, email, message (10 to 2000 characters) |
 | `#newsletter` | every page | Email |

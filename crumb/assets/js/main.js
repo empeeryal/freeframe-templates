@@ -237,27 +237,27 @@ document.documentElement.classList.add('js');
       { id: 'three-tier', label: 'Three tiers', serves: '60–70', price: 350, factor: 3.4, tiers: [10, 8, 6] }
     ],
     sponges: [
-      { id: 'vanilla', label: 'Vanilla bean', price: 0, colour: '#f2d48f', diet: ['vegetarian'] },
-      { id: 'chocolate', label: 'Dark chocolate', price: 0, colour: '#5f3626', diet: ['vegetarian'] },
-      { id: 'lemon', label: 'Lemon & poppy seed', price: 0, colour: '#f3dc7a', diet: ['vegetarian'] },
-      { id: 'carrot', label: 'Carrot & walnut', price: 6, colour: '#c98a4c', diet: ['vegetarian'] },
-      { id: 'vegan-choc', label: 'Vegan chocolate', price: 8, colour: '#55301f', diet: ['vegan'] }
+      { id: 'vanilla', label: 'Vanilla bean', price: 0, color: '#f2d48f', diet: ['vegetarian'] },
+      { id: 'chocolate', label: 'Dark chocolate', price: 0, color: '#5f3626', diet: ['vegetarian'] },
+      { id: 'lemon', label: 'Lemon & poppy seed', price: 0, color: '#f3dc7a', diet: ['vegetarian'] },
+      { id: 'carrot', label: 'Carrot & walnut', price: 6, color: '#c98a4c', diet: ['vegetarian'] },
+      { id: 'vegan-choc', label: 'Vegan chocolate', price: 8, color: '#55301f', diet: ['vegan'] }
     ],
     fillings: [
-      { id: 'raspberry', label: 'Raspberry jam & vanilla buttercream', price: 0, colour: '#c43c58' },
-      { id: 'caramel', label: 'Salted caramel', price: 0, colour: '#d39448' },
-      { id: 'lemon-curd', label: 'Lemon curd & mascarpone', price: 0, colour: '#f2cf4a' },
-      { id: 'ganache', label: 'Chocolate ganache', price: 0, colour: '#4a2a1d' },
-      { id: 'blackberry', label: 'Blackberry & bay (seasonal)', price: 5, colour: '#5d2346' }
+      { id: 'raspberry', label: 'Raspberry jam & vanilla buttercream', price: 0, color: '#c43c58' },
+      { id: 'caramel', label: 'Salted caramel', price: 0, color: '#d39448' },
+      { id: 'lemon-curd', label: 'Lemon curd & mascarpone', price: 0, color: '#f2cf4a' },
+      { id: 'ganache', label: 'Chocolate ganache', price: 0, color: '#4a2a1d' },
+      { id: 'blackberry', label: 'Blackberry & bay (seasonal)', price: 5, color: '#5d2346' }
     ],
     finishes: [
-      { id: 'naked', label: 'Naked', note: 'A thin scrape of buttercream, layers on show', price: 0, colour: false },
-      { id: 'smooth', label: 'Smooth buttercream', note: 'Piped border, in your color', price: 10, colour: true },
-      { id: 'drip', label: 'Chocolate drip', note: 'Glossy ganache running down the sides', price: 15, colour: true },
-      { id: 'flowers', label: 'Pressed flowers', note: 'Edible violas and cornflowers', price: 20, colour: true },
-      { id: 'sprinkles', label: 'Sprinkles', note: 'Hand-mixed, no glitter', price: 8, colour: true }
+      { id: 'naked', label: 'Naked', note: 'A thin scrape of buttercream, layers on show', price: 0, color: false },
+      { id: 'smooth', label: 'Smooth buttercream', note: 'Piped border, in your color', price: 10, color: true },
+      { id: 'drip', label: 'Chocolate drip', note: 'Glossy ganache running down the sides', price: 15, color: true },
+      { id: 'flowers', label: 'Pressed flowers', note: 'Edible violas and cornflowers', price: 20, color: true },
+      { id: 'sprinkles', label: 'Sprinkles', note: 'Hand-mixed, no glitter', price: 8, color: true }
     ],
-    colours: [
+    colors: [
       { id: 'cream', label: 'Cream', hex: '#fbf1dc' },
       { id: 'blush', label: 'Blush', hex: '#f4c9c4' },
       { id: 'pistachio', label: 'Pistachio', hex: '#cfdcb1' },
@@ -494,9 +494,9 @@ document.documentElement.classList.add('js');
     }
     const ink = (w) => ' stroke="' + INK + '" stroke-width="' + (w || 2.2) + '" stroke-linejoin="round" stroke-linecap="round"';
     const shadow = (cx, cy, rx) => '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="5" fill="' + INK + '" opacity=".12"/>';
-    function dust(rand, n, x, y, w, h, colour) {
+    function dust(rand, n, x, y, w, h, color) {
       let s = '';
-      for (let i = 0; i < n; i++) s += '<circle cx="' + f(x + rand() * w) + '" cy="' + f(y + rand() * h) + '" r="' + f(0.8 + rand() * 1.1) + '" fill="' + (colour || '#fff8ec') + '" opacity=".9"/>';
+      for (let i = 0; i < n; i++) s += '<circle cx="' + f(x + rand() * w) + '" cy="' + f(y + rand() * h) + '" r="' + f(0.8 + rand() * 1.1) + '" fill="' + (color || '#fff8ec') + '" opacity=".9"/>';
       return s;
     }
 
@@ -715,7 +715,7 @@ document.documentElement.classList.add('js');
     }
 
     // A celebration cake drawn from the builder's choices. All colors come
-    // from CAKE; cfg = { tiers: [inches…], sponge, filling, finish, colour, message }.
+    // from CAKE; cfg = { tiers: [inches…], sponge, filling, finish, color, message }.
     function cake(cfg, title) {
       const W = 360, base = 272;
       const tiers = cfg.tiers || [8];
@@ -723,7 +723,7 @@ document.documentElement.classList.add('js');
       // One tier: bigger cakes are wider. Stacked tiers: each step clearly smaller.
       const widthOf = (inch) => tiers.length === 1 ? 100 + inch * 15 : inch * 25;
       const rand = rng(JSON.stringify(cfg));
-      const frost = cfg.finish === 'naked' ? '#fbf1dc' : cfg.colourHex || '#fbf1dc';
+      const frost = cfg.finish === 'naked' ? '#fbf1dc' : cfg.colorHex || '#fbf1dc';
       let s = '<ellipse cx="180" cy="' + (base + 22) + '" rx="150" ry="9" fill="' + INK + '" opacity=".1"/>' +
         '<path d="M150 ' + (base + 6) + 'h60l10 20h-80Z" fill="#fffdf8"' + ink(2) + '/>' +
         '<ellipse cx="180" cy="' + base + '" rx="146" ry="14" fill="#fffdf8"' + ink(2.4) + '/>';
@@ -811,7 +811,7 @@ document.documentElement.classList.add('js');
    * 7. Saved basket (localStorage). One key holds everything:
    *    crumb-basket = { lines: [...], date: 'YYYY-MM-DD', time: 'HH:MM', notes: '' }
    *    A line is { id: 'croissant', qty: 2 } or a celebration cake
-   *    { id: 'cake', key: 'c-…', cake: { size, sponge, filling, finish, colour, message }, qty: 1 }.
+   *    { id: 'cake', key: 'c-…', cake: { size, sponge, filling, finish, color, message }, qty: 1 }.
    *    Whatever is stored is checked and repaired on every read.
    * ------------------------------------------------------------------ */
   const BASKET_KEY = 'crumb-basket';
@@ -830,14 +830,15 @@ document.documentElement.classList.add('js');
     if (!size || !sponge || !filling || !finish) return null;
     return {
       size: size, sponge: sponge, filling: filling, finish: finish,
-      colour: byId(CAKE.finishes, finish).colour ? pick(CAKE.colours, raw.colour, CAKE.colours[0].id) : null,
+      // A basket saved before the US spelling change holds the color as `colour`.
+      color: byId(CAKE.finishes, finish).color ? pick(CAKE.colors, raw.color || raw.colour, CAKE.colors[0].id) : null,
       message: typeof raw.message === 'string' ? raw.message.replace(/[\u0000-\u001f]/g, '').trim().slice(0, CAKE.messageMax) : ''
     };
   }
   function cakeParts(cfg) {
     return {
       size: byId(CAKE.sizes, cfg.size), sponge: byId(CAKE.sponges, cfg.sponge), filling: byId(CAKE.fillings, cfg.filling),
-      finish: byId(CAKE.finishes, cfg.finish), colour: cfg.colour ? byId(CAKE.colours, cfg.colour) : null
+      finish: byId(CAKE.finishes, cfg.finish), color: cfg.color ? byId(CAKE.colors, cfg.color) : null
     };
   }
   // Price breakdown: the size's base price, then extras scaled by the size's factor.
@@ -852,7 +853,7 @@ document.documentElement.classList.add('js');
   }
   function cakeSummary(cfg) {
     const p = cakeParts(cfg);
-    return [p.size.label, p.sponge.label, p.filling.label.replace(/ \(seasonal\)/, ''), p.finish.label + (p.colour ? ' in ' + p.colour.label.toLowerCase() : '')].join(' · ');
+    return [p.size.label, p.sponge.label, p.filling.label.replace(/ \(seasonal\)/, ''), p.finish.label + (p.color ? ' in ' + p.color.label.toLowerCase() : '')].join(' · ');
   }
   function cakeAllergens(cfg) {
     const vegan = cfg.sponge === 'vegan-choc';
@@ -864,7 +865,7 @@ document.documentElement.classList.add('js');
   // Everything Art.cake needs to draw a configuration.
   function cakeArtConfig(cfg) {
     const p = cakeParts(cfg);
-    return { tiers: p.size.tiers, finish: cfg.finish, spongeHex: p.sponge.colour, fillingHex: p.filling.colour, colourHex: p.colour ? p.colour.hex : null, message: cfg.message };
+    return { tiers: p.size.tiers, finish: cfg.finish, spongeHex: p.sponge.color, fillingHex: p.filling.color, colorHex: p.color ? p.color.hex : null, message: cfg.message };
   }
 
   // Make whatever is in storage into a valid line, or null.
@@ -1432,7 +1433,7 @@ document.documentElement.classList.add('js');
           '<p class="hand text-2xl text-bramble">' + escapeHtml(c.blurb) + '</p></div>' +
           '<div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">' + items.map((p) => productCard(p)).join('') +
           (c.id === 'whole' ? '<a href="cakes.html" class="reveal group relative flex min-h-[22rem] flex-col justify-end overflow-hidden rounded-[1.6rem] bg-bramble p-6 text-paper on-dark">' +
-            '<span class="art absolute -right-6 -top-4 w-[78%] rotate-6 transition duration-500 group-hover:rotate-3">' + Art.cake({ tiers: [9, 6], finish: 'flowers', spongeHex: '#f2d48f', fillingHex: '#c43c58', colourHex: '#f4c9c4', message: '' }) + '</span>' +
+            '<span class="art absolute -right-6 -top-4 w-[78%] rotate-6 transition duration-500 group-hover:rotate-3">' + Art.cake({ tiers: [9, 6], finish: 'flowers', spongeHex: '#f2d48f', fillingHex: '#c43c58', colorHex: '#f4c9c4', message: '' }) + '</span>' +
             '<span class="relative hand text-2xl text-butter">Something bigger?</span><span class="relative mt-1 font-display text-3xl leading-tight">Design a celebration cake</span>' +
             '<span class="relative mt-2 text-paper/85">Choose tiers, flavor, filling and finish, add a message and see it drawn as you go. ' + CAKE.leadDays + ' days’ notice.</span>' +
             '<span class="relative mt-4 inline-flex items-center gap-2 font-bold underline decoration-paper/40 underline-offset-4 group-hover:decoration-paper">Open the cake builder <span aria-hidden="true">→</span></span></a>' : '') +
@@ -1540,25 +1541,25 @@ document.documentElement.classList.add('js');
     $('[data-cake-sizes]').innerHTML = CAKE.sizes.map((s) => radio('size', s, s.id === '8in',
       '<span class="flex w-full flex-col"><span class="h-10" aria-hidden="true">' + tierIcon(s.tiers) + '</span><span class="mt-2 font-bold">' + s.label + '</span><span class="text-sm text-muted">Serves ' + s.serves + '</span><span class="mt-1 font-display text-lg">' + price(s.price) + '</span></span>', 'option')).join('');
     $('[data-cake-sponges]').innerHTML = CAKE.sponges.map((s) => radio('sponge', s, s.id === 'vanilla',
-      '<span class="flex w-full items-center gap-3"><span class="size-7 shrink-0 rounded-full ring-1 ring-ink/25" style="background:' + s.colour + '" aria-hidden="true"></span><span class="flex-1 font-bold">' + s.label + (s.diet.indexOf('vegan') !== -1 ? ' <span class="tag tag-vegan ml-1">Vegan</span>' : '') + '</span><span class="text-sm text-muted">' + (s.price ? '+' + price(s.price) + '*' : 'Included') + '</span></span>', 'option py-3')).join('');
+      '<span class="flex w-full items-center gap-3"><span class="size-7 shrink-0 rounded-full ring-1 ring-ink/25" style="background:' + s.color + '" aria-hidden="true"></span><span class="flex-1 font-bold">' + s.label + (s.diet.indexOf('vegan') !== -1 ? ' <span class="tag tag-vegan ml-1">Vegan</span>' : '') + '</span><span class="text-sm text-muted">' + (s.price ? '+' + price(s.price) + '*' : 'Included') + '</span></span>', 'option py-3')).join('');
     $('[data-cake-fillings]').innerHTML = CAKE.fillings.map((s) => radio('filling', s, s.id === 'raspberry',
-      '<span class="flex w-full items-center gap-3"><span class="h-3 w-7 shrink-0 rounded-full ring-1 ring-ink/25" style="background:' + s.colour + '" aria-hidden="true"></span><span class="flex-1 font-bold">' + s.label + '</span><span class="text-sm text-muted">' + (s.price ? '+' + price(s.price) + '*' : 'Included') + '</span></span>', 'option py-3')).join('');
+      '<span class="flex w-full items-center gap-3"><span class="h-3 w-7 shrink-0 rounded-full ring-1 ring-ink/25" style="background:' + s.color + '" aria-hidden="true"></span><span class="flex-1 font-bold">' + s.label + '</span><span class="text-sm text-muted">' + (s.price ? '+' + price(s.price) + '*' : 'Included') + '</span></span>', 'option py-3')).join('');
     $('[data-cake-finishes]').innerHTML = CAKE.finishes.map((s) => radio('finish', s, s.id === 'smooth',
       '<span class="flex w-full flex-col"><span class="font-bold">' + s.label + '</span><span class="mt-0.5 text-sm leading-snug text-muted">' + s.note + '</span><span class="mt-2 text-sm font-bold">' + (s.price ? '+' + price(s.price) + '*' : 'Included') + '</span></span>', 'option')).join('');
-    $('[data-cake-colours]').innerHTML = CAKE.colours.map((c) => '<label class="swatch" style="background:' + c.hex + '"><input type="radio" class="sr-only" name="colour" value="' + c.id + '"' + (c.id === 'blush' ? ' checked' : '') + '><span class="sr-only">' + c.label + '</span></label>').join('');
+    $('[data-cake-colors]').innerHTML = CAKE.colors.map((c) => '<label class="swatch" style="background:' + c.hex + '"><input type="radio" class="sr-only" name="color" value="' + c.id + '"' + (c.id === 'blush' ? ' checked' : '') + '><span class="sr-only">' + c.label + '</span></label>').join('');
 
     function config() {
       const val = (n) => { const el = $('input[name="' + n + '"]:checked', form); return el ? el.value : null; };
-      return normalizeCake({ size: val('size'), sponge: val('sponge'), filling: val('filling'), finish: val('finish'), colour: val('colour'), message: msgEl.value });
+      return normalizeCake({ size: val('size'), sponge: val('sponge'), filling: val('filling'), finish: val('finish'), color: val('color'), message: msgEl.value });
     }
     function update() {
       const cfg = config();
       const parts = cakeParts(cfg);
       const pr = cakePrice(cfg);
-      const coloured = parts.finish.colour;
-      $$('input[name="colour"]', form).forEach((el) => { el.disabled = !coloured; });
-      $('[data-colour-note]').textContent = coloured ? 'Buttercream color: ' + (parts.colour ? parts.colour.label : '') : 'A naked cake shows off its layers, so there’s no color to choose.';
-      const desc = parts.size.label + ' ' + parts.sponge.label.toLowerCase() + ' cake with ' + parts.filling.label.toLowerCase().replace(/ \(seasonal\)/, '') + ', ' + parts.finish.label.toLowerCase() + ' finish' + (parts.colour ? ' in ' + parts.colour.label.toLowerCase() : '') + (cfg.message ? ', with the message “' + cfg.message + '”' : '');
+      const colored = parts.finish.color;
+      $$('input[name="color"]', form).forEach((el) => { el.disabled = !colored; });
+      $('[data-color-note]').textContent = colored ? 'Buttercream color: ' + (parts.color ? parts.color.label : '') : 'A naked cake shows off its layers, so there’s no color to choose.';
+      const desc = parts.size.label + ' ' + parts.sponge.label.toLowerCase() + ' cake with ' + parts.filling.label.toLowerCase().replace(/ \(seasonal\)/, '') + ', ' + parts.finish.label.toLowerCase() + ' finish' + (parts.color ? ' in ' + parts.color.label.toLowerCase() : '') + (cfg.message ? ', with the message “' + cfg.message + '”' : '');
       preview.innerHTML = Art.cake(cakeArtConfig(cfg), desc);
       $('#cake-price').textContent = price(pr.total);
       $$('[data-cake-total]').forEach((el) => { el.textContent = price(pr.total); });

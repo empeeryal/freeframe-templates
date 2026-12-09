@@ -20,7 +20,7 @@
   const PARTS_GRADES = {
     everyday: { label: "Everyday dependable", multiplier: 1 },
     durable: { label: "Longer-wearing upgrade", multiplier: 1.4 },
-    labour: { label: "Labor only / parts to confirm", multiplier: 0 },
+    labor: { label: "Labor only / parts to confirm", multiplier: 0 },
   };
   const RIDE_TYPES = {
     daily: {
@@ -75,7 +75,7 @@
       id: "check",
       name: "Safety check",
       category: "Inspection",
-      labour: 2500,
+      labor: 2500,
       parts: 0,
       minutes: 25,
       mechanic: "eirlys",
@@ -96,7 +96,7 @@
       id: "service",
       name: "Everyday tune-up",
       category: "Servicing",
-      labour: 9500,
+      labor: 9500,
       parts: 1500,
       minutes: 90,
       mechanic: "bertram",
@@ -117,7 +117,7 @@
       id: "overhaul",
       name: "Full teardown & rebuild",
       category: "Servicing",
-      labour: 25000,
+      labor: 25000,
       parts: 5000,
       minutes: 210,
       mechanic: "bertram",
@@ -137,7 +137,7 @@
       id: "puncture",
       name: "Inner tube replacement",
       category: "Wheels",
-      labour: 1500,
+      labor: 1500,
       parts: 1000,
       minutes: 20,
       mechanic: "taran",
@@ -153,10 +153,10 @@
       keywords: "puncture flat tire inner tube slow leak pressure valve going down keeps going flat",
     },
     {
-      id: "tyre",
+      id: "tire",
       name: "Tire installation",
       category: "Wheels",
-      labour: 2000,
+      labor: 2000,
       parts: 4500,
       minutes: 25,
       mechanic: "taran",
@@ -175,7 +175,7 @@
       id: "tubeless",
       name: "Tubeless refresh",
       category: "Wheels",
-      labour: 3000,
+      labor: 3000,
       parts: 2000,
       minutes: 40,
       mechanic: "taran",
@@ -194,7 +194,7 @@
       id: "rim",
       name: "Rim brake setup",
       category: "Brakes",
-      labour: 2500,
+      labor: 2500,
       parts: 2000,
       minutes: 30,
       mechanic: "eirlys",
@@ -213,7 +213,7 @@
       id: "disc",
       name: "Disc brake alignment",
       category: "Brakes",
-      labour: 2500,
+      labor: 2500,
       parts: 3000,
       minutes: 30,
       mechanic: "eirlys",
@@ -232,7 +232,7 @@
       id: "bleed",
       name: "Hydraulic brake bleed",
       category: "Brakes",
-      labour: 4500,
+      labor: 4500,
       parts: 1500,
       minutes: 45,
       mechanic: "eirlys",
@@ -251,7 +251,7 @@
       id: "gears",
       name: "Gear adjustment",
       category: "Drivetrain",
-      labour: 3000,
+      labor: 3000,
       parts: 0,
       minutes: 35,
       mechanic: "bertram",
@@ -270,7 +270,7 @@
       id: "chain",
       name: "Chain replacement",
       category: "Drivetrain",
-      labour: 2000,
+      labor: 2000,
       parts: 3500,
       minutes: 25,
       mechanic: "bertram",
@@ -289,7 +289,7 @@
       id: "cassette",
       name: "Cassette replacement",
       category: "Drivetrain",
-      labour: 2500,
+      labor: 2500,
       parts: 6500,
       minutes: 35,
       mechanic: "bertram",
@@ -308,7 +308,7 @@
       id: "wheel",
       name: "Wheel true & tension",
       category: "Wheels",
-      labour: 3500,
+      labor: 3500,
       parts: 500,
       minutes: 45,
       mechanic: "taran",
@@ -327,7 +327,7 @@
       id: "bearings",
       name: "Bearing service",
       category: "Bearings",
-      labour: 5000,
+      labor: 5000,
       parts: 2500,
       minutes: 60,
       mechanic: "taran",
@@ -346,7 +346,7 @@
       id: "cables",
       name: "Cable & housing replacement",
       category: "Controls",
-      labour: 3500,
+      labor: 3500,
       parts: 2500,
       minutes: 45,
       mechanic: "eirlys",
@@ -365,7 +365,7 @@
       id: "fit",
       name: "Contact point setup",
       category: "Controls",
-      labour: 4500,
+      labor: 4500,
       parts: 1000,
       minutes: 45,
       mechanic: "eirlys",
@@ -682,14 +682,18 @@
     const clean = { jobs: [], bike: "standard", parts: "everyday" };
     if (!value || typeof value !== "object" || Array.isArray(value)) return clean;
     if (has(BIKE_TYPES, value.bike)) clean.bike = value.bike;
-    if (has(PARTS_GRADES, value.parts)) clean.parts = value.parts;
+    // Plans saved before 1.0.5 used British IDs ("labour", "tyre"); keep them.
+    const parts = value.parts === "labour" ? "labor" : value.parts;
+    if (has(PARTS_GRADES, parts)) clean.parts = parts;
     if (!Array.isArray(value.jobs)) return clean;
     value.jobs.slice(0, 64).forEach((job) => {
-      if (!job || typeof job !== "object" || !has(SERVICE_MAP, job.id)) return;
-      const existing = clean.jobs.find((item) => item.id === job.id);
-      const qty = boundedQty(job.qty, job.id);
-      if (existing) existing.qty = Math.min(maxQty(job.id), existing.qty + qty);
-      else clean.jobs.push({ id: job.id, qty });
+      if (!job || typeof job !== "object") return;
+      const id = job.id === "tyre" ? "tire" : job.id;
+      if (!has(SERVICE_MAP, id)) return;
+      const existing = clean.jobs.find((item) => item.id === id);
+      const qty = boundedQty(job.qty, id);
+      if (existing) existing.qty = Math.min(maxQty(id), existing.qty + qty);
+      else clean.jobs.push({ id, qty });
     });
     return clean;
   }
@@ -730,27 +734,27 @@
     }, 5000);
   }
   function planTotals(plan) {
-    let labour = 0,
+    let labor = 0,
       parts = 0,
       minutes = 0,
       count = 0;
     plan.jobs.forEach((job) => {
       if (!has(SERVICE_MAP, job.id)) return;
       const service = SERVICE_MAP[job.id];
-      labour += service.labour * job.qty;
+      labor += service.labor * job.qty;
       parts += Math.round(service.parts * PARTS_GRADES[plan.parts].multiplier) * job.qty;
       minutes += service.minutes * job.qty;
       count += job.qty;
     });
-    const complexity = Math.round(labour * BIKE_TYPES[plan.bike].rate);
-    return { labour, parts, complexity, total: labour + parts + complexity, minutes, count };
+    const complexity = Math.round(labor * BIKE_TYPES[plan.bike].rate);
+    return { labor, parts, complexity, total: labor + parts + complexity, minutes, count };
   }
   const partsLabel = (item, plan) =>
     item.parts ? `${money(Math.round(item.parts * PARTS_GRADES[plan.parts].multiplier))} parts` : "parts to confirm";
   function planText(plan) {
     const totals = planTotals(plan);
     const jobs = plan.jobs.map((job) => `${job.qty} × ${SERVICE_MAP[job.id].name}`).join("\n");
-    return `Cogmere repair estimate\n${jobs || "No repairs selected"}\nBike: ${BIKE_TYPES[plan.bike].label}\nParts: ${PARTS_GRADES[plan.parts].label}\nLabor: ${money(totals.labour)}\nBike complexity: ${money(totals.complexity)}\nParts allowance: ${money(totals.parts)}\nEstimated total: ${money(totals.total)} before sales tax\nSubject to inspection; no work or parts authorized.`;
+    return `Cogmere repair estimate\n${jobs || "No repairs selected"}\nBike: ${BIKE_TYPES[plan.bike].label}\nParts: ${PARTS_GRADES[plan.parts].label}\nLabor: ${money(totals.labor)}\nBike complexity: ${money(totals.complexity)}\nParts allowance: ${money(totals.parts)}\nEstimated total: ${money(totals.total)} before sales tax\nSubject to inspection; no work or parts authorized.`;
   }
   function addJob(id) {
     if (!has(SERVICE_MAP, id)) return;
@@ -771,7 +775,7 @@
     renderEstimate();
   }
   function serviceCard(item) {
-    return `<article class="service-card flex flex-col"><a href="service.html?repair=${item.id}" class="block" tabindex="-1" aria-hidden="true"><img src="assets/img/${item.art}" width="240" height="250" alt="" class="aspect-[1.35] w-full object-contain bg-mist" loading="lazy"></a><div class="flex flex-1 flex-col p-3 sm:p-5"><p class="eyebrow text-blue">${escape(item.category)}</p><h3 class="mt-2 text-base font-bold leading-tight sm:mt-3 sm:text-xl"><a href="service.html?repair=${item.id}" class="hover:underline">${escape(item.name)}</a></h3><p class="mt-3 hidden flex-1 text-sm leading-relaxed text-muted sm:block">${escape(item.short)}</p><div class="mt-auto border-t border-line pt-3 sm:mt-5 sm:pt-4"><p class="font-semibold">${money(item.labour)} <span class="text-xs font-normal text-muted">labor</span></p><p class="mt-1 text-xs text-muted">${item.minutes} min · ${item.parts ? `${money(item.parts)} typical parts` : "parts to confirm"}</p></div><button class="btn btn-line btn-small mt-3 w-full sm:mt-4" data-add-repair="${item.id}" aria-label="Add repair: ${escape(item.name)}">Add repair <span aria-hidden="true">+</span></button></div></article>`;
+    return `<article class="service-card flex flex-col"><a href="service.html?repair=${item.id}" class="block" tabindex="-1" aria-hidden="true"><img src="assets/img/${item.art}" width="240" height="250" alt="" class="aspect-[1.35] w-full object-contain bg-mist" loading="lazy"></a><div class="flex flex-1 flex-col p-3 sm:p-5"><p class="eyebrow text-blue">${escape(item.category)}</p><h3 class="mt-2 text-base font-bold leading-tight sm:mt-3 sm:text-xl"><a href="service.html?repair=${item.id}" class="hover:underline">${escape(item.name)}</a></h3><p class="mt-3 hidden flex-1 text-sm leading-relaxed text-muted sm:block">${escape(item.short)}</p><div class="mt-auto border-t border-line pt-3 sm:mt-5 sm:pt-4"><p class="font-semibold">${money(item.labor)} <span class="text-xs font-normal text-muted">labor</span></p><p class="mt-1 text-xs text-muted">${item.minutes} min · ${item.parts ? `${money(item.parts)} typical parts` : "parts to confirm"}</p></div><button class="btn btn-line btn-small mt-3 w-full sm:mt-4" data-add-repair="${item.id}" aria-label="Add repair: ${escape(item.name)}">Add repair <span aria-hidden="true">+</span></button></div></article>`;
   }
   // Search splits the query into words; every word must appear somewhere in the item's text.
   const searchWords = (value) =>
@@ -805,7 +809,7 @@
             `${item.name} ${item.category} ${item.keywords} ${item.short} ${item.suitable} ${item.steps.join(" ")} ${item.note}`,
           ),
       );
-      if (sort.value === "price") matches.sort((a, b) => a.labour - b.labour);
+      if (sort.value === "price") matches.sort((a, b) => a.labor - b.labor);
       if (sort.value === "time") matches.sort((a, b) => a.minutes - b.minutes);
       grid.innerHTML = matches.map(serviceCard).join("");
       $("[data-service-count]").textContent = `${plural(matches.length, "repair")} on the board`;
@@ -844,7 +848,7 @@
     const item = has(SERVICE_MAP, requested) ? SERVICE_MAP[requested] : SERVICE_MAP.check;
     const person = TEAM_MAP[item.mechanic];
     document.title = `${item.name} — Cogmere Bicycle Workshop`;
-    root.innerHTML = `<section class="border-b border-ink bg-mist"><div class="wrap grid items-center gap-9 py-10 md:grid-cols-[1.5fr_1fr] md:py-14"><div><a href="services.html" class="text-link text-sm">All repairs</a><p class="eyebrow mt-7 text-blue">${escape(item.category)} / REPAIR NOTES</p><h1 class="mt-4 text-[clamp(2.5rem,5.4vw,4.75rem)] font-black leading-[1.02] tracking-tight">${escape(item.name)}</h1><p class="mt-6 max-w-xl text-lg text-muted">${escape(item.short)}</p><div class="mt-7 flex flex-wrap gap-3"><button class="btn" data-add-repair="${item.id}" aria-label="Add repair to estimate: ${escape(item.name)}">Add repair to estimate</button><a class="btn btn-line" href="book.html?repair=${item.id}">Arrange a drop-off</a></div></div><img class="max-h-80 w-full object-contain" src="assets/img/${item.art}" width="240" height="250" alt="Technical drawing for ${escape(item.name.toLowerCase())}"></div></section><section class="wrap grid items-start gap-10 py-14 lg:grid-cols-[1.4fr_1fr]"><div><p class="eyebrow text-blue">WHEN IT MAKES SENSE</p><h2 class="mt-4 text-3xl font-bold">The right job for your bike.</h2><p class="mt-5 text-lg leading-relaxed text-muted">${escape(item.suitable)}</p><h2 class="mt-10 text-3xl font-bold">What happens on the stand.</h2><ol class="mt-6 space-y-5">${item.steps.map((step, index) => `<li class="flex gap-4 border-b border-line pb-5"><span class="font-display text-2xl font-bold text-blue">0${index + 1}</span><p class="pt-1 leading-relaxed">${escape(step)}</p></li>`).join("")}</ol><div class="mt-8 border-l-4 border-blue bg-mist p-5"><h3 class="font-semibold">Before you decide</h3><p class="mt-3 text-sm leading-relaxed text-muted">${escape(item.note)}</p></div></div><aside class="border border-ink bg-white p-7"><p class="eyebrow text-blue">THE WORKSHOP TICKET</p><dl class="mt-6 space-y-5"><div class="flex justify-between gap-4"><dt>Labor</dt><dd class="text-2xl font-bold">${money(item.labour)}</dd></div><div class="flex justify-between gap-4"><dt>Typical parts allowance</dt><dd>${item.parts ? money(item.parts) : "Parts to confirm"}</dd></div><div class="flex justify-between gap-4"><dt>Approximate bench time</dt><dd>${item.minutes} min</dd></div></dl><p class="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-muted">Prices don't include sales tax. ${item.parts ? "Parts depend on compatibility." : "Most bikes need no parts for this job; if one does, we confirm it with you first."} Cargo, e-bike and internal-routing complexity may add labor. Your estimate shows these choices.</p><div class="mt-7 flex items-center gap-4"><img class="size-16 object-cover" src="assets/img/${person.image}" width="240" height="250" alt=""><div><p class="text-sm font-semibold">${escape(person.name)}</p><p class="mt-1 text-xs text-muted">${escape(person.role)}</p></div></div><a class="text-link mt-5 inline-block text-sm" href="workshop.html">Meet the workshop</a></aside></section>`;
+    root.innerHTML = `<section class="border-b border-ink bg-mist"><div class="wrap grid items-center gap-9 py-10 md:grid-cols-[1.5fr_1fr] md:py-14"><div><a href="services.html" class="text-link text-sm">All repairs</a><p class="eyebrow mt-7 text-blue">${escape(item.category)} / REPAIR NOTES</p><h1 class="mt-4 text-[clamp(2.5rem,5.4vw,4.75rem)] font-black leading-[1.02] tracking-tight">${escape(item.name)}</h1><p class="mt-6 max-w-xl text-lg text-muted">${escape(item.short)}</p><div class="mt-7 flex flex-wrap gap-3"><button class="btn" data-add-repair="${item.id}" aria-label="Add repair to estimate: ${escape(item.name)}">Add repair to estimate</button><a class="btn btn-line" href="book.html?repair=${item.id}">Arrange a drop-off</a></div></div><img class="max-h-80 w-full object-contain" src="assets/img/${item.art}" width="240" height="250" alt="Technical drawing for ${escape(item.name.toLowerCase())}"></div></section><section class="wrap grid items-start gap-10 py-14 lg:grid-cols-[1.4fr_1fr]"><div><p class="eyebrow text-blue">WHEN IT MAKES SENSE</p><h2 class="mt-4 text-3xl font-bold">The right job for your bike.</h2><p class="mt-5 text-lg leading-relaxed text-muted">${escape(item.suitable)}</p><h2 class="mt-10 text-3xl font-bold">What happens on the stand.</h2><ol class="mt-6 space-y-5">${item.steps.map((step, index) => `<li class="flex gap-4 border-b border-line pb-5"><span class="font-display text-2xl font-bold text-blue">0${index + 1}</span><p class="pt-1 leading-relaxed">${escape(step)}</p></li>`).join("")}</ol><div class="mt-8 border-l-4 border-blue bg-mist p-5"><h3 class="font-semibold">Before you decide</h3><p class="mt-3 text-sm leading-relaxed text-muted">${escape(item.note)}</p></div></div><aside class="border border-ink bg-white p-7"><p class="eyebrow text-blue">THE WORKSHOP TICKET</p><dl class="mt-6 space-y-5"><div class="flex justify-between gap-4"><dt>Labor</dt><dd class="text-2xl font-bold">${money(item.labor)}</dd></div><div class="flex justify-between gap-4"><dt>Typical parts allowance</dt><dd>${item.parts ? money(item.parts) : "Parts to confirm"}</dd></div><div class="flex justify-between gap-4"><dt>Approximate bench time</dt><dd>${item.minutes} min</dd></div></dl><p class="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-muted">Prices don't include sales tax. ${item.parts ? "Parts depend on compatibility." : "Most bikes need no parts for this job; if one does, we confirm it with you first."} Cargo, e-bike and internal-routing complexity may add labor. Your estimate shows these choices.</p><div class="mt-7 flex items-center gap-4"><img class="size-16 object-cover" src="assets/img/${person.image}" width="240" height="250" alt=""><div><p class="text-sm font-semibold">${escape(person.name)}</p><p class="mt-1 text-xs text-muted">${escape(person.role)}</p></div></div><a class="text-link mt-5 inline-block text-sm" href="workshop.html">Meet the workshop</a></aside></section>`;
   }
   function renderEstimate() {
     const root = $("[data-estimate-lines]");
@@ -856,12 +860,12 @@
     root.innerHTML = plan.jobs
       .map((job) => {
         const item = SERVICE_MAP[job.id];
-        return `<article class="grid gap-4 border border-line bg-white p-5 sm:grid-cols-[72px_1fr]"><img class="w-18" src="assets/img/${item.art}" width="240" height="250" alt=""><div class="min-w-0"><div class="flex items-start justify-between gap-3"><h3 class="text-lg font-bold"><a class="hover:underline" href="service.html?repair=${item.id}">${escape(item.name)}</a></h3><button type="button" class="text-link text-sm" data-remove-repair="${item.id}" aria-label="Remove ${escape(item.name)}">Remove</button></div><p class="mt-2 text-sm text-muted">${money(item.labour)} labor + ${partsLabel(item, plan)} ${item.perBike ? "for the whole bike" : "per job"}</p><div class="mt-4 flex flex-wrap items-center justify-between gap-4">${item.perBike ? '<p class="text-sm">One per bike</p>' : `<div class="flex items-center gap-3"><label class="text-sm" for="qty-${item.id}">Quantity</label><input id="qty-${item.id}" class="field w-20" type="number" min="1" max="4" step="1" value="${job.qty}" data-job-qty="${item.id}"></div>`}<p class="font-semibold">${money((item.labour + Math.round(item.parts * PARTS_GRADES[plan.parts].multiplier)) * job.qty)}</p></div></div></article>`;
+        return `<article class="grid gap-4 border border-line bg-white p-5 sm:grid-cols-[72px_1fr]"><img class="w-18" src="assets/img/${item.art}" width="240" height="250" alt=""><div class="min-w-0"><div class="flex items-start justify-between gap-3"><h3 class="text-lg font-bold"><a class="hover:underline" href="service.html?repair=${item.id}">${escape(item.name)}</a></h3><button type="button" class="text-link text-sm" data-remove-repair="${item.id}" aria-label="Remove ${escape(item.name)}">Remove</button></div><p class="mt-2 text-sm text-muted">${money(item.labor)} labor + ${partsLabel(item, plan)} ${item.perBike ? "for the whole bike" : "per job"}</p><div class="mt-4 flex flex-wrap items-center justify-between gap-4">${item.perBike ? '<p class="text-sm">One per bike</p>' : `<div class="flex items-center gap-3"><label class="text-sm" for="qty-${item.id}">Quantity</label><input id="qty-${item.id}" class="field w-20" type="number" min="1" max="4" step="1" value="${job.qty}" data-job-qty="${item.id}"></div>`}<p class="font-semibold">${money((item.labor + Math.round(item.parts * PARTS_GRADES[plan.parts].multiplier)) * job.qty)}</p></div></div></article>`;
       })
       .join("");
     $("[data-plan-count]").textContent = plural(totals.count, "job");
     $("[data-estimate-empty]").hidden = plan.jobs.length !== 0;
-    $("[data-labour-total]").textContent = money(totals.labour);
+    $("[data-labor-total]").textContent = money(totals.labor);
     $("[data-complexity-total]").textContent = money(totals.complexity);
     $("[data-parts-total]").textContent = money(totals.parts);
     $("[data-estimate-total]").textContent = money(totals.total);
@@ -879,7 +883,7 @@
       notes.push(
         "An everyday tune-up and a full teardown & rebuild cover the same bike. Choose one package, or tell us if these are for different bikes.",
       );
-    if (plan.parts === "labour" && ids.length)
+    if (plan.parts === "labor" && ids.length)
       notes.push(
         "Parts are not included in this estimate. We confirm compatibility and the exact parts cost before starting.",
       );
@@ -895,7 +899,7 @@
     const select = $("[data-add-service]");
     if (!select) return;
     select.innerHTML = SERVICES.map(
-      (item) => `<option value="${item.id}">${escape(item.name)} — ${money(item.labour)} labor</option>`,
+      (item) => `<option value="${item.id}">${escape(item.name)} — ${money(item.labor)} labor</option>`,
     ).join("");
     const requested = new URLSearchParams(location.search).get("repair");
     if (has(SERVICE_MAP, requested)) select.value = requested;

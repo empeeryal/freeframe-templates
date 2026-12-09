@@ -132,7 +132,7 @@ document.documentElement.classList.add('js');
     'new-baby': 'New baby',
     'just-because': 'Just because'
   };
-  const COLOURS = {
+  const COLORS = {
     pink: { label: 'Pink', swatch: '#f47fa4' },
     red: { label: 'Red', swatch: '#c8102e' },
     orange: { label: 'Orange', swatch: '#ec5f12' },
@@ -165,73 +165,73 @@ document.documentElement.classList.add('js');
   // art: how the bouquet is drawn (see section 7).
   const PRODUCTS = [
     { id: 'florists-choice', name: 'The Florist’s Choice', price: 65, tint: 'tint-season', bestseller: 1,
-      occasions: ['birthday', 'thank-you', 'just-because', 'anniversary'], colours: ['pink', 'orange', 'purple'],
+      occasions: ['birthday', 'thank-you', 'just-because', 'anniversary'], colors: ['pink', 'orange', 'purple'],
       blurb: 'Whatever is best at the market this morning, wrapped the way Oonagh would want it for herself.',
       details: 'Different every day, always seasonal. Expect five or six varieties and plenty of foliage.',
       art: { wrap: 'paper', paper: '#f4ead8', ribbon: '#14201a', shape: 'dome', foliage: 'eucalyptus',
         heads: [['dahlia', '#ec5f12'], ['rose', '#f47fa4'], ['ranunculus', '#ffb020'], ['anemone', '#ffffff'], ['dahlia', '#c2185b'], ['rose', '#ffb020'], ['ranunculus', '#f47fa4'], ['anemone', '#8e5bd6'], ['rose', '#ec5f12']], spikes: ['#8e5bd6'] } },
     { id: 'peony-blush', name: 'Blush Peony Posy', price: 75, tint: 'tint-pink', bestseller: 2,
-      occasions: ['birthday', 'anniversary', 'new-baby'], colours: ['pink', 'white'],
+      occasions: ['birthday', 'anniversary', 'new-baby'], colors: ['pink', 'white'],
       blurb: 'Fat pink peonies with white spray roses and a cloud of waxflower.',
       details: 'Peonies arrive in bud and open over two or three days. In fall and winter we use garden roses instead.',
       art: { wrap: 'paper', paper: '#ffffff', ribbon: '#e0306f', shape: 'dome', foliage: 'leaf',
         heads: [['peony', '#f7a1c0'], ['peony', '#f47fa4'], ['rose', '#ffffff'], ['peony', '#fbc9da'], ['rose', '#f7a1c0'], ['daisy', '#ffffff'], ['peony', '#f47fa4'], ['rose', '#ffffff'], ['daisy', '#ffffff']] } },
     { id: 'marmalade-sky', name: 'Marmalade Sky', price: 70, tint: 'tint-yellow', bestseller: 3,
-      occasions: ['birthday', 'thank-you', 'just-because'], colours: ['orange', 'yellow'],
+      occasions: ['birthday', 'thank-you', 'just-because'], colors: ['orange', 'yellow'],
       blurb: 'Burnt orange dahlias, apricot roses and golden craspedia. Loud in the best way.',
       details: 'A warm, bright mix that suits a kitchen table. Dahlias last about five days; the roses go on for longer.',
       art: { wrap: 'paper', paper: '#14201a', ribbon: '#ffb020', shape: 'loose', foliage: 'leaf',
         heads: [['dahlia', '#ec5f12'], ['rose', '#ffb020'], ['dahlia', '#ff8a3d'], ['daisy', '#ffc83d'], ['rose', '#ff8a3d'], ['dahlia', '#ffb020'], ['daisy', '#ffffff'], ['rose', '#ec5f12'], ['dahlia', '#ffc83d']] } },
     { id: 'meadow-blue', name: 'Meadow Blue', price: 55, tint: 'tint-blue', bestseller: 4,
-      occasions: ['thank-you', 'just-because', 'birthday'], colours: ['blue', 'white'],
+      occasions: ['thank-you', 'just-because', 'birthday'], colors: ['blue', 'white'],
       blurb: 'Cornflowers, delphinium and white scabious, loose and a little wild.',
       details: 'Picked to look like it came from a field edge. Delphinium spires add height.',
       art: { wrap: 'paper', paper: '#e2e8ff', ribbon: '#3d5bd9', shape: 'tall', foliage: 'fern',
         heads: [['daisy', '#3d5bd9'], ['anemone', '#ffffff'], ['daisy', '#6f86e8'], ['anemone', '#3d5bd9'], ['daisy', '#ffffff'], ['daisy', '#3d5bd9'], ['anemone', '#ffffff'], ['daisy', '#6f86e8'], ['anemone', '#3d5bd9']], spikes: ['#3d5bd9', '#6f86e8'] } },
     { id: 'white-garden', name: 'White Garden', price: 80, tint: 'tint-green',
-      occasions: ['sympathy', 'new-baby', 'anniversary'], colours: ['white'],
+      occasions: ['sympathy', 'new-baby', 'anniversary'], colors: ['white'],
       blurb: 'White roses, anemones and lisianthus with silver eucalyptus. Quiet and generous.',
       details: 'Our most-asked-for sympathy bouquet. We can deliver it to a funeral home; add their details at checkout.',
       art: { wrap: 'paper', paper: '#dcf2e5', ribbon: '#14201a', shape: 'dome', foliage: 'eucalyptus',
         heads: [['rose', '#ffffff'], ['anemone', '#ffffff'], ['peony', '#ffffff'], ['rose', '#f5f1e8'], ['anemone', '#ffffff'], ['ranunculus', '#ffffff'], ['rose', '#ffffff'], ['daisy', '#ffffff'], ['peony', '#f5f1e8']] } },
     { id: 'tulip-armful', name: 'Tulip Armful', price: 55, tint: 'tint-purple',
-      occasions: ['birthday', 'just-because', 'thank-you'], colours: ['pink', 'purple'],
+      occasions: ['birthday', 'just-because', 'thank-you'], colors: ['pink', 'purple'],
       blurb: 'Twenty-five tulips in pinks and plums, tied simply and left to bend.',
       details: 'Tulips keep growing in the vase, so give them a trim every couple of days and let them wander.',
       art: { wrap: 'paper', paper: '#efe7ff', ribbon: '#8e5bd6', shape: 'tall', foliage: 'leaf',
         heads: [['tulip', '#f47fa4'], ['tulip', '#8e5bd6'], ['tulip', '#c2185b'], ['tulip', '#f7a1c0'], ['tulip', '#6b3fb0'], ['tulip', '#f47fa4'], ['tulip', '#c2185b'], ['tulip', '#8e5bd6'], ['tulip', '#f7a1c0']] } },
     { id: 'velvet-red', name: 'Velvet Red', price: 95, tint: 'tint-pink',
-      occasions: ['anniversary', 'birthday'], colours: ['red'],
+      occasions: ['anniversary', 'birthday'], colors: ['red'],
       blurb: 'Deep red roses and ranunculus with dark foliage. The grown-up romantic.',
       details: 'Long-lasting Ecuadorian roses with Georgia-grown ranunculus when in season.',
       art: { wrap: 'paper', paper: '#ffffff', ribbon: '#c8102e', shape: 'dome', foliage: 'leaf',
         heads: [['rose', '#c8102e'], ['rose', '#9e0c25'], ['ranunculus', '#c8102e'], ['rose', '#c8102e'], ['rose', '#9e0c25'], ['ranunculus', '#e0306f'], ['rose', '#c8102e'], ['rose', '#9e0c25'], ['ranunculus', '#c8102e']] } },
     { id: 'little-sunshine', name: 'Little Sunshine', price: 45, tint: 'tint-yellow',
-      occasions: ['new-baby', 'thank-you', 'just-because'], colours: ['yellow', 'white'],
+      occasions: ['new-baby', 'thank-you', 'just-because'], colors: ['yellow', 'white'],
       blurb: 'A small, sunny posy of yellow ranunculus, chamomile and solidago.',
       details: 'Sized for a bedside table or a desk. Lovely for a new arrival.',
       art: { wrap: 'paper', paper: '#fff0c7', ribbon: '#14201a', shape: 'dome', foliage: 'fern',
         heads: [['ranunculus', '#ffc83d'], ['daisy', '#ffffff'], ['ranunculus', '#ffb020'], ['daisy', '#ffffff'], ['ranunculus', '#ffe08a'], ['daisy', '#ffffff'], ['ranunculus', '#ffc83d'], ['daisy', '#ffffff'], ['ranunculus', '#ffb020']] } },
     { id: 'lilac-haze', name: 'Lilac Haze', price: 70, tint: 'tint-purple',
-      occasions: ['sympathy', 'just-because', 'anniversary'], colours: ['purple', 'white'],
+      occasions: ['sympathy', 'just-because', 'anniversary'], colors: ['purple', 'white'],
       blurb: 'Lilac stocks, lavender roses and veronica in soft, smoky purples.',
       details: 'Stocks are scented, so this one fills a room. Change the water every other day.',
       art: { wrap: 'paper', paper: '#ffffff', ribbon: '#8e5bd6', shape: 'loose', foliage: 'eucalyptus',
         heads: [['rose', '#b79ae8'], ['anemone', '#ffffff'], ['rose', '#8e5bd6'], ['peony', '#d8c7f5'], ['rose', '#b79ae8'], ['anemone', '#8e5bd6'], ['rose', '#ffffff'], ['peony', '#b79ae8'], ['rose', '#8e5bd6']], spikes: ['#8e5bd6', '#b79ae8'] } },
     { id: 'rose-hatbox', name: 'Rose Hatbox', price: 110, tint: 'tint-pink',
-      occasions: ['anniversary', 'birthday'], colours: ['pink', 'red'],
+      occasions: ['anniversary', 'birthday'], colors: ['pink', 'red'],
       blurb: 'Roses packed into a keepsake hatbox on wet foam. No vase needed.',
       details: 'Top up the foam with a little water every day and it lasts about a week. The box is yours to keep.',
       art: { wrap: 'box', box: '#14201a', band: '#e0306f', shape: 'dome', foliage: 'none',
         heads: [['rose', '#f47fa4'], ['rose', '#c8102e'], ['rose', '#f7a1c0'], ['rose', '#e0306f'], ['rose', '#f47fa4'], ['rose', '#c8102e'], ['rose', '#f7a1c0'], ['rose', '#e0306f'], ['rose', '#f47fa4']] } },
     { id: 'hedgerow-jug', name: 'Fencerow Pitcher', price: 75, tint: 'tint-green',
-      occasions: ['thank-you', 'just-because', 'sympathy'], colours: ['white', 'orange'],
+      occasions: ['thank-you', 'just-because', 'sympathy'], colors: ['white', 'orange'],
       blurb: 'Garden flowers, grasses and berries, arranged in an enamel pitcher.',
       details: 'Arrives arranged and watered in a white enamel pitcher you can keep.',
       art: { wrap: 'jug', jug: '#ffffff', rim: '#14201a', shape: 'loose', foliage: 'fern',
         heads: [['daisy', '#ffffff'], ['dahlia', '#ec5f12'], ['anemone', '#ffffff'], ['daisy', '#ffc83d'], ['rose', '#ff8a3d'], ['daisy', '#ffffff'], ['dahlia', '#ffb020'], ['anemone', '#ffffff'], ['daisy', '#ffffff']], spikes: ['#ffffff'] } },
     { id: 'silver-birch', name: 'River Birch', price: 50, tint: 'tint-snow',
-      occasions: ['sympathy', 'new-baby', 'thank-you'], colours: ['white'],
+      occasions: ['sympathy', 'new-baby', 'thank-you'], colors: ['white'],
       blurb: 'White ranunculus and spray roses with silver eucalyptus and twigs.',
       details: 'Simple and calm. The eucalyptus dries beautifully once the flowers are over.',
       art: { wrap: 'paper', paper: '#14201a', ribbon: '#ffffff', shape: 'tall', foliage: 'eucalyptus',
@@ -264,7 +264,7 @@ document.documentElement.classList.add('js');
       { id: 'bridesmaid', label: 'Bridesmaid bouquets', price: 95, max: 10 },
       { id: 'buttonhole', label: 'Boutonnieres', price: 18, max: 40 },
       { id: 'corsage', label: 'Corsages', price: 30, max: 20 },
-      { id: 'centrepiece', label: 'Table centerpieces', price: 85, max: 40 },
+      { id: 'centerpiece', label: 'Table centerpieces', price: 85, max: 40 },
       { id: 'arch', label: 'Ceremony arch or arbor', price: 1200, max: 1 }
     ],
     setupRate: 0.15,  // setup and teardown, as a share of the flowers
@@ -521,13 +521,13 @@ document.documentElement.classList.add('js');
   }
 
   // ZIP code → { district, zone } ; district is the first five digits; zone is null when we don't deliver there.
-  function normalisePostcode(v) {
+  function normalizeZip(v) {
     const s = String(v || '').trim();
     const m = s.match(/^(\d{5})[-\s]?(\d{4})?$/);
     return m ? m[1] + (m[2] ? '-' + m[2] : '') : s;
   }
-  function checkPostcode(v) {
-    const pc = normalisePostcode(v);
+  function checkZip(v) {
+    const pc = normalizeZip(v);
     if (!/^\d{5}(-\d{4})?$/.test(pc)) return { valid: false, postcode: pc, district: '', zone: null };
     const district = pc.slice(0, 5);
     const zone = ZONES.find((z) => z.districts.indexOf(district) !== -1) || null;
@@ -740,7 +740,7 @@ document.documentElement.classList.add('js');
       if (byKey[k]) byKey[k].qty = Math.min(DELIVERY.maxQty, byKey[k].qty + qty);
       else { byKey[k] = line; out.lines.push(line); }
     });
-    out.postcode = typeof raw.postcode === 'string' && checkPostcode(raw.postcode).valid ? checkPostcode(raw.postcode).postcode : '';
+    out.postcode = typeof raw.postcode === 'string' && checkZip(raw.postcode).valid ? checkZip(raw.postcode).postcode : '';
     return out;
   }
   const basketListeners = [];
@@ -766,13 +766,13 @@ document.documentElement.classList.add('js');
   const deliveryDays = () => basket.lines.map((l) => l.date).filter((d, i, a) => a.indexOf(d) === i).sort();
   // Delivery charge: the zone's fee for each delivery day. null when the ZIP code isn't known.
   function deliveryCharge(postcode) {
-    const res = checkPostcode(postcode);
+    const res = checkZip(postcode);
     if (!res.zone) return null;
     return { zone: res.zone, days: deliveryDays().length, fee: res.zone.fee * deliveryDays().length };
   }
   // Lines that can't go to this ZIP code's zone on their date (no same-day farther out).
   function zoneConflicts(postcode) {
-    const res = checkPostcode(postcode);
+    const res = checkZip(postcode);
     if (!res.zone || res.zone.sameDay) return [];
     const today = shopNow().date;
     return basket.lines.filter((l) => l.date === today);
@@ -939,8 +939,8 @@ document.documentElement.classList.add('js');
         '<p class="mt-1 shrink-0 text-[15px] font-semibold tabular-nums"><span class="sr-only">From </span>' + price(p.price) + '</p>' +
       '</div>' +
       '<p class="mt-1.5 text-[15px] leading-relaxed text-muted">' + escapeHtml(p.blurb) + '</p>' +
-      '<p class="mt-3 flex flex-wrap items-center gap-1.5" aria-label="Colors: ' + p.colours.map((c) => COLOURS[c].label).join(', ') + '">' +
-        p.colours.map((c) => '<span class="swatch-dot" style="background:' + COLOURS[c].swatch + '" title="' + COLOURS[c].label + '"></span>').join('') + '</p>' +
+      '<p class="mt-3 flex flex-wrap items-center gap-1.5" aria-label="Colors: ' + p.colors.map((c) => COLORS[c].label).join(', ') + '">' +
+        p.colors.map((c) => '<span class="swatch-dot" style="background:' + COLORS[c].swatch + '" title="' + COLORS[c].label + '"></span>').join('') + '</p>' +
     '</article>';
   }
 
@@ -965,23 +965,23 @@ document.documentElement.classList.add('js');
     const params = urlParams();
     const state = {
       occasion: has(OCCASIONS, params.get('occasion')) ? params.get('occasion') : '',
-      colour: has(COLOURS, params.get('colour')) ? params.get('colour') : '',
+      color: has(COLORS, params.get('color')) ? params.get('color') : '',
       price: has(PRICE_BANDS, params.get('price')) ? params.get('price') : '',
       sort: has(SORTS, params.get('sort')) ? params.get('sort') : 'featured'
     };
-    const occBox = $('#filter-occasion'), colBox = $('#filter-colour'), priceBox = $('#filter-price');
+    const occBox = $('#filter-occasion'), colBox = $('#filter-color'), priceBox = $('#filter-price');
     const sortSel = $('#shop-sort'), count = $('#shop-count'), empty = $('#shop-empty');
     occBox.innerHTML = '<button type="button" class="pill" data-filter="occasion" data-value="">All occasions</button>' +
       Object.keys(OCCASIONS).map((k) => '<button type="button" class="pill" data-filter="occasion" data-value="' + k + '">' + OCCASIONS[k] + '</button>').join('');
-    colBox.innerHTML = '<button type="button" class="pill" data-filter="colour" data-value="">Any color</button>' +
-      Object.keys(COLOURS).map((k) => '<button type="button" class="pill" data-filter="colour" data-value="' + k + '"><span class="swatch-dot" style="background:' + COLOURS[k].swatch + '" aria-hidden="true"></span>' + COLOURS[k].label + '</button>').join('');
+    colBox.innerHTML = '<button type="button" class="pill" data-filter="color" data-value="">Any color</button>' +
+      Object.keys(COLORS).map((k) => '<button type="button" class="pill" data-filter="color" data-value="' + k + '"><span class="swatch-dot" style="background:' + COLORS[k].swatch + '" aria-hidden="true"></span>' + COLORS[k].label + '</button>').join('');
     priceBox.innerHTML = '<button type="button" class="pill" data-filter="price" data-value="">Any price</button>' +
       Object.keys(PRICE_BANDS).map((k) => '<button type="button" class="pill" data-filter="price" data-value="' + k + '">' + PRICE_BANDS[k].label + '</button>').join('');
     sortSel.innerHTML = Object.keys(SORTS).map((k) => '<option value="' + k + '">' + SORTS[k] + '</option>').join('');
 
     function matches(p) {
       if (state.occasion && p.occasions.indexOf(state.occasion) === -1) return false;
-      if (state.colour && p.colours.indexOf(state.colour) === -1) return false;
+      if (state.color && p.colors.indexOf(state.color) === -1) return false;
       if (state.price) { const b = PRICE_BANDS[state.price]; if (p.price < b.min || p.price >= b.max) return false; }
       return true;
     }
@@ -993,12 +993,12 @@ document.documentElement.classList.add('js');
       if (state.sort === 'price-desc') list = list.slice().sort((a, b) => b.price - a.price);
       if (state.sort === 'name') list = list.slice().sort((a, b) => a.name.replace(/^The /, '').localeCompare(b.name.replace(/^The /, ''), LOCALE));
       grid.innerHTML = list.map((p) => '<li>' + productCard(p, { headingTag: 'h2' }) + '</li>').join('');
-      const active = [state.occasion && OCCASIONS[state.occasion].toLowerCase(), state.colour && COLOURS[state.colour].label.toLowerCase(), state.price && PRICE_BANDS[state.price].label.toLowerCase()].filter(Boolean);
+      const active = [state.occasion && OCCASIONS[state.occasion].toLowerCase(), state.color && COLORS[state.color].label.toLowerCase(), state.price && PRICE_BANDS[state.price].label.toLowerCase()].filter(Boolean);
       count.textContent = plural(list.length, 'bouquet', 'bouquets') + (active.length ? ' · ' + active.join(', ') : '');
       empty.hidden = list.length > 0;
-      $('#shop-reset').hidden = !(state.occasion || state.colour || state.price || state.sort !== 'featured');
+      $('#shop-reset').hidden = !(state.occasion || state.color || state.price || state.sort !== 'featured');
       const q = new URLSearchParams();
-      ['occasion', 'colour', 'price'].forEach((k) => { if (state[k]) q.set(k, state[k]); });
+      ['occasion', 'color', 'price'].forEach((k) => { if (state[k]) q.set(k, state[k]); });
       if (state.sort !== 'featured') q.set('sort', state.sort);
       const qs = q.toString();
       try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) { /* file:// in some browsers */ }
@@ -1011,7 +1011,7 @@ document.documentElement.classList.add('js');
         render();
       }
       if (e.target.closest('[data-shop-reset]')) {
-        state.occasion = state.colour = state.price = '';
+        state.occasion = state.color = state.price = '';
         state.sort = 'featured';
         render();
         const first = $('[data-filter="occasion"]');
@@ -1049,7 +1049,7 @@ document.documentElement.classList.add('js');
     $('[data-p-blurb]').textContent = p.blurb;
     $('[data-p-details]').textContent = p.details;
     $('[data-p-occasions]').innerHTML = p.occasions.map((o) => '<li><a class="pill" href="shop.html?occasion=' + o + '">' + OCCASIONS[o] + '</a></li>').join('');
-    $('[data-p-colours]').textContent = listText(p.colours.map((c) => COLOURS[c].label.toLowerCase()));
+    $('[data-p-colors]').textContent = listText(p.colors.map((c) => COLORS[c].label.toLowerCase()));
     const stage = $('[data-p-art]');
     stage.className = stage.className.replace(/\btint-\S+/g, '') + ' ' + p.tint;
 
@@ -1237,7 +1237,7 @@ document.documentElement.classList.add('js');
     const lines = $('#basket-lines');
     if (!lines) return;
     const emptyBox = $('#basket-empty'), filled = $('#basket-filled'), summary = $('#basket-summary');
-    const pcForm = $('#postcode-form'), pcInput = $('#postcode'), pcResult = $('#postcode-result');
+    const pcForm = $('#zip-form'), pcInput = $('#zip'), pcResult = $('#zip-result');
     if (basket.postcode) pcInput.value = basket.postcode;
 
     function lineHtml(l, i) {
@@ -1278,8 +1278,8 @@ document.documentElement.classList.add('js');
         '</div></li>';
     }
 
-    function renderPostcode() {
-      const res = checkPostcode(basket.postcode);
+    function renderZip() {
+      const res = checkZip(basket.postcode);
       if (!basket.postcode) { pcResult.innerHTML = ''; return; }
       const conflicts = zoneConflicts(basket.postcode);
       pcResult.innerHTML = res.zone
@@ -1300,7 +1300,7 @@ document.documentElement.classList.add('js');
         notice.hidden = false;
         notice.textContent = 'We moved ' + listText(movedLines.map((m) => m.name)) + ' to ' + inSentence(movedLines[0].to) + ', because the day you chose is no longer available. You can pick another day below.';
       }
-      renderPostcode();
+      renderZip();
       const charge = deliveryCharge(basket.postcode);
       const sub = subtotal();
       const conflicts = zoneConflicts(basket.postcode);
@@ -1374,7 +1374,7 @@ document.documentElement.classList.add('js');
     pcInput.addEventListener('input', () => { if (pcInput.hasAttribute('aria-invalid')) showError(pcInput, ''); });
     pcForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const res = checkPostcode(pcInput.value);
+      const res = checkZip(pcInput.value);
       if (!pcInput.value.trim()) { showError(pcInput, 'Enter the ZIP code we’re delivering to.'); pcInput.focus(); return; }
       if (!res.valid) { showError(pcInput, 'That doesn’t look like a ZIP code. Try something like 31201.'); pcInput.focus(); return; }
       if (!res.zone) {
@@ -1414,7 +1414,7 @@ document.documentElement.classList.add('js');
     const form = $('#checkout-form');
     if (!form) return;
     const sumBox = $('#checkout-summary');
-    const pc = $('#c-postcode');
+    const pc = $('#c-zip');
     if (basket.postcode) pc.value = basket.postcode;
     let placed = false;
     function render() {
@@ -1445,7 +1445,7 @@ document.documentElement.classList.add('js');
     }
     pc.addEventListener('input', render);
     pc.addEventListener('change', () => {
-      const res = checkPostcode(pc.value);
+      const res = checkZip(pc.value);
       if (res.zone) { pc.value = res.postcode; saveBasket({ lines: basket.lines, postcode: res.postcode }, true); }
       render();
     });
@@ -1464,7 +1464,7 @@ document.documentElement.classList.add('js');
     });
     setupValidation(form, () => {
       if (zoneConflicts(pc.value).length) {
-        showError(pc, 'Same-day delivery isn’t available to ' + checkPostcode(pc.value).district + '. Change the delivery day in your cart.');
+        showError(pc, 'Same-day delivery isn’t available to ' + checkZip(pc.value).district + '. Change the delivery day in your cart.');
         pc.focus();
         return;
       }
@@ -1482,7 +1482,7 @@ document.documentElement.classList.add('js');
       box.className = 'rounded-xl bg-mint p-6 focus:outline-none sm:p-10';
       box.innerHTML = '<p class="kicker">Order ' + escapeHtml(number) + '</p>' +
         '<h2 class="display mt-3 text-4xl sm:text-5xl">Thank you. We’re on it.</h2>' +
-        '<p class="mt-4 max-w-xl text-lg leading-relaxed">' + escapeHtml(plural(basketCount(), 'bouquet', 'bouquets')) + ' for ' + escapeHtml(recipient) + ' at ' + escapeHtml(checkPostcode(pc.value).postcode) + ', delivered ' + escapeHtml(listText(days.map((d) => inSentence(d)))) + '. Total before sales tax ' + price(total) + '.</p>' +
+        '<p class="mt-4 max-w-xl text-lg leading-relaxed">' + escapeHtml(plural(basketCount(), 'bouquet', 'bouquets')) + ' for ' + escapeHtml(recipient) + ' at ' + escapeHtml(checkZip(pc.value).postcode) + ', delivered ' + escapeHtml(listText(days.map((d) => inSentence(d)))) + '. Total before sales tax ' + price(total) + '.</p>' +
         '<p class="mt-3 text-muted">We’ll email your confirmation to ' + escapeHtml($('#c-email').value.trim()) + '. If anything needs changing, call us or reply to that email with your order number.</p>' +
         '<a href="shop.html" class="btn-primary mt-6">Back to the shop</a>';
       placed = true;
@@ -1568,7 +1568,7 @@ document.documentElement.classList.add('js');
       const first = $('#s-name').value.trim().split(/\s+/)[0];
       successSwap(form, '<p class="kicker">Subscription request</p><p class="display mt-3 text-4xl">Lovely, ' + escapeHtml(first) + '.</p>' +
         '<p class="mt-4 text-lg leading-relaxed">' + escapeHtml($('[data-sub-summary]').textContent) + '</p>' +
-        '<p class="mt-2 leading-relaxed">First delivery ' + escapeHtml(fmtDate(firstDelivery())) + ' to ' + escapeHtml(checkPostcode($('#s-postcode').value).postcode) + '.</p>' +
+        '<p class="mt-2 leading-relaxed">First delivery ' + escapeHtml(fmtDate(firstDelivery())) + ' to ' + escapeHtml(checkZip($('#s-zip').value).postcode) + '.</p>' +
         '<p class="mt-3 text-muted">Your reference is <strong class="text-ink">' + makeRef('HH') + '</strong>. We’ll email you within a business day to confirm your subscription and set up payment before your first delivery.</p>');
     });
     render();
@@ -1582,7 +1582,7 @@ document.documentElement.classList.add('js');
     if (!box) return;
     const qty = Object.create(null);
     WEDDING.items.forEach((it) => { qty[it.id] = 0; });
-    qty.bridal = 1; qty.buttonhole = 6; qty.centrepiece = 8;
+    qty.bridal = 1; qty.buttonhole = 6; qty.centerpiece = 8;
     const list = $('#estimate-items');
     list.innerHTML = WEDDING.items.map((it) => '<li class="flex items-center justify-between gap-4 py-3" data-est="' + it.id + '">' +
       '<span><span class="block font-semibold" id="est-' + it.id + '">' + it.label + '</span><span class="text-sm text-muted">' + price(it.price) + ' each</span></span>' +
@@ -1709,8 +1709,8 @@ document.documentElement.classList.add('js');
       const digits = v.replace(/\D/g, '');
       if (!/^[+()\d\s.-]+$/.test(v) || digits.length < 10 || digits.length > 13) return 'Enter a phone number like (478) 555-0142.';
     }
-    if (rule === 'postcode' || rule === 'postcode-any') {
-      const res = checkPostcode(v);
+    if (rule === 'zip' || rule === 'zip-any') {
+      const res = checkZip(v);
       if (!res.valid) return 'Enter a ZIP code like 31201.';
       if (!res.zone) return 'Sorry, we don’t deliver to ' + res.district + '. We cover Macon, Byron, Dry Branch and Lizella, plus Centerville, Forsyth, Milledgeville and Warner Robins.';
     }
@@ -1857,7 +1857,7 @@ document.documentElement.classList.add('js');
       form.setAttribute('novalidate', '');
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const res = checkPostcode(input.value);
+        const res = checkZip(input.value);
         if (!input.value.trim() || !res.valid) { showError(input, 'Enter a ZIP code like 31204.'); input.focus(); out.textContent = ''; return; }
         showError(input, '');
         input.value = res.postcode;

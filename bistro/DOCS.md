@@ -6,7 +6,7 @@ Bistro is a warm, high-end website for a restaurant, café or wine bar. The demo
 Ember**, a fictional wood-fired Mediterranean kitchen in Annapolis, Maryland, with tabbed menus, a reservation
 form whose time slots follow the opening hours, private dining packages and a live "open now" badge.
 It is built with HTML5, Tailwind CSS v4 and a small vanilla JavaScript file, and needs no build step.
-This guide covers version 1.1.12.
+This guide covers version 1.1.13.
 
 Live demo: [freeframe.dev/templates/bistro](https://freeframe.dev/templates/bistro)
 
@@ -232,7 +232,7 @@ Every form is marked `data-validate="<kind>"` and names its success panel with
 | Form | Page | Fields |
 |------|------|--------|
 | Reservation (`data-validate="reservation"`) | `reservations.html` | `date`, `time`, `guests`, `seating` (radio cards), `occasion`, `name`, `email`, `phone`, `notes` |
-| Private dining inquiry (`enquiry`) | `events.html` | `type`, `package`, `date`, `guests` (8–60), `name`, `email`, `message` (20+ characters) |
+| Private dining inquiry (`inquiry`) | `events.html` | `type`, `package`, `date`, `guests` (8–60), `name`, `email`, `message` (20+ characters) |
 | Contact (`contact`) | `contact.html` | `topic`, `name`, `email`, `message` (10+ characters) |
 | Newsletter (`newsletter`) | Footer of every page | `email` |
 

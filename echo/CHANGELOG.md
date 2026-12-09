@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-09
+
+### Fixed
+
+- US spelling in the advertising inquiry: the link to the form is now `sponsor.html#inquire` (it was `#enquire`),
+  so the ad format links read `?format=season#inquire`, and the heading's id is `inquire-h` (it was `enquire-h`).
+  The form sends the same fields as before. If your own links use the old anchor, update them. The page looks and
+  works the same.
+
 ## [1.0.7] - 2026-11-19
 
 ### Fixed

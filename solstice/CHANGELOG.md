@@ -7,6 +7,18 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.12] - 2026-12-09
+
+### Fixed
+
+- US spelling in the ticket checkout: the ZIP code field is now named `zip` (it was `postcode`), with the ids
+  `co-zip` and `co-zip-hint`. The checkout never sends anything, but if your own code reads the field by its old
+  name, update it.
+- Harbor Lights Choir's id is now `harbor-lights-choir` (it was `harbour-lights-choir`), so its links read
+  `lineup.html?artist=harbor-lights-choir` and `schedule.html?day=fri#set-harbor-lights-choir`. A plan saved
+  with the old id keeps the set.
+- An artist bio says "Analog synths" (it said "Analogue").
+
 ## [1.0.11] - 2026-12-04
 
 ### Fixed

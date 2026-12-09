@@ -5,6 +5,17 @@ All notable changes to the Sprout HTML template are documented here. The format 
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-09
+
+### Fixed
+
+- US spelling in the inquiry form's address: links to it are now `visit.html#inquiry` (they were `#enquiry`),
+  the heading id is `inquiry-title` and the form's hooks are `data-inquiry-form`, `data-inquiry-done` and so on
+  (they were `data-enquiry-…`). If your own links use `#enquiry`, update them. Saved enrollment requests are
+  kept. The pages look and work the same.
+- The student safety note's address matches its label: links to it are now `visit.html#student-safety` (they were
+  `#safeguarding`).
+
 ## [1.0.6] - 2026-11-24
 
 ### Fixed

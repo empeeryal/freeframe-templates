@@ -7,6 +7,17 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-09
+
+### Fixed
+
+- US spelling in the forms and shop links. The ZIP code fields on the home page, cart, checkout and subscription
+  forms now send `zip` (it was `postcode`), and their ids are `zip`, `zone-zip`, `c-zip`, `s-zip`, `zip-form`
+  and `zip-result`. The wedding inquiry sends the chosen palettes as `colors` (it was `colours`). Update any rule
+  in your form service that used the old names. Shop filter links now use `?color=` (it was `?colour=`). In
+  `main.js` the color list is `COLORS`, each bouquet takes `colors` and `checkPostcode()` is `checkZip()`. The
+  saved cart keeps its `postcode` key, so returning visitors keep their cart. The pages look and work the same.
+
 ## [1.0.7] - 2026-11-19
 
 ### Fixed

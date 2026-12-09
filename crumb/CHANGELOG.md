@@ -7,6 +7,15 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-09
+
+### Fixed
+
+- US spelling in the cake builder: its buttercream color choice is now `name="color"` (it was `colour`), and the
+  cake data uses `color`, `colors` and `colorHex` (`CAKE.colors`, `data-cake-colors`, `data-color-note`; they were
+  `colour…`). A basket saved in a visitor's browser before this change keeps its cake colors. The builder isn't
+  sent anywhere, so no form service rules change. The page looks and works the same.
+
 ## [1.0.8] - 2026-11-19
 
 ### Fixed

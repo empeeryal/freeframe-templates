@@ -90,8 +90,8 @@
     <div class="wrap grid gap-12 pb-20 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
       <section class="min-w-0" aria-labelledby="form-title">
         <h2 id="form-title" class="sr-only">Inquiry form</h2>
-        <form class="space-y-8 border-2 border-ink bg-card p-5 shadow-[8px_8px_0_var(--color-violet)] sm:p-8" data-enquiry-form novalidate>
-          <div class="on-dark flex flex-wrap items-center justify-between gap-4 bg-plum p-4 text-card" data-enquiry-estimate hidden>
+        <form class="space-y-8 border-2 border-ink bg-card p-5 shadow-[8px_8px_0_var(--color-violet)] sm:p-8" data-inquiry-form novalidate>
+          <div class="on-dark flex flex-wrap items-center justify-between gap-4 bg-plum p-4 text-card" data-inquiry-estimate hidden>
             <div class="min-w-0">
               <p class="slate text-mint">Your estimate is attached</p>
               <p class="mt-1 text-lg"><span data-estimate-summary>Title sequence, 1 min, 2D graphic</span>: <strong class="font-semibold" data-estimate-total>$10,200 before sales tax</strong></p>
@@ -100,30 +100,30 @@
               <a href="services.html#estimate" class="slate text-haze underline underline-offset-4 hover:text-mint">Change</a>
               <button type="button" class="slate text-haze underline underline-offset-4 hover:text-mint" data-estimate-remove>Remove</button>
             </div>
-            <input type="hidden" id="enq-estimate" name="estimate" value="">
+            <input type="hidden" id="inq-estimate" name="estimate" value="">
           </div>
 
           <fieldset class="grid gap-6 sm:grid-cols-2">
             <legend class="slate mb-4 text-violet">01 — You</legend>
             <div data-field>
-              <label for="enq-name" class="label">Your name</label>
-              <input id="enq-name" name="name" type="text" autocomplete="name" class="input" required data-name="Your name">
+              <label for="inq-name" class="label">Your name</label>
+              <input id="inq-name" name="name" type="text" autocomplete="name" class="input" required data-name="Your name">
             </div>
             <div data-field>
-              <label for="enq-email" class="label">Email</label>
-              <input id="enq-email" name="email" type="email" autocomplete="email" class="input" required data-name="Your email" placeholder="you@studio.example">
+              <label for="inq-email" class="label">Email</label>
+              <input id="inq-email" name="email" type="email" autocomplete="email" class="input" required data-name="Your email" placeholder="you@studio.example">
             </div>
             <div class="sm:col-span-2" data-field>
-              <label for="enq-org" class="label">Organization <span class="font-serif text-sm tracking-normal normal-case opacity-80">(optional)</span></label>
-              <input id="enq-org" name="organisation" type="text" autocomplete="organization" class="input">
+              <label for="inq-org" class="label">Organization <span class="font-serif text-sm tracking-normal normal-case opacity-80">(optional)</span></label>
+              <input id="inq-org" name="organization" type="text" autocomplete="organization" class="input">
             </div>
           </fieldset>
 
           <fieldset class="grid gap-6 sm:grid-cols-2">
             <legend class="slate mb-4 text-violet">02 — The project</legend>
             <div data-field>
-              <label for="enq-service" class="label">What do you need?</label>
-              <select id="enq-service" name="service" class="input" required data-name="The kind of project">
+              <label for="inq-service" class="label">What do you need?</label>
+              <select id="inq-service" name="service" class="input" required data-name="The kind of project">
                 <option value="">Choose one</option>
                 <option value="titles">A title sequence</option>
                 <option value="brand">Brand motion</option>
@@ -133,8 +133,8 @@
               </select>
             </div>
             <div data-field>
-              <label for="enq-budget" class="label">Budget, before sales tax</label>
-              <select id="enq-budget" name="budget" class="input" required data-name="A budget">
+              <label for="inq-budget" class="label">Budget, before sales tax</label>
+              <select id="inq-budget" name="budget" class="input" required data-name="A budget">
                 <option value="">Choose a range</option>
                 <option value="under-5k">Under $5,000</option>
                 <option value="5k-10k">$5,000 to $10,000</option>
@@ -144,20 +144,20 @@
               </select>
             </div>
             <div class="sm:col-span-2" data-field>
-              <label for="enq-deadline" class="label">When does it need to be finished?</label>
-              <input id="enq-deadline" name="deadline" type="date" class="input sm:max-w-xs" required data-name="A finish date" data-hint-id="enq-deadline-hint" aria-describedby="enq-deadline-hint">
-              <p id="enq-deadline-hint" class="hint" data-deadline-hint>Most projects take six to ten weeks.</p>
+              <label for="inq-deadline" class="label">When does it need to be finished?</label>
+              <input id="inq-deadline" name="deadline" type="date" class="input sm:max-w-xs" required data-name="A finish date" data-hint-id="inq-deadline-hint" aria-describedby="inq-deadline-hint">
+              <p id="inq-deadline-hint" class="hint" data-deadline-hint>Most projects take six to ten weeks.</p>
             </div>
             <div class="sm:col-span-2" data-field>
-              <label for="enq-message" class="label">Tell me about it</label>
-              <textarea id="enq-message" name="message" class="input" required data-name="Your brief" data-minlength="40" data-hint-id="enq-message-hint" aria-describedby="enq-message-hint" placeholder="What is it for, who will watch it, and is there anything you already love (or hate)?"></textarea>
-              <p id="enq-message-hint" class="hint font-mono text-sm" data-message-count>0 / 40 characters minimum</p>
+              <label for="inq-message" class="label">Tell me about it</label>
+              <textarea id="inq-message" name="message" class="input" required data-name="Your brief" data-minlength="40" data-hint-id="inq-message-hint" aria-describedby="inq-message-hint" placeholder="What is it for, who will watch it, and is there anything you already love (or hate)?"></textarea>
+              <p id="inq-message-hint" class="hint font-mono text-sm" data-message-count>0 / 40 characters minimum</p>
             </div>
           </fieldset>
 
           <fieldset data-refs-box hidden>
             <legend class="slate mb-4 text-violet">03 — References from your shortlist</legend>
-            <ul class="grid gap-3 sm:grid-cols-2" data-enquiry-refs></ul>
+            <ul class="grid gap-3 sm:grid-cols-2" data-inquiry-refs></ul>
             <p class="hint">Uncheck any you’d rather leave out. <a href="work.html" class="link">Add more from the work</a>.</p>
           </fieldset>
 
@@ -167,7 +167,7 @@
           </div>
         </form>
 
-        <div class="border-2 border-ink bg-card p-6 shadow-[8px_8px_0_var(--color-mint)] focus:outline-none sm:p-8" data-enquiry-success hidden tabindex="-1">
+        <div class="border-2 border-ink bg-card p-6 shadow-[8px_8px_0_var(--color-mint)] focus:outline-none sm:p-8" data-inquiry-success hidden tabindex="-1">
           <p class="slate flex items-center gap-2 text-violet"><span class="size-2 rounded-full bg-coral" aria-hidden="true"></span>Inquiry received · <span data-success-ref>RM-0000</span></p>
           <p class="h-section mt-4">Thanks, <span data-success-name>there</span>. It’s on Marika’s desk.</p>
           <p class="mt-4 text-xl leading-relaxed text-muted">Your inquiry came through <span data-success-refs>with your brief</span>. Keep the reference above if you need to follow up.</p>
@@ -178,7 +178,7 @@
           </ol>
           <div class="mt-8 flex flex-wrap gap-3">
             <a href="work.html" class="btn btn-line btn-sm">Back to the work</a>
-            <button type="button" class="btn btn-line btn-sm" data-enquiry-again>Send another inquiry</button>
+            <button type="button" class="btn btn-line btn-sm" data-inquiry-again>Send another inquiry</button>
           </div>
         </div>
       </section>

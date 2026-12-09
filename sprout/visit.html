@@ -53,11 +53,11 @@
     </header>
 
     <div class="wrap grid items-start gap-12 lg:grid-cols-[1fr_24rem]">
-      <section class="min-w-0" id="enquiry" aria-labelledby="enquiry-title">
+      <section class="min-w-0" id="inquiry" aria-labelledby="inquiry-title">
         <!-- Demo inquiry form: nothing is sent. Connect it to a form service in assets/js/main.js
              (section 14, the submit handler); see "Forms" in DOCS.md. -->
-        <form class="sheet p-5 sm:p-8" action="#" method="post" data-enquiry-form data-prefix="q-" novalidate>
-          <h2 id="enquiry-title" class="font-display text-3xl font-medium">Ask us anything</h2>
+        <form class="sheet p-5 sm:p-8" action="#" method="post" data-inquiry-form data-prefix="q-" novalidate>
+          <h2 id="inquiry-title" class="font-display text-3xl font-medium">Ask us anything</h2>
           <p class="mt-2 text-muted">Which course suits you, whether the paths will suit a wheelchair, or if we can run a day for your garden club.</p>
           <div class="mt-6 grid gap-x-5 gap-y-5 sm:grid-cols-2">
             <div>
@@ -88,11 +88,11 @@
           </div>
           <button type="submit" class="btn btn-primary mt-6">Send message</button>
         </form>
-        <div class="sheet tape p-6 focus:outline-none sm:p-10" data-enquiry-done tabindex="-1" role="status" hidden>
-          <h2 class="font-display text-3xl font-medium">Thank you, <span data-enquiry-name>friend</span>.</h2>
+        <div class="sheet tape p-6 focus:outline-none sm:p-10" data-inquiry-done tabindex="-1" role="status" hidden>
+          <h2 class="font-display text-3xl font-medium">Thank you, <span data-inquiry-name>friend</span>.</h2>
           <p class="mt-3 text-lg leading-relaxed">Your message has reached the office, and we will reply within one business day. If it is about a course this weekend, call us at <a href="tel:+15415550179" class="font-semibold underline decoration-rust underline-offset-4">(541) 555-0179</a>.</p>
-          <p class="mt-6 border-t border-dashed border-line pt-4 text-sm text-muted">Your reference is <strong class="font-semibold text-ink" data-enquiry-ref>LS-0000</strong>. Quote it if you call or write again, and we will find your message straight away.</p>
-          <button type="button" class="btn btn-ghost mt-6" data-enquiry-again>Write another message</button>
+          <p class="mt-6 border-t border-dashed border-line pt-4 text-sm text-muted">Your reference is <strong class="font-semibold text-ink" data-inquiry-ref>LS-0000</strong>. Quote it if you call or write again, and we will find your message straight away.</p>
+          <button type="button" class="btn btn-ghost mt-6" data-inquiry-again>Write another message</button>
         </div>
       </section>
 
@@ -145,7 +145,7 @@
             <li class="flex gap-3"><span class="w-5 shrink-0 font-display text-xl text-rust italic">e.</span><span>If we have to cancel for weather or illness, you choose a full refund or a new date. We decide by 4pm the day before and call everyone.</span></li>
           </ul>
         </article>
-        <article id="safeguarding" class="mt-14" aria-labelledby="safe-title">
+        <article id="student-safety" class="mt-14" aria-labelledby="safe-title">
           <p class="eyebrow">Student safety</p>
           <h2 id="safe-title" class="mt-3 font-display text-3xl leading-tight font-medium">Who our courses are for.</h2>
           <div class="prose-notes mt-4 leading-relaxed">
@@ -162,7 +162,7 @@
         <details class="acc border-b border-line"><summary><span class="flex-1 font-display text-xl">Do I need my own tools?</span><svg class="acc-icon size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p class="pb-5 leading-relaxed text-muted">No. We supply hand tools, pruners, gloves in several sizes, compost and seeds. If you have a favorite trowel, bring it along.</p></details>
         <details class="acc border-b border-line"><summary><span class="flex-1 font-display text-xl">What happens if it rains?</span><svg class="acc-icon size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p class="pb-5 leading-relaxed text-muted">We carry on in light rain and move into the barn or hoop house when it pours. For storms, high winds or snow we postpone and call you by 4pm the day before.</p></details>
         <details class="acc border-b border-line"><summary><span class="flex-1 font-display text-xl">Is lunch included?</span><svg class="acc-icon size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p class="pb-5 leading-relaxed text-muted">Tea, coffee and cake are. Please bring a bag lunch on full-day courses; there is a fridge and a kettle in the barn.</p></details>
-        <details class="acc border-b border-line"><summary><span class="flex-1 font-display text-xl">Can I give a course as a gift?</span><svg class="acc-icon size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p class="pb-5 leading-relaxed text-muted">Yes. Gift certificates for any amount never expire and can be used on any course. Call the office or <a href="visit.html?topic=general#enquiry" class="font-semibold text-ink underline decoration-rust underline-offset-4">send us a message</a>.</p></details>
+        <details class="acc border-b border-line"><summary><span class="flex-1 font-display text-xl">Can I give a course as a gift?</span><svg class="acc-icon size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p class="pb-5 leading-relaxed text-muted">Yes. Gift certificates for any amount never expire and can be used on any course. Call the office or <a href="visit.html?topic=general#inquiry" class="font-semibold text-ink underline decoration-rust underline-offset-4">send us a message</a>.</p></details>
         <details class="acc border-b border-line"><summary><span class="flex-1 font-display text-xl">Can I visit before I book?</span><svg class="acc-icon size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p class="pb-5 leading-relaxed text-muted">Of course. Call the office to arrange a weekday visit and someone will show you around the barn, the beds and the paths.</p></details>
       </div>
     </section>
@@ -180,7 +180,7 @@
       </nav>
       <nav aria-labelledby="footer-school">
         <h2 id="footer-school" class="text-xs font-semibold tracking-[0.18em] text-straw uppercase">The school</h2>
-        <ul class="mt-4 grid gap-2.5 text-sm"><li><a class="hover:underline" href="about.html">About us</a></li><li><a class="hover:underline" href="about.html#tutors">Our instructors</a></li><li><a class="hover:underline" href="visit.html#access">Accessibility</a></li><li><a class="hover:underline" href="visit.html#terms">Booking terms</a></li><li><a class="hover:underline" href="visit.html#safeguarding">Student safety</a></li></ul>
+        <ul class="mt-4 grid gap-2.5 text-sm"><li><a class="hover:underline" href="about.html">About us</a></li><li><a class="hover:underline" href="about.html#tutors">Our instructors</a></li><li><a class="hover:underline" href="visit.html#access">Accessibility</a></li><li><a class="hover:underline" href="visit.html#terms">Booking terms</a></li><li><a class="hover:underline" href="visit.html#student-safety">Student safety</a></li></ul>
       </nav>
       <div>
         <h2 class="text-xs font-semibold tracking-[0.18em] text-straw uppercase">Find us</h2>

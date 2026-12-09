@@ -611,7 +611,7 @@
 
   // Collaborator portrait marks (about page): an abstract mark in each person's color.
   function personMark(person) {
-    var c = person.colour, s = '<rect width="96" height="96" fill="#24152f"/>', i;
+    var c = person.color, s = '<rect width="96" height="96" fill="#24152f"/>', i;
     if (person.shape === 'wave') for (i = 0; i < 5; i++) s += '<path d="' + wavePath(28 + i * 10, 5, 0.12, i, 8, 88) + '" fill="none" stroke="' + c + '" stroke-width="2.5" opacity="' + f(1 - i * 0.15) + '"/>';
     if (person.shape === 'cube') s += '<path d="M48 18 76 34v30L48 80 20 64V34Z" fill="none" stroke="' + c + '" stroke-width="3"/><path d="M20 34 48 50 76 34M48 50v30" fill="none" stroke="' + c + '" stroke-width="3"/>';
     if (person.shape === 'line') s += '<path d="M14 70c14-40 26-46 34-24s20 18 34-26" fill="none" stroke="' + c + '" stroke-width="4" stroke-linecap="round"/>' + circle(82, 20, 5, c);
@@ -1334,40 +1334,40 @@
   }
 
   function initContact() {
-    var form = $('[data-enquiry-form]');
+    var form = $('[data-inquiry-form]');
     if (!form) return;
     liveRevalidate(form);
-    var deadline = $('#enq-deadline'), hint = $('[data-deadline-hint]');
+    var deadline = $('#inq-deadline'), hint = $('[data-deadline-hint]');
     deadline.min = isoFromDayNum(todayNum() + 1);
     deadline.max = isoFromDayNum(todayNum() + 730);
 
     // Service from ?service=, or from a saved estimate (services.html "Send this estimate").
     var svc = param('service');
-    if (has(D.DISCIPLINES, svc)) $('#enq-service').value = svc;
+    if (has(D.DISCIPLINES, svc)) $('#inq-service').value = svc;
     var estimate = readEstimate(readJSON(STORAGE_KEYS.estimate));
-    var estBox = $('[data-enquiry-estimate]');
+    var estBox = $('[data-inquiry-estimate]');
     function paintEstimate() {
       estBox.hidden = !estimate;
-      $('#enq-estimate').value = '';
+      $('#inq-estimate').value = '';
       if (!estimate) return;
       var r = calculate(estimate);
       var summary = D.SERVICES[estimate.service].name + ', ' + runtimeLabel(estimate.seconds) + ', ' + inSentence(D.STYLES[estimate.style].name) + (estimate.rush ? ', rush' : '');
       $('[data-estimate-summary]').textContent = summary;
       $('[data-estimate-total]').textContent = money(r.subtotal) + ' before sales tax';
-      $('#enq-estimate').value = summary + ': ' + money(r.subtotal) + ' before sales tax';
-      $('#enq-service').value = estimate.service;
-      $('#enq-budget').value = budgetBand(r.subtotal);
+      $('#inq-estimate').value = summary + ': ' + money(r.subtotal) + ' before sales tax';
+      $('#inq-service').value = estimate.service;
+      $('#inq-budget').value = budgetBand(r.subtotal);
     }
     $('[data-estimate-remove]').addEventListener('click', function () {
       estimate = null;
       removeKey(STORAGE_KEYS.estimate);
       paintEstimate();
-      $('#enq-service').focus();
+      $('#inq-service').focus();
     });
     paintEstimate();
 
     // Saved projects become references the inquiry can include.
-    var refs = $('[data-enquiry-refs]');
+    var refs = $('[data-inquiry-refs]');
     function paintRefs() {
       var saved = shortlist.map(project).filter(Boolean);
       $('[data-refs-box]').hidden = !saved.length;
@@ -1392,7 +1392,7 @@
     deadline.addEventListener('change', paintHint);
     paintHint();
 
-    var message = $('#enq-message'), counter = $('[data-message-count]');
+    var message = $('#inq-message'), counter = $('[data-message-count]');
     function paintCount() { counter.textContent = message.value.trim().length + ' / 40 characters minimum'; }
     message.addEventListener('input', paintCount);
     paintCount();
@@ -1408,9 +1408,9 @@
       showDone();
     });
     function showDone() {
-      var name = $('#enq-name').value.trim().split(/\s+/)[0];
+      var name = $('#inq-name').value.trim().split(/\s+/)[0];
       var picked = $$('input[name="references"]:checked', form).length;
-      var done = $('[data-enquiry-success]');
+      var done = $('[data-inquiry-success]');
       $('[data-success-name]', done).textContent = name;
       $('[data-success-ref]', done).textContent = makeRef();
       $('[data-reply-date]', done).textContent = longDay(addWorkingDays(todayNum(), D.STUDIO.replyWorkingDays));
@@ -1421,13 +1421,13 @@
       done.focus();
       window.scrollTo({ top: done.getBoundingClientRect().top + window.scrollY - 120, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
-    $('[data-enquiry-again]').addEventListener('click', function () {
+    $('[data-inquiry-again]').addEventListener('click', function () {
       form.reset();
       $$('[aria-invalid]', form).forEach(function (i) { setError(i, ''); });
-      $('[data-enquiry-success]').hidden = true;
+      $('[data-inquiry-success]').hidden = true;
       form.hidden = false;
       paintEstimate(); paintRefs(); paintHint(); paintCount();
-      $('#enq-name').focus();
+      $('#inq-name').focus();
     });
   }
 
