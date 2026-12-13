@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plotline: dashboards and reports for small and mid-size teams</title>
+    <meta name="description" content="Plotline connects to your spreadsheets, databases and business apps and turns plain-English questions into shareable dashboards, scheduled reports and alerts. Made in Roanoke, Virginia." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Plotline" />
+    <meta property="og:title" content="Plotline: ask your data a question, get a chart" />
+    <meta property="og:description" content="Plotline connects to your spreadsheets, databases and business apps and turns plain-English questions into shareable dashboards, scheduled reports and alerts. Made in Roanoke, Virginia." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&amp;family=Pathway+Extreme:opsz,wdth,wght@8..12,75..100,400..800&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body class="flex min-h-screen flex-col ">
+    <a href="#main" class="sr-only z-[60] bg-ink px-4 py-3 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-ink bg-paper transition-shadow">
+      <div class="wrap flex min-h-16 items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Plotline home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect width="32" height="32" fill="#141413"/><path d="M6 23l6-7 5 4 9-11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/><rect x="23.5" y="6.5" width="5" height="5" fill="#d63c1a"/></svg><span class="text-[1.45rem] font-bold tracking-[-0.03em] [font-variation-settings:'wdth'_85]">Plotline</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="product.html">Product</a></li>
+            <li><a class="nav-link" href="integrations.html">Integrations</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="customers.html">Customers</a></li>
+            <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="demo.html?kind=trial" class="hidden px-3 py-2 text-[15px] font-semibold text-ink hover:text-signal xl:inline-block">Start a trial</a>
+          <a href="demo.html" class="btn-signal btn-sm hidden sm:inline-flex">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center border border-ink lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.25rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="product.html">Product</a></li>
+          <li><a class="m-link" href="integrations.html">Integrations</a></li>
+          <li><a class="m-link" href="pricing.html">Pricing</a></li>
+          <li><a class="m-link" href="customers.html">Customers</a></li>
+          <li><a class="m-link" href="changelog.html">Changelog</a></li>
+          <li><a class="m-link" href="company.html">Company</a></li>
+          <li><a class="m-link" href="security.html">Security</a></li>
+        </ul>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <a href="demo.html" class="btn-signal w-full">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <a href="demo.html?kind=trial" class="btn-line w-full">Start a 14-day trial</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="flex-1">
+      <section class="relative border-b border-ink">
+        <div class="guides pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+        <div class="wrap relative pt-10 pb-14 sm:pt-14 lg:pb-20">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-8">
+              <a href="changelog.html" class="group inline-flex max-w-full items-center gap-3 border border-ink bg-paper py-1 pr-3 pl-1 text-sm" data-whatsnew><span class="chip-new" data-whatsnew-chip>New</span><span class="truncate font-medium group-hover:text-signal" data-whatsnew-text>Plotline 4.6: Alert digests and quieter nights</span><svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+              <h1 class="h-display mt-6">Ask your data a question. Get a chart the whole team trusts.</h1>
+            </div>
+            <div class="lg:col-span-4">
+              <p class="lead">Plotline connects to your spreadsheets, databases and business apps, turns plain-English questions into dashboards, and sends the reports people actually read.</p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a href="demo.html" class="btn-signal">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+                <a href="demo.html?kind=trial" class="btn-line">Start a 14-day trial</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-ink mt-10 bg-paper shadow-[10px_10px_0_rgb(20_20_19/.08)]" data-dash>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink px-4 py-3">
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="grid size-9 shrink-0 place-items-center bg-c2 font-mono text-sm font-semibold text-white" aria-hidden="true">LC</span>
+                <div class="min-w-0">
+                  <h2 class="truncate text-base font-semibold">Lindenfold Coffee Roasters <span class="font-normal text-ink-faint">/ Online store, daily</span></h2>
+                  <p class="font-mono text-xs text-ink-faint"><span data-dash-period>Nov 13 – Dec 12, 2026</span> · <span data-dash-compare>vs. the 30 days before</span></p>
+                </div>
+              </div>
+              <div class="seg" role="group" aria-label="Date range">
+                <button type="button" data-range="7d" aria-pressed="false">7D</button>
+                <button type="button" data-range="30d" aria-pressed="true">30D</button>
+                <button type="button" data-range="90d" aria-pressed="false">90D</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-px border-b border-ink bg-line lg:grid-cols-4">
+                <div class="min-w-0 bg-paper p-3 sm:p-4" data-kpi="revenue">
+                  <p class="label">Revenue</p>
+                  <p class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1"><span class="num text-[1.3rem] leading-none font-semibold tracking-tight sm:text-[1.6rem]" data-kpi-value>$136,434</span><span class="num px-1.5 py-0.5 text-xs font-medium delta-up" data-kpi-delta aria-hidden="true">+11.6%</span><span class="sr-only" data-kpi-delta-sr>up 11.6% on the 30 days before</span></p>
+                  <div class="mt-3 text-ink" data-kpi-spark></div>
+                </div>
+                <div class="min-w-0 bg-paper p-3 sm:p-4" data-kpi="orders">
+                  <p class="label">Orders</p>
+                  <p class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1"><span class="num text-[1.3rem] leading-none font-semibold tracking-tight sm:text-[1.6rem]" data-kpi-value>3,539</span><span class="num px-1.5 py-0.5 text-xs font-medium delta-up" data-kpi-delta aria-hidden="true">+12.0%</span><span class="sr-only" data-kpi-delta-sr>up 12.0% on the 30 days before</span></p>
+                  <div class="mt-3 text-ink" data-kpi-spark></div>
+                </div>
+                <div class="min-w-0 bg-paper p-3 sm:p-4" data-kpi="aov">
+                  <p class="label">Avg. order value</p>
+                  <p class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1"><span class="num text-[1.3rem] leading-none font-semibold tracking-tight sm:text-[1.6rem]" data-kpi-value>$38.55</span><span class="num px-1.5 py-0.5 text-xs font-medium delta-down" data-kpi-delta aria-hidden="true">−0.3%</span><span class="sr-only" data-kpi-delta-sr>down 0.3% on the 30 days before</span></p>
+                  <div class="mt-3 text-ink" data-kpi-spark></div>
+                </div>
+                <div class="min-w-0 bg-paper p-3 sm:p-4" data-kpi="conversion">
+                  <p class="label">Conversion</p>
+                  <p class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1"><span class="num text-[1.3rem] leading-none font-semibold tracking-tight sm:text-[1.6rem]" data-kpi-value>2.98%</span><span class="num px-1.5 py-0.5 text-xs font-medium delta-up" data-kpi-delta aria-hidden="true">+3.8%</span><span class="sr-only" data-kpi-delta-sr>up 3.8% on the 30 days before</span></p>
+                  <div class="mt-3 text-ink" data-kpi-spark></div>
+                </div>
+            </div>
+            <div class="grid lg:grid-cols-12">
+              <div class="min-w-0 border-b border-line p-4 lg:col-span-8 lg:border-r lg:border-b-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="text-sm font-semibold">Daily revenue</h3>
+                  <ul class="flex gap-4 font-mono text-xs text-ink-soft">
+                    <li class="flex items-center gap-1.5"><span class="legend-dot bg-c1"></span>This period</li>
+                    <li class="flex items-center gap-1.5"><span class="h-0 w-4 border-t-2 border-dashed border-c6"></span>Period before</li>
+                  </ul>
+                </div>
+                <div class="chart-focus relative mt-3 min-h-[230px] cursor-crosshair touch-pan-y" tabindex="0" role="img" aria-label="Daily revenue chart. Use the left and right arrow keys to read each day." data-dash-chart></div>
+                <p class="mt-2 font-mono text-[11.5px] text-ink-faint">Hover the chart, or focus it and use ← → to read each day.</p>
+              </div>
+              <div class="min-w-0 p-4 lg:col-span-4">
+                <div class="flex items-baseline justify-between gap-2"><h3 class="text-sm font-semibold">Revenue by channel</h3><span class="num text-sm text-ink-soft" data-dash-total>$136,434</span></div>
+                <ul class="mt-4 grid gap-3.5" data-dash-channels></ul>
+                <p class="mt-5 border-t border-line pt-3 text-xs leading-relaxed text-ink-faint">A customer’s board, shared with permission. Every number on it comes from one connected storefront and one payment processor.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-24">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">01</span><span class="label">In their words</span></div>
+          <div class="mt-6 grid gap-6 lg:grid-cols-12">
+            <h2 class="h-section lg:col-span-7">Teams that stopped exporting to spreadsheets every Friday.</h2>
+            <p class="lead lg:col-span-5 lg:pt-2">Plotline is used by operations, finance, marketing and nonprofit teams of 5 to 500 people. A few of them, on what changed.</p>
+          </div>
+          <ul class="mt-12 grid border-t border-l border-line md:grid-cols-3">
+            <li class="reveal flex flex-col border-r border-b border-line p-6">
+              <p class="num text-4xl font-semibold tracking-tight text-signal">94%</p>
+              <p class="mt-1 text-sm text-ink-faint">on-time pickups, up from 86%</p>
+              <blockquote class="mt-6 flex flex-1 flex-col"><p class="flex-1 text-[17px] leading-relaxed">“Dispatch used to start the day reconciling yesterday. Now the on-time board is on the wall when the first driver clocks in, and we spend that hour fixing lanes instead of arguing about numbers.”</p>
+                <footer class="mt-6 border-t border-line pt-4 text-sm"><span class="font-semibold">Radhika Wolcott</span><br /><span class="text-ink-soft">Director of Operations, Tallowmere Freight</span></footer></blockquote>
+            </li>
+            <li class="reveal flex flex-col border-r border-b border-line p-6">
+              <p class="num text-4xl font-semibold tracking-tight text-signal">+41%</p>
+              <p class="mt-1 text-sm text-ink-faint">subscription revenue in a year</p>
+              <blockquote class="mt-6 flex flex-1 flex-col"><p class="flex-1 text-[17px] leading-relaxed">“I stopped exporting from five tools every Friday. I ask “subscriptions by campaign this month” and the chart is there, and so is the answer to the question my owner asks next.”</p>
+                <footer class="mt-6 border-t border-line pt-4 text-sm"><span class="font-semibold">Hanneke Pickering</span><br /><span class="text-ink-soft">Marketing Lead, Lindenfold Coffee Roasters</span></footer></blockquote>
+            </li>
+            <li class="reveal flex flex-col border-r border-b border-line p-6">
+              <p class="num text-4xl font-semibold tracking-tight text-signal">2.8M</p>
+              <p class="mt-1 text-sm text-ink-faint">pounds of food tracked last year</p>
+              <blockquote class="mt-6 flex flex-1 flex-col"><p class="flex-1 text-[17px] leading-relaxed">“Our grant reports needed pounds distributed by county and by month. That was two volunteers for a week. Now it is a dashboard we share with the board and the funders, read-only, with a link.”</p>
+                <footer class="mt-6 border-t border-line pt-4 text-sm"><span class="font-semibold">Mehmet Strathmore</span><br /><span class="text-ink-soft">Executive Director, Greenmeadow Food Bank</span></footer></blockquote>
+            </li>
+          </ul>
+          <p class="mt-6"><a class="link" href="customers.html">Read all six customer stories</a></p>
+        </div>
+      </section>
+
+      <section class="border-y border-ink bg-stone py-16 sm:py-24">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">02</span><span class="label">Connectors</span></div>
+          <div class="mt-6 grid gap-6 lg:grid-cols-12">
+            <h2 class="h-section lg:col-span-7">Connect what you already use. Keep it where it lives.</h2>
+            <p class="lead lg:col-span-5 lg:pt-2">Live queries for databases and warehouses, scheduled syncs for business apps, and uploads for the spreadsheet everyone emails around.</p>
+          </div>
+          <ul class="reveal mt-12 grid grid-cols-2 border-t border-l border-line bg-paper sm:grid-cols-3 lg:grid-cols-6" data-connectors="postgres warehouse sheets csv crm storefront pos ads ledger payments helpdesk billing"></ul>
+          <p class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2"><a class="link" href="integrations.html">See all 24 kinds of sources</a><span class="text-sm text-ink-faint">Read-only by default. Plotline never writes to your systems.</span></p>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-24">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">03</span><span class="label">How it works</span></div>
+          <div class="mt-6 grid gap-6 lg:grid-cols-12">
+            <h2 class="h-section lg:col-span-7">Three steps, and the first one takes about four minutes.</h2>
+            
+          </div>
+          <ol class="mt-12 grid gap-px border border-ink bg-ink md:grid-cols-3">
+            <li class="reveal flex flex-col bg-paper p-6">
+              <svg viewBox="0 0 240 120" class="h-auto w-full" aria-hidden="true"><rect width="240" height="120" fill="#f3f1ec"/><ellipse cx="60" cy="36" rx="26" ry="9" fill="#fff" stroke="#141413" stroke-width="2"/><path d="M34 36v44c0 5 11.6 9 26 9s26-4 26-9V36" fill="#fff" stroke="#141413" stroke-width="2"/><path d="M34 58c0 5 11.6 9 26 9s26-4 26-9" fill="none" stroke="#141413" stroke-width="2"/><rect x="150" y="22" width="62" height="76" fill="#fff" stroke="#141413" stroke-width="2"/><path d="M150 42h62M150 60h62M150 78h62M171 22v76" stroke="#141413" stroke-width="1.5"/><path d="M86 60h20c10 0 10-30 22-30h22" fill="none" stroke="#d63c1a" stroke-width="2.5"/><path d="M86 72h22c10 0 10 14 22 14h20" fill="none" stroke="#2f5bd3" stroke-width="2.5"/><circle cx="106" cy="60" r="3.5" fill="#d63c1a"/><circle cx="108" cy="72" r="3.5" fill="#2f5bd3"/></svg>
+              <p class="mt-6 font-mono text-sm text-signal">Step 1</p>
+              <h3 class="mt-1 text-2xl font-bold tracking-[-0.02em]">Connect a source</h3>
+              <p class="mt-3 leading-relaxed text-ink-soft">Paste a read-only database login, sign in to a business app or drop in a spreadsheet. Plotline reads the tables and suggests names for the columns.</p>
+            </li>
+            <li class="reveal flex flex-col bg-paper p-6">
+              <svg viewBox="0 0 240 120" class="h-auto w-full" aria-hidden="true"><rect width="240" height="120" fill="#f3f1ec"/><rect x="18" y="18" width="204" height="30" fill="#fff" stroke="#141413" stroke-width="2"/><text x="30" y="38" font-family="Chivo Mono, monospace" font-size="11" fill="#141413">revenue by region last qtr</text><rect x="201" y="26" width="2" height="15" fill="#d63c1a"/><path d="M28 104h184" stroke="#141413" stroke-width="1.5"/><rect x="34" y="62" width="22" height="42" fill="#d63c1a"/><rect x="66" y="70" width="22" height="34" fill="#141413"/><rect x="98" y="77" width="22" height="27" fill="#141413"/><rect x="130" y="83" width="22" height="21" fill="#141413"/><rect x="162" y="86" width="22" height="18" fill="#141413"/><rect x="194" y="94" width="14" height="10" fill="#141413"/></svg>
+              <p class="mt-6 font-mono text-sm text-signal">Step 2</p>
+              <h3 class="mt-1 text-2xl font-bold tracking-[-0.02em]">Ask in plain English</h3>
+              <p class="mt-3 leading-relaxed text-ink-soft">Type the question the way you would ask a colleague. Plotline shows the chart and the exact query it ran, so anyone can check the math.</p>
+            </li>
+            <li class="reveal flex flex-col bg-paper p-6">
+              <svg viewBox="0 0 240 120" class="h-auto w-full" aria-hidden="true"><rect width="240" height="120" fill="#f3f1ec"/><rect x="18" y="16" width="120" height="88" fill="#fff" stroke="#141413" stroke-width="2"/><path d="M18 32h120" stroke="#141413" stroke-width="1.5"/><path d="M28 86l18-16 16 8 22-24 18 10 26-22" fill="none" stroke="#d63c1a" stroke-width="2.5"/><rect x="156" y="16" width="66" height="40" fill="#fff" stroke="#141413" stroke-width="2"/><path d="M156 28h66M178 16v-4M200 16v-4" stroke="#141413" stroke-width="1.5"/><rect x="164" y="34" width="10" height="8" fill="#141413"/><rect x="180" y="34" width="10" height="8" fill="#d63c1a"/><rect x="196" y="34" width="10" height="8" fill="#e7e3da"/><rect x="156" y="66" width="66" height="38" fill="#141413"/><path d="M168 85h12a6 6 0 0 0 0-12h-6M196 73h-6a6 6 0 0 0 0 12h12M178 79h20" fill="none" stroke="#fff" stroke-width="2"/></svg>
+              <p class="mt-6 font-mono text-sm text-signal">Step 3</p>
+              <h3 class="mt-1 text-2xl font-bold tracking-[-0.02em]">Share it and schedule it</h3>
+              <p class="mt-3 leading-relaxed text-ink-soft">Pin answers to a dashboard, send it every Monday at 8:00 a.m., and set alerts for the numbers that need a person the moment they move.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="border-t border-ink py-16 sm:py-24">
+        <div class="wrap" data-usecases>
+          <div class="sec-head"><span class="sec-num">04</span><span class="label">Use cases</span></div>
+          <div class="mt-6 grid gap-6 lg:grid-cols-12">
+            <h2 class="h-section lg:col-span-7">One tool, four very different Monday mornings.</h2>
+            
+          </div>
+          <div class="mt-10 grid gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-3">
+              <div class="grid gap-px border border-ink bg-ink sm:grid-cols-4 lg:grid-cols-1" role="tablist" aria-label="Use cases" aria-orientation="vertical">
+                <button type="button" role="tab" id="uc-tab-ops" aria-controls="uc-panel" aria-selected="true" data-case="tallowmere" class="flex min-h-12 items-center justify-between gap-2 bg-paper px-4 text-left font-semibold aria-selected:bg-ink aria-selected:text-paper">Operations <span class="font-mono text-xs opacity-70">01</span></button>
+                <button type="button" role="tab" id="uc-tab-fin" aria-controls="uc-panel" aria-selected="false" tabindex="-1" data-case="bellhaven" class="flex min-h-12 items-center justify-between gap-2 bg-paper px-4 text-left font-semibold aria-selected:bg-ink aria-selected:text-paper">Finance <span class="font-mono text-xs opacity-70">02</span></button>
+                <button type="button" role="tab" id="uc-tab-mkt" aria-controls="uc-panel" aria-selected="false" tabindex="-1" data-case="lindenfold" class="flex min-h-12 items-center justify-between gap-2 bg-paper px-4 text-left font-semibold aria-selected:bg-ink aria-selected:text-paper">Marketing <span class="font-mono text-xs opacity-70">03</span></button>
+                <button type="button" role="tab" id="uc-tab-np" aria-controls="uc-panel" aria-selected="false" tabindex="-1" data-case="greenmeadow" class="flex min-h-12 items-center justify-between gap-2 bg-paper px-4 text-left font-semibold aria-selected:bg-ink aria-selected:text-paper">Nonprofit <span class="font-mono text-xs opacity-70">04</span></button>
+              </div>
+            </div>
+            <div id="uc-panel" role="tabpanel" aria-labelledby="uc-tab-ops" class="grid min-w-0 gap-8 md:grid-cols-2 lg:col-span-9" data-usecase-panel>
+              <div class="min-w-0">
+                <p class="label" data-uc-team>Operations · Tallowmere Freight, Lynchburg, VA</p>
+                <h3 class="mt-3 text-[1.75rem] leading-[1.08] font-bold tracking-[-0.025em] text-balance" data-uc-headline>A morning board that replaced four spreadsheets and a 9:00 a.m. phone call.</h3>
+                <p class="mt-4 leading-relaxed text-ink-soft" data-uc-quote>“Dispatch used to start the day reconciling yesterday. Now the on-time board is on the wall when the first driver clocks in, and we spend that hour fixing lanes instead of arguing about numbers.”</p>
+                <p class="mt-3 text-sm font-semibold" data-uc-person>Radhika Wolcott, Director of Operations</p>
+              </div>
+              <div class="min-w-0 border-t-2 border-ink pt-4">
+                <p class="num text-5xl font-semibold tracking-tight" data-uc-stat>94%</p>
+                <p class="mt-1 text-sm text-ink-faint" data-uc-stat-label>on-time pickups, up from 86%</p>
+                <h4 class="mt-6 text-sm font-semibold" data-uc-chart-title>On-time pickups, % by week</h4>
+                <ul class="mt-2 flex gap-4 font-mono text-xs text-ink-soft"><li class="flex items-center gap-1.5"><span class="legend-dot bg-c6"></span>Before Plotline</li><li class="flex items-center gap-1.5"><span class="legend-dot bg-c1"></span>With Plotline</li></ul>
+                <div class="relative mt-3"><div data-uc-chart></div><div data-uc-table></div></div>
+                <p class="mt-4"><a class="link" href="customers.html">Read the full story</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="on-night bg-night text-chalk">
+        <div class="wrap grid gap-8 py-16 sm:py-20 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-8">
+            <p class="font-mono text-sm text-[#ff8a6b]">Book a 45-minute demo</p>
+            <h2 class="mt-3 text-[2.2rem] leading-[1] font-bold tracking-[-0.035em] text-balance sm:text-[3.4rem]">Bring one spreadsheet. Leave with a dashboard.</h2>
+          </div>
+          <div class="lg:col-span-4">
+            <p class="text-lg leading-relaxed text-ash">We’ll connect it on the call and answer the three questions your team asks most. No slides.</p>
+            <div class="mt-6 flex flex-wrap gap-3"><a href="demo.html" class="btn-chalk">Pick a time <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a><a href="pricing.html" class="btn border-ash text-chalk hover:border-chalk">See pricing</a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="on-night mt-auto bg-night text-chalk">
+      <div class="wrap grid gap-10 py-14 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Plotline home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect width="32" height="32" fill="#ebe8e1"/><path d="M6 23l6-7 5 4 9-11" fill="none" stroke="#141413" stroke-width="2.6" stroke-linecap="square"/><rect x="23.5" y="6.5" width="5" height="5" fill="#d63c1a"/></svg><span class="text-[1.4rem] font-bold tracking-[-0.03em] [font-variation-settings:'wdth'_85]">Plotline</span></a>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-ash">Dashboards and scheduled reports for small and mid-size teams. Made in Roanoke, Virginia.</p>
+        </div>
+        <div class="md:col-span-2">
+          <h2 class="label text-ash">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            <li><a class="foot-link" href="product.html">Product tour</a></li>
+            <li><a class="foot-link" href="integrations.html">Integrations</a></li>
+            <li><a class="foot-link" href="pricing.html">Pricing</a></li>
+            <li><a class="foot-link" href="changelog.html">Changelog</a></li>
+            <li><a class="foot-link" href="security.html">Security</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-2">
+          <h2 class="label text-ash">Company</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            <li><a class="foot-link" href="customers.html">Customers</a></li>
+            <li><a class="foot-link" href="company.html">About us</a></li>
+            <li><a class="foot-link" href="company.html#careers">Careers</a></li>
+            <li><a class="foot-link" href="demo.html">Book a demo</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-4">
+          <h2 class="label text-ash">Talk to us</h2>
+          <address class="mt-4 grid gap-2.5 text-sm text-ash not-italic">
+            <span>310 Campbell Avenue SW, Suite 500<br />Roanoke, VA 24011</span>
+            <a class="foot-link num" href="tel:+15405550142">(540) 555-0142</a>
+            <a class="foot-link" href="mailto:hello@plotline.example">hello@plotline.example</a>
+            <span>Weekdays, 9:00 a.m. to 5:30 p.m. Eastern</span>
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-night-line">
+        <div class="wrap flex flex-col gap-2 py-6 font-mono text-xs text-ash sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Plotline, Inc. All rights reserved.</p>
+          <p>Plotline and the companies named on this site are fictional.</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

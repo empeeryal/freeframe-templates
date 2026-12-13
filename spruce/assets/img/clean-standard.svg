@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160">
+  <defs><path id="sp" d="M0-12C.9-5.8 5.8-.9 12 0 5.8.9.9 5.8 0 12-.9 5.8-5.8.9-12 0-5.8-.9-.9-5.8 0-12Z"/></defs>
+  <circle cx="100" cy="84" r="66" fill="#d5f5ee"/>
+  <ellipse cx="100" cy="146" rx="70" ry="7" fill="#aceadd"/>
+  <g stroke="#12343b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 78h40a7 7 0 0 1 7 7v50a10 10 0 0 1-10 10H63a10 10 0 0 1-10-10V85a7 7 0 0 1 7-7Z" fill="#3fbfaa"/>
+    <rect x="62" y="100" width="36" height="28" rx="7" fill="#fff"/>
+    <path d="M70 62h20v16H70Z" fill="#fff"/>
+    <path d="M64 36h36l10 14h-10v12H64Z" fill="#fbd11e"/>
+    <path d="M72 62c-7 5-7 12-1 17" fill="none"/>
+    <path d="M114 118h52a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-52Z" fill="#ffc5b8"/>
+    <path d="M118 104h44a6 6 0 0 1 6 6v8h-50Z" fill="#fff8c5"/>
+    <path d="M114 128h58" stroke-width="2.5"/>
+  </g>
+  <path d="M80 106c.6 4 3.2 6.6 7.2 7.2-4 .6-6.6 3.2-7.2 7.2-.6-4-3.2-6.6-7.2-7.2 4-.6 6.6-3.2 7.2-7.2Z" fill="#0f7f72"/>
+  <g fill="#3fbfaa"><circle cx="118" cy="44" r="2.6"/><circle cx="127" cy="37" r="3"/><circle cx="128" cy="50" r="2.4"/><circle cx="138" cy="44" r="2.2"/></g>
+  <use href="#sp" fill="#fbd11e" transform="translate(152 70) scale(1.1)"/>
+  <use href="#sp" fill="#3fbfaa" transform="translate(40 52) scale(.7)"/>
+</svg>

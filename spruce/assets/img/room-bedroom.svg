@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <defs><path id="sp" d="M0-12C.9-5.8 5.8-.9 12 0 5.8.9.9 5.8 0 12-.9 5.8-5.8.9-12 0-5.8-.9-.9-5.8 0-12Z"/></defs>
+  <rect x="8" y="8" width="224" height="144" rx="26" fill="#effbf8"/>
+  <g stroke="#12343b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="94" y="22" width="56" height="44" rx="7" fill="#d5f5ee"/>
+    <path d="M122 22v44M94 44h56" stroke-width="2.5"/>
+    <rect x="24" y="78" width="16" height="64" rx="6" fill="#0f7f72"/>
+    <rect x="34" y="104" width="138" height="26" rx="9" fill="#fff"/>
+    <path d="M78 104h86a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8H78Z" fill="#76d7c5"/>
+    <path d="M78 113h94" stroke-width="2"/>
+    <rect x="40" y="92" width="34" height="15" rx="7.5" fill="#fff"/>
+    <path d="M42 130v12M166 130v12"/>
+    <rect x="128" y="88" width="36" height="9" rx="3.5" fill="#ff9f8a" stroke-width="2.5"/>
+    <rect x="131" y="79" width="30" height="9" rx="3.5" fill="#ffe24d" stroke-width="2.5"/>
+    <rect x="184" y="104" width="34" height="38" rx="5" fill="#fff"/>
+    <path d="M184 122h34M198 113h6M198 131h6"/>
+    <path d="M201 104V84"/>
+    <path d="M188 84h26l-5-16h-16Z" fill="#ffe24d"/>
+  </g>
+  <use href="#sp" fill="#fbd11e" transform="translate(70 40) scale(.9)"/>
+  <use href="#sp" fill="#3fbfaa" transform="translate(172 36) scale(.6)"/>
+</svg>

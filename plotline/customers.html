@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Customer stories: operations, finance, marketing and nonprofit teams · Plotline</title>
+    <meta name="description" content="How a freight company, a property group, a coffee roaster, a food bank, an outdoor retailer and a bike maker use Plotline dashboards, reports and alerts, with the numbers that changed." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Plotline" />
+    <meta property="og:title" content="Plotline customer stories" />
+    <meta property="og:description" content="How a freight company, a property group, a coffee roaster, a food bank, an outdoor retailer and a bike maker use Plotline dashboards, reports and alerts, with the numbers that changed." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&amp;family=Pathway+Extreme:opsz,wdth,wght@8..12,75..100,400..800&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body class="flex min-h-screen flex-col ">
+    <a href="#main" class="sr-only z-[60] bg-ink px-4 py-3 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-ink bg-paper transition-shadow">
+      <div class="wrap flex min-h-16 items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Plotline home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect width="32" height="32" fill="#141413"/><path d="M6 23l6-7 5 4 9-11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/><rect x="23.5" y="6.5" width="5" height="5" fill="#d63c1a"/></svg><span class="text-[1.45rem] font-bold tracking-[-0.03em] [font-variation-settings:'wdth'_85]">Plotline</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="product.html">Product</a></li>
+            <li><a class="nav-link" href="integrations.html">Integrations</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="customers.html" aria-current="page">Customers</a></li>
+            <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="demo.html?kind=trial" class="hidden px-3 py-2 text-[15px] font-semibold text-ink hover:text-signal xl:inline-block">Start a trial</a>
+          <a href="demo.html" class="btn-signal btn-sm hidden sm:inline-flex">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center border border-ink lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.25rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="product.html">Product</a></li>
+          <li><a class="m-link" href="integrations.html">Integrations</a></li>
+          <li><a class="m-link" href="pricing.html">Pricing</a></li>
+          <li><a class="m-link" href="customers.html" aria-current="page">Customers</a></li>
+          <li><a class="m-link" href="changelog.html">Changelog</a></li>
+          <li><a class="m-link" href="company.html">Company</a></li>
+          <li><a class="m-link" href="security.html">Security</a></li>
+        </ul>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <a href="demo.html" class="btn-signal w-full">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <a href="demo.html?kind=trial" class="btn-line w-full">Start a 14-day trial</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="flex-1">
+      <section class="relative border-b border-ink">
+        <div class="guides pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+        <div class="wrap relative pt-10 pb-12 sm:pt-14">
+          <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-7">
+              <p class="label">Customers</p>
+              <h1 class="h-display mt-4">Six teams, and the questions they stopped asking twice.</h1>
+            </div>
+            <p class="lead lg:col-span-5">Freight dispatch, property accounting, a coffee roaster’s marketing, a food bank’s board reports, an outdoor store’s stock and a bike maker’s support desk. Each with a chart of what changed.</p>
+          </div>
+          <dl class="mt-10 grid grid-cols-2 border-t-2 border-ink md:grid-cols-4">
+            <div class="border-b border-line py-4 pr-4 md:border-b-0"><dt class="label">Teams on Plotline</dt><dd class="num mt-1 text-3xl font-semibold">1,340</dd></div>
+            <div class="border-b border-l border-line p-4 md:border-b-0"><dt class="label">Questions asked last month</dt><dd class="num mt-1 text-3xl font-semibold">412k</dd></div>
+            <div class="py-4 pr-4 md:border-l md:border-line md:p-4"><dt class="label">Reports sent each week</dt><dd class="num mt-1 text-3xl font-semibold">28,600</dd></div>
+            <div class="border-l border-line p-4"><dt class="label">Median setup time</dt><dd class="num mt-1 text-3xl font-semibold">4 min</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="py-12 sm:py-16" data-cases>
+        <div class="wrap">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="field-label" id="case-filter-label">Show stories from</p>
+              <ul class="flex flex-wrap gap-2" data-case-filters aria-labelledby="case-filter-label"></ul>
+            </div>
+            <p class="font-mono text-sm text-ink-soft" data-case-count aria-live="polite">6 stories</p>
+          </div>
+          <ul class="mt-10" data-case-list></ul>
+        </div>
+      </section>
+
+      <section class="on-night bg-night text-chalk">
+        <div class="wrap flex flex-col gap-6 py-14 sm:flex-row sm:items-center sm:justify-between">
+          <h2 class="max-w-2xl text-[2rem] leading-[1.02] font-bold tracking-[-0.03em] sm:text-[2.6rem]">What would your team’s chart look like?</h2>
+          <a href="demo.html" class="btn-chalk">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+        </div>
+      </section>
+    </main>
+    <footer class="on-night mt-auto bg-night text-chalk">
+      <div class="wrap grid gap-10 py-14 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Plotline home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect width="32" height="32" fill="#ebe8e1"/><path d="M6 23l6-7 5 4 9-11" fill="none" stroke="#141413" stroke-width="2.6" stroke-linecap="square"/><rect x="23.5" y="6.5" width="5" height="5" fill="#d63c1a"/></svg><span class="text-[1.4rem] font-bold tracking-[-0.03em] [font-variation-settings:'wdth'_85]">Plotline</span></a>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-ash">Dashboards and scheduled reports for small and mid-size teams. Made in Roanoke, Virginia.</p>
+        </div>
+        <div class="md:col-span-2">
+          <h2 class="label text-ash">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            <li><a class="foot-link" href="product.html">Product tour</a></li>
+            <li><a class="foot-link" href="integrations.html">Integrations</a></li>
+            <li><a class="foot-link" href="pricing.html">Pricing</a></li>
+            <li><a class="foot-link" href="changelog.html">Changelog</a></li>
+            <li><a class="foot-link" href="security.html">Security</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-2">
+          <h2 class="label text-ash">Company</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            <li><a class="foot-link" href="customers.html">Customers</a></li>
+            <li><a class="foot-link" href="company.html">About us</a></li>
+            <li><a class="foot-link" href="company.html#careers">Careers</a></li>
+            <li><a class="foot-link" href="demo.html">Book a demo</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-4">
+          <h2 class="label text-ash">Talk to us</h2>
+          <address class="mt-4 grid gap-2.5 text-sm text-ash not-italic">
+            <span>310 Campbell Avenue SW, Suite 500<br />Roanoke, VA 24011</span>
+            <a class="foot-link num" href="tel:+15405550142">(540) 555-0142</a>
+            <a class="foot-link" href="mailto:hello@plotline.example">hello@plotline.example</a>
+            <span>Weekdays, 9:00 a.m. to 5:30 p.m. Eastern</span>
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-night-line">
+        <div class="wrap flex flex-col gap-2 py-6 font-mono text-xs text-ash sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Plotline, Inc. All rights reserved.</p>
+          <p>Plotline and the companies named on this site are fictional.</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pricing: per-seat plans with free viewers · Plotline</title>
+    <meta name="description" content="Plotline pricing: Starter is free for up to 3 seats, Team and Business are per seat with yearly savings, and viewers are always free. Compare plans and work out your total." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Plotline" />
+    <meta property="og:title" content="Plotline pricing" />
+    <meta property="og:description" content="Plotline pricing: Starter is free for up to 3 seats, Team and Business are per seat with yearly savings, and viewers are always free. Compare plans and work out your total." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&amp;family=Pathway+Extreme:opsz,wdth,wght@8..12,75..100,400..800&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body class="flex min-h-screen flex-col ">
+    <a href="#main" class="sr-only z-[60] bg-ink px-4 py-3 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-ink bg-paper transition-shadow">
+      <div class="wrap flex min-h-16 items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Plotline home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect width="32" height="32" fill="#141413"/><path d="M6 23l6-7 5 4 9-11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/><rect x="23.5" y="6.5" width="5" height="5" fill="#d63c1a"/></svg><span class="text-[1.45rem] font-bold tracking-[-0.03em] [font-variation-settings:'wdth'_85]">Plotline</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="product.html">Product</a></li>
+            <li><a class="nav-link" href="integrations.html">Integrations</a></li>
+            <li><a class="nav-link" href="pricing.html" aria-current="page">Pricing</a></li>
+            <li><a class="nav-link" href="customers.html">Customers</a></li>
+            <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="demo.html?kind=trial" class="hidden px-3 py-2 text-[15px] font-semibold text-ink hover:text-signal xl:inline-block">Start a trial</a>
+          <a href="demo.html" class="btn-signal btn-sm hidden sm:inline-flex">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center border border-ink lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.25rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="product.html">Product</a></li>
+          <li><a class="m-link" href="integrations.html">Integrations</a></li>
+          <li><a class="m-link" href="pricing.html" aria-current="page">Pricing</a></li>
+          <li><a class="m-link" href="customers.html">Customers</a></li>
+          <li><a class="m-link" href="changelog.html">Changelog</a></li>
+          <li><a class="m-link" href="company.html">Company</a></li>
+          <li><a class="m-link" href="security.html">Security</a></li>
+        </ul>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <a href="demo.html" class="btn-signal w-full">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <a href="demo.html?kind=trial" class="btn-line w-full">Start a 14-day trial</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="flex-1">
+      <section class="relative border-b border-ink" data-pricing>
+        <div class="guides pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+        <div class="wrap relative pt-10 pb-14 sm:pt-14">
+          <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-7">
+              <p class="label">Pricing</p>
+              <h1 class="h-display mt-4">Pay for the people who build. Viewers are free.</h1>
+            </div>
+            <p class="lead lg:col-span-5">Every plan includes unlimited viewers, the query bar and US data hosting. Try any paid plan free for 14 days, no card needed.</p>
+          </div>
+
+          <div class="mt-10 grid gap-6 border-y border-ink py-5 md:grid-cols-12 md:items-center">
+            <div class="md:col-span-4">
+              <p class="field-label" id="billing-label">Billing</p>
+              <div class="seg" role="group" aria-labelledby="billing-label">
+                <button type="button" data-billing="monthly" aria-pressed="false">Monthly</button>
+                <button type="button" data-billing="yearly" aria-pressed="true">Yearly · save up to 21%</button>
+              </div>
+            </div>
+            <div class="md:col-span-5">
+              <label class="field-label" for="seats">Seats for people who build: <span class="num text-signal" data-seats-out>12 seats</span></label>
+              <input id="seats" type="range" class="w-full" step="1" data-seats aria-describedby="seats-hint" />
+              <p id="seats-hint" class="mt-1 flex justify-between font-mono text-xs text-ink-faint"><span>1</span><span>Viewers don’t count</span><span>100</span></p>
+            </div>
+            <p class="text-[15px] font-semibold md:col-span-3" data-savings aria-live="polite">Yearly billing saves $576 a year on Team for 12 seats.</p>
+          </div>
+
+          <ul class="mt-8 grid gap-px border border-ink bg-ink md:grid-cols-2 xl:grid-cols-4">
+            <li class="flex flex-col bg-paper p-6">
+              <div class="flex items-baseline justify-between gap-2"><h2 class="text-2xl font-bold tracking-[-0.02em]">Starter</h2></div>
+              <p class="mt-2 text-[15px] md:min-h-12 leading-snug text-ink-soft">For one person, or a small team trying things out.</p>
+              <p class="mt-5 flex items-end gap-2 md:min-h-[3.75rem]"><span class="num text-5xl font-semibold tracking-tight">$0</span><span class="pb-1 text-sm text-ink-faint">forever</span></p>
+              <p class="mt-3 font-semibold md:min-h-12" data-plan-total="starter">Starter covers up to 3 seats</p>
+              <p class="text-sm md:min-h-5 text-ink-faint"></p>
+              <a href="demo.html?kind=trial&plan=starter" class="btn-line mt-6 w-full">Start free <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+              <ul class="mt-5 grid gap-2.5 text-[15px]"><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>3 data sources, refreshed daily</span></li><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>10 dashboards</span></li><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Spreadsheets and CSV files</span></li></ul>
+            </li>
+            <li class="flex flex-col bg-paper p-6">
+              <div class="flex items-baseline justify-between gap-2"><h2 class="text-2xl font-bold tracking-[-0.02em]">Team</h2></div>
+              <p class="mt-2 text-[15px] md:min-h-12 leading-snug text-ink-soft">For a department that wants one set of numbers.</p>
+              <p class="mt-5 flex items-end gap-2 md:min-h-[3.75rem]"><span class="num text-5xl font-semibold tracking-tight" data-plan-price="team">$15</span><span class="pb-1 text-sm text-ink-faint" data-per-label>per seat / month, billed yearly</span></p>
+              <p class="mt-3 font-semibold md:min-h-12" data-plan-total="team">$180 a month for 12 seats</p>
+              <p class="text-sm md:min-h-5 text-ink-faint" data-plan-billed="team">Billed $2,160 once a year</p>
+              <a href="demo.html?kind=trial&plan=team&seats=12" class="btn-line mt-6 w-full" data-plan-cta="team">Start a 14-day trial <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+              <ul class="mt-5 grid gap-2.5 text-[15px]"><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>15 sources, refreshed hourly</span></li><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Live queries to databases</span></li><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Scheduled reports and 50 alerts</span></li><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Public links for dashboards</span></li></ul>
+            </li>
+            <li class="flex flex-col bg-ink text-paper p-6">
+              <div class="flex items-baseline justify-between gap-2"><h2 class="text-2xl font-bold tracking-[-0.02em]">Business</h2><span class="chip border-signal bg-signal text-white">Most teams</span></div>
+              <p class="mt-2 text-[15px] md:min-h-12 leading-snug text-ash">For companies with several teams and an IT checklist.</p>
+              <p class="mt-5 flex items-end gap-2 md:min-h-[3.75rem]"><span class="num text-5xl font-semibold tracking-tight" data-plan-price="business">$28</span><span class="pb-1 text-sm text-ash" data-per-label>per seat / month, billed yearly</span></p>
+              <p class="mt-3 font-semibold md:min-h-12" data-plan-total="business">$336 a month for 12 seats</p>
+              <p class="text-sm md:min-h-5 text-ash" data-plan-billed="business">Billed $4,032 once a year</p>
+              <a href="demo.html?plan=business&seats=12" class="btn-signal mt-6 w-full" data-plan-cta="business">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+              <ul class="mt-5 grid gap-2.5 text-[15px]"><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Unlimited sources, every 15 minutes</span></li><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Single sign-on and row-level rules</span></li><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Audit log export</span></li><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Same-day phone support</span></li></ul>
+            </li>
+            <li class="flex flex-col bg-paper p-6">
+              <div class="flex items-baseline justify-between gap-2"><h2 class="text-2xl font-bold tracking-[-0.02em]">Enterprise</h2></div>
+              <p class="mt-2 text-[15px] md:min-h-12 leading-snug text-ink-soft">For 50 seats and up, with custom terms.</p>
+              <p class="mt-5 flex items-end gap-2 md:min-h-[3.75rem]"><span class="num text-5xl font-semibold tracking-tight">Custom</span><span class="pb-1 text-sm text-ink-faint"></span></p>
+              <p class="mt-3 font-semibold md:min-h-12" data-plan-total="enterprise">For teams of 50 seats or more</p>
+              <p class="text-sm md:min-h-5 text-ink-faint" data-plan-billed="enterprise"></p>
+              <a href="demo.html?plan=enterprise&seats=12" class="btn-line mt-6 w-full" data-plan-cta="enterprise">Talk to sales <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+              <ul class="mt-5 grid gap-2.5 text-[15px]"><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Refresh every 5 minutes</span></li><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>A named success manager</span></li><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Security review and custom terms</span></li><li class="flex gap-2.5"><svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-signal" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Invoice billing, net 30</span></li></ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-24">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">01</span><span class="label">Compare plans</span></div>
+          <div class="mt-6 grid gap-6 lg:grid-cols-12">
+            <h2 class="h-section lg:col-span-7">Everything in each plan, line by line.</h2>
+            
+          </div>
+          <div class="relative mt-10 overflow-x-auto">
+            <table class="cmp w-full min-w-[46rem] text-[15px]">
+              <caption class="sr-only">Plan comparison</caption>
+              <thead><tr><th scope="col" class="w-1/4">Feature</th><th scope="col">Starter</th><th scope="col">Team</th><th scope="col" class="bg-stone">Business</th><th scope="col">Enterprise</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" class="font-normal text-ink-soft">Seats</th><td class="">Up to 3</td><td class="">Up to 100</td><td class="bg-stone ">Up to 100</td><td class="">Unlimited</td></tr>
+                <tr><th scope="row" class="font-normal text-ink-soft">Free viewers</th><td class="">Yes</td><td class="">Yes</td><td class="bg-stone ">Yes</td><td class="">Yes</td></tr>
+                <tr><th scope="row" class="font-normal text-ink-soft">Data sources</th><td class="">3</td><td class="">15</td><td class="bg-stone ">Unlimited</td><td class="">Unlimited</td></tr>
+                <tr><th scope="row" class="font-normal text-ink-soft">Data refresh</th><td class="">Daily</td><td class="">Hourly</td><td class="bg-stone ">Every 15 minutes</td><td class="">Every 5 minutes</td></tr>
+                <tr><th scope="row" class="font-normal text-ink-soft">Live queries to databases</th><td class="text-line-strong"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td class="">Yes</td><td class="bg-stone ">Yes</td><td class="">Yes</td></tr>
+                <tr><th scope="row" class="font-normal text-ink-soft">Dashboards</th><td class="">10</td><td class="">Unlimited</td><td class="bg-stone ">Unlimited</td><td class="">Unlimited</td></tr>
+                <tr><th scope="row" class="font-normal text-ink-soft">Scheduled reports</th><td class="text-line-strong"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td class="">20</td><td class="bg-stone ">Unlimited</td><td class="">Unlimited</td></tr>
+                <tr><th scope="row" class="font-normal text-ink-soft">Alerts</th><td class="">3</td><td class="">50</td><td class="bg-stone ">Unlimited</td><td class="">Unlimited</td></tr>
+                <tr><th scope="row" class="font-normal text-ink-soft">Public share links</th><td class="text-line-strong"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td class="">Yes</td><td class="bg-stone ">Yes, with expiry</td><td class="">Yes, with expiry</td></tr>
+                <tr><th scope="row" class="font-normal text-ink-soft">Single sign-on (SAML)</th><td class="text-line-strong"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td class="text-line-strong"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td class="bg-stone ">Yes</td><td class="">Yes</td></tr>
+                <tr><th scope="row" class="font-normal text-ink-soft">Row-level permissions</th><td class="text-line-strong"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td class="text-line-strong"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td class="bg-stone ">Yes</td><td class="">Yes</td></tr>
+                <tr><th scope="row" class="font-normal text-ink-soft">Audit log export</th><td class="text-line-strong"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td class="text-line-strong"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td class="bg-stone ">Yes</td><td class="">Yes</td></tr>
+                <tr><th scope="row" class="font-normal text-ink-soft">Support</th><td class="">Help center</td><td class="">Email, 1 business day</td><td class="bg-stone ">Email and phone, same day</td><td class="">Named success manager</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-t border-ink bg-stone py-16 sm:py-24">
+        <div class="wrap grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <div class="sec-head"><span class="sec-num">02</span><span class="label">Billing questions</span></div>
+            <h2 class="h-section mt-6">Questions we answer every week.</h2>
+            <p class="mt-4 leading-relaxed text-ink-soft">Something else? Call <a class="link num" href="tel:+15405550142">(540) 555-0142</a>, weekdays 9:00 a.m. to 5:30 p.m. Eastern.</p>
+          </div>
+          <div class="lg:col-span-8">
+            <details class="group border-b border-ink bg-paper first:border-t">
+              <summary class="flex items-center justify-between gap-4 px-4 py-4 text-lg font-semibold">Who needs a paid seat?<span class="font-mono text-xl text-signal group-open:rotate-45 transition-transform" aria-hidden="true">+</span></summary>
+              <p class="px-4 pb-5 leading-relaxed text-ink-soft">Anyone who asks questions, edits dashboards or connects data. People who only read dashboards, shared links and scheduled reports are viewers, and viewers are free on every plan.</p>
+            </details>
+            <details class="group border-b border-ink bg-paper first:border-t">
+              <summary class="flex items-center justify-between gap-4 px-4 py-4 text-lg font-semibold">What happens after the 14-day trial?<span class="font-mono text-xl text-signal group-open:rotate-45 transition-transform" aria-hidden="true">+</span></summary>
+              <p class="px-4 pb-5 leading-relaxed text-ink-soft">Your workspace moves to Starter unless you pick a plan. Nothing is deleted: charts that need a paid feature stay saved and come back when you upgrade.</p>
+            </details>
+            <details class="group border-b border-ink bg-paper first:border-t">
+              <summary class="flex items-center justify-between gap-4 px-4 py-4 text-lg font-semibold">Can I switch between monthly and yearly billing?<span class="font-mono text-xl text-signal group-open:rotate-45 transition-transform" aria-hidden="true">+</span></summary>
+              <p class="px-4 pb-5 leading-relaxed text-ink-soft">Yes. Moving to yearly takes effect right away with the unused part of your month credited. Moving to monthly takes effect at the end of your current year.</p>
+            </details>
+            <details class="group border-b border-ink bg-paper first:border-t">
+              <summary class="flex items-center justify-between gap-4 px-4 py-4 text-lg font-semibold">How do you count seats?<span class="font-mono text-xl text-signal group-open:rotate-45 transition-transform" aria-hidden="true">+</span></summary>
+              <p class="px-4 pb-5 leading-relaxed text-ink-soft">By the people with an Editor or Admin role on the first of each billing period. Add someone mid-period and we charge for the days left; remove someone and the seat is free to reassign.</p>
+            </details>
+            <details class="group border-b border-ink bg-paper first:border-t">
+              <summary class="flex items-center justify-between gap-4 px-4 py-4 text-lg font-semibold">Do you offer nonprofit or education pricing?<span class="font-mono text-xl text-signal group-open:rotate-45 transition-transform" aria-hidden="true">+</span></summary>
+              <p class="px-4 pb-5 leading-relaxed text-ink-soft">Registered 501(c)(3) nonprofits and public schools get 40% off Team and Business. Mention it when you book a demo and we’ll set it up.</p>
+            </details>
+            <details class="group border-b border-ink bg-paper first:border-t">
+              <summary class="flex items-center justify-between gap-4 px-4 py-4 text-lg font-semibold">How do I pay?<span class="font-mono text-xl text-signal group-open:rotate-45 transition-transform" aria-hidden="true">+</span></summary>
+              <p class="px-4 pb-5 leading-relaxed text-ink-soft">By card on monthly plans, and by card, ACH or invoice with net-30 terms on yearly plans. Prices are in US dollars and don’t include sales tax where it applies.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="on-night mt-auto bg-night text-chalk">
+      <div class="wrap grid gap-10 py-14 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Plotline home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect width="32" height="32" fill="#ebe8e1"/><path d="M6 23l6-7 5 4 9-11" fill="none" stroke="#141413" stroke-width="2.6" stroke-linecap="square"/><rect x="23.5" y="6.5" width="5" height="5" fill="#d63c1a"/></svg><span class="text-[1.4rem] font-bold tracking-[-0.03em] [font-variation-settings:'wdth'_85]">Plotline</span></a>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-ash">Dashboards and scheduled reports for small and mid-size teams. Made in Roanoke, Virginia.</p>
+        </div>
+        <div class="md:col-span-2">
+          <h2 class="label text-ash">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            <li><a class="foot-link" href="product.html">Product tour</a></li>
+            <li><a class="foot-link" href="integrations.html">Integrations</a></li>
+            <li><a class="foot-link" href="pricing.html">Pricing</a></li>
+            <li><a class="foot-link" href="changelog.html">Changelog</a></li>
+            <li><a class="foot-link" href="security.html">Security</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-2">
+          <h2 class="label text-ash">Company</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            <li><a class="foot-link" href="customers.html">Customers</a></li>
+            <li><a class="foot-link" href="company.html">About us</a></li>
+            <li><a class="foot-link" href="company.html#careers">Careers</a></li>
+            <li><a class="foot-link" href="demo.html">Book a demo</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-4">
+          <h2 class="label text-ash">Talk to us</h2>
+          <address class="mt-4 grid gap-2.5 text-sm text-ash not-italic">
+            <span>310 Campbell Avenue SW, Suite 500<br />Roanoke, VA 24011</span>
+            <a class="foot-link num" href="tel:+15405550142">(540) 555-0142</a>
+            <a class="foot-link" href="mailto:hello@plotline.example">hello@plotline.example</a>
+            <span>Weekdays, 9:00 a.m. to 5:30 p.m. Eastern</span>
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-night-line">
+        <div class="wrap flex flex-col gap-2 py-6 font-mono text-xs text-ash sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Plotline, Inc. All rights reserved.</p>
+          <p>Plotline and the companies named on this site are fictional.</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

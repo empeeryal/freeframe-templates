@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Security and privacy practices · Plotline</title>
+    <meta name="description" content="How Plotline handles your data: read-only connections, encryption in transit and at rest, US hosting, single sign-on, roles, an audit log and what is stored for each connection type." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Plotline" />
+    <meta property="og:title" content="Plotline security and privacy" />
+    <meta property="og:description" content="How Plotline handles your data: read-only connections, encryption in transit and at rest, US hosting, single sign-on, roles, an audit log and what is stored for each connection type." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&amp;family=Pathway+Extreme:opsz,wdth,wght@8..12,75..100,400..800&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body class="flex min-h-screen flex-col ">
+    <a href="#main" class="sr-only z-[60] bg-ink px-4 py-3 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-ink bg-paper transition-shadow">
+      <div class="wrap flex min-h-16 items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Plotline home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect width="32" height="32" fill="#141413"/><path d="M6 23l6-7 5 4 9-11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/><rect x="23.5" y="6.5" width="5" height="5" fill="#d63c1a"/></svg><span class="text-[1.45rem] font-bold tracking-[-0.03em] [font-variation-settings:'wdth'_85]">Plotline</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="product.html">Product</a></li>
+            <li><a class="nav-link" href="integrations.html">Integrations</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="customers.html">Customers</a></li>
+            <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="demo.html?kind=trial" class="hidden px-3 py-2 text-[15px] font-semibold text-ink hover:text-signal xl:inline-block">Start a trial</a>
+          <a href="demo.html" class="btn-signal btn-sm hidden sm:inline-flex">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center border border-ink lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.25rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="product.html">Product</a></li>
+          <li><a class="m-link" href="integrations.html">Integrations</a></li>
+          <li><a class="m-link" href="pricing.html">Pricing</a></li>
+          <li><a class="m-link" href="customers.html">Customers</a></li>
+          <li><a class="m-link" href="changelog.html">Changelog</a></li>
+          <li><a class="m-link" href="company.html">Company</a></li>
+          <li><a class="m-link" href="security.html" aria-current="page">Security</a></li>
+        </ul>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <a href="demo.html" class="btn-signal w-full">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <a href="demo.html?kind=trial" class="btn-line w-full">Start a 14-day trial</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="flex-1">
+      <section class="relative border-b border-ink">
+        <div class="guides pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+        <div class="wrap relative pt-10 pb-14 sm:pt-14">
+          <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-7">
+              <p class="label">Security and privacy</p>
+              <h1 class="h-display mt-4">Your data stays yours. Here’s exactly how.</h1>
+            </div>
+            <p class="lead lg:col-span-5">Plain answers to the questions an IT lead asks before connecting a database: what we store, where it lives, who can see it and how to get it back.</p>
+          </div>
+
+          <div class="card-ink mt-10 grid bg-paper lg:grid-cols-12" data-store>
+            <div class="border-b border-ink p-5 lg:col-span-4 lg:border-r lg:border-b-0">
+              <h2 class="text-xl font-bold">What Plotline keeps</h2>
+              <p class="mt-2 text-[15px] leading-relaxed text-ink-soft">It depends on how a source is connected. Pick one:</p>
+              <div class="mt-4 grid gap-2" role="group" aria-label="Connection mode">
+                <button type="button" class="filter-btn text-left" data-store-mode="live" aria-pressed="true">Live query</button>
+                <button type="button" class="filter-btn text-left" data-store-mode="sync" aria-pressed="false">Scheduled sync</button>
+                <button type="button" class="filter-btn text-left" data-store-mode="upload" aria-pressed="false">File upload</button>
+              </div>
+            </div>
+            <div class="min-w-0 p-5 lg:col-span-8">
+              <div data-store-panel="live">
+                <h3 class="text-lg font-semibold">Live query: your database answers, Plotline remembers the answer briefly</h3>
+                <ul class="mt-4 grid gap-px border border-line bg-line sm:grid-cols-3">
+                  <li class="bg-paper p-4"><p class="label">Stored</p><p class="mt-2 text-[15px]">Table and column names, and the connection details, encrypted</p></li>
+                  <li class="bg-paper p-4"><p class="label">Cached</p><p class="mt-2 text-[15px]">Chart results only, for up to 15 minutes</p></li>
+                  <li class="bg-paper p-4"><p class="label">Never</p><p class="mt-2 text-[15px]">Copies of your tables or individual rows at rest</p></li>
+                </ul>
+              </div>
+              <div data-store-panel="sync" hidden>
+                <h3 class="text-lg font-semibold">Scheduled sync: a copy of the fields you choose</h3>
+                <ul class="mt-4 grid gap-px border border-line bg-line sm:grid-cols-3">
+                  <li class="bg-paper p-4"><p class="label">Stored</p><p class="mt-2 text-[15px]">The objects and fields you selected, encrypted at rest</p></li>
+                  <li class="bg-paper p-4"><p class="label">Refreshed</p><p class="mt-2 text-[15px]">On the source’s schedule, changes only after the first copy</p></li>
+                  <li class="bg-paper p-4"><p class="label">Removed</p><p class="mt-2 text-[15px]">Within 24 hours of disconnecting the source</p></li>
+                </ul>
+              </div>
+              <div data-store-panel="upload" hidden>
+                <h3 class="text-lg font-semibold">File upload: the sheets you keep, nothing else</h3>
+                <ul class="mt-4 grid gap-px border border-line bg-line sm:grid-cols-3">
+                  <li class="bg-paper p-4"><p class="label">Stored</p><p class="mt-2 text-[15px]">The rows of the sheets you picked, encrypted at rest</p></li>
+                  <li class="bg-paper p-4"><p class="label">Discarded</p><p class="mt-2 text-[15px]">The original file, right after import</p></li>
+                  <li class="bg-paper p-4"><p class="label">Removed</p><p class="mt-2 text-[15px]">When you delete the table, and from backups within 30 days</p></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-24">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">01</span><span class="label">Practices</span></div>
+          <div class="mt-6 grid gap-6 lg:grid-cols-12">
+            <h2 class="h-section lg:col-span-7">How we look after it, day to day.</h2>
+            
+          </div>
+          <ul class="mt-12 grid border-t border-l border-line md:grid-cols-2 lg:grid-cols-3">
+            <li class="reveal border-r border-b border-line p-6"><p class="font-mono text-sm text-signal">01</p><h3 class="mt-3 text-xl font-bold">Encrypted in transit and at rest</h3><p class="mt-2 leading-relaxed text-ink-soft">Every connection uses TLS 1.2 or later. Synced data, cached results and backups are encrypted at rest with AES-256, with keys rotated every year.</p></li>
+            <li class="reveal border-r border-b border-line p-6"><p class="font-mono text-sm text-signal">02</p><h3 class="mt-3 text-xl font-bold">Read-only access</h3><p class="mt-2 leading-relaxed text-ink-soft">We ask for read-only database users and the narrowest app permissions that work. Plotline never writes to, deletes from or changes your systems.</p></li>
+            <li class="reveal border-r border-b border-line p-6"><p class="font-mono text-sm text-signal">03</p><h3 class="mt-3 text-xl font-bold">Hosted in the United States</h3><p class="mt-2 leading-relaxed text-ink-soft">Workspaces run in two US data center regions, East and Central, with daily backups kept for 30 days in the other region.</p></li>
+            <li class="reveal border-r border-b border-line p-6"><p class="font-mono text-sm text-signal">04</p><h3 class="mt-3 text-xl font-bold">Single sign-on and roles</h3><p class="mt-2 leading-relaxed text-ink-soft">SAML single sign-on, enforced two-step sign-in, and Viewer, Editor and Admin roles. Business adds row-level rules per person or group.</p></li>
+            <li class="reveal border-r border-b border-line p-6"><p class="font-mono text-sm text-signal">05</p><h3 class="mt-3 text-xl font-bold">An audit log you can read</h3><p class="mt-2 leading-relaxed text-ink-soft">Sign-ins, shares, exports, role changes and source changes are logged with who, what and when, and admins can export the log as CSV.</p></li>
+            <li class="reveal border-r border-b border-line p-6"><p class="font-mono text-sm text-signal">06</p><h3 class="mt-3 text-xl font-bold">Staff access is the exception</h3><p class="mt-2 leading-relaxed text-ink-soft">Our engineers can’t see your data by default. Support access is granted by your admin for a set time, and every session is logged.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="border-y border-ink bg-stone py-16 sm:py-24">
+        <div class="wrap grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <div class="sec-head"><span class="sec-num">02</span><span class="label">Questions from IT</span></div>
+            <h2 class="h-section mt-6">The ones we hear on every security review.</h2>
+          </div>
+          <div class="lg:col-span-8">
+            <details class="group border-b border-ink bg-paper first:border-t">
+              <summary class="flex items-center justify-between gap-4 px-4 py-4 text-lg font-semibold">Do you train AI models on our data?<span class="font-mono text-xl text-signal transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+              <p class="px-4 pb-5 leading-relaxed text-ink-soft">No. The query bar turns your question into a query using your table and column names. Your rows are not used to train any model, ours or anyone else’s.</p>
+            </details>
+            <details class="group border-b border-ink bg-paper first:border-t">
+              <summary class="flex items-center justify-between gap-4 px-4 py-4 text-lg font-semibold">Can we fill in our own security questionnaire with you?<span class="font-mono text-xl text-signal transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+              <p class="px-4 pb-5 leading-relaxed text-ink-soft">Yes. Send it to security@plotline.example and Florentyna Hesketh, who runs security and infrastructure, will return it within five business days.</p>
+            </details>
+            <details class="group border-b border-ink bg-paper first:border-t">
+              <summary class="flex items-center justify-between gap-4 px-4 py-4 text-lg font-semibold">What happens to our data if we leave?<span class="font-mono text-xl text-signal transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+              <p class="px-4 pb-5 leading-relaxed text-ink-soft">Export dashboards as PDF and charts as CSV at any time. When you close a workspace we delete synced data within 30 days and backups within 60, and confirm it in writing.</p>
+            </details>
+            <details class="group border-b border-ink bg-paper first:border-t">
+              <summary class="flex items-center justify-between gap-4 px-4 py-4 text-lg font-semibold">Do you use subprocessors?<span class="font-mono text-xl text-signal transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+              <p class="px-4 pb-5 leading-relaxed text-ink-soft">A small number, for hosting, email delivery and support tickets, each under a data processing agreement. We’ll send the current list and notify admins 30 days before adding one.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-20">
+        <div class="wrap grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-7">
+            <p class="label">Found a problem?</p>
+            <h2 class="h-section mt-3">Tell us, and we’ll thank you for it.</h2>
+            <p class="lead mt-4">Report a vulnerability to <a class="link" href="mailto:security@plotline.example">security@plotline.example</a>. We reply within one business day, keep you posted while we fix it, and won’t take action against good-faith research.</p>
+          </div>
+          <div class="lg:col-span-5 lg:text-right"><a href="demo.html" class="btn-signal">Talk to us about security <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a></div>
+        </div>
+      </section>
+    </main>
+    <footer class="on-night mt-auto bg-night text-chalk">
+      <div class="wrap grid gap-10 py-14 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Plotline home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect width="32" height="32" fill="#ebe8e1"/><path d="M6 23l6-7 5 4 9-11" fill="none" stroke="#141413" stroke-width="2.6" stroke-linecap="square"/><rect x="23.5" y="6.5" width="5" height="5" fill="#d63c1a"/></svg><span class="text-[1.4rem] font-bold tracking-[-0.03em] [font-variation-settings:'wdth'_85]">Plotline</span></a>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-ash">Dashboards and scheduled reports for small and mid-size teams. Made in Roanoke, Virginia.</p>
+        </div>
+        <div class="md:col-span-2">
+          <h2 class="label text-ash">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            <li><a class="foot-link" href="product.html">Product tour</a></li>
+            <li><a class="foot-link" href="integrations.html">Integrations</a></li>
+            <li><a class="foot-link" href="pricing.html">Pricing</a></li>
+            <li><a class="foot-link" href="changelog.html">Changelog</a></li>
+            <li><a class="foot-link" href="security.html">Security</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-2">
+          <h2 class="label text-ash">Company</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            <li><a class="foot-link" href="customers.html">Customers</a></li>
+            <li><a class="foot-link" href="company.html">About us</a></li>
+            <li><a class="foot-link" href="company.html#careers">Careers</a></li>
+            <li><a class="foot-link" href="demo.html">Book a demo</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-4">
+          <h2 class="label text-ash">Talk to us</h2>
+          <address class="mt-4 grid gap-2.5 text-sm text-ash not-italic">
+            <span>310 Campbell Avenue SW, Suite 500<br />Roanoke, VA 24011</span>
+            <a class="foot-link num" href="tel:+15405550142">(540) 555-0142</a>
+            <a class="foot-link" href="mailto:hello@plotline.example">hello@plotline.example</a>
+            <span>Weekdays, 9:00 a.m. to 5:30 p.m. Eastern</span>
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-night-line">
+        <div class="wrap flex flex-col gap-2 py-6 font-mono text-xs text-ash sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Plotline, Inc. All rights reserved.</p>
+          <p>Plotline and the companies named on this site are fictional.</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

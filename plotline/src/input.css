@@ -1,0 +1,157 @@
+/* Plotline — Tailwind CSS v4 source.
+   Edit the tokens in @theme below, then rebuild with `npm run build` (writes assets/css/style.css). */
+@import "tailwindcss";
+
+/* Docs and metadata are not markup: keep their words out of the generated CSS. */
+@source not "../*.md";
+@source not "../*.json";
+
+@theme {
+  /* Paper and ink */
+  --color-paper: #ffffff;        /* page background, cards */
+  --color-stone: #f3f1ec;        /* warm gray bands and panels */
+  --color-stone-2: #e7e3da;      /* tracks, pressed states */
+  --color-line: #dcd7cc;         /* hairlines */
+  --color-line-strong: #8a8478;  /* inputs, axes (3:1 on paper) */
+  --color-ink: #141413;          /* headings, body, rules */
+  --color-ink-soft: #45433e;     /* secondary text */
+  --color-ink-faint: #66625a;    /* captions and meta (AA on paper and stone) */
+
+  /* The one signal color: buttons, links, the line that matters in every chart */
+  --color-signal: #d63c1a;
+  --color-signal-strong: #b02f12;
+  --color-signal-soft: #fbe8e2;
+
+  /* Chart palette (categorical, used only in charts and their legends) */
+  --color-c1: #d63c1a;  /* vermilion */
+  --color-c2: #141413;  /* ink */
+  --color-c3: #2f5bd3;  /* cobalt */
+  --color-c4: #b8860b;  /* ochre */
+  --color-c5: #237a6d;  /* teal */
+  --color-c6: #a39d90;  /* stone gray: comparison periods, "other" */
+
+  /* Status */
+  --color-up: #1d7349;
+  --color-up-soft: #e3f2e9;
+  --color-down: #b42318;
+  --color-down-soft: #fde8e6;
+
+  /* Night band (CTA, footer) */
+  --color-night: #141413;
+  --color-night-2: #22211f;
+  --color-night-line: #3a3935;
+  --color-chalk: #ebe8e1;
+  --color-ash: #aaa498;   /* secondary text on night (AA) */
+
+  --font-sans: "Pathway Extreme", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Chivo Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease-crisp: cubic-bezier(.2, .7, .2, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-paper font-sans text-ink antialiased; font-optical-sizing: auto; }
+  h1, h2, h3, h4 { font-variation-settings: "wdth" 88; }
+  ::selection { background: var(--color-signal-soft); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+  .on-night :focus-visible { outline-color: var(--color-chalk); }
+  [id] { scroll-margin-top: 5.5rem; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  input[type="range"] { accent-color: var(--color-signal); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 border px-5 text-[15px] font-semibold whitespace-nowrap transition duration-150 select-none disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[11px] font-medium tracking-wide whitespace-nowrap uppercase;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[84rem] px-4 sm:px-6 lg:px-10; }
+
+  /* Buttons: square corners, solid fills */
+  .btn-signal { @apply btn border-signal bg-signal text-white hover:border-signal-strong hover:bg-signal-strong; }
+  .btn-ink { @apply btn border-ink bg-ink text-paper hover:bg-ink-soft; }
+  .btn-line { @apply btn border-ink bg-paper text-ink hover:bg-stone; }
+  .btn-chalk { @apply btn border-chalk bg-chalk text-ink hover:bg-white; }
+  .btn-sm { @apply min-h-10 px-3.5 text-sm; }
+
+  /* Type */
+  .label { @apply font-mono text-[11.5px] font-medium tracking-[0.08em] text-ink-faint uppercase; }
+  .sec-head { @apply flex items-baseline gap-4 border-t-2 border-ink pt-3; }
+  .sec-num { @apply font-mono text-sm font-medium text-signal-strong; }
+  .h-display { @apply text-[2.6rem] leading-[0.98] font-bold tracking-[-0.035em] text-balance sm:text-[3.6rem] lg:text-[4.6rem]; }
+  .h-section { @apply text-[2rem] leading-[1.02] font-bold tracking-[-0.03em] text-balance sm:text-[2.75rem]; }
+  .lead { @apply text-lg leading-relaxed text-ink-soft text-pretty sm:text-xl; }
+  .link { @apply font-semibold text-ink underline decoration-signal decoration-2 underline-offset-4 hover:text-signal; }
+  .num { @apply font-mono tabular-nums; }
+
+  /* Surfaces */
+  .card { @apply border border-line bg-paper; }
+  .card-ink { @apply border border-ink bg-paper; }
+  .guides { background-image: linear-gradient(90deg, var(--color-line) 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
+
+  /* Header navigation */
+  .nav-link { @apply relative px-3 py-2 text-[15px] font-medium text-ink-soft transition hover:text-ink; }
+  .nav-link[aria-current="page"] { @apply text-ink; }
+  .nav-link[aria-current="page"]::after { content: ""; @apply absolute right-3 -bottom-[17px] left-3 h-[3px] bg-signal; }
+  .m-link { @apply flex items-center justify-between border-b border-line py-3.5 text-lg font-semibold text-ink; }
+  .m-link[aria-current="page"] { @apply text-signal; }
+
+  /* Chips */
+  .chip-new { @apply chip border-signal bg-signal-soft text-signal-strong; }
+  .chip-improved { @apply chip border-c3 bg-[#e9eefb] text-c3; }
+  .chip-fixed { @apply chip border-line-strong bg-stone text-ink-soft; }
+  .delta-up { @apply bg-up-soft text-up; }
+  .delta-down { @apply bg-down-soft text-down; }
+
+  /* Segmented control and filters */
+  .seg { @apply inline-flex border border-ink bg-paper; }
+  .seg button { @apply min-h-9 border-r border-ink px-3.5 font-mono text-[13px] font-medium text-ink transition last:border-r-0 hover:bg-stone; }
+  .seg button[aria-pressed="true"] { @apply bg-ink text-paper hover:bg-ink; }
+  .filter-btn { @apply min-h-10 border border-line-strong bg-paper px-3.5 text-sm font-semibold text-ink-soft transition hover:border-ink hover:text-ink; }
+  .filter-btn[aria-pressed="true"] { @apply border-ink bg-ink text-paper; }
+
+  /* Charts */
+  .chart-focus:focus-visible { outline-offset: 4px; }
+  .tip { @apply pointer-events-none absolute z-10 min-w-[9.5rem] -translate-x-1/2 border border-ink bg-paper px-3 py-2 text-xs shadow-[4px_4px_0_rgb(20_20_19/.12)]; }
+  .legend-dot { @apply inline-block size-2.5 shrink-0; }
+
+  /* Form fields */
+  .field-label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+  .field { @apply block min-h-11 w-full border border-line-strong bg-paper px-3 py-2 text-base text-ink placeholder:text-ink-faint focus:border-ink focus:outline-2 focus:outline-offset-0 focus:outline-signal; }
+  .field[aria-invalid="true"] { @apply border-down; }
+  .field-error { @apply mt-1.5 text-sm font-medium text-down; }
+  .field-hint { @apply mt-1.5 text-sm text-ink-faint; }
+  .opt { @apply flex min-h-11 cursor-pointer items-center gap-2.5 border border-line-strong bg-paper px-3 text-sm font-medium has-[:checked]:border-ink has-[:checked]:bg-stone; }
+  .slot { @apply min-h-10 border border-line-strong bg-paper px-1 font-mono text-[12px] whitespace-nowrap sm:text-[13px] text-ink transition hover:border-ink disabled:cursor-not-allowed disabled:border-line disabled:bg-stone disabled:text-ink-faint disabled:line-through; }
+  .slot[aria-pressed="true"] { @apply border-signal bg-signal text-white; }
+
+  /* Tables */
+  .cmp th, .cmp td { @apply border-b border-line px-4 py-3 text-left align-top; }
+  .cmp thead th { @apply border-b-2 border-ink text-sm font-semibold; }
+
+  /* Footer */
+  .foot-link { @apply text-ash hover:text-chalk; }
+
+  /* Scroll reveal: only when JS runs and motion is allowed. */
+  .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .55s var(--ease-crisp), transform .55s var(--ease-crisp); }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+}

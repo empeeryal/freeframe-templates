@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160">
+  <defs><path id="sp" d="M0-12C.9-5.8 5.8-.9 12 0 5.8.9.9 5.8 0 12-.9 5.8-5.8.9-12 0-5.8-.9-.9-5.8 0-12Z"/></defs>
+  <circle cx="100" cy="84" r="66" fill="#ffe3dc"/>
+  <ellipse cx="100" cy="146" rx="70" ry="7" fill="#ffc5b8"/>
+  <g stroke="#12343b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="40" y="96" width="62" height="50" rx="4" fill="#f6d7a7"/>
+    <path d="M40 108h62M71 96v12" />
+    <rect x="50" y="56" width="46" height="40" rx="4" fill="#fbe3bd"/>
+    <path d="M50 66h46M73 56v10"/>
+    <rect x="58" y="120" width="26" height="12" rx="3" fill="#fff" stroke-width="2.5"/>
+    <path d="M128 38v84" stroke-width="5"/>
+    <path d="M114 120h28l8 26h-44Z" fill="#fbd11e"/>
+    <path d="M116 130l-2 16M128 130v16M140 130l2 16" stroke-width="2.5"/>
+    <circle cx="160" cy="62" r="11" fill="#fff"/>
+    <path d="M152 70l-16 16M142 80l5 5M137 85l4 4"/>
+  </g>
+  <circle cx="160" cy="62" r="4" fill="#0f7f72"/>
+  <use href="#sp" fill="#0f7f72" transform="translate(170 106) scale(.9)"/>
+  <use href="#sp" fill="#fbd11e" transform="translate(36 52) scale(.8)"/>
+</svg>

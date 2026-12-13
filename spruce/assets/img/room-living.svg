@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <defs><path id="sp" d="M0-12C.9-5.8 5.8-.9 12 0 5.8.9.9 5.8 0 12-.9 5.8-5.8.9-12 0-5.8-.9-.9-5.8 0-12Z"/></defs>
+  <rect x="8" y="8" width="224" height="144" rx="26" fill="#fff4f1"/>
+  <ellipse cx="112" cy="140" rx="84" ry="6" fill="#ffc5b8"/>
+  <g stroke="#12343b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="34" y="24" width="42" height="32" rx="4" fill="#fff8c5"/>
+    <path d="M40 50l10-12 8 8 6-6 8 10" fill="none" stroke-width="2.5"/>
+    <rect x="50" y="78" width="124" height="40" rx="14" fill="#0f7f72"/>
+    <rect x="44" y="104" width="136" height="26" rx="10" fill="#3fbfaa"/>
+    <rect x="36" y="92" width="20" height="40" rx="9" fill="#0f7f72"/>
+    <rect x="168" y="92" width="20" height="40" rx="9" fill="#0f7f72"/>
+    <rect x="132" y="84" width="26" height="22" rx="8" fill="#ffe24d"/>
+    <rect x="64" y="86" width="24" height="20" rx="8" fill="#ffc5b8"/>
+    <path d="M50 132v8M174 132v8"/>
+    <path d="M196 116h22l-3 24h-16Z" fill="#ff9f8a"/>
+    <path d="M207 116V92M207 104c-6-4-10-10-10-16 6 2 10 8 10 16ZM207 98c6-4 9-10 9-16-6 2-9 8-9 16Z" fill="#76d7c5"/>
+  </g>
+  <use href="#sp" fill="#fbd11e" transform="translate(120 36) scale(.9)"/>
+  <use href="#sp" fill="#3fbfaa" transform="translate(206 32) scale(.6)"/>
+</svg>

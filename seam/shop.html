@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop all — Hemlowe</title>
+  <meta name="description" content="Shop Hemlowe shirts, dresses, trousers, knitwear, outerwear and accessories. Filter by color and size; every piece shows what’s in stock.">
+  <meta name="theme-color" content="#f3eee4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hemlowe">
+  <meta property="og:title" content="Shop all — Hemlowe">
+  <meta property="og:description" content="Shop Hemlowe shirts, dresses, trousers, knitwear, outerwear and accessories. Filter by color and size; every piece shows what’s in stock.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&amp;family=Proza+Libre:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="shop" class="flex min-h-screen flex-col">
+  <a href="#main" class="sr-only z-[70] bg-ink px-5 py-3 text-sm text-bone focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+  <p class="bg-ink px-4 py-2.5 text-center text-[12px] tracking-[0.08em] text-bone/90">Free ground shipping over <span data-free-shipping>$150</span> · Cut and sewn in Los Angeles · <a href="visit.html#fittings" class="underline underline-offset-4 hover:text-white">Book a fitting in Pasadena</a></p>
+  <header id="site-header" class="sticky top-0 z-40 border-b border-line bg-bone/95 backdrop-blur transition-shadow duration-300">
+    <div class="wrap flex h-20 items-center justify-between gap-6">
+      <div class="flex items-center gap-2">
+        <button id="menu-toggle" type="button" class="-ml-2 grid h-11 w-11 place-items-center hover:text-indigo lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg data-icon-open viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h18M3 16h12"/></svg>
+          <svg data-icon-close viewBox="0 0 24 24" class="hidden h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <a href="index.html" class="group flex items-baseline gap-3">
+          <span class="font-display text-[1.9rem] uppercase leading-none tracking-[0.16em] transition group-hover:text-indigo sm:text-[2.2rem]">Hemlowe</span>
+          <span class="hidden text-[10px] font-semibold uppercase tracking-[0.3em] text-muted xl:inline" aria-hidden="true">Los Angeles</span>
+        </a>
+      </div>
+      <nav aria-label="Main" class="hidden lg:block">
+        <ul class="flex items-center gap-9">
+            <li><a href="shop.html" class="navlink" aria-current="page">Shop</a></li>
+            <li><a href="lookbook.html" class="navlink">Lookbook</a></li>
+            <li><a href="about.html" class="navlink">About</a></li>
+            <li><a href="visit.html" class="navlink">Visit</a></li>
+            <li><a href="help.html" class="navlink">Help</a></li>
+        </ul>
+      </nav>
+      <div class="-mr-2 flex items-center">
+        <button type="button" data-saved-open class="relative grid h-11 w-11 place-items-center transition hover:text-indigo" aria-label="Saved">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          <span data-saved-count hidden class="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-indigo px-1 text-[10px] font-semibold text-white">0</span>
+        </button>
+        <a href="bag.html" data-bag-open class="flex h-11 items-center gap-2 px-2 text-[12px] font-semibold uppercase tracking-[0.2em] transition hover:text-indigo">Bag <span data-bag-count class="grid h-6 min-w-6 place-items-center rounded-full bg-ink px-1.5 text-[11px] tracking-normal text-bone">0</span></a>
+      </div>
+    </div>
+    <div id="mobile-menu" hidden class="border-t border-line bg-bone lg:hidden">
+      <nav aria-label="Mobile" class="wrap pb-8 pt-2">
+        <ul>
+          <li><a href="shop.html" class="flex items-center justify-between border-b border-line py-4 font-display text-4xl aria-[current=page]:text-indigo" aria-current="page">Shop</a></li>
+          <li><a href="lookbook.html" class="flex items-center justify-between border-b border-line py-4 font-display text-4xl aria-[current=page]:text-indigo">Lookbook</a></li>
+          <li><a href="about.html" class="flex items-center justify-between border-b border-line py-4 font-display text-4xl aria-[current=page]:text-indigo">About</a></li>
+          <li><a href="visit.html" class="flex items-center justify-between border-b border-line py-4 font-display text-4xl aria-[current=page]:text-indigo">Visit</a></li>
+          <li><a href="help.html" class="flex items-center justify-between border-b border-line py-4 font-display text-4xl aria-[current=page]:text-indigo">Help</a></li>
+        </ul>
+        <p class="mt-6 text-sm text-muted">41 N. Raymond Avenue, Pasadena · <a href="tel:+16265550134" class="link">(626) 555-0134</a></p>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="focus:outline-none">
+    <section class="wrap pb-8 pt-10">
+      <nav aria-label="Breadcrumb" class="text-sm text-muted">
+        <ol class="flex flex-wrap gap-2"><li><a href="index.html" class="link">Home</a></li><li aria-hidden="true">/</li><li aria-current="page">Shop</li></ol>
+      </nav>
+      <div class="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h1 class="display text-7xl sm:text-8xl lg:col-span-7 xl:text-9xl"><span class="sr-only">Shop: </span><span data-shop-title>Everything</span></h1>
+        <p class="max-w-md text-lg leading-relaxed text-muted lg:col-span-5 lg:justify-self-end">Small runs, cut and sewn in downtown Los Angeles. When a size sells out it’s gone until next season, so what you see here is what’s on the shelf.</p>
+      </div>
+    </section>
+
+    <div class="wrap grid gap-10 pb-24 lg:grid-cols-[14rem_1fr] lg:gap-14">
+      <div>
+        <button type="button" data-filters-toggle class="btn-line w-full lg:hidden" aria-controls="filters" aria-expanded="false">Filters <span data-filter-count></span></button>
+        <div id="filters" class="mt-6 hidden space-y-9 lg:sticky lg:top-28 lg:mt-0 lg:block">
+          <fieldset>
+            <legend class="kicker">Category</legend>
+            <ul class="mt-3" data-filter-categories></ul>
+          </fieldset>
+          <div role="group" aria-labelledby="filter-color-label">
+            <p id="filter-color-label" class="kicker">Color</p>
+            <div class="mt-3 flex flex-wrap gap-2" data-filter-colors></div>
+          </div>
+          <div role="group" aria-labelledby="filter-size-label">
+            <p id="filter-size-label" class="kicker">In stock in</p>
+            <div class="mt-3 flex flex-wrap gap-2" data-filter-sizes></div>
+          </div>
+          <button type="button" data-clear-filters hidden class="link text-sm">Clear all filters</button>
+          <div class="hidden border-t border-line pt-6 text-sm leading-relaxed text-muted lg:block">
+            <p>Not sure of your size? Our <a href="help.html#size-guide" class="link">size guide</a> is in inches, or <a href="visit.html#fittings" class="link">book a fitting</a> at the shop.</p>
+          </div>
+        </div>
+      </div>
+
+      <section aria-labelledby="results-title">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+          <h2 id="results-title" tabindex="-1" class="text-sm text-muted focus:outline-none"><span data-result-count aria-live="polite">17 pieces</span></h2>
+          <div class="flex items-center gap-3 text-sm">
+            <label for="sort">Sort by</label>
+            <select id="sort" class="field w-auto py-2 pr-8 text-sm" data-no-validate>
+              <option value="featured">Featured</option>
+            </select>
+          </div>
+        </div>
+        <ul class="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 xl:grid-cols-3" data-results></ul>
+        <div data-empty hidden class="mt-10 border border-line bg-paper p-10 text-center">
+          <p class="display text-4xl">Nothing matches all of that.</p>
+          <p class="mt-3 text-muted">Try fewer colors or sizes. We cut new runs every season, so it may be back.</p>
+          <button type="button" data-clear-filters class="btn-ink mt-6">Clear filters</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="mt-auto bg-ink text-bone">
+    <div class="wrap grid gap-12 py-16 lg:grid-cols-12 lg:py-20">
+      <div class="lg:col-span-5">
+        <p class="font-display text-5xl uppercase tracking-[0.14em]">Hemlowe</p>
+        <p class="mt-4 max-w-sm leading-relaxed text-bone/75">Small-batch clothing, cut and sewn in downtown Los Angeles and sold from one small shop in Pasadena.</p>
+        <form data-form="newsletter" class="mt-8 max-w-md" novalidate>
+          <label for="nl-email" class="text-[12px] font-semibold uppercase tracking-[0.2em]">Letters from the studio, four a year</label>
+          <div class="mt-3 flex gap-2" data-error-after>
+            <input id="nl-email" name="email" type="email" required autocomplete="email" data-label="Email" placeholder="you@example.com" class="min-w-0 flex-1 border border-bone/30 bg-transparent px-4 py-3 text-bone placeholder:text-bone/50 focus:border-bone focus:outline-none aria-[invalid=true]:border-[#f0a690]">
+            <button type="submit" class="btn bg-bone text-ink hover:bg-white">Join</button>
+          </div>
+        </form>
+      </div>
+      <nav aria-label="Footer" class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+        <div>
+          <h2 class="text-[12px] font-semibold uppercase tracking-[0.2em] text-bone/60">Shop</h2>
+          <ul class="mt-4 space-y-2.5">
+            <li><a href="shop.html?category=shirts" class="hover:underline">Shirts</a></li>
+            <li><a href="shop.html?category=dresses" class="hover:underline">Dresses</a></li>
+            <li><a href="shop.html?category=trousers" class="hover:underline">Trousers</a></li>
+            <li><a href="shop.html?category=knitwear" class="hover:underline">Knitwear</a></li>
+            <li><a href="shop.html?category=outerwear" class="hover:underline">Outerwear</a></li>
+            <li><a href="shop.html?category=accessories" class="hover:underline">Accessories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-[12px] font-semibold uppercase tracking-[0.2em] text-bone/60">Hemlowe</h2>
+          <ul class="mt-4 space-y-2.5">
+            <li><a href="lookbook.html" class="hover:underline">Lookbook</a></li>
+            <li><a href="about.html" class="hover:underline">About the studio</a></li>
+            <li><a href="visit.html#fittings" class="hover:underline">Book a fitting</a></li>
+            <li><a href="help.html#returns" class="hover:underline">Shipping and returns</a></li>
+            <li><a href="help.html#size-guide" class="hover:underline">Size guide</a></li>
+            <li><a href="help.html#contact" class="hover:underline">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+          <h2 class="text-[12px] font-semibold uppercase tracking-[0.2em] text-bone/60">The shop</h2>
+          <address class="mt-4 not-italic leading-relaxed">41 N. Raymond Avenue<br>Pasadena, CA 91103</address>
+          <p class="mt-3"><a href="tel:+16265550134" class="hover:underline">(626) 555-0134</a><br><a href="mailto:hello@hemlowe.example" class="hover:underline">hello@hemlowe.example</a></p>
+          <p class="mt-3 text-sm text-bone/75 [&_.text-muted]:text-bone/60" data-shop-status>Open Tuesday to Sunday</p>
+        </div>
+      </nav>
+    </div>
+    <div class="border-t border-bone/15">
+      <div class="wrap flex flex-col gap-2 py-6 text-[13px] text-bone/60 sm:flex-row sm:justify-between">
+        <p>© <span data-year>2026</span> Hemlowe. A fictional clothing label from a Freeframe template.</p>
+        <p>Prices in US dollars. Pacific time.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
