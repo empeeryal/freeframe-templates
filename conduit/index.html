@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Conduit: AI agent workflows with a person on the switch</title>
+    <meta name="description" content="Conduit wires triggers, AI agent steps, tools and human approvals into workflows you can read, test and replay. Workflow automation from Medford, Oregon." />
+    <meta name="theme-color" content="#07110d" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Conduit" />
+    <meta property="og:title" content="Conduit: wire AI agents into the work your team already does" />
+    <meta property="og:description" content="Conduit wires triggers, AI agent steps, tools and human approvals into workflows you can read, test and replay. Workflow automation from Medford, Oregon." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400..800&amp;family=Inconsolata:wght@400..700&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=window.localStorage.getItem('conduit:theme')}catch(e){}if(t==='light')d.classList.add('light')})();</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body class="flex min-h-screen flex-col ">
+    <a href="#main" class="sr-only z-[60] rounded bg-copper px-4 py-3 font-semibold text-on-copper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-line bg-board/90 backdrop-blur transition-shadow [&.is-scrolled]:shadow-[0_10px_30px_rgb(0_0_0/.28)]">
+      <div class="wrap flex min-h-16 items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Conduit home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="var(--color-board-3)" stroke="var(--color-copper)" stroke-width="1.5"/><path d="M7 21h5l7-10h6" fill="none" stroke="var(--color-copper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="21" r="2.7" fill="var(--color-volt)"/><circle cx="25" cy="11" r="2.7" fill="var(--color-volt)"/></svg><span class="text-[1.4rem] font-extrabold tracking-[-0.02em]">Conduit</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="product.html">Product</a></li>
+            <li><a class="nav-link" href="integrations.html">Integrations</a></li>
+            <li><a class="nav-link" href="templates.html">Templates</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Light theme" class="grid size-11 place-items-center rounded border border-line-strong bg-board-2 text-fg transition hover:border-copper hover:text-copper">
+            <svg data-icon-sun viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+            <svg data-icon-moon viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </button>
+          <a href="demo.html" class="btn-copper btn-sm hidden sm:inline-flex">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center rounded border border-line-strong bg-board-2 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.25rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="product.html">Product<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="integrations.html">Integrations<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="templates.html">Templates<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="pricing.html">Pricing<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="changelog.html">Changelog<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="company.html">Company<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="security.html">Security<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+        </ul>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <a href="demo.html" class="btn-copper w-full">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <a href="pricing.html" class="btn-ghost w-full">Start free on Starter</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="flex-1">
+      <section class="relative overflow-hidden border-b border-line">
+        <div class="vias pointer-events-none absolute inset-0 opacity-80 [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] opacity-60 lg:block" aria-hidden="true"><svg viewBox="0 0 1200 520" class="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="var(--color-line-strong)" stroke-width="1.5" opacity=".55">
+    <path d="M1200 70H980l-40 40H760"/><path d="M1200 150H1040l-30 30H880l-24 24H700"/><path d="M1200 300h-150l-40-40H860"/>
+    <path d="M1200 420H990l-50 50H780"/><path d="M640 0v40l40 40h170"/><path d="M1100 520v-60l-40-40"/>
+  </g>
+  <g fill="none" stroke="var(--color-copper)" stroke-width="2">
+    <path class="trace-live" d="M1200 230H1080l-40-40H900l-30 30H720"/>
+    <path class="trace-live" d="M1200 360H1020l-30 30H820" style="animation-duration:2.2s"/>
+  </g>
+  <g fill="var(--color-board)" stroke="var(--color-copper)" stroke-width="2">
+    <circle cx="720" cy="220" r="5"/><circle cx="820" cy="390" r="5"/><circle cx="760" cy="110" r="4"/><circle cx="700" cy="204" r="4"/><circle cx="860" cy="260" r="4"/><circle cx="780" cy="470" r="4"/><circle cx="850" cy="80" r="4"/>
+  </g>
+  <g fill="var(--color-board-2)" stroke="var(--color-line-strong)" stroke-width="1.5">
+    <rect x="1000" y="214" width="70" height="34" rx="4"/><rect x="930" y="374" width="60" height="30" rx="4"/>
+  </g>
+  <g fill="var(--color-subtle)" font-family="Inconsolata, monospace" font-size="12" letter-spacing="1.5">
+    <text x="1008" y="236">AGENT</text><text x="938" y="394">TOOL</text>
+  </g>
+</svg></div>
+        <div class="wrap relative pt-12 pb-10 sm:pt-16 lg:pt-20">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-7">
+            <a href="changelog.html" class="group inline-flex max-w-full items-center gap-3 rounded-full border border-line-strong bg-board-2 py-1 pr-3 pl-1 text-sm" data-whatsnew><span class="tag tag-new rounded-full" data-whatsnew-chip>New</span><span class="truncate font-medium group-hover:text-copper" data-whatsnew-text>Conduit 3.14: Approve from team chat</span><svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+            <h1 class="h-display mt-6">Wire AI agents into the work your team already does.</h1>
+            <p class="lead mt-6 max-w-2xl">Conduit connects triggers, agent steps, tools and human approvals into workflows you can read like a wiring diagram, test before they ship, and replay step by step.</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="demo.html" class="btn-copper">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+              <a href="#canvas" class="btn-ghost">Run a workflow below</a>
+            </div>
+            <p class="mt-5 font-mono text-[13px] text-subtle">Starter is free: 2,000 steps a month, no card needed.</p>
+          </div>
+          <div class="relative hidden lg:col-span-5 lg:block" aria-hidden="true">
+            <div class="panel ml-10 p-4 shadow-[0_24px_60px_-24px_rgb(0_0_0/.6)]">
+              <div class="flex items-center justify-between font-mono text-[13px]"><span class="text-copper">#billing-approvals</span><span class="text-subtle">just now</span></div>
+              <p class="mt-3 font-semibold">Conduit wants to refund $48.20 to Cindermoss Coffee</p>
+              <p class="mt-1 text-sm text-muted">Rule: refunds over $25 need a person · Triage support emails v12</p>
+              <div class="mt-4 flex gap-2"><span class="rounded bg-copper px-3 py-1.5 text-sm font-semibold text-on-copper">Approve</span><span class="rounded border border-line-strong px-3 py-1.5 text-sm">Send to billing</span></div>
+            </div>
+            <div class="term relative -mt-3 mr-10 p-4 text-[13px] [&>p]:whitespace-pre shadow-[0_24px_60px_-24px_rgb(0_0_0/.6)]">
+              <p><span class="t-dim">00:00.000</span> <span class="t-info">trigger </span> Email received</p>
+              <p><span class="t-dim">00:00.038</span> <span class="t-cu">agent   </span> Classify intent <span class="t-dim">412 tok</span></p>
+              <p><span class="t-dim">00:00.858</span> <span class="t-ok">tool    </span> Find customer</p>
+              <p><span class="t-dim">00:01.098</span> <span class="t-ok">tool    </span> Check payments</p>
+              <p><span class="t-dim">00:01.408</span> <span class="t-cu">agent   </span> Draft reply <span class="t-dim">1,186 tok</span></p>
+              <p><span class="t-dim">00:03.548</span> <span class="t-rose">approval</span> waiting for a person<span class="caret ml-1 inline-block h-3.5 w-2 translate-y-0.5 bg-[#ffa3c2]"></span></p>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="canvas" class="relative border-b border-line bg-board-2/40 py-14 sm:py-20" aria-labelledby="canvas-title" data-canvas>
+        <div class="wrap">
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div class="max-w-2xl">
+              <p class="silk">J1 · Try it</p>
+              <h2 id="canvas-title" class="h-section mt-4">Pick a workflow, press Run, approve the step that needs you.</h2>
+            </div>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Workflow">
+              <button type="button" class="toggle" data-wf="support" aria-pressed="true">Triage support emails</button>
+              <button type="button" class="toggle" data-wf="leads" aria-pressed="false">Qualify inbound leads</button>
+              <button type="button" class="toggle" data-wf="invoices" aria-pressed="false">Reconcile invoices</button>
+            </div>
+          </div>
+
+          <div class="brackets panel mt-8 overflow-hidden shadow-[0_30px_80px_-30px_rgb(0_0_0/.55)]">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-board-3/60 px-4 py-3">
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="grid size-9 shrink-0 place-items-center rounded border border-line-strong bg-board font-mono text-[13px] font-bold text-copper" aria-hidden="true">wf</span>
+                <div class="min-w-0">
+                  <h3 class="truncate font-bold" data-wf-name>Triage support emails</h3>
+                  <p class="font-mono text-[13px] text-subtle"><span data-wf-version>v12</span> · production · test run with sample input</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" class="btn-ghost btn-sm" data-reset>Reset</button>
+                <button type="button" class="btn-copper btn-sm" data-run><svg viewBox="0 0 20 20" class="size-4" fill="currentColor" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg><span data-run-label>Run workflow</span></button>
+              </div>
+            </div>
+            <div class="grid lg:grid-cols-12">
+              <div class="min-w-0 border-b border-line p-4 sm:p-5 lg:col-span-8 lg:border-r lg:border-b-0">
+                <p class="text-[15px] leading-relaxed text-muted" data-wf-blurb>Reads each new support email, finds the customer, checks the payment record and drafts the reply. Refunds over $25 wait for a person.</p>
+                <div class="vias mt-4 hidden rounded border border-line bg-board p-2 md:block" data-wf-graph></div>
+                <h4 class="sr-only">Steps</h4>
+                <ol class="mt-3 divide-y divide-line md:sr-only" data-wf-steps></ol>
+                <div class="mt-4 rounded-md border-2 border-rose/70 bg-rose-soft p-4 sm:p-5" data-approval hidden>
+                  <p class="label text-rose">Approval needed</p>
+                  <h4 class="mt-2 text-lg font-bold" data-approval-heading><span data-approval-ask>Refund $48.20 to Cindermoss Coffee?</span></h4>
+                  <p class="mt-1 text-sm text-muted">Rule: <span data-approval-rule></span></p>
+                  <blockquote class="mt-3 rounded border border-line bg-board-2 p-3 text-[15px] leading-relaxed" data-approval-preview></blockquote>
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    <button type="button" class="btn-copper btn-sm" data-approve><span data-approve-label>Approve</span></button>
+                    <button type="button" class="btn-ghost btn-sm" data-reject><span data-reject-label>Reject</span></button>
+                  </div>
+                </div>
+              </div>
+              <div class="min-w-0 p-4 sm:p-5 lg:col-span-4">
+                <div class="flex items-center justify-between gap-2"><h4 class="label">Run log</h4><span class="font-mono text-[13px] text-subtle">times are compute only</span></div>
+                <div class="term mt-3 h-[22rem] overflow-y-auto p-3 lg:h-[25.5rem]" tabindex="0" role="region" aria-label="Run log">
+                  <ol class="grid gap-0.5 break-words" data-log></ol>
+                  <span class="caret inline-block h-4 w-2 translate-y-0.5 bg-[#ec9a62]" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <dl class="grid grid-cols-2 gap-px border-t border-line bg-line sm:grid-cols-5">
+              <div class="col-span-2 bg-board-2 px-4 py-3 sm:col-span-1"><dt class="label">Status</dt><dd class="mt-1" ><span class="font-semibold" data-sum-status>Ready</span></dd></div>
+              <div class="bg-board-2 px-4 py-3"><dt class="label">Compute</dt><dd class="mt-1 font-mono text-lg" data-sum-time>0.00 s</dd></div>
+              <div class="bg-board-2 px-4 py-3"><dt class="label">Tokens</dt><dd class="mt-1 font-mono text-lg" data-sum-tokens>0</dd></div>
+              <div class="bg-board-2 px-4 py-3"><dt class="label">Model cost</dt><dd class="mt-1 font-mono text-lg" data-sum-cost>$0.0000</dd></div>
+              <div class="bg-board-2 px-4 py-3"><dt class="label">Steps</dt><dd class="mt-1 font-mono text-lg" data-sum-steps>0 of 8</dd></div>
+            </dl>
+          </div>
+          <p class="mt-4 text-sm text-subtle">A scripted test run with sample data: no model is called and nothing is sent. Every step counts toward your plan’s monthly steps, including the approval.</p>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-24" aria-labelledby="blocks-title">
+        <div class="wrap">
+          <div class="grid gap-6 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <p class="silk">J2 · Building blocks</p>
+              <h2 id="blocks-title" class="h-section mt-4">Four kinds of step. Wire them in any order.</h2>
+            </div>
+            <p class="lead lg:col-span-7 lg:pt-10">Every workflow is made of the same parts, so a support lead and a controller can read each other’s automations. The canvas shows what runs; the log shows what happened.</p>
+          </div>
+          <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <li class="reveal k-trigger panel relative flex flex-col p-6">
+              <div class="flex items-center justify-between"><span class="k-chip">Trigger</span><span class="font-mono text-[13px] text-subtle">01</span></div>
+              <svg viewBox="0 0 120 56" class="mt-5 h-14 w-auto self-start" aria-hidden="true"><path d="M0 28h28M92 28h28" stroke="var(--color-line-strong)" stroke-width="2"/><rect x="28" y="6" width="64" height="44" rx="6" fill="var(--k-soft)" stroke="var(--k)" stroke-width="2"/><circle cx="28" cy="28" r="4.5" fill="var(--color-board)" stroke="var(--k)" stroke-width="2"/><circle cx="92" cy="28" r="4.5" fill="var(--k)"/><path d="M62 14l-10 16h9l-3 12 12-18h-9z" fill="var(--k)"/></svg>
+              <h3 class="mt-5 text-xl font-bold">Triggers</h3>
+              <p class="mt-2 leading-relaxed text-muted">An email, a form, a row, a schedule or a webhook starts a run with the event attached.</p>
+              <a href="product.html#triggers" class="link mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px]">How triggers work <span class="sr-only">in Conduit</span><svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+            </li>
+            <li class="reveal k-agent panel relative flex flex-col p-6">
+              <div class="flex items-center justify-between"><span class="k-chip">Agent</span><span class="font-mono text-[13px] text-subtle">02</span></div>
+              <svg viewBox="0 0 120 56" class="mt-5 h-14 w-auto self-start" aria-hidden="true"><path d="M0 28h28M92 28h28" stroke="var(--color-line-strong)" stroke-width="2"/><rect x="28" y="6" width="64" height="44" rx="6" fill="var(--k-soft)" stroke="var(--k)" stroke-width="2"/><circle cx="28" cy="28" r="4.5" fill="var(--color-board)" stroke="var(--k)" stroke-width="2"/><circle cx="92" cy="28" r="4.5" fill="var(--k)"/><circle cx="60" cy="28" r="9" fill="none" stroke="var(--k)" stroke-width="2"/><path d="M60 15v-3M60 44v-3M47 28h-3M76 28h-3" stroke="var(--k)" stroke-width="2"/></svg>
+              <h3 class="mt-5 text-xl font-bold">Agent steps</h3>
+              <p class="mt-2 leading-relaxed text-muted">A model reads, classifies, drafts or decides, with a prompt you version and test.</p>
+              <a href="product.html#agents" class="link mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px]">How agent steps work <span class="sr-only">in Conduit</span><svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+            </li>
+            <li class="reveal k-tool panel relative flex flex-col p-6">
+              <div class="flex items-center justify-between"><span class="k-chip">Tool</span><span class="font-mono text-[13px] text-subtle">03</span></div>
+              <svg viewBox="0 0 120 56" class="mt-5 h-14 w-auto self-start" aria-hidden="true"><path d="M0 28h28M92 28h28" stroke="var(--color-line-strong)" stroke-width="2"/><rect x="28" y="6" width="64" height="44" rx="6" fill="var(--k-soft)" stroke="var(--k)" stroke-width="2"/><circle cx="28" cy="28" r="4.5" fill="var(--color-board)" stroke="var(--k)" stroke-width="2"/><circle cx="92" cy="28" r="4.5" fill="var(--k)"/><path d="M52 36l10-10m2-6a6 6 0 1 1 6 6l-3-3" fill="none" stroke="var(--k)" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <h3 class="mt-5 text-xl font-bold">Tools</h3>
+              <p class="mt-2 leading-relaxed text-muted">Steps act in your apps: look up the customer, refund the charge, post the summary.</p>
+              <a href="product.html#tools" class="link mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px]">How tools work <span class="sr-only">in Conduit</span><svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+            </li>
+            <li class="reveal k-approval panel relative flex flex-col p-6">
+              <div class="flex items-center justify-between"><span class="k-chip">Approval</span><span class="font-mono text-[13px] text-subtle">04</span></div>
+              <svg viewBox="0 0 120 56" class="mt-5 h-14 w-auto self-start" aria-hidden="true"><path d="M0 28h28M92 28h28" stroke="var(--color-line-strong)" stroke-width="2"/><rect x="28" y="6" width="64" height="44" rx="22" fill="var(--k-soft)" stroke="var(--k)" stroke-width="2"/><circle cx="28" cy="28" r="4.5" fill="var(--color-board)" stroke="var(--k)" stroke-width="2"/><circle cx="92" cy="28" r="4.5" fill="var(--k)"/><path d="M50 28l7 7 13-14" fill="none" stroke="var(--k)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <h3 class="mt-5 text-xl font-bold">Approvals</h3>
+              <p class="mt-2 leading-relaxed text-muted">Rules you write decide when a person signs off, in Conduit or in team chat.</p>
+              <a href="product.html#approvals" class="link mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px]">How approvals work <span class="sr-only">in Conduit</span><svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="border-y border-line bg-board-2 py-10" aria-labelledby="logos-title">
+        <div class="wrap">
+          <h2 id="logos-title" class="label text-center">Running support, sales and finance workflows at</h2>
+          <ul class="mt-7 grid grid-cols-2 items-center gap-x-6 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+            <li class="flex items-center justify-center gap-2 text-muted"><svg viewBox="0 0 28 28" class="size-7 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24V10l8-5 8 5v14" /><path d="M11 24v-6h6v6"/></svg><span class="text-[14px] leading-tight font-semibold">Kettlewick Home Goods</span></li>
+            <li class="flex items-center justify-center gap-2 text-muted"><svg viewBox="0 0 28 28" class="size-7 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M14 6c2 3 2 6 0 8M14 14c-3-1-5 0-6 2"/></svg><span class="text-[14px] leading-tight font-semibold">Orchardline Logistics</span></li>
+            <li class="flex items-center justify-center gap-2 text-muted"><svg viewBox="0 0 28 28" class="size-7 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h18M7 22V12M12 22V12M17 22V12M21 22V12M4 12l10-6 10 6z"/></svg><span class="text-[14px] leading-tight font-semibold">Lumenford Credit Union</span></li>
+            <li class="flex items-center justify-center gap-2 text-muted"><svg viewBox="0 0 28 28" class="size-7 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22c6-2 10-8 12-16-6 2-10 6-12 12z"/><path d="M8 22l5-7"/></svg><span class="text-[14px] leading-tight font-semibold">Quillbrook Legal Aid</span></li>
+            <li class="flex items-center justify-center gap-2 text-muted"><svg viewBox="0 0 28 28" class="size-7 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l7 10h-4l5 8H6l5-8H7z"/><path d="M14 22v3"/></svg><span class="text-[14px] leading-tight font-semibold">Pinecraft Outdoor Supply</span></li>
+            <li class="flex items-center justify-center gap-2 text-muted"><svg viewBox="0 0 28 28" class="size-7 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><circle cx="6" cy="15" r="2"/><circle cx="22" cy="15" r="2"/><path d="M10 21c0-4 2-6 4-6s4 2 4 6c-2 1-6 1-8 0z"/></svg><span class="text-[14px] leading-tight font-semibold">Fernhollow Veterinary Group</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-24" aria-labelledby="obs-title">
+        <div class="wrap grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-5">
+            <p class="silk">J3 · Observability</p>
+            <h2 id="obs-title" class="h-section mt-4">Every run leaves a trail you can follow.</h2>
+            <p class="lead mt-5">Each step records what it read, what it sent, how long it took and what it cost. Replay a run from any step with edited inputs, and nothing reaches the outside world.</p>
+            <ul class="mt-7 grid gap-4">
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span><strong class="font-semibold">Step-level timings and costs.</strong> <span class="text-muted">Tokens and dollars per step, per run and per workflow.</span></span></li>
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span><strong class="font-semibold">Redaction before storage.</strong> <span class="text-muted">Emails, phone numbers and card numbers are masked in logs.</span></span></li>
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span><strong class="font-semibold">Alerts that name the step.</strong> <span class="text-muted">“Draft reply failed 3 times on v12” beats “workflow error”.</span></span></li>
+            </ul>
+            <a href="product.html#observability" class="link mt-7 inline-flex items-center gap-1.5">See observability in the product tour <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          </div>
+          <div class="min-w-0 lg:col-span-7">
+            <figure class="term brackets p-4 sm:p-5">
+              <figcaption class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1f362c] pb-3 text-[13px]"><span class="t-cu">run_8f3a21 · Reconcile invoices v21</span><span class="t-dim">replayed from step 4</span></figcaption>
+              <pre class="mt-3 overflow-x-auto text-[13.5px] leading-relaxed whitespace-pre"><span class="t-dim">00:00.000</span> <span class="t-info">trigger </span> Weekdays at 6:00 a.m.      <span class="t-dim">12 ms</span>
+<span class="t-dim">00:00.012</span> <span class="t-ok">tool    </span> Fetch new bills            <span class="t-dim">640 ms</span>
+<span class="t-dim">00:00.652</span> <span class="t-cu">agent   </span> Read line items            <span class="t-dim">3,880 ms · 3,420 tok</span>
+<span class="t-dim">00:04.532</span> <span class="t-ok">tool    </span> Match purchase orders      <span class="t-dim">520 ms</span>
+<span class="t-dim">         </span> <span class="t-dim">└─ input edited: PO-7731 qty 36 → 40</span>
+<span class="t-dim">00:05.052</span> <span class="t-cu">agent   </span> Explain exceptions         <span class="t-dim">1,190 ms · 980 tok</span>
+<span class="t-dim">         </span> <span class="t-dim">└─</span> 1 exception: Mossgate Supply freight $84.50
+<span class="t-dim">00:06.242</span> <span class="t-rose">approval</span> Controller approves        <span class="t-warn">replay: not sent</span>
+<span class="t-ok">■ replay finished</span> <span class="t-dim">· 6 steps · nothing posted · $0.0430</span></pre>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-t border-line bg-board-2/50 py-16 sm:py-24" aria-labelledby="quotes-title">
+        <div class="wrap">
+          <p class="silk">J4 · Customers</p>
+          <h2 id="quotes-title" class="h-section mt-4 max-w-3xl">Teams who stopped copying data between tabs.</h2>
+          <ul class="mt-12 grid gap-4 lg:grid-cols-3">
+            <li class="reveal panel flex flex-col p-6">
+              <svg viewBox="0 0 32 24" class="h-6 w-8 text-copper" fill="currentColor" aria-hidden="true"><path d="M0 24V14C0 6 4 1 12 0v5c-4 1-6 4-6 8h6v11zm18 0V14c0-8 4-13 12-14v5c-4 1-6 4-6 8h6v11z"/></svg>
+              <blockquote class="mt-4 text-lg leading-relaxed">We answer billing emails in minutes now, and every refund over $25 still crosses a person’s desk. That rule is why our finance lead said yes.</blockquote>
+              <p class="mt-auto flex items-center gap-3 pt-6"><span class="grid size-10 shrink-0 place-items-center rounded-full border border-line-strong bg-board-3 font-mono text-[13px] font-bold text-copper" aria-hidden="true">KH</span><span><span class="block font-semibold">Mathilde Rensch</span><span class="block text-sm text-subtle">Support lead, Kettlewick Home Goods</span></span></p>
+            </li>
+            <li class="reveal panel flex flex-col p-6">
+              <svg viewBox="0 0 32 24" class="h-6 w-8 text-copper" fill="currentColor" aria-hidden="true"><path d="M0 24V14C0 6 4 1 12 0v5c-4 1-6 4-6 8h6v11zm18 0V14c0-8 4-13 12-14v5c-4 1-6 4-6 8h6v11z"/></svg>
+              <blockquote class="mt-4 text-lg leading-relaxed">The run log is the feature. When a driver asks why a delivery moved, I can open the exact run and show what the agent read and what it decided.</blockquote>
+              <p class="mt-auto flex items-center gap-3 pt-6"><span class="grid size-10 shrink-0 place-items-center rounded-full border border-line-strong bg-board-3 font-mono text-[13px] font-bold text-copper" aria-hidden="true">OL</span><span><span class="block font-semibold">Yara Delahunt</span><span class="block text-sm text-subtle">Director of operations, Orchardline Logistics</span></span></p>
+            </li>
+            <li class="reveal panel flex flex-col p-6">
+              <svg viewBox="0 0 32 24" class="h-6 w-8 text-copper" fill="currentColor" aria-hidden="true"><path d="M0 24V14C0 6 4 1 12 0v5c-4 1-6 4-6 8h6v11zm18 0V14c0-8 4-13 12-14v5c-4 1-6 4-6 8h6v11z"/></svg>
+              <blockquote class="mt-4 text-lg leading-relaxed">Our auditors asked for change history on every automation. Conduit had it: versions, who deployed, and the eval results that let it ship.</blockquote>
+              <p class="mt-auto flex items-center gap-3 pt-6"><span class="grid size-10 shrink-0 place-items-center rounded-full border border-line-strong bg-board-3 font-mono text-[13px] font-bold text-copper" aria-hidden="true">LC</span><span><span class="block font-semibold">Corentin Lockhart</span><span class="block text-sm text-subtle">VP of member services, Lumenford Credit Union</span></span></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-24" aria-labelledby="cta-title">
+        <div class="wrap">
+          <div class="brackets panel relative overflow-hidden p-8 sm:p-12">
+            <div class="vias pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+            <div class="relative grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div class="lg:col-span-8">
+                <h2 id="cta-title" class="h-section">Start with one workflow. Keep a person on the switch.</h2>
+                <p class="lead mt-4">Book 30 minutes with a customer engineer in Medford. We’ll build your first workflow with you on sample data like yours.</p>
+              </div>
+              <div class="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+                <a href="demo.html" class="btn-copper">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+                <a href="templates.html" class="btn-ghost">Browse templates</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t border-line bg-board-2">
+      <div class="wrap grid gap-10 py-14 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Conduit home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="var(--color-board-3)" stroke="var(--color-copper)" stroke-width="1.5"/><path d="M7 21h5l7-10h6" fill="none" stroke="var(--color-copper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="21" r="2.7" fill="var(--color-volt)"/><circle cx="25" cy="11" r="2.7" fill="var(--color-volt)"/></svg><span class="text-[1.4rem] font-extrabold tracking-[-0.02em]">Conduit</span></a>
+          <p class="mt-4 max-w-sm leading-relaxed text-muted">Workflow automation with AI agent steps, tool calls and human approvals, from Switchyard Labs in Medford, Oregon.</p>
+          <a href="changelog.html#status" class="mt-5 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[13px] text-muted hover:border-volt hover:text-fg"><span class="relative grid size-2.5 place-items-center"><span class="pulse absolute size-2.5 rounded-full bg-volt/50"></span><span class="size-2 rounded-full bg-volt"></span></span><span data-status-pill>All systems operational</span></a>
+        </div>
+        <nav class="md:col-span-2" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="foot-link" href="product.html">Product tour</a></li>
+            <li><a class="foot-link" href="integrations.html">Integrations</a></li>
+            <li><a class="foot-link" href="templates.html">Templates</a></li>
+            <li><a class="foot-link" href="pricing.html">Pricing</a></li>
+            <li><a class="foot-link" href="changelog.html">Changelog</a></li>
+          </ul>
+        </nav>
+        <nav class="md:col-span-2" aria-label="Company">
+          <h2 class="label">Company</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="foot-link" href="company.html">About us</a></li>
+            <li><a class="foot-link" href="company.html#careers">Careers</a></li>
+            <li><a class="foot-link" href="security.html">Security and trust</a></li>
+            <li><a class="foot-link" href="changelog.html#status">Status</a></li>
+            <li><a class="foot-link" href="demo.html">Book a demo</a></li>
+          </ul>
+        </nav>
+        <div class="md:col-span-4">
+          <h2 class="label">Switchyard Labs</h2>
+          <address class="mt-4 text-[15px] leading-relaxed text-muted not-italic">33 N Central Ave, Suite 210<br />Medford, OR 97501</address>
+          <ul class="mt-3 grid gap-1.5 text-[15px]">
+            <li><a class="foot-link" href="tel:+15415550190">(541) 555-0190</a> <span class="text-subtle">main</span></li>
+            <li><a class="foot-link" href="mailto:hello@conduit.example">hello@conduit.example</a></li>
+            <li><a class="foot-link" href="mailto:security@conduit.example">security@conduit.example</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-line">
+        <div class="wrap flex flex-col gap-2 py-6 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Switchyard Labs, Inc. Conduit is a fictional product; its company, customers and people are made up.</p>
+          <p class="font-mono text-[13px]">Made in Medford, Oregon · Pacific time</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

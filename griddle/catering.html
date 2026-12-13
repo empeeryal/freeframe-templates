@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food truck catering in Pensacola — Mullet Moon</title>
+  <meta name="description" content="Food truck catering for 20 to 300 guests in Pensacola, Gulf Breeze and Milton: taco bars, po’boy spreads and shrimp boils. Build an exact quote and check your date.">
+  <meta name="theme-color" content="#00736b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mullet Moon">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Food truck catering in Pensacola — Mullet Moon">
+  <meta property="og:description" content="Food truck catering for 20 to 300 guests in Pensacola, Gulf Breeze and Milton: taco bars, po’boy spreads and shrimp boils. Build an exact quote and check your date.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Signika:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="flex min-h-screen flex-col">
+  <a href="#main" class="sr-only z-[60] rounded-xl border-[3px] border-ink bg-sun px-5 py-3 font-display text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+  <header id="site-header" class="site-header">
+    <div class="topbar">
+      <div class="wrap flex min-h-9 items-center justify-between gap-4 py-1">
+        <p class="status min-w-0" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text class="truncate">Tue–Sun around Pensacola · see today’s stop</span></p>
+        <a href="tel:+18505550184" class="hidden shrink-0 items-center gap-2 font-semibold text-white hover:text-sun sm:flex"><svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>(850) 555-0184</a>
+      </div>
+    </div>
+    <div class="wrap flex h-[4.5rem] items-center justify-between gap-3">
+      <a href="index.html" class="flex min-w-0 items-center gap-3">
+        <svg viewBox="0 0 48 48" class="size-12 shrink-0" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21.5" class="fill-sun stroke-ink" stroke-width="3"/><path d="M30 8a15 15 0 1 0 9 22A12 12 0 0 1 30 8Z" fill="#fff" class="stroke-ink" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 33q7-8 18-6 5 1 8 4-4 3-9 3-10 1-17-1Z" class="fill-gulf stroke-ink" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 33l-4-5 1 9Z" class="fill-gulf stroke-ink" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="30.5" r="1.4" class="fill-ink"/><path d="M14 31l4-3" class="stroke-flamingo" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="flex min-w-0 flex-col leading-none"><span class="font-display text-[1.45rem] sm:text-[1.65rem]">Mullet Moon</span><span class="mt-1 hidden truncate text-[0.72rem] font-bold uppercase tracking-[0.18em] text-ink-soft min-[420px]:block">Gulf Coast food truck · Pensacola</span></span>
+      </a>
+      <nav aria-label="Main" class="hidden xl:block">
+        <ul class="flex items-center gap-0.5">
+          <li><a href="schedule.html" class="nav-link">Find the truck</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="order.html" class="nav-link">Order ahead</a></li>
+          <li><a href="catering.html" class="nav-link" aria-current="page">Catering</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex shrink-0 items-center gap-3">
+        <a href="order.html" class="icon-btn" data-cart-link aria-label="Your order, 0 items"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12.5H6.2Z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg><span class="cart-count" data-cart-count hidden>0</span></a>
+        <a href="order.html" class="btn-pink btn-sm hidden sm:inline-flex">Order ahead</a>
+        <button id="menu-toggle" type="button" class="icon-btn xl:hidden" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="sr-only">Menu</span>
+          <svg data-icon-open viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11"/></svg><svg data-icon-close viewBox="0 0 24 24" class="hidden size-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" hidden class="mobile-menu xl:hidden">
+      <nav aria-label="Mobile" class="wrap pb-10 pt-2">
+        <ul>
+          <li><a href="schedule.html" class="mobile-link">Find the truck<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="menu.html" class="mobile-link">Menu<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="order.html" class="mobile-link">Order ahead<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="catering.html" class="mobile-link" aria-current="page">Catering<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="about.html" class="mobile-link">About<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="reviews.html" class="mobile-link">Reviews<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="contact.html" class="mobile-link">Contact<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+        </ul>
+        <a href="order.html" class="btn-pink mt-8 w-full">Order ahead</a>
+        <p class="mt-6 flex items-center gap-2 text-ink-soft"><svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><a class="link" href="tel:+18505550184">(850) 555-0184</a></p>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="flex-1">
+    <section class="border-b-[3px] border-ink bg-sun" aria-labelledby="page-title">
+      <div class="wrap grid items-center gap-10 py-12 lg:grid-cols-[1.2fr_1fr] lg:py-16">
+        <div class="reveal">
+          <p class="eyebrow">Catering · 20 to 300 guests</p>
+          <h1 id="page-title" class="display mt-5 text-[clamp(2.4rem,5.8vw,4.3rem)]">The truck comes to you</h1>
+          <p class="mt-4 max-w-2xl text-lg">Weddings, office lunches, block parties and fish frys for the church. We park, open the window and serve everybody to order, or drop off hot pans and set them up. Build an exact quote below, then send it to us to check the date.</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#quote" class="btn-pink">Build a quote</a>
+            <a href="tel:+18505550186" class="btn-white"><svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>(850) 555-0186</a>
+          </div>
+        </div>
+        <dl class="reveal grid grid-cols-2 gap-4">
+          <div class="plate p-5"><dt class="text-sm font-bold uppercase tracking-[0.1em] text-ink-soft">Parties last year</dt><dd class="mt-1 font-display text-4xl">212</dd></div>
+          <div class="plate p-5"><dt class="text-sm font-bold uppercase tracking-[0.1em] text-ink-soft">Biggest crowd</dt><dd class="mt-1 font-display text-4xl">300</dd></div>
+          <div class="plate p-5"><dt class="text-sm font-bold uppercase tracking-[0.1em] text-ink-soft">Book ahead</dt><dd class="mt-1 font-display text-4xl">10 days</dd></div>
+          <div class="plate p-5"><dt class="text-sm font-bold uppercase tracking-[0.1em] text-ink-soft">Travel in Pensacola</dt><dd class="mt-1 font-display text-4xl">Free</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="py-14 lg:py-20" aria-labelledby="packages-title">
+      <div class="wrap">
+        <h2 id="packages-title" class="section-title reveal">Four ways to feed a crowd</h2>
+        <p class="lede reveal mt-3 max-w-2xl">Priced per guest, with everything to serve it: plates, napkins, sauces and a crew in matching shirts.</p>
+        <ul class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <li class="plate reveal flex flex-col overflow-hidden">
+            <div class="border-b-[3px] border-ink bg-sun-soft">
+              <svg viewBox="0 0 200 120" class="block h-auto w-full" aria-hidden="true" focusable="false">
+                <rect x="16" y="64" width="168" height="40" rx="6" fill="#fff" class="stroke-ink" stroke-width="3"/>
+                <g class="stroke-ink" stroke-width="3" stroke-linejoin="round"><path d="M30 70a20 18 0 0 0 40 0Z" fill="#f6cf5c"/><path d="M80 70a20 18 0 0 0 40 0Z" fill="#f6cf5c"/><path d="M130 70a20 18 0 0 0 40 0Z" fill="#f6cf5c"/></g>
+                <g class="stroke-ink" stroke-width="2.5"><circle cx="42" cy="64" r="5" fill="#f0533d"/><circle cx="56" cy="62" r="5" fill="#6b4a32"/><circle cx="92" cy="64" r="5" fill="#5fbf4a"/><circle cx="106" cy="62" r="5" fill="#f0533d"/><circle cx="142" cy="64" r="5" fill="#6b4a32"/><circle cx="156" cy="62" r="5" fill="#ffcc29"/></g>
+                <g class="stroke-ink" stroke-width="3"><rect x="28" y="22" width="34" height="26" rx="5" fill="#5fbf4a"/><rect x="83" y="22" width="34" height="26" rx="5" fill="#ff9f1c"/><rect x="138" y="22" width="34" height="26" rx="5" fill="#f0533d"/></g>
+              </svg>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="text-xl font-bold">Gulf Taco Bar</h3>
+              <p class="mt-1"><span class="price-tag">$18</span> <span class="text-ink-soft">a guest · from 20</span></p>
+              <p class="mt-3 text-ink-soft">Blackened mahi and Royal Red shrimp tacos, lime slaw, mango salsa and street corn. Corn tortillas keep it gluten-free.</p>
+              <a href="catering.html?package=taco-bar#quote" class="link-arrow mt-auto pt-4">Quote this<span class="sr-only">: Gulf Taco Bar</span></a>
+            </div>
+          </li>
+          <li class="plate reveal flex flex-col overflow-hidden">
+            <div class="border-b-[3px] border-ink bg-flamingo-soft">
+              <svg viewBox="0 0 200 120" class="block h-auto w-full" aria-hidden="true" focusable="false">
+                <path d="M14 70h172l-10 34H24Z" fill="#c9772c" class="stroke-ink" stroke-width="3" stroke-linejoin="round"/>
+                <g class="stroke-ink" stroke-width="3" stroke-linejoin="round">
+                  <path d="M24 64q0-18 38-18t38 18q0 6-6 6H30q-6 0-6-6Z" fill="#e9a24a"/><path d="M100 64q0-18 38-18t38 18q0 6-6 6h-64q-6 0-6-6Z" fill="#e9a24a"/>
+                  <path d="M60 40q0-16 40-16t40 16q0 6-6 6H66q-6 0-6-6Z" fill="#e9a24a"/>
+                </g>
+                <path d="M28 62q8-6 14 0t14 0 14 0 14 0M104 62q8-6 14 0t14 0 14 0 14 0M64 38q8-6 14 0t14 0 14 0 14 0 14 0" fill="none" stroke="#5fbf4a" stroke-width="4" stroke-linecap="round"/>
+                <g fill="#ff8a5c" class="stroke-ink" stroke-width="2"><circle cx="48" cy="58" r="4"/><circle cx="70" cy="58" r="4"/><circle cx="124" cy="58" r="4"/><circle cx="148" cy="58" r="4"/><circle cx="90" cy="34" r="4"/><circle cx="112" cy="34" r="4"/></g>
+              </svg>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="text-xl font-bold">Po’boy Spread</h3>
+              <p class="mt-1"><span class="price-tag">$21</span> <span class="text-ink-soft">a guest · from 25</span></p>
+              <p class="mt-3 text-ink-soft">Shrimp, grouper and fried green tomato po’boys dressed to order, hushpuppies and a pickle bar.</p>
+              <a href="catering.html?package=poboy-bar#quote" class="link-arrow mt-auto pt-4">Quote this<span class="sr-only">: Po’boy Spread</span></a>
+            </div>
+          </li>
+          <li class="plate reveal flex flex-col overflow-hidden">
+            <div class="border-b-[3px] border-ink bg-gulf-soft">
+              <svg viewBox="0 0 200 120" class="block h-auto w-full" aria-hidden="true" focusable="false">
+                <path d="M10 78l40-26h100l40 26-40 26H50Z" fill="#fff" class="stroke-ink" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M30 78l26-16M60 92l70-40M100 100l60-34" stroke="#bfe6f2" stroke-width="3"/>
+                <g class="stroke-ink" stroke-width="2.5"><circle cx="70" cy="74" r="8" fill="#d9b382"/><circle cx="118" cy="70" r="8" fill="#d9b382"/><circle cx="140" cy="84" r="7" fill="#d9b382"/></g>
+                <g class="stroke-ink" stroke-width="2.5"><rect x="80" y="80" width="30" height="12" rx="6" fill="#f6cf5c"/><rect x="44" y="64" width="26" height="11" rx="5" fill="#f6cf5c" transform="rotate(-20 57 69)"/></g>
+                <g class="stroke-ink" stroke-width="2.5"><rect x="96" y="60" width="22" height="9" rx="4" fill="#a0522d"/><rect x="128" y="94" width="20" height="8" rx="4" fill="#a0522d"/></g>
+                <g fill="none" stroke-linecap="round"><path d="M56 88a7 7 0 1 1 5 9M100 74a7 7 0 1 1 5 9M150 72a7 7 0 1 1 5 9M84 64a7 7 0 1 1 5 9" class="stroke-ink" stroke-width="7"/><path d="M56 88a7 7 0 1 1 5 9M100 74a7 7 0 1 1 5 9M150 72a7 7 0 1 1 5 9M84 64a7 7 0 1 1 5 9" stroke="#f0533d" stroke-width="3.5"/></g>
+                <path d="M88 30q-6-10 0-18M104 32q-6-12 0-22M120 30q-6-10 0-18" fill="none" class="stroke-ink" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+              </svg>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="text-xl font-bold">Gulf Shrimp Boil</h3>
+              <p class="mt-1"><span class="price-tag">$27</span> <span class="text-ink-soft">a guest · from 40</span></p>
+              <p class="mt-3 text-ink-soft">Royal Reds and Gulf shrimp with andouille, red potatoes and corn, poured out on paper-covered tables.</p>
+              <a href="catering.html?package=shrimp-boil#quote" class="link-arrow mt-auto pt-4">Quote this<span class="sr-only">: Gulf Shrimp Boil</span></a>
+            </div>
+          </li>
+          <li class="plate reveal flex flex-col overflow-hidden">
+            <div class="border-b-[3px] border-ink bg-sun-soft">
+              <svg viewBox="0 0 200 120" class="block h-auto w-full" aria-hidden="true" focusable="false">
+                <path d="M30 56h100q-4 44-50 44T30 56Z" fill="#fff" class="stroke-ink" stroke-width="3"/>
+                <path d="M34 58q46-16 92 0" fill="#f7dc7a" class="stroke-ink" stroke-width="3"/>
+                <g fill="none" stroke-linecap="round"><path d="M62 46a7 7 0 1 1 5 9M90 44a7 7 0 1 1 5 9" class="stroke-ink" stroke-width="7"/><path d="M62 46a7 7 0 1 1 5 9M90 44a7 7 0 1 1 5 9" stroke="#ff8a5c" stroke-width="3.5"/></g>
+                <path d="M40 72q40 12 80 0" fill="none" class="stroke-flamingo" stroke-width="5"/>
+                <g class="stroke-ink" stroke-width="3"><rect x="140" y="58" width="40" height="26" rx="8" fill="#e9a24a"/><rect x="146" y="40" width="34" height="22" rx="8" fill="#f0c77d"/></g>
+                <path d="M150 70h24M152 50h20" stroke="#c9772c" stroke-width="2.5"/>
+                <g class="stroke-ink" stroke-width="2.5"><circle cx="160" cy="98" r="7" fill="#ff5f7e"/><circle cx="176" cy="96" r="6" fill="#9ccd3a"/><circle cx="144" cy="100" r="6" fill="#ffcc29"/></g>
+              </svg>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="text-xl font-bold">Shrimp and Grits Brunch</h3>
+              <p class="mt-1"><span class="price-tag">$16</span> <span class="text-ink-soft">a guest · from 20</span></p>
+              <p class="mt-3 text-ink-soft">Cheese grits, shrimp in tasso gravy, black-eyed pea cakes, biscuits and a fruit board.</p>
+              <a href="catering.html?package=grits-bar#quote" class="link-arrow mt-auto pt-4">Quote this<span class="sr-only">: Shrimp and Grits Brunch</span></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="quote" class="dots border-y-[3px] border-ink py-14 lg:py-20" aria-labelledby="quote-title">
+      <div class="wrap">
+        <div class="max-w-2xl" data-cat-hide-on-done>
+          <h2 id="quote-title" class="section-title reveal">Quote and check your date</h2>
+          <p class="lede reveal mt-3">The total updates as you go, to the cent. Send it and Sully calls you within a business day to hold the date.</p>
+        </div>
+
+        <div class="plate-flat mt-8 flex flex-wrap items-center justify-between gap-4 bg-sun-soft p-5" data-draft-banner hidden>
+          <p><span class="font-bold">You have a saved quote</span> from <span data-draft-when>today</span>. Pick up where you left off?</p>
+          <div class="flex gap-2"><button type="button" class="btn-gulf btn-sm" data-draft-restore>Restore it</button><button type="button" class="btn-white btn-sm" data-draft-discard>Start over</button></div>
+        </div>
+
+        <form class="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_23rem]" data-catering novalidate>
+          <div class="grid min-w-0 gap-8">
+            <fieldset class="plate p-5 sm:p-7">
+              <legend class="sr-only">The party</legend>
+              <h3 class="flex items-center gap-3 font-display text-2xl" aria-hidden="true"><span class="grid size-9 place-items-center rounded-full border-[3px] border-ink bg-sun text-base">1</span>The party</h3>
+              <div class="mt-5 max-w-xs">
+                <label for="cat-guests" class="label">Number of guests</label>
+                <input id="cat-guests" name="guests" type="text" inputmode="numeric" class="field" value="50" aria-describedby="cat-guests-hint cat-guests-error">
+                <p class="hint" id="cat-guests-hint">20 to 300.</p>
+                <p class="field-error" id="cat-guests-error" data-error="guests"></p>
+              </div>
+              <fieldset class="mt-6" aria-describedby="cat-package-error">
+                <legend class="label">Package</legend>
+                <div class="grid gap-3" data-packages></div>
+                <p class="mt-2 text-sm font-bold text-flamingo-deep" data-min-note hidden></p>
+                <p class="field-error" id="cat-package-error" data-error="package"></p>
+              </fieldset>
+              <fieldset class="mt-6">
+                <legend class="label">Add-ons <span class="font-normal text-ink-soft">(optional, per guest)</span></legend>
+                <div class="grid gap-2 sm:grid-cols-2" data-addons></div>
+              </fieldset>
+            </fieldset>
+
+            <fieldset class="plate p-5 sm:p-7">
+              <legend class="sr-only">Service and place</legend>
+              <h3 class="flex items-center gap-3 font-display text-2xl" aria-hidden="true"><span class="grid size-9 place-items-center rounded-full border-[3px] border-ink bg-flamingo text-base">2</span>Service and place</h3>
+              <fieldset class="mt-5" aria-describedby="cat-style-error">
+                <legend class="label">How should we serve it?</legend>
+                <div class="grid gap-3 sm:grid-cols-2" data-styles></div>
+                <p class="field-error" id="cat-style-error" data-error="style"></p>
+              </fieldset>
+              <div class="mt-5 grid gap-5 sm:grid-cols-2">
+                <div data-hours-wrap>
+                  <label for="cat-hours" class="label">Time at the window</label>
+                  <select id="cat-hours" name="hours" class="field"><option value="0">Two hours, included</option></select>
+                </div>
+                <div>
+                  <label for="cat-zip" class="label">Event ZIP code</label>
+                  <input id="cat-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" class="field" placeholder="32502" aria-describedby="cat-zip-note cat-zip-error">
+                  <p id="cat-zip-note" data-zip-note aria-live="polite"></p>
+                  <p class="field-error" id="cat-zip-error" data-error="zip"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="plate p-5 sm:p-7">
+              <legend class="sr-only">Date and time</legend>
+              <h3 class="flex items-center gap-3 font-display text-2xl" aria-hidden="true"><span class="grid size-9 place-items-center rounded-full border-[3px] border-ink bg-gulf-soft text-base">3</span>Date and time</h3>
+              <div class="mt-5 grid gap-5 sm:grid-cols-3">
+                <div>
+                  <label for="cat-date" class="label">Event date</label>
+                  <input id="cat-date" name="date" type="date" class="field" aria-describedby="cat-date-hint cat-date-error">
+                  <p class="field-error" id="cat-date-error" data-error="date"></p>
+                </div>
+                <div>
+                  <label for="cat-time" class="label">Start time</label>
+                  <select id="cat-time" name="time" class="field" aria-describedby="cat-time-error"><option value="">Choose a time</option></select>
+                  <p class="field-error" id="cat-time-error" data-error="time"></p>
+                </div>
+                <div>
+                  <label for="cat-kind" class="label">Kind of event</label>
+                  <select id="cat-kind" name="kind" class="field" aria-describedby="cat-kind-error"><option value="">Choose one</option></select>
+                  <p class="field-error" id="cat-kind-error" data-error="kind"></p>
+                </div>
+              </div>
+              <div class="hint mt-3" id="cat-date-hint">
+                <p>The earliest date we can take is <span class="font-bold text-ink" data-earliest>10 days from today</span>. We can’t cater on these dates:</p>
+                <ul class="mt-1 list-disc pl-5" data-blocked-dates><li>Holidays and the truck’s special events</li></ul>
+              </div>
+            </fieldset>
+
+            <fieldset class="plate p-5 sm:p-7">
+              <legend class="sr-only">Your details</legend>
+              <h3 class="flex items-center gap-3 font-display text-2xl" aria-hidden="true"><span class="grid size-9 place-items-center rounded-full border-[3px] border-ink bg-white text-base">4</span>Your details</h3>
+              <div class="mt-5 grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="cat-name" class="label">Your name</label>
+                  <input id="cat-name" name="name" type="text" class="field" autocomplete="name" aria-describedby="cat-name-error">
+                  <p class="field-error" id="cat-name-error" data-error="name"></p>
+                </div>
+                <div>
+                  <label for="cat-email" class="label">Email</label>
+                  <input id="cat-email" name="email" type="email" class="field" autocomplete="email" placeholder="you@example.com" aria-describedby="cat-email-error">
+                  <p class="field-error" id="cat-email-error" data-error="email"></p>
+                </div>
+                <div>
+                  <label for="cat-phone" class="label">Phone</label>
+                  <input id="cat-phone" name="phone" type="tel" class="field" autocomplete="tel" placeholder="(850) 555-0123" aria-describedby="cat-phone-error">
+                  <p class="field-error" id="cat-phone-error" data-error="phone"></p>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="cat-notes" class="label">Anything else? <span class="font-normal text-ink-soft">(optional)</span></label>
+                  <textarea id="cat-notes" name="notes" rows="4" class="field" placeholder="Venue, parking for a 22-foot truck, dietary needs, the bride’s favorite taco"></textarea>
+                </div>
+              </div>
+              <p class="mt-5 text-sm text-ink-soft" data-draft-status hidden></p>
+            </fieldset>
+          </div>
+
+          <aside class="plate on-dark grid gap-4 bg-ink p-5 sm:p-6 lg:sticky lg:top-32" aria-labelledby="qsum-title" data-back-to-top-hide>
+            <h3 id="qsum-title" class="font-display text-2xl text-sun">Your quote</h3>
+            <p class="text-foam"><span class="font-bold text-white" data-q-package>Gulf Taco Bar</span><br><span data-q-guests>50 guests × $18.00</span></p>
+            <dl class="grid gap-2 text-white">
+              <div class="flex justify-between gap-4"><dt>Food</dt><dd data-q-food>$900.00</dd></div>
+              <div class="flex justify-between gap-4" data-q-min-row><dt data-q-min-label>Top-up to the food minimum</dt><dd class="shrink-0" data-q-min>$600.00</dd></div>
+              <div class="flex justify-between gap-4"><dt data-q-fee-label>Truck on site service</dt><dd data-q-fee>$300.00</dd></div>
+              <div class="flex justify-between gap-4" data-q-extra-row hidden><dt data-q-extra-label>Extra time</dt><dd data-q-extra>$0.00</dd></div>
+              <div class="flex justify-between gap-4"><dt data-q-travel-label>Travel</dt><dd class="shrink-0" data-q-travel>Add your ZIP</dd></div>
+              <div class="flex justify-between gap-4"><dt>Sales tax (7.5%)</dt><dd data-q-tax>$135.00</dd></div>
+              <div class="mt-2 flex justify-between gap-4 border-t-2 border-white/25 pt-3 text-xl"><dt class="font-display text-sun">Total</dt><dd class="font-display text-sun" data-q-total aria-live="polite">$1,935.00</dd></div>
+            </dl>
+            <p class="text-sm text-foam" data-q-per-head>$38.70 a guest, all in</p>
+            <p class="rounded-xl border-2 border-sun/60 p-3 text-sm text-foam">A <span class="font-bold text-white" data-q-deposit>$483.75</span> deposit (25%) holds the date once we confirm it. The rest is due a week before.</p>
+            <button type="submit" class="btn-sun w-full">Send my inquiry</button>
+            <p class="text-sm text-foam">We check the date and call you. Nothing is booked or charged until you say yes.</p>
+          </aside>
+        </form>
+
+        <div class="plate mx-auto max-w-2xl overflow-hidden" data-cat-success hidden>
+          <div aria-hidden="true" class="awning h-5 border-b-[3px] border-ink"></div>
+          <div class="p-6 sm:p-9">
+            <p class="sticker -rotate-2">Inquiry received</p>
+            <h2 class="display mt-5 text-[clamp(1.8rem,4vw,2.5rem)]" tabindex="-1" data-cat-success-title>Thanks, <span data-cat-name>friend</span>. Your reference is <span class="text-flamingo-deep" data-cat-ref>MMC-0000</span>.</h2>
+            <p class="mt-4 text-lg"><span data-cat-summary>Your party</span> on <strong data-cat-date>your date</strong>.</p>
+            <p class="mt-2 text-lg">Quoted total <strong data-cat-total>$0.00</strong>, with a <strong data-cat-deposit>$0.00</strong> deposit to hold the date.</p>
+            <h3 class="mt-8 font-display text-xl">What happens next</h3>
+            <ol class="mt-3 grid gap-3">
+              <li class="flex gap-3"><span class="grid size-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-sun font-bold" aria-hidden="true">1</span><span><span data-cat-contact>Sully</span> checks the date and calls you within one business day.</span></li>
+              <li class="flex gap-3"><span class="grid size-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-sun font-bold" aria-hidden="true">2</span><span>We email a written quote and the menu, with parking notes for the truck.</span></li>
+              <li class="flex gap-3"><span class="grid size-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-sun font-bold" aria-hidden="true">3</span><span>The deposit holds the date. Final headcount is due seven days before.</span></li>
+            </ol>
+            <a href="index.html" class="btn-white mt-8">Back to the home page</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-14 lg:py-20" aria-labelledby="cfaq-title">
+      <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.5fr]">
+        <div class="reveal">
+          <h2 id="cfaq-title" class="section-title">Catering questions</h2>
+          <p class="lede mt-3">More on the <a class="link" href="contact.html#faq">contact page</a>, or call the catering line at <a class="link" href="tel:+18505550186">(850) 555-0186</a>.</p>
+        </div>
+        <div class="reveal">
+          <details class="faq-item"><summary class="faq-q">How much room does the truck need?<span class="faq-icon" aria-hidden="true"></span></summary><p class="pb-5 text-ink-soft">A level spot 30 feet long and 12 feet tall, within 50 feet of where people gather. We bring our own generator, so no outlet is needed.</p></details>
+          <details class="faq-item"><summary class="faq-q">What does the food minimum mean?<span class="faq-icon" aria-hidden="true"></span></summary><p class="pb-5 text-ink-soft">With the truck on site, the food has to come to $1,500 before fees; for drop-off it’s $450. A smaller party pays the difference as a top-up, shown on the quote.</p></details>
+          <details class="faq-item"><summary class="faq-q">Can you handle allergies and diets?<span class="faq-icon" aria-hidden="true"></span></summary><p class="pb-5 text-ink-soft">Yes. Every pan is labeled for gluten-free and vegetarian, and pea cakes stand in for seafood for anyone who needs it. Shellfish is everywhere in our kitchen, so tell us about allergies early.</p></details>
+          <details class="faq-item"><summary class="faq-q">Do you cater on holidays?<span class="faq-icon" aria-hidden="true"></span></summary><p class="pb-5 text-ink-soft">Not on Thanksgiving, Christmas Eve, Christmas Day, New Year’s Day or Easter Sunday, or on days the truck is booked for a special event. The quote builder warns you about those dates.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="on-dark mt-auto bg-ink-deep">
+    <div aria-hidden="true" class="awning h-5 border-y-[3px] border-ink"></div>
+    <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-3"><svg viewBox="0 0 48 48" class="size-12 shrink-0" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21.5" class="fill-sun stroke-ink" stroke-width="3"/><path d="M30 8a15 15 0 1 0 9 22A12 12 0 0 1 30 8Z" fill="#fff" class="stroke-ink" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 33q7-8 18-6 5 1 8 4-4 3-9 3-10 1-17-1Z" class="fill-gulf stroke-ink" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 33l-4-5 1 9Z" class="fill-gulf stroke-ink" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="30.5" r="1.4" class="fill-ink"/><path d="M14 31l4-3" class="stroke-flamingo" stroke-width="2" stroke-linecap="round"/></svg><span class="font-display text-2xl text-white">Mullet Moon</span></a>
+        <p class="mt-4 max-w-xs text-foam">Gulf Coast street food from a teal truck with a pink awning. Tuesday to Sunday around Pensacola, and catering anywhere from Molino to Navarre.</p>
+        <p class="mt-4 text-sm text-foam"><span class="status" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text>See today’s stop on the schedule</span></span></p>
+      </div>
+      <nav aria-label="Footer">
+        <h2 class="footer-heading">Eat</h2>
+        <ul class="mt-4 space-y-2">
+          <li><a href="schedule.html" class="footer-link">Find the truck</a></li>
+          <li><a href="schedule.html#events" class="footer-link">Special events</a></li>
+          <li><a href="menu.html" class="footer-link">Menu</a></li>
+          <li><a href="order.html" class="footer-link">Order ahead</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="More">
+        <h2 class="footer-heading">More</h2>
+        <ul class="mt-4 space-y-2">
+          <li><a href="catering.html" class="footer-link">Catering</a></li>
+          <li><a href="about.html" class="footer-link">About the crew</a></li>
+          <li><a href="reviews.html" class="footer-link">Reviews and press</a></li>
+          <li><a href="contact.html" class="footer-link">Contact and FAQ</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-heading">Call or write</h2>
+        <p class="mt-4 text-sm leading-relaxed"><a href="tel:+18505550184" class="footer-link font-semibold text-white">(850) 555-0184</a> · truck line<br><a href="tel:+18505550186" class="footer-link font-semibold text-white">(850) 555-0186</a> · catering<br><a href="mailto:hello@mulletmoon.example" class="footer-link">hello@mulletmoon.example</a></p>
+        <address class="mt-4 text-sm not-italic leading-relaxed text-foam">Commissary and mail (no walk-up window)<br>3410 Barrancas Ave<br>Pensacola, FL 32507</address>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="wrap flex flex-col gap-2 py-6 text-sm text-foam sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; <span data-year>2026</span> Mullet Moon. A fictional food truck from a Freeframe template.</p>
+        <p>Times are Central (Pensacola).</p>
+      </div>
+    </div>
+  </footer>
+  <div class="toast" data-toast aria-hidden="true" hidden><svg viewBox="0 0 24 24" class="size-5 shrink-0 text-sun" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span data-toast-text></span></div>
+  <div class="sr-only" role="status" aria-live="polite" data-toast-live></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

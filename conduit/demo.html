@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book a demo · Conduit</title>
+    <meta name="description" content="Book a 30-minute Conduit demo with a customer engineer in Medford, Oregon. Pick a time in Pacific time, shown in your own time zone too." />
+    <meta name="theme-color" content="#07110d" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Conduit" />
+    <meta property="og:title" content="Book a demo · Conduit" />
+    <meta property="og:description" content="Book a 30-minute Conduit demo with a customer engineer in Medford, Oregon. Pick a time in Pacific time, shown in your own time zone too." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400..800&amp;family=Inconsolata:wght@400..700&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=window.localStorage.getItem('conduit:theme')}catch(e){}if(t==='light')d.classList.add('light')})();</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body class="flex min-h-screen flex-col ">
+    <a href="#main" class="sr-only z-[60] rounded bg-copper px-4 py-3 font-semibold text-on-copper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-line bg-board/90 backdrop-blur transition-shadow [&.is-scrolled]:shadow-[0_10px_30px_rgb(0_0_0/.28)]">
+      <div class="wrap flex min-h-16 items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Conduit home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="var(--color-board-3)" stroke="var(--color-copper)" stroke-width="1.5"/><path d="M7 21h5l7-10h6" fill="none" stroke="var(--color-copper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="21" r="2.7" fill="var(--color-volt)"/><circle cx="25" cy="11" r="2.7" fill="var(--color-volt)"/></svg><span class="text-[1.4rem] font-extrabold tracking-[-0.02em]">Conduit</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="product.html">Product</a></li>
+            <li><a class="nav-link" href="integrations.html">Integrations</a></li>
+            <li><a class="nav-link" href="templates.html">Templates</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Light theme" class="grid size-11 place-items-center rounded border border-line-strong bg-board-2 text-fg transition hover:border-copper hover:text-copper">
+            <svg data-icon-sun viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+            <svg data-icon-moon viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </button>
+          <a href="demo.html" class="btn-copper btn-sm hidden sm:inline-flex">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center rounded border border-line-strong bg-board-2 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.25rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="product.html">Product<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="integrations.html">Integrations<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="templates.html">Templates<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="pricing.html">Pricing<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="changelog.html">Changelog<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="company.html">Company<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="security.html">Security<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+        </ul>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <a href="demo.html" class="btn-copper w-full">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <a href="pricing.html" class="btn-ghost w-full">Start free on Starter</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="flex-1">
+      <section class="relative border-b border-line">
+        <div class="vias pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,#000,transparent)]" aria-hidden="true"></div>
+        <div class="wrap relative pt-12 pb-10 sm:pt-16">
+          <p class="silk">D1 · Book a demo</p>
+          <h1 class="h-page mt-5 max-w-3xl">Thirty minutes, your process, a working workflow.</h1>
+          <p class="lead mt-5 max-w-2xl">Pick a time, tell us what you’d like to automate, and a customer engineer will bring a workflow built on sample data like yours.</p>
+        </div>
+      </section>
+
+      <section class="py-12 sm:py-16">
+        <div class="wrap grid gap-10 lg:grid-cols-12">
+          <div class="min-w-0 lg:col-span-8">
+            <form class="panel p-5 sm:p-8" data-demo-form aria-labelledby="form-title">
+              <h2 id="form-title" class="text-2xl font-bold">Request a demo</h2>
+              <p class="mt-2 rounded border border-copper/50 bg-copper-soft p-3 text-[15px]" data-context-note hidden></p>
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded border border-line bg-board-3 px-3 py-2 text-sm" data-draft-note hidden><span data-draft-text>We kept your draft from last time.</span><button type="button" class="font-semibold text-copper underline underline-offset-4" data-draft-clear>Clear the form</button></div>
+
+              <fieldset class="mt-7">
+                <legend class="text-lg font-bold">1. Pick a time</legend>
+                <p class="mt-1 text-sm text-subtle" data-zone-note>Times are Pacific (Medford, Oregon).</p>
+                <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" data-slots></div>
+                <input type="hidden" name="slot" />
+                <p class="mt-3 font-mono text-[14px] text-muted" aria-live="polite" data-slot-chosen>No time picked yet.</p>
+                <p id="d-slot-error" class="field-error" hidden></p>
+              </fieldset>
+
+              <fieldset class="mt-8">
+                <legend class="text-lg font-bold">2. About you</legend>
+                <div class="mt-4 grid gap-5 sm:grid-cols-2">
+                  <div><label for="d-first" class="field-label">First name</label><input id="d-first" name="first" class="field" autocomplete="given-name" required data-error="Please tell us your first name." aria-describedby="d-first-error" /><p id="d-first-error" class="field-error" hidden></p></div>
+                  <div><label for="d-last" class="field-label">Last name</label><input id="d-last" name="last" class="field" autocomplete="family-name" required data-error="Please tell us your last name." aria-describedby="d-last-error" /><p id="d-last-error" class="field-error" hidden></p></div>
+                  <div><label for="d-email" class="field-label">Work email</label><input id="d-email" name="email" type="email" class="field" autocomplete="email" placeholder="name@company.example" required data-error="We need an email to send the calendar invite." aria-describedby="d-email-error" /><p id="d-email-error" class="field-error" hidden></p></div>
+                  <div><label for="d-company" class="field-label">Company</label><input id="d-company" name="company" class="field" autocomplete="organization" required data-error="Which company is this for?" aria-describedby="d-company-error" /><p id="d-company-error" class="field-error" hidden></p></div>
+                  <div class="sm:col-span-2"><label for="d-size" class="field-label">Team size</label><select id="d-size" name="size" class="field" required data-error="Choose your team size." aria-describedby="d-size-error"><option value="">Choose one</option><option value="s1">1–10 people</option><option value="s2">11–50 people</option><option value="s3">51–250 people</option><option value="s4">251 or more</option></select><p id="d-size-error" class="field-error" hidden></p></div>
+                </div>
+              </fieldset>
+
+              <fieldset class="mt-8" aria-describedby="d-uses-error">
+                <legend class="text-lg font-bold">3. What would you automate first?</legend>
+                <div class="mt-4 grid gap-2 sm:grid-cols-3">
+                  <label class="opt"><input type="checkbox" name="uses" value="support" data-group data-group-required data-error="Choose at least one area." data-error-id="d-uses-error" /> Support</label>
+                  <label class="opt"><input type="checkbox" name="uses" value="sales" /> Sales</label>
+                  <label class="opt"><input type="checkbox" name="uses" value="finance" /> Finance</label>
+                  <label class="opt"><input type="checkbox" name="uses" value="ops" /> Operations</label>
+                  <label class="opt"><input type="checkbox" name="uses" value="eng" /> Engineering</label>
+                  <label class="opt"><input type="checkbox" name="uses" value="people" /> People</label>
+                </div>
+                <p id="d-uses-error" class="field-error" hidden></p>
+                <div class="mt-5"><label for="d-message" class="field-label">Anything we should know? <span class="font-normal text-subtle">(optional)</span></label><textarea id="d-message" name="message" rows="4" maxlength="600" class="field" placeholder="The tools you use, the process you’d like to hand off, what worries you about it." aria-describedby="d-message-count"></textarea><p id="d-message-count" class="field-hint" data-count-chars>600 characters left</p></div>
+              </fieldset>
+
+              <p class="mt-6 rounded border border-danger/60 p-3 text-sm font-semibold text-danger" role="alert" data-form-summary hidden></p>
+              <div class="mt-6 flex flex-wrap items-center gap-4">
+                <button type="submit" class="btn-copper">Book my demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></button>
+                <p class="text-sm text-subtle">We’ll only use your details to set up this call.</p>
+              </div>
+            </form>
+
+            <div class="brackets panel p-6 sm:p-8" data-demo-done hidden>
+              <p class="silk">Booked</p>
+              <h2 class="mt-3 text-3xl font-bold" data-dd-heading>You’re booked.</h2>
+              <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+                <div class="rounded border border-line bg-board-3 p-4"><dt class="label">When</dt><dd class="mt-1 font-semibold" data-dd-when></dd><dd class="mt-1 text-sm text-muted" data-dd-local></dd></div>
+                <div class="rounded border border-line bg-board-3 p-4"><dt class="label">Reference</dt><dd class="mt-1 font-mono text-xl font-bold text-copper" data-dd-ref>CD-000000</dd><dd class="mt-1 text-sm text-muted">Quote it if you need to move the call.</dd></div>
+              </dl>
+              <h3 class="mt-7 text-lg font-bold">What happens next</h3>
+              <ol class="mt-3 grid gap-3">
+                <li class="flex gap-3"><span class="font-mono text-copper">1</span><span>A calendar invite with a video link goes to <strong data-dd-email></strong> within the hour.</span></li>
+                <li class="flex gap-3"><span class="font-mono text-copper">2</span><span data-dd-uses>We’ll bring a few workflows from the gallery.</span></li>
+                <li class="flex gap-3"><span class="font-mono text-copper">3</span><span>After the call, you get a Team workspace for 14 days with the workflow we built together.</span></li>
+              </ol>
+              <p class="mt-6 text-sm text-subtle">Need to change something? Call <a class="link" href="tel:+15415550191">(541) 555-0191</a> or reply to the invite at <span data-dd-email></span>.</p>
+            </div>
+          </div>
+
+          <aside class="grid content-start gap-4 lg:col-span-4" aria-label="About the demo">
+            <div class="panel p-5">
+              <h2 class="text-lg font-bold">In the 30 minutes</h2>
+              <ul class="mt-3 grid gap-2.5 text-[15px]">
+                <li class="flex gap-2.5"><span class="mt-2 size-1.5 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span>Your process, drawn on the canvas</li>
+                <li class="flex gap-2.5"><span class="mt-2 size-1.5 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span>A test run on sample data, with the approval step</li>
+                <li class="flex gap-2.5"><span class="mt-2 size-1.5 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span>Guardrails, retention and what we store</li>
+                <li class="flex gap-2.5"><span class="mt-2 size-1.5 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span>An estimate of your monthly steps</li>
+              </ul>
+            </div>
+            <div class="term p-5">
+              <p class="t-dim">Who you’ll talk to</p>
+              <p class="mt-2">Marisa Whitlow <span class="t-dim">· customer engineering</span></p>
+              <p>or someone on her team in Medford.</p>
+              <p class="mt-3 t-dim">Prefer to call?</p>
+              <p><a class="t-cu underline underline-offset-4" href="tel:+15415550191">(541) 555-0191</a> <span class="t-dim">· sales</span></p>
+              <p><a class="t-cu underline underline-offset-4" href="mailto:sales@conduit.example">sales@conduit.example</a></p>
+            </div>
+            <div class="panel p-5">
+              <h2 class="text-lg font-bold">Security questions first?</h2>
+              <p class="mt-2 text-[15px] leading-relaxed text-muted">Our security packet and answers to the usual questionnaire are ready before the call.</p>
+              <a href="security.html" class="link mt-3 inline-flex items-center gap-1.5 text-[15px]">Security and trust <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t border-line bg-board-2">
+      <div class="wrap grid gap-10 py-14 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Conduit home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="var(--color-board-3)" stroke="var(--color-copper)" stroke-width="1.5"/><path d="M7 21h5l7-10h6" fill="none" stroke="var(--color-copper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="21" r="2.7" fill="var(--color-volt)"/><circle cx="25" cy="11" r="2.7" fill="var(--color-volt)"/></svg><span class="text-[1.4rem] font-extrabold tracking-[-0.02em]">Conduit</span></a>
+          <p class="mt-4 max-w-sm leading-relaxed text-muted">Workflow automation with AI agent steps, tool calls and human approvals, from Switchyard Labs in Medford, Oregon.</p>
+          <a href="changelog.html#status" class="mt-5 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[13px] text-muted hover:border-volt hover:text-fg"><span class="relative grid size-2.5 place-items-center"><span class="pulse absolute size-2.5 rounded-full bg-volt/50"></span><span class="size-2 rounded-full bg-volt"></span></span><span data-status-pill>All systems operational</span></a>
+        </div>
+        <nav class="md:col-span-2" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="foot-link" href="product.html">Product tour</a></li>
+            <li><a class="foot-link" href="integrations.html">Integrations</a></li>
+            <li><a class="foot-link" href="templates.html">Templates</a></li>
+            <li><a class="foot-link" href="pricing.html">Pricing</a></li>
+            <li><a class="foot-link" href="changelog.html">Changelog</a></li>
+          </ul>
+        </nav>
+        <nav class="md:col-span-2" aria-label="Company">
+          <h2 class="label">Company</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="foot-link" href="company.html">About us</a></li>
+            <li><a class="foot-link" href="company.html#careers">Careers</a></li>
+            <li><a class="foot-link" href="security.html">Security and trust</a></li>
+            <li><a class="foot-link" href="changelog.html#status">Status</a></li>
+            <li><a class="foot-link" href="demo.html">Book a demo</a></li>
+          </ul>
+        </nav>
+        <div class="md:col-span-4">
+          <h2 class="label">Switchyard Labs</h2>
+          <address class="mt-4 text-[15px] leading-relaxed text-muted not-italic">33 N Central Ave, Suite 210<br />Medford, OR 97501</address>
+          <ul class="mt-3 grid gap-1.5 text-[15px]">
+            <li><a class="foot-link" href="tel:+15415550190">(541) 555-0190</a> <span class="text-subtle">main</span></li>
+            <li><a class="foot-link" href="mailto:hello@conduit.example">hello@conduit.example</a></li>
+            <li><a class="foot-link" href="mailto:security@conduit.example">security@conduit.example</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-line">
+        <div class="wrap flex flex-col gap-2 py-6 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Switchyard Labs, Inc. Conduit is a fictional product; its company, customers and people are made up.</p>
+          <p class="font-mono text-[13px]">Made in Medford, Oregon · Pacific time</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

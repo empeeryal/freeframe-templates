@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact and FAQ — Mullet Moon</title>
+  <meta name="description" content="Call, text or email the Mullet Moon food truck in Pensacola, FL, with answers about the schedule, ordering ahead, allergies, catering and private events.">
+  <meta name="theme-color" content="#00736b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mullet Moon">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Contact and FAQ — Mullet Moon">
+  <meta property="og:description" content="Call, text or email the Mullet Moon food truck in Pensacola, FL, with answers about the schedule, ordering ahead, allergies, catering and private events.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Signika:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="flex min-h-screen flex-col">
+  <a href="#main" class="sr-only z-[60] rounded-xl border-[3px] border-ink bg-sun px-5 py-3 font-display text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+  <header id="site-header" class="site-header">
+    <div class="topbar">
+      <div class="wrap flex min-h-9 items-center justify-between gap-4 py-1">
+        <p class="status min-w-0" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text class="truncate">Tue–Sun around Pensacola · see today’s stop</span></p>
+        <a href="tel:+18505550184" class="hidden shrink-0 items-center gap-2 font-semibold text-white hover:text-sun sm:flex"><svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>(850) 555-0184</a>
+      </div>
+    </div>
+    <div class="wrap flex h-[4.5rem] items-center justify-between gap-3">
+      <a href="index.html" class="flex min-w-0 items-center gap-3">
+        <svg viewBox="0 0 48 48" class="size-12 shrink-0" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21.5" class="fill-sun stroke-ink" stroke-width="3"/><path d="M30 8a15 15 0 1 0 9 22A12 12 0 0 1 30 8Z" fill="#fff" class="stroke-ink" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 33q7-8 18-6 5 1 8 4-4 3-9 3-10 1-17-1Z" class="fill-gulf stroke-ink" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 33l-4-5 1 9Z" class="fill-gulf stroke-ink" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="30.5" r="1.4" class="fill-ink"/><path d="M14 31l4-3" class="stroke-flamingo" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="flex min-w-0 flex-col leading-none"><span class="font-display text-[1.45rem] sm:text-[1.65rem]">Mullet Moon</span><span class="mt-1 hidden truncate text-[0.72rem] font-bold uppercase tracking-[0.18em] text-ink-soft min-[420px]:block">Gulf Coast food truck · Pensacola</span></span>
+      </a>
+      <nav aria-label="Main" class="hidden xl:block">
+        <ul class="flex items-center gap-0.5">
+          <li><a href="schedule.html" class="nav-link">Find the truck</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="order.html" class="nav-link">Order ahead</a></li>
+          <li><a href="catering.html" class="nav-link">Catering</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+          <li><a href="contact.html" class="nav-link" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex shrink-0 items-center gap-3">
+        <a href="order.html" class="icon-btn" data-cart-link aria-label="Your order, 0 items"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12.5H6.2Z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg><span class="cart-count" data-cart-count hidden>0</span></a>
+        <a href="order.html" class="btn-pink btn-sm hidden sm:inline-flex">Order ahead</a>
+        <button id="menu-toggle" type="button" class="icon-btn xl:hidden" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="sr-only">Menu</span>
+          <svg data-icon-open viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11"/></svg><svg data-icon-close viewBox="0 0 24 24" class="hidden size-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" hidden class="mobile-menu xl:hidden">
+      <nav aria-label="Mobile" class="wrap pb-10 pt-2">
+        <ul>
+          <li><a href="schedule.html" class="mobile-link">Find the truck<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="menu.html" class="mobile-link">Menu<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="order.html" class="mobile-link">Order ahead<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="catering.html" class="mobile-link">Catering<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="about.html" class="mobile-link">About<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="reviews.html" class="mobile-link">Reviews<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="contact.html" class="mobile-link" aria-current="page">Contact<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+        </ul>
+        <a href="order.html" class="btn-pink mt-8 w-full">Order ahead</a>
+        <p class="mt-6 flex items-center gap-2 text-ink-soft"><svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><a class="link" href="tel:+18505550184">(850) 555-0184</a></p>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="flex-1">
+    <section class="border-b-[3px] border-ink bg-sun" aria-labelledby="page-title">
+      <div class="wrap py-12 lg:py-16">
+        <div class="reveal max-w-3xl">
+          <p class="eyebrow">Call, text or write</p>
+          <h1 id="page-title" class="display mt-5 text-[clamp(2.4rem,5.8vw,4.3rem)]">Contact and FAQ</h1>
+          <p class="mt-4 text-lg">The fastest way to reach us is the truck line during service. For parties and private events, the catering line goes straight to Sully.</p>
+        </div>
+        <ul class="mt-10 grid gap-5 md:grid-cols-3">
+          <li class="plate reveal p-6">
+            <h2 class="font-display text-xl">Truck line</h2>
+            <p class="mt-2"><a class="link text-xl" href="tel:+18505550184">(850) 555-0184</a></p>
+            <p class="mt-2 text-ink-soft">Call or text during service, Tuesday to Sunday. Running late for a pickup? Call this one.</p>
+          </li>
+          <li class="plate reveal p-6">
+            <h2 class="font-display text-xl">Catering line</h2>
+            <p class="mt-2"><a class="link text-xl" href="tel:+18505550186">(850) 555-0186</a></p>
+            <p class="mt-2 text-ink-soft">Sully answers Monday to Friday, 9am to 5pm. Leave a message after hours.</p>
+          </li>
+          <li class="plate reveal p-6">
+            <h2 class="font-display text-xl">Email</h2>
+            <p class="mt-2"><a class="link text-xl break-all" href="mailto:hello@mulletmoon.example">hello@mulletmoon.example</a></p>
+            <p class="mt-2 text-ink-soft">For press, lost and found, and everything that can wait a day.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="py-14 lg:py-20" aria-labelledby="write-title">
+      <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+        <div class="reveal grid content-start gap-6">
+          <div class="plate on-dark bg-ink p-6">
+            <h2 class="font-display text-xl text-sun">Right now</h2>
+            <p class="mt-3 text-lg text-white"><span class="status" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text>See today’s stop on the schedule</span></span></p>
+            <a href="schedule.html" class="link-arrow mt-4">Weekly schedule</a>
+          </div>
+          <div class="plate p-6">
+            <h2 class="font-display text-xl">Commissary</h2>
+            <address class="mt-3 not-italic">Mullet Moon<br>3410 Barrancas Ave<br>Pensacola, FL 32507</address>
+            <p class="mt-3 text-ink-soft">This is where we prep, smoke the mullet and park overnight. There’s no walk-up window here: come find the truck instead. Mail and catering tastings by appointment.</p>
+          </div>
+        </div>
+        <div class="reveal plate p-6 sm:p-8">
+          <h2 id="write-title" class="section-title text-[clamp(1.8rem,3.6vw,2.4rem)]">Send us a note</h2>
+          <form class="mt-6 grid gap-5 sm:grid-cols-2" data-contact-form novalidate>
+            <div>
+              <label for="c-name" class="label">Name</label>
+              <input id="c-name" name="name" type="text" class="field" autocomplete="name" aria-describedby="c-name-error">
+              <p class="field-error" id="c-name-error" data-error="name"></p>
+            </div>
+            <div>
+              <label for="c-email" class="label">Email</label>
+              <input id="c-email" name="email" type="email" class="field" autocomplete="email" placeholder="you@example.com" aria-describedby="c-email-error">
+              <p class="field-error" id="c-email-error" data-error="email"></p>
+            </div>
+            <div>
+              <label for="c-phone" class="label">Phone <span class="font-normal text-ink-soft">(optional)</span></label>
+              <input id="c-phone" name="phone" type="tel" class="field" autocomplete="tel" placeholder="(850) 555-0123" aria-describedby="c-phone-error">
+              <p class="field-error" id="c-phone-error" data-error="phone"></p>
+            </div>
+            <div>
+              <label for="c-topic" class="label">Topic</label>
+              <select id="c-topic" name="topic" class="field">
+                <option value="general">A question</option>
+                <option value="private">A private event</option>
+                <option value="feedback">Feedback on a meal</option>
+                <option value="press">Press</option>
+                <option value="lost">Lost and found</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="c-message" class="label">Message</label>
+              <textarea id="c-message" name="message" rows="5" class="field" aria-describedby="c-message-error"></textarea>
+              <p class="field-error" id="c-message-error" data-error="message"></p>
+            </div>
+            <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
+              <button type="submit" class="btn-pink">Send message</button>
+              <p class="text-sm text-ink-soft">For catering, the <a class="link" href="catering.html#quote">quote builder</a> gets you a price straight away.</p>
+            </div>
+          </form>
+          <div class="mt-6" data-contact-success hidden>
+            <p class="sticker -rotate-2">Message received</p>
+            <h3 class="display mt-5 text-[clamp(1.6rem,3.4vw,2.2rem)]" tabindex="-1" data-contact-success-title>Thanks, <span data-contact-name>friend</span>.</h3>
+            <p class="mt-3 text-lg">Your reference is <strong data-contact-ref>MM-0000</strong>. Arlette or Sully will write back within two days. If it’s about an order today, call the truck line instead: <a class="link" href="tel:+18505550184">(850) 555-0184</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="dots border-t-[3px] border-ink py-14 lg:py-20" aria-labelledby="faq-title">
+      <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+        <div class="reveal">
+          <h2 id="faq-title" class="section-title">Questions we get at the window</h2>
+          <p class="lede mt-3">If it’s not here, ask Rocío. She knows.</p>
+        </div>
+        <div class="reveal plate px-5 sm:px-7">
+          <details class="faq-item"><summary class="faq-q">How do I know where the truck is today?<span class="faq-icon" aria-hidden="true"></span></summary><p class="pb-5 text-ink-soft">The bar at the top of every page says where we are, worked out from the weekly schedule. The <a class="link" href="schedule.html">schedule page</a> has every stop, a map and calendar buttons.</p></details>
+          <details class="faq-item"><summary class="faq-q">What if it rains?<span class="faq-icon" aria-hidden="true"></span></summary><p class="pb-5 text-ink-soft">We serve in the rain. Lightning, high wind or a named storm sends us home, and we post it here by 9am.</p></details>
+          <details class="faq-item"><summary class="faq-q">How does ordering ahead work?<span class="faq-icon" aria-hidden="true"></span></summary><p class="pb-5 text-ink-soft">Pick today’s stop or the next one, choose a pickup time and place the order. We start cooking 15 minutes before your time. You pay at the window.</p></details>
+          <details class="faq-item"><summary class="faq-q">Do you have gluten-free and vegetarian food?<span class="faq-icon" aria-hidden="true"></span></summary><p class="pb-5 text-ink-soft">Yes, and the <a class="link" href="menu.html?diet=gf">menu filters</a> show them. Tacos are gluten-free on corn tortillas, and the pea cake bowl is both. It’s a small kitchen with shellfish and wheat everywhere, so tell us about allergies.</p></details>
+          <details class="faq-item"><summary class="faq-q">Why “Mullet Moon”?<span class="faq-icon" aria-hidden="true"></span></summary><p class="pb-5 text-ink-soft">Mullet run in the fall under the full moon, and Arlette’s family fished them for three generations. Also, it fit on the side of the truck.</p></details>
+          <details class="faq-item"><summary class="faq-q">Can I bring my dog?<span class="faq-icon" aria-hidden="true"></span></summary><p class="pb-5 text-ink-soft">Please do. There’s a water bowl under the menu board and a plain grilled shrimp for good dogs who sit.</p></details>
+          <details class="faq-item"><summary class="faq-q">Do you take cards?<span class="faq-icon" aria-hidden="true"></span></summary><p class="pb-5 text-ink-soft">Cards, tap to pay and cash. No checks, but we will take a good story.</p></details>
+          <details class="faq-item"><summary class="faq-q">Can the truck come to a private event?<span class="faq-icon" aria-hidden="true"></span></summary><p class="pb-5 text-ink-soft">Yes, for 20 to 300 guests, booked at least 10 days ahead. The <a class="link" href="catering.html">catering page</a> prices it to the cent and checks your date.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="on-dark mt-auto bg-ink-deep">
+    <div aria-hidden="true" class="awning h-5 border-y-[3px] border-ink"></div>
+    <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-3"><svg viewBox="0 0 48 48" class="size-12 shrink-0" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21.5" class="fill-sun stroke-ink" stroke-width="3"/><path d="M30 8a15 15 0 1 0 9 22A12 12 0 0 1 30 8Z" fill="#fff" class="stroke-ink" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 33q7-8 18-6 5 1 8 4-4 3-9 3-10 1-17-1Z" class="fill-gulf stroke-ink" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 33l-4-5 1 9Z" class="fill-gulf stroke-ink" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="30.5" r="1.4" class="fill-ink"/><path d="M14 31l4-3" class="stroke-flamingo" stroke-width="2" stroke-linecap="round"/></svg><span class="font-display text-2xl text-white">Mullet Moon</span></a>
+        <p class="mt-4 max-w-xs text-foam">Gulf Coast street food from a teal truck with a pink awning. Tuesday to Sunday around Pensacola, and catering anywhere from Molino to Navarre.</p>
+        <p class="mt-4 text-sm text-foam"><span class="status" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text>See today’s stop on the schedule</span></span></p>
+      </div>
+      <nav aria-label="Footer">
+        <h2 class="footer-heading">Eat</h2>
+        <ul class="mt-4 space-y-2">
+          <li><a href="schedule.html" class="footer-link">Find the truck</a></li>
+          <li><a href="schedule.html#events" class="footer-link">Special events</a></li>
+          <li><a href="menu.html" class="footer-link">Menu</a></li>
+          <li><a href="order.html" class="footer-link">Order ahead</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="More">
+        <h2 class="footer-heading">More</h2>
+        <ul class="mt-4 space-y-2">
+          <li><a href="catering.html" class="footer-link">Catering</a></li>
+          <li><a href="about.html" class="footer-link">About the crew</a></li>
+          <li><a href="reviews.html" class="footer-link">Reviews and press</a></li>
+          <li><a href="contact.html" class="footer-link">Contact and FAQ</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-heading">Call or write</h2>
+        <p class="mt-4 text-sm leading-relaxed"><a href="tel:+18505550184" class="footer-link font-semibold text-white">(850) 555-0184</a> · truck line<br><a href="tel:+18505550186" class="footer-link font-semibold text-white">(850) 555-0186</a> · catering<br><a href="mailto:hello@mulletmoon.example" class="footer-link">hello@mulletmoon.example</a></p>
+        <address class="mt-4 text-sm not-italic leading-relaxed text-foam">Commissary and mail (no walk-up window)<br>3410 Barrancas Ave<br>Pensacola, FL 32507</address>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="wrap flex flex-col gap-2 py-6 text-sm text-foam sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; <span data-year>2026</span> Mullet Moon. A fictional food truck from a Freeframe template.</p>
+        <p>Times are Central (Pensacola).</p>
+      </div>
+    </div>
+  </footer>
+  <div class="toast" data-toast aria-hidden="true" hidden><svg viewBox="0 0 24 24" class="size-5 shrink-0 text-sun" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span data-toast-text></span></div>
+  <div class="sr-only" role="status" aria-live="polite" data-toast-live></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

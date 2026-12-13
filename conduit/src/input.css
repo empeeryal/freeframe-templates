@@ -1,0 +1,227 @@
+/* Conduit — Tailwind CSS v4 source.
+   Edit the tokens in @theme below, then rebuild with `npm run build` (writes assets/css/style.css). */
+@import "tailwindcss";
+
+/* Docs and metadata are not markup: keep their words out of the generated CSS. */
+@source not "../*.md";
+@source not "../*.json";
+
+/* The site is dark by default. The light theme is a class on <html>, set before paint by the inline script in
+   each page's <head> and switched by the theme button. */
+@custom-variant light (&:where(.light, .light *));
+
+@theme {
+  /* Circuit board at night: solder-mask green-black, copper traces and a live "volt" signal. */
+  --color-board: #07110d;        /* page background */
+  --color-board-2: #0c1913;      /* panels, cards */
+  --color-board-3: #13251d;      /* raised parts, inputs, hovered rows */
+  --color-line: #1f362c;         /* hairlines and borders */
+  --color-line-strong: #557869;  /* input borders, axes (3:1 on board-2) */
+  --color-fg: #e4eee8;           /* headings and body */
+  --color-muted: #a9bdb3;        /* secondary text (AA on every surface above) */
+  --color-subtle: #8fa69b;       /* captions and meta (AA on every surface above) */
+
+  --color-copper: #ec9a62;       /* the brand accent: buttons, links, wires */
+  --color-copper-strong: #f5b689;/* hover */
+  --color-copper-soft: #2b1b10;  /* tinted fills */
+  --color-on-copper: #1a0c03;    /* text on copper */
+  --color-volt: #c8ec5a;         /* current flowing: the running step, success */
+  --color-volt-soft: #1b2a0f;
+  --color-sky: #82c9ff;          /* triggers */
+  --color-sky-soft: #0f2233;
+  --color-rose: #ffa3c2;         /* human approvals */
+  --color-rose-soft: #2e1420;
+  --color-gold: #f2cd5e;         /* warnings, branches */
+  --color-gold-soft: #2a220c;
+  --color-danger: #ff9384;       /* errors, always with a word */
+
+  --font-sans: "Exo 2", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease-wire: cubic-bezier(.25, .8, .25, 1);
+}
+
+/* Light theme: a printed schematic on pale board stock. The same tokens, redefined. */
+@layer base {
+  :root.light {
+    --color-board: #eef2ec;
+    --color-board-2: #ffffff;
+    --color-board-3: #e4ebe2;
+    --color-line: #cfd9cc;
+    --color-line-strong: #7b8f84;
+    --color-fg: #0d1c15;
+    --color-muted: #3b4f45;
+    --color-subtle: #4f6358;
+    --color-copper: #a24b14;
+    --color-copper-strong: #833a0c;
+    --color-copper-soft: #f8e6d9;
+    --color-on-copper: #ffffff;
+    --color-volt: #4c6a00;
+    --color-volt-soft: #e6f1c6;
+    --color-sky: #1d64a0;
+    --color-sky-soft: #dcebf8;
+    --color-rose: #a82d63;
+    --color-rose-soft: #f8e1eb;
+    --color-gold: #7f5b00;
+    --color-gold-soft: #f6ecc9;
+    --color-danger: #b3261e;
+    color-scheme: light;
+  }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; color-scheme: dark; }
+  body { @apply bg-board font-sans text-[16.5px] text-fg antialiased; }
+  ::selection { background: var(--color-copper); color: var(--color-on-copper); }
+  :focus-visible { outline: 2px solid var(--color-copper); outline-offset: 2px; }
+  [id] { scroll-margin-top: 5.5rem; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  input[type="range"] { accent-color: var(--color-copper); }
+  code, kbd, samp, pre { font-family: var(--font-mono); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 px-5 text-[15px] font-semibold tracking-[0.01em] whitespace-nowrap transition duration-150 select-none disabled:cursor-not-allowed disabled:opacity-50;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[82rem] px-4 sm:px-6 lg:px-8; }
+
+  /* A field of vias: the dotted grid behind heroes and the canvas. */
+  .vias { background-image: radial-gradient(circle at 1px 1px, var(--color-line) 1.2px, transparent 1.4px); background-size: 22px 22px; }
+
+  /* Type */
+  .label { @apply font-mono text-[12.5px] font-semibold tracking-[0.12em] text-subtle uppercase; }
+  .silk { @apply inline-flex items-center gap-2 font-mono text-[12.5px] font-semibold tracking-[0.14em] text-copper uppercase; }
+  .silk::before { content: ""; @apply inline-block size-2 rotate-45 border border-copper; }
+  .h-display { @apply text-[2.55rem] leading-[1.02] font-extrabold tracking-[-0.02em] text-balance sm:text-[3.6rem] lg:text-[4.4rem]; }
+  .h-page { @apply text-[2.3rem] leading-[1.05] font-extrabold tracking-[-0.02em] text-balance sm:text-[3.1rem] lg:text-[3.6rem]; }
+  .h-section { @apply text-[1.85rem] leading-[1.1] font-bold tracking-[-0.015em] text-balance sm:text-[2.4rem]; }
+  .lead { @apply text-lg leading-relaxed text-muted text-pretty sm:text-xl; }
+  .link { @apply font-semibold text-copper underline decoration-copper/40 decoration-1 underline-offset-4 hover:decoration-copper; }
+
+  /* Buttons: chamfered corners, like a chip package. */
+  .btn-copper { @apply btn bg-copper text-on-copper hover:bg-copper-strong; }
+  .btn-ghost { @apply btn bg-board-3 text-fg shadow-[inset_0_0_0_1px_var(--color-line-strong)] hover:bg-line; }
+  .btn-sm { @apply min-h-10 px-3.5 text-sm; }
+
+  /* Panels with corner brackets */
+  .panel { @apply rounded-md border border-line bg-board-2; }
+  .brackets { @apply relative; }
+  .brackets::before, .brackets::after { content: ""; @apply pointer-events-none absolute size-3.5 border-copper; }
+  .brackets::before { @apply -top-px -left-px border-t-2 border-l-2; }
+  .brackets::after { @apply -right-px -bottom-px border-r-2 border-b-2; }
+
+  /* Header navigation */
+  .nav-link { @apply relative rounded px-3 py-2 text-[15px] font-medium text-muted transition hover:text-fg; }
+  .nav-link[aria-current="page"] { @apply text-fg; }
+  .nav-link[aria-current="page"]::after { content: ""; @apply absolute right-3 -bottom-[13px] left-3 h-0.5 bg-copper; }
+  .m-link { @apply flex items-center justify-between border-b border-line py-3.5 text-lg font-semibold text-fg; }
+  .m-link[aria-current="page"] { @apply text-copper; }
+
+  /* Toggle buttons, segmented controls, tabs */
+  .toggle { @apply inline-flex min-h-10 items-center gap-2 rounded border border-line-strong bg-board-2 px-3.5 text-sm font-semibold text-muted transition hover:border-fg hover:text-fg; }
+  .toggle[aria-pressed="true"] { @apply border-copper bg-copper-soft text-fg shadow-[inset_0_-2px_0_var(--color-copper)]; }
+  .seg { @apply inline-flex rounded border border-line-strong bg-board-2 p-0.5; }
+  .seg button { @apply min-h-9 rounded-[3px] px-3.5 font-mono text-[14px] font-semibold text-muted transition hover:text-fg; }
+  .seg button[aria-pressed="true"] { @apply bg-copper text-on-copper; }
+  .tab { @apply flex min-h-11 items-center gap-2 border-b-2 border-transparent px-3 text-[15px] font-semibold whitespace-nowrap text-muted transition hover:text-fg; }
+  .tab[aria-selected="true"] { @apply border-copper text-fg; }
+
+  /* Tags */
+  .tag { @apply inline-flex items-center gap-1.5 rounded-sm border border-line-strong px-1.5 py-px font-mono text-[12.5px] font-semibold tracking-wide whitespace-nowrap text-muted uppercase; }
+  .tag-new { @apply border-volt/60 bg-volt-soft text-volt; }
+  .tag-improved { @apply border-sky/60 bg-sky-soft text-sky; }
+  .tag-fixed { @apply border-gold/60 bg-gold-soft text-gold; }
+  .tag-copper { @apply border-copper/60 bg-copper-soft text-copper; }
+  .tag-rose { @apply border-rose/60 bg-rose-soft text-rose; }
+  .dot { @apply inline-block size-2 shrink-0 rounded-full; }
+
+  /* Node kinds (canvas, gallery, product art) */
+  .k-trigger { --k: var(--color-sky); --k-soft: var(--color-sky-soft); }
+  .k-agent { --k: var(--color-copper); --k-soft: var(--color-copper-soft); }
+  .k-tool { --k: var(--color-volt); --k-soft: var(--color-volt-soft); }
+  .k-approval { --k: var(--color-rose); --k-soft: var(--color-rose-soft); }
+  .k-branch { --k: var(--color-gold); --k-soft: var(--color-gold-soft); }
+  .k-text { color: var(--k); }
+  .k-chip { @apply inline-flex items-center gap-1.5 rounded-sm border px-1.5 py-px font-mono text-[12.5px] font-semibold tracking-wide uppercase; border-color: color-mix(in srgb, var(--k) 55%, transparent); background: var(--k-soft); color: var(--k); }
+
+  /* Workflow graph (SVG) */
+  .wf text { font-family: var(--font-mono); }
+  .wf .wire { fill: none; stroke: var(--color-line-strong); stroke-width: 2; }
+  .wf .wire.is-done { stroke: var(--color-copper); }
+  .wf .wire.is-live { stroke: var(--color-volt); stroke-dasharray: 6 6; }
+  .wf .wire.is-off { stroke-dasharray: 3 5; opacity: .5; }
+  .wf .node-box { fill: var(--color-board-2); stroke: var(--color-line-strong); stroke-width: 1.5; transition: stroke .2s, fill .2s; }
+  .wf .node-bar { fill: var(--k); }
+  .wf .node-kind { fill: var(--k); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+  .wf .node-label { fill: var(--color-fg); font-size: 14px; font-weight: 600; }
+  .wf .node-meta { fill: var(--color-subtle); font-size: 12px; }
+  .wf .port { fill: var(--color-board); stroke: var(--color-line-strong); stroke-width: 1.5; }
+  .wf .node.is-active .node-box { stroke: var(--color-volt); stroke-width: 2.5; fill: var(--color-board-3); }
+  .wf .node.is-active .port, .wf .node.is-done .port { fill: var(--color-copper); stroke: var(--color-copper); }
+  .wf .node.is-done .node-box { stroke: var(--color-copper); }
+  .wf .node.is-wait .node-box { stroke: var(--color-rose); stroke-width: 2.5; stroke-dasharray: 5 4; }
+  .wf .node.is-skipped { opacity: .45; }
+
+  /* Terminal: a dark screen in both themes. */
+  .term { --t-bg: #050c09; --t-fg: #d3e6db; --t-dim: #8aa498; --t-ok: #c8ec5a; --t-warn: #f2cd5e; --t-info: #82c9ff; --t-cu: #ec9a62; --t-rose: #ffa3c2; --t-err: #ff9384;
+    @apply rounded-md border border-[#1f362c] bg-[var(--t-bg)] font-mono text-[14px] leading-relaxed text-[var(--t-fg)]; }
+  .term :focus-visible { outline-color: #ec9a62; }
+  .t-dim { color: var(--t-dim); }
+  .t-ok { color: var(--t-ok); }
+  .t-warn { color: var(--t-warn); }
+  .t-info { color: var(--t-info); }
+  .t-cu { color: var(--t-cu); }
+  .t-rose { color: var(--t-rose); }
+  .t-err { color: var(--t-err); }
+
+  /* Form fields */
+  .field-label { @apply mb-1.5 block text-[15px] font-semibold text-fg; }
+  .field { @apply block min-h-11 w-full rounded border border-line-strong bg-board-3 px-3 py-2 text-base text-fg placeholder:text-subtle focus:border-copper focus:outline-2 focus:outline-offset-1 focus:outline-copper; }
+  .field[aria-invalid="true"] { @apply border-danger; }
+  .field-error { @apply mt-1.5 text-sm font-semibold text-danger; }
+  .field-hint { @apply mt-1.5 text-sm text-subtle; }
+  .opt { @apply flex min-h-11 cursor-pointer items-center gap-2.5 rounded border border-line-strong bg-board-3 px-3 text-[15px] font-medium has-[:checked]:border-copper has-[:checked]:bg-copper-soft has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-copper; }
+  .opt input { @apply size-4 shrink-0 accent-copper; }
+  .slot { @apply flex min-h-12 w-full flex-col items-center justify-center rounded border border-line-strong bg-board-3 px-1 py-1 font-mono text-[14px] leading-tight text-fg transition hover:border-copper disabled:cursor-not-allowed disabled:border-line disabled:bg-board-2 disabled:text-subtle disabled:line-through; }
+  .slot[aria-pressed="true"] { @apply border-copper bg-copper text-on-copper; }
+
+  /* Tables */
+  .cmp th, .cmp td { @apply border-b border-line px-4 py-3 text-left align-top; }
+  .cmp thead th { @apply border-b-2 border-line-strong text-sm font-semibold; }
+
+  /* Footer */
+  .foot-link { @apply text-muted hover:text-copper; }
+
+  /* Scroll reveal: only when JS runs and motion is allowed. */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease-wire), transform .6s var(--ease-wire); }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+/* Current along the wires: dashes travel toward the next port. Off for reduced motion. */
+@keyframes flow { to { stroke-dashoffset: -24; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes pulse-ring { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .wf .wire.is-live { animation: flow .7s linear infinite; }
+  .trace-live { stroke-dasharray: 5 9; animation: flow 1.6s linear infinite; }
+  .caret { animation: blink 1s step-end infinite; }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse-ring 1.6s ease-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+}

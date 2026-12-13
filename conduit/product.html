@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product: triggers, agents, tools and approvals · Conduit</title>
+    <meta name="description" content="How Conduit works: triggers, agent steps, tools, approvals and run logs, with guardrails that redact and cap spend, and eval gates that block bad deploys." />
+    <meta name="theme-color" content="#07110d" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Conduit" />
+    <meta property="og:title" content="Product: triggers, agents, tools and approvals · Conduit" />
+    <meta property="og:description" content="How Conduit works: triggers, agent steps, tools, approvals and run logs, with guardrails that redact and cap spend, and eval gates that block bad deploys." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400..800&amp;family=Inconsolata:wght@400..700&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=window.localStorage.getItem('conduit:theme')}catch(e){}if(t==='light')d.classList.add('light')})();</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body class="flex min-h-screen flex-col ">
+    <a href="#main" class="sr-only z-[60] rounded bg-copper px-4 py-3 font-semibold text-on-copper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-line bg-board/90 backdrop-blur transition-shadow [&.is-scrolled]:shadow-[0_10px_30px_rgb(0_0_0/.28)]">
+      <div class="wrap flex min-h-16 items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Conduit home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="var(--color-board-3)" stroke="var(--color-copper)" stroke-width="1.5"/><path d="M7 21h5l7-10h6" fill="none" stroke="var(--color-copper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="21" r="2.7" fill="var(--color-volt)"/><circle cx="25" cy="11" r="2.7" fill="var(--color-volt)"/></svg><span class="text-[1.4rem] font-extrabold tracking-[-0.02em]">Conduit</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="product.html" aria-current="page">Product</a></li>
+            <li><a class="nav-link" href="integrations.html">Integrations</a></li>
+            <li><a class="nav-link" href="templates.html">Templates</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Light theme" class="grid size-11 place-items-center rounded border border-line-strong bg-board-2 text-fg transition hover:border-copper hover:text-copper">
+            <svg data-icon-sun viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+            <svg data-icon-moon viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </button>
+          <a href="demo.html" class="btn-copper btn-sm hidden sm:inline-flex">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center rounded border border-line-strong bg-board-2 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.25rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="product.html" aria-current="page">Product<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="integrations.html">Integrations<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="templates.html">Templates<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="pricing.html">Pricing<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="changelog.html">Changelog<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="company.html">Company<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="security.html">Security<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+        </ul>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <a href="demo.html" class="btn-copper w-full">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <a href="pricing.html" class="btn-ghost w-full">Start free on Starter</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="flex-1">
+      <section class="relative overflow-hidden border-b border-line">
+        <div class="vias pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,#000,transparent_95%)]" aria-hidden="true"></div>
+        <div class="wrap relative grid gap-10 pt-12 pb-14 sm:pt-16 lg:grid-cols-12 lg:items-center lg:pb-20">
+          <div class="lg:col-span-7">
+            <p class="silk">U1 · Product</p>
+            <h1 class="h-page mt-5">Triggers, agents, tools, and a person when it matters.</h1>
+            <p class="lead mt-5 max-w-2xl">Conduit is a canvas for automations that think a little: model steps wired to the apps you use, with guardrails, evals and a log of everything that happened.</p>
+            <div class="mt-8 flex flex-wrap gap-3"><a href="demo.html" class="btn-copper">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a><a href="index.html#canvas" class="btn-ghost">Run a sample workflow</a></div>
+          </div>
+          <div class="lg:col-span-5"><div class="brackets panel p-3"><svg viewBox="0 0 420 300" class="h-auto w-full" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="418" height="298" rx="10" fill="var(--color-board-2)" stroke="var(--color-line)"/>
+  <g fill="none" stroke-width="2">
+    <path d="M118 70h50" stroke="var(--color-copper)"/><path d="M262 70h28v80h-28" stroke="var(--color-copper)"/>
+    <path class="trace-live" d="M168 150H118v80h50" stroke="var(--color-volt)"/><path d="M262 230h40" stroke="var(--color-line-strong)" stroke-dasharray="4 5"/>
+  </g>
+  <g class="k-trigger"><rect x="24" y="46" width="94" height="48" rx="6" fill="var(--k-soft)" stroke="var(--k)" stroke-width="2"/><text x="36" y="66" fill="var(--k)" font-family="Inconsolata, monospace" font-size="11" font-weight="700" letter-spacing="1">TRIGGER</text><text x="36" y="84" fill="var(--color-fg)" font-family="Inconsolata, monospace" font-size="13">Form sent</text></g>
+  <g class="k-agent"><rect x="168" y="46" width="94" height="48" rx="6" fill="var(--k-soft)" stroke="var(--k)" stroke-width="2"/><text x="180" y="66" fill="var(--k)" font-family="Inconsolata, monospace" font-size="11" font-weight="700" letter-spacing="1">AGENT</text><text x="180" y="84" fill="var(--color-fg)" font-family="Inconsolata, monospace" font-size="13">Score fit</text></g>
+  <g class="k-branch"><path d="M215 122l38 28-38 28-38-28z" fill="var(--k-soft)" stroke="var(--k)" stroke-width="2"/><text x="215" y="154" text-anchor="middle" fill="var(--k)" font-family="Inconsolata, monospace" font-size="12" font-weight="700">70+?</text></g>
+  <g class="k-tool"><rect x="24" y="126" width="94" height="48" rx="6" fill="var(--k-soft)" stroke="var(--k)" stroke-width="2"/><text x="36" y="146" fill="var(--k)" font-family="Inconsolata, monospace" font-size="11" font-weight="700" letter-spacing="1">TOOL</text><text x="36" y="164" fill="var(--color-fg)" font-family="Inconsolata, monospace" font-size="13">Find owner</text></g>
+  <g class="k-approval"><rect x="168" y="206" width="94" height="48" rx="24" fill="var(--k-soft)" stroke="var(--k)" stroke-width="2"/><text x="215" y="235" text-anchor="middle" fill="var(--k)" font-family="Inconsolata, monospace" font-size="12" font-weight="700" letter-spacing="1">APPROVE</text></g>
+  <g class="k-tool"><rect x="302" y="206" width="94" height="48" rx="6" fill="var(--k-soft)" stroke="var(--k)" stroke-width="2" stroke-dasharray="5 4"/><text x="314" y="226" fill="var(--k)" font-family="Inconsolata, monospace" font-size="11" font-weight="700" letter-spacing="1">TOOL</text><text x="314" y="244" fill="var(--color-fg)" font-family="Inconsolata, monospace" font-size="13">Send email</text></g>
+  <g fill="var(--color-copper)"><circle cx="118" cy="70" r="4"/><circle cx="168" cy="70" r="4"/><circle cx="262" cy="70" r="4"/><circle cx="118" cy="150" r="4"/><circle cx="168" cy="230" r="4"/><circle cx="262" cy="230" r="4"/></g>
+  <text x="24" y="284" fill="var(--color-subtle)" font-family="Inconsolata, monospace" font-size="12">qualify-leads · v7 · 7 steps</text>
+</svg></div></div>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-24" aria-labelledby="blocks-title">
+        <div class="wrap">
+          <p class="silk">U2 · Building blocks</p>
+          <h2 id="blocks-title" class="h-section mt-4 max-w-3xl">Five parts, one canvas.</h2>
+          <div class="mt-10" data-tabs data-tabs-hash>
+            <div class="relative overflow-x-auto border-b border-line" >
+              <div role="tablist" aria-label="Building blocks" class="flex min-w-max gap-2">
+                <button type="button" role="tab" class="tab k-trigger" id="tab-triggers" data-tab="triggers" aria-controls="panel-triggers" aria-selected="true" tabindex="0"><span class="dot bg-[var(--k)]" aria-hidden="true"></span>Triggers</button>
+                <button type="button" role="tab" class="tab k-agent" id="tab-agents" data-tab="agents" aria-controls="panel-agents" aria-selected="false" tabindex="-1"><span class="dot bg-[var(--k)]" aria-hidden="true"></span>Agent steps</button>
+                <button type="button" role="tab" class="tab k-tool" id="tab-tools" data-tab="tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1"><span class="dot bg-[var(--k)]" aria-hidden="true"></span>Tools</button>
+                <button type="button" role="tab" class="tab k-approval" id="tab-approvals" data-tab="approvals" aria-controls="panel-approvals" aria-selected="false" tabindex="-1"><span class="dot bg-[var(--k)]" aria-hidden="true"></span>Approvals</button>
+                <button type="button" role="tab" class="tab k-branch" id="tab-observability" data-tab="observability" aria-controls="panel-observability" aria-selected="false" tabindex="-1"><span class="dot bg-[var(--k)]" aria-hidden="true"></span>Observability</button>
+              </div>
+            </div>
+            <div role="tabpanel" id="panel-triggers" aria-labelledby="tab-triggers" class="grid gap-10 pt-10 lg:grid-cols-12 lg:items-center">
+              <div class="lg:col-span-6">
+                <h3 class="text-2xl font-bold sm:text-3xl">Start a run from the event, with the event attached.</h3>
+                <p class="mt-4 text-lg leading-relaxed text-muted">A trigger turns something that happened into a run: a new email in a shared inbox, a form submission, a spreadsheet row, a ticket tag, a signed webhook or a schedule in any time zone. The event’s data travels with the run, so every later step can read it.</p>
+                <ul class="mt-6 grid gap-3">
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Thirty-two integrations ship with triggers or actions, plus webhooks for everything else.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Schedules understand time zones and daylight saving: “weekdays at 6:00 a.m. Pacific” means exactly that.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Filters stop runs you don’t want before they start, so they don’t count as steps.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Deduplication keys stop a resent webhook from running twice.</span></li>
+                </ul>
+              </div>
+              <div class="lg:col-span-6"><div class="brackets panel p-4"><svg viewBox="0 0 360 220" class="h-auto w-full" aria-hidden="true" focusable="false"><g class="k-trigger" font-family="Inconsolata, monospace" font-size="13">
+    <rect x="10" y="10" width="160" height="32" rx="5" fill="var(--k-soft)" stroke="var(--k)" stroke-width="1.5"/><text x="22" y="31" fill="var(--color-fg)">Email received</text><path d="M170 26C230 26 230 110 280 110" fill="none" stroke="var(--color-line-strong)" stroke-width="1.6"/><rect x="10" y="51" width="160" height="32" rx="5" fill="var(--k-soft)" stroke="var(--k)" stroke-width="1.5"/><text x="22" y="72" fill="var(--color-fg)">Form submitted</text><path d="M170 67C230 67 230 110 280 110" fill="none" stroke="var(--color-line-strong)" stroke-width="1.6"/><rect x="10" y="92" width="160" height="32" rx="5" fill="var(--k-soft)" stroke="var(--k)" stroke-width="1.5"/><text x="22" y="113" fill="var(--color-fg)">Row added</text><path d="M170 108C230 108 230 110 280 110" fill="none" stroke="var(--color-line-strong)" stroke-width="1.6"/><rect x="10" y="133" width="160" height="32" rx="5" fill="var(--k-soft)" stroke="var(--k)" stroke-width="1.5"/><text x="22" y="154" fill="var(--color-fg)">Weekdays 6:00 a.m.</text><path d="M170 149C230 149 230 110 280 110" fill="none" stroke="var(--color-line-strong)" stroke-width="1.6"/><rect x="10" y="174" width="160" height="32" rx="5" fill="var(--k-soft)" stroke="var(--k)" stroke-width="1.5"/><text x="22" y="195" fill="var(--color-fg)">Webhook received</text><path d="M170 190C230 190 230 110 280 110" fill="none" stroke="var(--color-line-strong)" stroke-width="1.6"/>
+    <rect x="280" y="80" width="70" height="60" rx="8" fill="var(--color-board-3)" stroke="var(--color-copper)" stroke-width="2"/><text x="315" y="115" text-anchor="middle" fill="var(--color-copper)" font-weight="700">RUN</text></g></svg></div></div>
+            </div>
+            <div role="tabpanel" id="panel-agents" aria-labelledby="tab-agents" class="grid gap-10 pt-10 lg:grid-cols-12 lg:items-center" hidden>
+              <div class="lg:col-span-6">
+                <h3 class="text-2xl font-bold sm:text-3xl">Let a model read, classify, draft or decide, inside limits you set.</h3>
+                <p class="mt-4 text-lg leading-relaxed text-muted">An agent step is a prompt, a model and a list of tools it may call, with an output shape you define. Prompts are versioned like code. Each step has its own limits on tokens, time and spend, and a fallback model if the first one is slow.</p>
+                <ul class="mt-6 grid gap-3">
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Structured outputs: the step returns the fields you asked for, or it fails loudly.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Use the models we host or bring your own provider keys; switch per step.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Cite sources from your help articles and docs with vector search.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Test every prompt change against your eval suites before it ships.</span></li>
+                </ul>
+              </div>
+              <div class="lg:col-span-6"><div class="brackets panel p-4"><svg viewBox="0 0 360 220" class="h-auto w-full" aria-hidden="true" focusable="false"><g font-family="Inconsolata, monospace" font-size="13">
+    <rect x="10" y="10" width="340" height="200" rx="8" fill="var(--color-board-3)" stroke="var(--color-line)"/>
+    <text x="26" y="38" fill="var(--color-copper)" font-weight="700" letter-spacing="1">AGENT · CLASSIFY INTENT</text>
+    <text x="26" y="66" fill="var(--color-subtle)">prompt</text><text x="100" y="66" fill="var(--color-fg)">support-intent v7</text>
+    <text x="26" y="90" fill="var(--color-subtle)">model</text><text x="100" y="90" fill="var(--color-fg)">fast · fallback deep</text>
+    <text x="26" y="114" fill="var(--color-subtle)">tools</text><text x="100" y="114" fill="var(--color-fg)">crm.lookup, kb.search</text>
+    <text x="26" y="138" fill="var(--color-subtle)">output</text><text x="100" y="138" fill="var(--color-fg)">{ intent, confidence }</text>
+    <text x="26" y="162" fill="var(--color-subtle)">limits</text><text x="100" y="162" fill="var(--color-fg)">2,000 tok · $0.02 · 20 s</text>
+    <rect x="26" y="178" width="120" height="18" rx="3" fill="var(--color-volt-soft)"/><text x="34" y="191" fill="var(--color-volt)" font-size="12">evals 95.5% pass</text></g></svg></div></div>
+            </div>
+            <div role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" class="grid gap-10 pt-10 lg:grid-cols-12 lg:items-center" hidden>
+              <div class="lg:col-span-6">
+                <h3 class="text-2xl font-bold sm:text-3xl">Act in your apps with the permissions you grant, no more.</h3>
+                <p class="mt-4 text-lg leading-relaxed text-muted">Tools are the actions a run can take: look up a contact, refund a charge, post a message, write a row. Each workflow has a tool allowlist, and write actions can require an approval. Secrets are stored once and never appear in prompts or logs.</p>
+                <ul class="mt-6 grid gap-3">
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Read-only by default for databases and spreadsheets; writes need an explicit grant.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Retries with backoff per tool, and idempotency keys for payments.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">HTTP request reaches any API on your allowlist.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Every call is logged with its inputs and the response, redacted.</span></li>
+                </ul>
+              </div>
+              <div class="lg:col-span-6"><div class="brackets panel p-4"><svg viewBox="0 0 360 220" class="h-auto w-full" aria-hidden="true" focusable="false"><g font-family="Inconsolata, monospace" font-size="13">
+    <circle cx="180" cy="110" r="36" fill="var(--color-copper-soft)" stroke="var(--color-copper)" stroke-width="2"/><text x="180" y="115" text-anchor="middle" fill="var(--color-copper)" font-weight="700">AGENT</text>
+    <rect x="40" y="40" width="94" height="28" rx="5" fill="var(--color-volt-soft)" stroke="var(--color-volt)" stroke-width="1.5"/><text x="52" y="59" fill="var(--color-fg)">crm.lookup</text><rect x="230" y="36" width="129" height="28" rx="5" fill="var(--color-volt-soft)" stroke="var(--color-volt)" stroke-width="1.5"/><text x="242" y="55" fill="var(--color-fg)">payments.refund</text><rect x="20" y="170" width="87" height="28" rx="5" fill="var(--color-volt-soft)" stroke="var(--color-volt)" stroke-width="1.5"/><text x="32" y="189" fill="var(--color-fg)">kb.search</text><rect x="220" y="176" width="122" height="28" rx="5" fill="var(--color-volt-soft)" stroke="var(--color-volt)" stroke-width="1.5"/><text x="232" y="195" fill="var(--color-fg)">helpdesk.reply</text>
+    <path d="M150 92L100 68M210 92L262 64M150 128L80 170M210 128L262 176" stroke="var(--color-line-strong)" stroke-width="1.6"/></g></svg></div></div>
+            </div>
+            <div role="tabpanel" id="panel-approvals" aria-labelledby="tab-approvals" class="grid gap-10 pt-10 lg:grid-cols-12 lg:items-center" hidden>
+              <div class="lg:col-span-6">
+                <h3 class="text-2xl font-bold sm:text-3xl">Put a person on the switch where it matters.</h3>
+                <p class="mt-4 text-lg leading-relaxed text-muted">Approval steps pause a run until someone decides. Write the rule in plain terms (“refunds over $25”, “first email to a new lead”), choose who can approve, and answer in Conduit or with buttons in team chat. The decision, the person and the time go into the run log.</p>
+                <ul class="mt-6 grid gap-3">
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Rules per step: amount, customer tier, confidence below a threshold, or always.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Reminders after 30 minutes and a backup approver after two hours.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Reject paths: send the run somewhere useful instead of just stopping.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Time spent waiting isn’t billed; only the approval step itself counts.</span></li>
+                </ul>
+              </div>
+              <div class="lg:col-span-6"><div class="brackets panel p-4"><svg viewBox="0 0 360 220" class="h-auto w-full" aria-hidden="true" focusable="false"><g font-family="Inconsolata, monospace" font-size="13">
+    <rect x="10" y="10" width="340" height="200" rx="8" fill="var(--color-board-3)" stroke="var(--color-line)"/>
+    <rect x="10" y="10" width="340" height="36" rx="8" fill="var(--color-rose-soft)"/><text x="26" y="33" fill="var(--color-rose)" font-weight="700" letter-spacing="1">#billing-approvals</text>
+    <text x="26" y="74" fill="var(--color-fg)">Conduit: Refund $48.20 to</text><text x="26" y="94" fill="var(--color-fg)">Cindermoss Coffee?</text>
+    <text x="26" y="118" fill="var(--color-subtle)">rule: refunds over $25 · run_4be19c</text>
+    <rect x="26" y="136" width="96" height="32" rx="4" fill="var(--color-copper)"/><text x="74" y="157" text-anchor="middle" fill="var(--color-on-copper)" font-weight="700">Approve</text>
+    <rect x="132" y="136" width="84" height="32" rx="4" fill="none" stroke="var(--color-line-strong)"/><text x="174" y="157" text-anchor="middle" fill="var(--color-fg)">Reject</text>
+    <text x="26" y="194" fill="var(--color-subtle)">reminder in 30 min · backup after 2 h</text></g></svg></div></div>
+            </div>
+            <div role="tabpanel" id="panel-observability" aria-labelledby="tab-observability" class="grid gap-10 pt-10 lg:grid-cols-12 lg:items-center" hidden>
+              <div class="lg:col-span-6">
+                <h3 class="text-2xl font-bold sm:text-3xl">See what every run read, did, spent and decided.</h3>
+                <p class="mt-4 text-lg leading-relaxed text-muted">The run log shows each step’s inputs, outputs, timing, tokens and cost on one timeline. Replay any run from any step with edited inputs in a sandbox, compare versions side by side, and get alerts that name the step that failed.</p>
+                <ul class="mt-6 grid gap-3">
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Per-step costs roll up to workflows and teams, with monthly spend caps.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Redaction rules apply to stored logs as well as to prompts.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Export runs and the audit log as CSV, or stream them to your own storage.</span></li>
+                  <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-copper" aria-hidden="true"></span><span class="leading-relaxed">Searchable by customer, ticket, amount or any field a step produced.</span></li>
+                </ul>
+              </div>
+              <div class="lg:col-span-6"><div class="brackets panel p-4"><svg viewBox="0 0 360 220" class="h-auto w-full" aria-hidden="true" focusable="false"><g font-family="Inconsolata, monospace" font-size="12">
+    <rect x="10" y="10" width="340" height="200" rx="8" fill="var(--color-board-3)" stroke="var(--color-line)"/>
+    <text x="22" y="42" fill="var(--color-subtle)">trigger</text><rect x="102" y="32" width="6" height="12" rx="2" fill="var(--color-sky)"/><text x="22" y="66" fill="var(--color-subtle)">agent</text><rect x="105.6" y="56" width="64" height="12" rx="2" fill="var(--color-copper)"/><text x="22" y="90" fill="var(--color-subtle)">tool</text><rect x="144" y="80" width="18" height="12" rx="2" fill="var(--color-volt)"/><text x="22" y="114" fill="var(--color-subtle)">tool</text><rect x="154.8" y="104" width="24" height="12" rx="2" fill="var(--color-volt)"/><text x="22" y="138" fill="var(--color-subtle)">agent</text><rect x="169.2" y="128" width="170" height="12" rx="2" fill="var(--color-copper)"/><text x="22" y="162" fill="var(--color-subtle)">approval</text><rect x="271.2" y="152" width="8" height="12" rx="2" fill="var(--color-rose)"/><text x="22" y="186" fill="var(--color-subtle)">tool</text><rect x="276" y="176" width="30" height="12" rx="2" fill="var(--color-volt)"/>
+    <path d="M90 200h250" stroke="var(--color-line-strong)"/><text x="90" y="214" fill="var(--color-subtle)" font-size="10">0 s</text><text x="318" y="214" fill="var(--color-subtle)" font-size="10">4.3 s</text></g></svg></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="guardrails" class="border-y border-line bg-board-2/50 py-16 sm:py-24" aria-labelledby="guard-title" data-guard>
+        <div class="wrap">
+          <div class="grid gap-6 lg:grid-cols-12">
+            <div class="lg:col-span-6">
+              <p class="silk">U3 · Guardrails</p>
+              <h2 id="guard-title" class="h-section mt-4">Rules that run before the model does.</h2>
+            </div>
+            <p class="lead lg:col-span-6 lg:pt-10">Guardrails check every agent step: what it may see, which tools it may call and how much it may spend. Try them on three real-looking steps.</p>
+          </div>
+          <div class="mt-10 grid gap-6 lg:grid-cols-12">
+            <div class="panel p-5 sm:p-6 lg:col-span-5">
+              <h3 class="label">1. Pick a step</h3>
+              <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Sample step">
+                <button type="button" class="toggle" data-sample="reply" aria-pressed="false">Support reply</button>
+                <button type="button" class="toggle" data-sample="intake" aria-pressed="true">Customer intake</button>
+                <button type="button" class="toggle" data-sample="research" aria-pressed="false">Lead research</button>
+              </div>
+              <fieldset class="mt-7">
+                <legend class="label">2. Choose the rules</legend>
+                <div class="mt-3 grid gap-2">
+                  <label class="opt"><input type="checkbox" data-rule="pii" checked /> Redact email addresses and phone numbers</label>
+                  <label class="opt"><input type="checkbox" data-rule="card" checked /> Mask card numbers to the last four digits</label>
+                  <label class="opt"><input type="checkbox" data-rule="tools" checked /> Only allow tools on this workflow’s allowlist</label>
+                  <label class="opt"><input type="checkbox" data-rule="spend" checked /> Pause runs that would cost more than $0.05</label>
+                </div>
+              </fieldset>
+              <p class="mt-5 text-sm leading-relaxed text-subtle">Allowlist for this workflow: <code class="text-muted">helpdesk.reply</code>, <code class="text-muted">payments.refund</code>, <code class="text-muted">crm.lookup</code>, <code class="text-muted">companydata.enrich</code>, <code class="text-muted">mail.send</code>.</p>
+            </div>
+            <div class="panel p-5 sm:p-6 lg:col-span-7">
+              <h3 class="label">3. What the model sees</h3>
+              <p class="term mt-3 p-4 leading-relaxed" data-guard-text></p>
+              <p class="mt-2 font-mono text-[13px] text-subtle" data-guard-redactions></p>
+              <h3 class="label mt-6">Tool calls the step wants to make</h3>
+              <ul class="mt-2" data-guard-tools></ul>
+              <p class="mt-3 font-mono text-[13px] text-subtle" data-guard-spend></p>
+              <div data-guard-verdict class="mt-5 rounded border-l-4 p-4" aria-live="polite">
+                <p class="font-bold" data-guard-verdict-title></p>
+                <p class="mt-1 text-[15px] leading-relaxed text-muted" data-guard-verdict-text></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="evals" class="py-16 sm:py-24" aria-labelledby="evals-title" data-evals>
+        <div class="wrap">
+          <div class="grid gap-6 lg:grid-cols-12">
+            <div class="lg:col-span-6">
+              <p class="silk">U4 · Evals</p>
+              <h2 id="evals-title" class="h-section mt-4">Ship a prompt change only when the tests say so.</h2>
+            </div>
+            <p class="lead lg:col-span-6 lg:pt-10">Eval suites are saved cases with the answer you expect. Before a new version goes live, Conduit runs them and compares the results with the live version. A suite that drops too far blocks the deploy.</p>
+          </div>
+          <div class="panel mt-10 overflow-hidden">
+            <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line p-5">
+              <div>
+                <label for="eval-cand" class="field-label">Candidate version</label>
+                <select id="eval-cand" class="field w-auto min-w-[17rem]" data-eval-cand>
+                  <option value="v8">Prompt v8, same model</option>
+                  <option value="v8-fast">Prompt v8 on the fast model</option>
+                </select>
+              </div>
+              <dl class="flex flex-wrap gap-x-8 gap-y-2 font-mono">
+                <div><dt class="label">Live, v7</dt><dd class="text-2xl" data-eval-live></dd></div>
+                <div><dt class="label">Candidate</dt><dd class="text-2xl" data-eval-next></dd></div>
+                <div><dt class="label">Model cost</dt><dd class="text-[15px] leading-8 text-muted" data-eval-cost></dd></div>
+              </dl>
+            </div>
+            <div class="relative overflow-x-auto">
+              <table class="cmp w-full min-w-[36rem] text-[15px]">
+                <caption class="sr-only">Pass rate per eval suite, live version against the candidate</caption>
+                <thead><tr><th scope="col">Suite</th><th scope="col">Cases</th><th scope="col">Live v7</th><th scope="col">Candidate</th><th scope="col">Change (points)</th></tr></thead>
+                <tbody data-eval-rows></tbody>
+              </table>
+            </div>
+            <div class="p-5">
+              <div data-eval-verdict aria-live="polite"><p class="font-bold" data-eval-verdict-title></p><p class="mt-1 text-[15px] leading-relaxed text-muted" data-eval-verdict-text></p></div>
+              <p class="mt-3 text-sm text-subtle">The gate: no suite may drop more than 2 points, and personal data handling must pass every case.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-t border-line bg-board-2/50 py-16 sm:py-24" aria-labelledby="deploy-title">
+        <div class="wrap grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-5">
+            <p class="silk">U5 · Deploys</p>
+            <h2 id="deploy-title" class="h-section mt-4">Versions, environments and a one-click rollback.</h2>
+            <p class="lead mt-5">Build in a draft, test in staging with replayed runs, deploy to production between runs. Every version keeps who changed what and why.</p>
+          </div>
+          <ol class="grid gap-3 lg:col-span-7">
+            <li class="reveal panel flex flex-wrap items-center gap-x-4 gap-y-2 p-4"><span class="font-mono text-lg font-bold text-copper">v21</span><span class="min-w-0 flex-1"><span class="block font-semibold">Reconcile invoices</span><span class="block text-[15px] text-muted">Explain exceptions now quotes the delivery receipt</span></span><span class="font-mono text-[13px] text-subtle">Emrys V.</span><span class="tag tag-new">live</span></li>
+            <li class="reveal panel flex flex-wrap items-center gap-x-4 gap-y-2 p-4"><span class="font-mono text-lg font-bold text-copper">v20</span><span class="min-w-0 flex-1"><span class="block font-semibold">Reconcile invoices</span><span class="block text-[15px] text-muted">Controller approval threshold raised to $500</span></span><span class="font-mono text-[13px] text-subtle">Marisa W.</span><span class="tag ">previous</span></li>
+            <li class="reveal panel flex flex-wrap items-center gap-x-4 gap-y-2 p-4"><span class="font-mono text-lg font-bold text-copper">v12</span><span class="min-w-0 flex-1"><span class="block font-semibold">Triage support emails</span><span class="block text-[15px] text-muted">Refund approval moved to team chat</span></span><span class="font-mono text-[13px] text-subtle">Kanoa R.</span><span class="tag tag-new">live</span></li>
+            <li class="reveal panel flex flex-wrap items-center gap-x-4 gap-y-2 p-4"><span class="font-mono text-lg font-bold text-copper">v13</span><span class="min-w-0 flex-1"><span class="block font-semibold">Triage support emails</span><span class="block text-[15px] text-muted">Candidate: prompt v8 on the fast model, held back by three eval suites</span></span><span class="font-mono text-[13px] text-subtle">Faustina K.</span><span class="tag tag-rose">blocked</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="py-16 sm:py-20" aria-labelledby="pcta-title">
+        <div class="wrap flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <h2 id="pcta-title" class="h-section max-w-2xl">See it wired to your own tools.</h2>
+          <div class="flex flex-wrap gap-3"><a href="demo.html" class="btn-copper">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a><a href="security.html" class="btn-ghost">Read about security</a></div>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t border-line bg-board-2">
+      <div class="wrap grid gap-10 py-14 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Conduit home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="var(--color-board-3)" stroke="var(--color-copper)" stroke-width="1.5"/><path d="M7 21h5l7-10h6" fill="none" stroke="var(--color-copper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="21" r="2.7" fill="var(--color-volt)"/><circle cx="25" cy="11" r="2.7" fill="var(--color-volt)"/></svg><span class="text-[1.4rem] font-extrabold tracking-[-0.02em]">Conduit</span></a>
+          <p class="mt-4 max-w-sm leading-relaxed text-muted">Workflow automation with AI agent steps, tool calls and human approvals, from Switchyard Labs in Medford, Oregon.</p>
+          <a href="changelog.html#status" class="mt-5 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[13px] text-muted hover:border-volt hover:text-fg"><span class="relative grid size-2.5 place-items-center"><span class="pulse absolute size-2.5 rounded-full bg-volt/50"></span><span class="size-2 rounded-full bg-volt"></span></span><span data-status-pill>All systems operational</span></a>
+        </div>
+        <nav class="md:col-span-2" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="foot-link" href="product.html">Product tour</a></li>
+            <li><a class="foot-link" href="integrations.html">Integrations</a></li>
+            <li><a class="foot-link" href="templates.html">Templates</a></li>
+            <li><a class="foot-link" href="pricing.html">Pricing</a></li>
+            <li><a class="foot-link" href="changelog.html">Changelog</a></li>
+          </ul>
+        </nav>
+        <nav class="md:col-span-2" aria-label="Company">
+          <h2 class="label">Company</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="foot-link" href="company.html">About us</a></li>
+            <li><a class="foot-link" href="company.html#careers">Careers</a></li>
+            <li><a class="foot-link" href="security.html">Security and trust</a></li>
+            <li><a class="foot-link" href="changelog.html#status">Status</a></li>
+            <li><a class="foot-link" href="demo.html">Book a demo</a></li>
+          </ul>
+        </nav>
+        <div class="md:col-span-4">
+          <h2 class="label">Switchyard Labs</h2>
+          <address class="mt-4 text-[15px] leading-relaxed text-muted not-italic">33 N Central Ave, Suite 210<br />Medford, OR 97501</address>
+          <ul class="mt-3 grid gap-1.5 text-[15px]">
+            <li><a class="foot-link" href="tel:+15415550190">(541) 555-0190</a> <span class="text-subtle">main</span></li>
+            <li><a class="foot-link" href="mailto:hello@conduit.example">hello@conduit.example</a></li>
+            <li><a class="foot-link" href="mailto:security@conduit.example">security@conduit.example</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-line">
+        <div class="wrap flex flex-col gap-2 py-6 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Switchyard Labs, Inc. Conduit is a fictional product; its company, customers and people are made up.</p>
+          <p class="font-mono text-[13px]">Made in Medford, Oregon · Pacific time</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

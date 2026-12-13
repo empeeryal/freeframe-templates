@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#ffcc29"/>
+  <g fill="#ffe27a" opacity=".7"><path d="M880 360L2280 360L2268 543Z"/><path d="M880 360L2232 722L2173 896Z"/><path d="M880 360L2092 1060L1991 1212Z"/><path d="M880 360L1870 1350L1732 1471Z"/><path d="M880 360L1580 1572L1416 1653Z"/><path d="M880 360L1242 1712L1063 1748Z"/><path d="M880 360L880 1760L697 1748Z"/><path d="M880 360L518 1712L344 1653Z"/><path d="M880 360L180 1572L28 1471Z"/><path d="M880 360L-110 1350L-231 1212Z"/><path d="M880 360L-332 1060L-413 896Z"/><path d="M880 360L-472 722L-508 543Z"/><path d="M880 360L-520 360L-508 177Z"/><path d="M880 360L-472 -2L-413 -176Z"/><path d="M880 360L-332 -340L-231 -492Z"/><path d="M880 360L-110 -630L28 -751Z"/><path d="M880 360L180 -852L344 -933Z"/><path d="M880 360L518 -992L697 -1028Z"/><path d="M880 360L880 -1040L1063 -1028Z"/><path d="M880 360L1242 -992L1416 -933Z"/><path d="M880 360L1580 -852L1732 -751Z"/><path d="M880 360L1870 -630L1991 -492Z"/><path d="M880 360L2092 -340L2173 -176Z"/><path d="M880 360L2232 -2L2268 177Z"/></g>
+  <g transform="translate(70 66)">
+    <g transform="scale(1.375)"><circle cx="24" cy="24" r="21.5" fill="#ffcc29" stroke="#10262e" stroke-width="3"/><path d="M30 8a15 15 0 1 0 9 22A12 12 0 0 1 30 8Z" fill="#fff" stroke="#10262e" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 33q7-8 18-6 5 1 8 4-4 3-9 3-10 1-17-1Z" fill="#00736b" stroke="#10262e" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 33l-4-5 1 9Z" fill="#00736b" stroke="#10262e" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="30.5" r="1.4" fill="#10262e"/>
+</g>
+    <text x="84" y="36" font-family="Bungee" font-size="36" fill="#10262e">Mullet Moon</text>
+    <text x="86" y="62" font-family="Signika" font-weight="700" font-size="17" letter-spacing="4" fill="#10262e">GULF COAST FOOD TRUCK · PENSACOLA, FL</text>
+  </g>
+  <text x="70" y="262" font-family="Bungee" font-size="76" fill="#10262e">Po’boys,</text>
+  <text x="70" y="344" font-family="Bungee" font-size="76" fill="#10262e">Royal Reds</text>
+  <text x="70" y="426" font-family="Bungee" font-size="76" fill="#b3174d">&amp; catering.</text>
+  <text x="72" y="482" font-family="Signika" font-weight="600" font-size="26" fill="#10262e">Find the truck · Order ahead · Quotes for 20 to 300</text>
+  <rect x="78" y="530" width="300" height="60" rx="14" fill="#10262e"/>
+  <rect x="70" y="522" width="300" height="60" rx="14" fill="#00736b" stroke="#10262e" stroke-width="4"/>
+  <text x="220" y="561" text-anchor="middle" font-family="Bungee" font-size="22" fill="#fff">Where’s the truck?</text>
+  <defs><pattern id="og-stripes" width="36" height="10" patternUnits="userSpaceOnUse"><rect width="18" height="10" fill="#ff6b95"/><rect x="18" width="18" height="10" fill="#fff"/></pattern></defs>
+  <g transform="translate(600 150) scale(0.9)">
+  
+  
+  <ellipse cx="330" cy="382" rx="290" ry="16" fill="#10262e" opacity=".18"/>
+  <!-- Roof sign -->
+  <path d="M178 58l-8-22M318 58l8-22" stroke="#10262e" stroke-width="5" stroke-linecap="round"/>
+  <rect x="142" y="6" width="214" height="40" rx="12" fill="#ffcc29" stroke="#10262e" stroke-width="5"/>
+  <text x="249" y="35" text-anchor="middle" fill="#10262e" font-family="Bungee" font-size="22">ROYAL REDS!</text>
+  <!-- Body -->
+  <rect x="34" y="62" width="428" height="262" rx="30" fill="#00736b" stroke="#10262e" stroke-width="6"/>
+  <rect x="54" y="50" width="388" height="26" rx="10" fill="#fff" stroke="#10262e" stroke-width="5"/>
+  <!-- Cab -->
+  <path d="M462 128h66q34 0 50 42l26 70q6 16 6 34v50H462Z" fill="#00736b" stroke="#10262e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M478 144h46q20 0 30 28l16 44h-92Z" fill="#bfe6f2" stroke="#10262e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M492 152l-6 22M508 150l-10 34" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  <path d="M476 232v80M476 250h18" stroke="#10262e" stroke-width="4" stroke-linecap="round"/>
+  <rect x="592" y="252" width="26" height="16" rx="5" fill="#ffcc29" stroke="#10262e" stroke-width="4"/>
+  <!-- Stripe and lettering -->
+  <path d="M34 262h576v30H34Z" fill="#ffcc29" stroke="#10262e" stroke-width="5"/>
+  <text x="236" y="286" text-anchor="middle" fill="#10262e" font-family="Bungee" font-size="27" letter-spacing="1">MULLET MOON</text>
+  <!-- Serving window -->
+  <rect x="84" y="128" width="262" height="104" rx="10" fill="#173e47" stroke="#10262e" stroke-width="5"/>
+  <circle cx="160" cy="176" r="18" fill="#c98b5f" stroke="#10262e" stroke-width="3"/>
+  <path d="M140 168q20-20 40 0Z" fill="#ff6b95" stroke="#10262e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M136 232q4-30 24-32t26 32" fill="#fff" stroke="#10262e" stroke-width="3"/>
+  <path d="M210 214h106" stroke="#10262e" stroke-width="6" stroke-linecap="round"/>
+  <path d="M230 204q-6-10 0-18M254 204q-6-12 0-22M278 204q-6-10 0-18" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
+  <path d="M214 150h14v18h-14ZM236 150h14v22h-14ZM258 150h14v16h-14Z" fill="#fff" stroke="#10262e" stroke-width="2"/>
+  <path d="M210 146h70" stroke="#ffcc29" stroke-width="3"/>
+  <rect x="74" y="230" width="282" height="14" rx="4" fill="#ffcc29" stroke="#10262e" stroke-width="4"/>
+  <rect x="106" y="244" width="66" height="14" rx="3" fill="#fff" stroke="#10262e" stroke-width="3"/>
+  <text x="139" y="255" text-anchor="middle" fill="#10262e" font-size="10" font-weight="700" font-family="Signika, sans-serif">ORDER HERE</text>
+  <!-- Awning -->
+  <path d="M70 94h290l22 40H48Z" fill="url(#og-stripes)" stroke="#10262e" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#ff6b95" stroke="#10262e" stroke-width="3"><path d="M48 134a11 11 0 0 0 22 0Z"/><path d="M92 134a11 11 0 0 0 22 0Z"/><path d="M136 134a11 11 0 0 0 22 0Z"/><path d="M180 134a11 11 0 0 0 22 0Z"/><path d="M224 134a11 11 0 0 0 22 0Z"/><path d="M268 134a11 11 0 0 0 22 0Z"/><path d="M312 134a11 11 0 0 0 22 0Z"/><path d="M356 134a11 11 0 0 0 22 0Z"/></g>
+  <g fill="#fff" stroke="#10262e" stroke-width="3"><path d="M70 134a11 11 0 0 0 22 0Z"/><path d="M114 134a11 11 0 0 0 22 0Z"/><path d="M158 134a11 11 0 0 0 22 0Z"/><path d="M202 134a11 11 0 0 0 22 0Z"/><path d="M246 134a11 11 0 0 0 22 0Z"/><path d="M290 134a11 11 0 0 0 22 0Z"/><path d="M334 134a11 11 0 0 0 22 0Z"/></g>
+  <!-- String lights -->
+  <path d="M40 82q60 18 120 0t120 0 120 0 60 0" fill="none" stroke="#10262e" stroke-width="2.5"/>
+  <g stroke="#10262e" stroke-width="2"><circle cx="70" cy="89" r="5.5" fill="#ffcc29"/><circle cx="130" cy="88" r="5.5" fill="#ff6b95"/><circle cx="190" cy="88" r="5.5" fill="#ffcc29"/><circle cx="250" cy="89" r="5.5" fill="#ff6b95"/><circle cx="310" cy="88" r="5.5" fill="#ffcc29"/><circle cx="370" cy="88" r="5.5" fill="#ff6b95"/><circle cx="430" cy="87" r="5.5" fill="#ffcc29"/></g>
+  <!-- Logo on the side -->
+  <circle cx="410" cy="190" r="38" fill="#ffcc29" stroke="#10262e" stroke-width="5"/>
+  <path d="M418 162a24 24 0 1 0 16 38 19 19 0 0 1-16-38Z" fill="#fff" stroke="#10262e" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M384 206q12-12 30-8 8 2 12 6-6 5-14 5-16 2-28-3Z" fill="#00736b" stroke="#10262e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M384 206l-8-8 2 15Z" fill="#00736b" stroke="#10262e" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Bumper and wheels -->
+  <rect x="26" y="318" width="592" height="16" rx="6" fill="#10262e"/>
+  <g><circle cx="148" cy="332" r="40" fill="#10262e"/><circle cx="148" cy="332" r="17" fill="#dfe7e9" stroke="#10262e" stroke-width="3"/><circle cx="148" cy="332" r="5" fill="#10262e"/></g>
+  <g><circle cx="510" cy="332" r="40" fill="#10262e"/><circle cx="510" cy="332" r="17" fill="#dfe7e9" stroke="#10262e" stroke-width="3"/><circle cx="510" cy="332" r="5" fill="#10262e"/></g>
+  <!-- Menu board on the ground -->
+  <path d="M572 376l12-70M612 376l-12-70" stroke="#10262e" stroke-width="5" stroke-linecap="round"/>
+  <rect x="560" y="296" width="64" height="58" rx="6" fill="#fff" stroke="#10262e" stroke-width="4" transform="rotate(4 592 325)"/>
+  <path d="M570 312h40M570 324h30M570 336h38" stroke="#b3174d" stroke-width="4" stroke-linecap="round" transform="rotate(4 592 325)"/>
+</g>
+  <rect y="606" width="1200" height="24" fill="#10262e"/>
+</svg>

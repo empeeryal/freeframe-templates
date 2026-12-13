@@ -1,0 +1,204 @@
+/* Steward (Larkfield Financial Planning) — Tailwind CSS v4 source.
+   Edit the brand tokens below, then rebuild with `npm run build`. */
+@import "tailwindcss";
+
+/* Docs and metadata are not markup: keep their words out of the generated CSS. */
+@source not "../*.md";
+@source not "../*.json";
+
+@theme {
+  --font-sans: "Noto Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Libre Caslon Text", "Baskerville", "Book Antiqua", Georgia, ui-serif, serif;
+
+  /* Paper */
+  --color-paper: #f5f0e6;       /* page background */
+  --color-paper-deep: #ece4d4;  /* alternate bands */
+  --color-card: #fcfaf4;        /* cards, forms, dialog */
+  --color-line: #dcd2bf;        /* hairlines on paper */
+
+  /* Evergreen */
+  --color-ink: #17261f;         /* text */
+  --color-forest: #1f4537;      /* dark bands, buttons (white text is AA) */
+  --color-forest-deep: #163428; /* header bar, footer */
+  --color-mist: #e3ebe4;        /* soft green tint */
+  --color-muted: #545b55;       /* secondary text on paper and card (AA) */
+  --color-sage-light: #c2d2c6;  /* secondary text on forest (AA) */
+
+  /* Brass */
+  --color-brass: #b38b45;       /* fine rules, art accents, focus ring; never body text on paper */
+  --color-brass-ink: #7a5b23;   /* brass for text on paper (AA) */
+  --color-brass-light: #dcc28c; /* brass for text on forest (AA) */
+
+  --color-danger: #9c3b26;      /* form errors on paper (AA) */
+
+  --ease-soft: cubic-bezier(.22, .8, .3, 1);
+}
+
+@utility display { @apply font-display font-normal leading-[1.06] tracking-[-0.015em]; }
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] px-6 py-2.5 text-[0.95rem] font-semibold tracking-[0.02em] whitespace-nowrap transition duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility field {
+  @apply block min-h-12 w-full rounded-[3px] border border-ink/30 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-muted/80 transition-colors hover:border-ink/55 focus:border-forest focus:outline-2 focus:outline-offset-2 focus:outline-brass;
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  @media (prefers-reduced-motion: no-preference) { html:focus-within { scroll-behavior: smooth; } }
+  body { @apply bg-paper font-sans text-[1.0625rem] leading-relaxed text-ink antialiased; }
+  ::selection { background: var(--color-brass-light); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-forest); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-brass-light); }
+  [id] { scroll-margin-top: 7rem; }
+  #main:focus { outline: none; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  [hidden] { display: none !important; }
+  input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color: var(--color-forest); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .on-dark { color: #fff; }
+
+  /* Header */
+  .topbar { @apply bg-forest-deep text-[0.8125rem] text-sage-light; }
+  .site-header { @apply sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur; }
+  .site-header.is-scrolled { box-shadow: 0 12px 24px -22px rgb(23 38 31 / .6); }
+  .nav-link { @apply relative inline-flex min-h-11 items-center px-3 text-[0.95rem] font-medium text-ink transition hover:text-forest; }
+  .nav-link::after { content: ""; @apply absolute inset-x-3 bottom-2 h-px origin-left scale-x-0 bg-brass transition-transform; }
+  .nav-link:hover::after { @apply scale-x-100; }
+  .nav-link[aria-current="page"] { @apply text-forest; }
+  .nav-link[aria-current="page"]::after { @apply h-0.5 scale-x-100; }
+  .menu-toggle { @apply grid size-11 place-items-center rounded-[3px] border border-ink/30 text-ink transition hover:border-forest; }
+  .mobile-menu { @apply fixed inset-x-0 bottom-0 top-[80px] overflow-y-auto border-t border-brass bg-paper; }
+  .mobile-link { @apply flex items-center justify-between border-b border-line py-3.5 font-display text-[1.6rem] leading-tight; }
+  .mobile-link[aria-current="page"] { @apply text-brass-ink; }
+  .menu-is-open { overflow: hidden; }
+
+  /* Buttons and links */
+  .btn-forest { @apply btn bg-forest text-white hover:bg-forest-deep; }
+  .btn-brass { @apply btn bg-brass-light text-ink hover:bg-white; }
+  .btn-outline { @apply btn border border-ink/60 text-ink hover:border-ink hover:bg-ink hover:text-paper; }
+  .btn-outline-light { @apply btn border border-white/50 text-white hover:bg-white hover:text-forest; }
+  .btn-sm { @apply min-h-10 px-4 py-1.5 text-sm; }
+  .link { @apply font-medium text-forest underline decoration-brass decoration-1 underline-offset-4 transition hover:decoration-2; }
+  .on-dark .link { @apply text-brass-light decoration-brass-light/60; }
+  /* A text link with a short brass rule and an arrow. */
+  .link-rule { @apply inline-flex items-center gap-2 border-b border-brass pb-0.5 font-semibold text-forest transition-[gap] hover:gap-3; }
+  .link-rule::after { content: "→"; }
+  .on-dark .link-rule { @apply border-brass-light text-brass-light; }
+
+  /* Type */
+  .kicker { @apply inline-flex items-center gap-3 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-brass-ink; }
+  .kicker::before { content: ""; @apply size-1.5 shrink-0 rotate-45 bg-current; }
+  .on-dark .kicker { @apply text-brass-light; }
+  .numeral { @apply font-display text-[0.95rem] italic text-brass-ink; }
+  .section-title { @apply display text-[clamp(2.1rem,4.4vw,3.4rem)]; }
+  .lede { @apply text-lg leading-relaxed text-muted; }
+  .on-dark .lede { @apply text-sage-light; }
+  /* Editorial section heading: numeral, label and a hairline across. */
+  .section-head { @apply flex items-center gap-4 border-b border-ink/80 pb-3; }
+  .section-head::after { content: ""; @apply h-px grow bg-transparent; }
+
+  /* Surfaces */
+  .card { @apply rounded-[3px] border border-line bg-card; }
+  /* A double-ruled frame, like an engraved plate. */
+  .frame { @apply border border-ink/70 bg-card p-1.5; }
+  .frame > * { @apply border border-ink/25; }
+  .rule-double { @apply border-t-[3px] border-double border-ink/70; }
+  .panel-forest { @apply rounded-[3px] bg-forest text-white; }
+  .tag { @apply inline-flex items-center rounded-[2px] border border-line bg-mist px-2.5 py-0.5 text-sm text-forest; }
+
+  /* Fine-line art: stroke-only drawings, brass accents. */
+  .line-art { fill: none; stroke: var(--color-forest); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .line-art .accent { stroke: var(--color-brass); }
+  .on-dark .line-art { stroke: var(--color-sage-light); }
+  .on-dark .line-art .accent { stroke: var(--color-brass-light); }
+
+  /* Forms */
+  .label { @apply mb-1.5 block font-medium text-ink; }
+  .hint { @apply mt-1 text-sm text-muted; }
+  .field-error { @apply mt-1.5 text-sm font-semibold text-danger empty:hidden; }
+  .field[aria-invalid="true"] { @apply border-danger; }
+  .choice { @apply flex cursor-pointer items-start gap-3 rounded-[3px] border border-line bg-white p-3.5 transition hover:border-ink/45 has-[:checked]:border-forest has-[:checked]:bg-mist has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-forest; }
+  .choice input { @apply mt-1 size-4 shrink-0; }
+  .choice:has([aria-invalid="true"]) { @apply border-danger/70; }
+  .day-choice { @apply relative flex cursor-pointer flex-col items-center rounded-[3px] border border-line bg-white px-1 py-2.5 text-center transition hover:border-ink/45 has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brass; }
+  .time-choice { @apply relative flex cursor-pointer flex-col items-center rounded-[3px] border border-line bg-white px-2 py-2.5 text-center font-semibold transition hover:border-ink/45 has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brass; }
+  .day-choice input, .time-choice input { @apply absolute inset-0 cursor-pointer opacity-0; }
+  .day-choice.is-full, .time-choice.is-full { @apply cursor-not-allowed border-dashed bg-paper-deep/60 text-muted line-through decoration-1 hover:border-line; }
+  .day-choice.is-full input, .time-choice.is-full input { @apply cursor-not-allowed; }
+
+  /* Filter chips (aria-pressed) */
+  .chip { @apply inline-flex min-h-10 items-center gap-2 rounded-[3px] border border-line bg-card px-3.5 text-sm font-medium text-ink transition hover:border-forest; }
+  .chip[aria-pressed="true"] { @apply border-forest bg-forest text-white; }
+
+  /* Life stage tabs */
+  .stage-tab { @apply w-full shrink-0 border-l-2 border-transparent px-4 py-3 text-left transition hover:bg-mist; }
+  .stage-tab[aria-selected="true"] { @apply border-brass bg-card; }
+
+  /* Open-now status */
+  .status { @apply inline-flex items-center gap-2; }
+  .status-dot { @apply size-2 shrink-0 rounded-full bg-sage-light; }
+  [data-state="open"] .status-dot { @apply bg-[#8fd19e]; box-shadow: 0 0 0 3px rgb(143 209 158 / .22); }
+  [data-state="closed"] .status-dot { @apply bg-brass; }
+
+  /* Steps in the booking form */
+  .step-dot { @apply grid size-8 shrink-0 place-items-center rounded-full border border-ink/30 bg-card font-display text-muted; }
+  [aria-current="step"] .step-dot { @apply border-forest bg-forest text-white; }
+  [data-done] .step-dot { @apply border-brass bg-brass-light text-ink; }
+
+  /* FAQ */
+  .faq-item { @apply border-b border-line; }
+  .faq-q { @apply flex items-center justify-between gap-4 py-4 font-display text-xl; }
+  .faq-icon { @apply relative size-5 shrink-0; }
+  .faq-icon::before, .faq-icon::after { content: ""; @apply absolute left-1/2 top-1/2 h-px w-3.5 -translate-x-1/2 -translate-y-1/2 bg-forest; }
+  .faq-icon::after { @apply rotate-90 transition-transform duration-200; }
+  details[open] .faq-icon::after { @apply rotate-0; }
+
+  /* Range inputs and their outputs */
+  .range { @apply mt-2 w-full; }
+
+  /* Dialog */
+  .dialog { @apply m-auto max-h-[calc(100dvh-2rem)] w-[min(46rem,calc(100vw-2rem))] overflow-y-auto rounded-[3px] border border-ink/70 bg-card p-0 text-ink; }
+  .dialog::backdrop { background: rgb(22 52 40 / .62); }
+  .article-body p + p { @apply mt-4; }
+
+  /* Footer */
+  .footer-heading { @apply text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-brass-light; }
+  .footer-link { @apply text-sage-light underline-offset-4 transition hover:text-white hover:underline; }
+
+  /* Reveal */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease-soft), transform .6s var(--ease-soft); }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .faq-icon::after { transition: none; }
+  }
+
+  /* Back to top */
+  .back-to-top {
+    position: fixed; z-index: 40;
+    right: calc(1.25rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px) + var(--btt-lift, 0px));
+    display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; cursor: pointer; border-radius: 3px;
+    opacity: 0; visibility: hidden; transform: translateY(.75rem);
+    transition: opacity .25s ease, transform .25s ease, bottom .25s ease, visibility 0s linear .25s, background-color .2s;
+    border: 1px solid var(--color-brass);
+    background: var(--color-forest); color: #fff;
+  }
+  .back-to-top svg { width: 1.25rem; height: 1.25rem; transition: transform .2s ease; }
+  .back-to-top.is-visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .back-to-top.is-visible:hover svg { transform: translateY(-2px); }
+  .back-to-top:hover { background: var(--color-forest-deep); }
+  .back-to-top:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 3px; }
+  .back-to-top-target:focus { outline: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top, .back-to-top svg { transition: opacity .01s linear, visibility 0s linear; transform: none !important; }
+  }
+  @media print { .back-to-top { display: none !important; } }
+}

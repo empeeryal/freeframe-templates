@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find the truck: weekly stops and special events — Mullet Moon</title>
+  <meta name="description" content="Where Mullet Moon parks each day of the week in Pensacola, a map of every stop, upcoming special events and calendar files for your phone.">
+  <meta name="theme-color" content="#00736b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mullet Moon">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Find the truck: weekly stops and special events — Mullet Moon">
+  <meta property="og:description" content="Where Mullet Moon parks each day of the week in Pensacola, a map of every stop, upcoming special events and calendar files for your phone.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Signika:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="flex min-h-screen flex-col">
+  <a href="#main" class="sr-only z-[60] rounded-xl border-[3px] border-ink bg-sun px-5 py-3 font-display text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+  <header id="site-header" class="site-header">
+    <div class="topbar">
+      <div class="wrap flex min-h-9 items-center justify-between gap-4 py-1">
+        <p class="status min-w-0" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text class="truncate">Tue–Sun around Pensacola · see today’s stop</span></p>
+        <a href="tel:+18505550184" class="hidden shrink-0 items-center gap-2 font-semibold text-white hover:text-sun sm:flex"><svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>(850) 555-0184</a>
+      </div>
+    </div>
+    <div class="wrap flex h-[4.5rem] items-center justify-between gap-3">
+      <a href="index.html" class="flex min-w-0 items-center gap-3">
+        <svg viewBox="0 0 48 48" class="size-12 shrink-0" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21.5" class="fill-sun stroke-ink" stroke-width="3"/><path d="M30 8a15 15 0 1 0 9 22A12 12 0 0 1 30 8Z" fill="#fff" class="stroke-ink" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 33q7-8 18-6 5 1 8 4-4 3-9 3-10 1-17-1Z" class="fill-gulf stroke-ink" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 33l-4-5 1 9Z" class="fill-gulf stroke-ink" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="30.5" r="1.4" class="fill-ink"/><path d="M14 31l4-3" class="stroke-flamingo" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="flex min-w-0 flex-col leading-none"><span class="font-display text-[1.45rem] sm:text-[1.65rem]">Mullet Moon</span><span class="mt-1 hidden truncate text-[0.72rem] font-bold uppercase tracking-[0.18em] text-ink-soft min-[420px]:block">Gulf Coast food truck · Pensacola</span></span>
+      </a>
+      <nav aria-label="Main" class="hidden xl:block">
+        <ul class="flex items-center gap-0.5">
+          <li><a href="schedule.html" class="nav-link" aria-current="page">Find the truck</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="order.html" class="nav-link">Order ahead</a></li>
+          <li><a href="catering.html" class="nav-link">Catering</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex shrink-0 items-center gap-3">
+        <a href="order.html" class="icon-btn" data-cart-link aria-label="Your order, 0 items"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12.5H6.2Z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg><span class="cart-count" data-cart-count hidden>0</span></a>
+        <a href="order.html" class="btn-pink btn-sm hidden sm:inline-flex">Order ahead</a>
+        <button id="menu-toggle" type="button" class="icon-btn xl:hidden" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="sr-only">Menu</span>
+          <svg data-icon-open viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11"/></svg><svg data-icon-close viewBox="0 0 24 24" class="hidden size-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" hidden class="mobile-menu xl:hidden">
+      <nav aria-label="Mobile" class="wrap pb-10 pt-2">
+        <ul>
+          <li><a href="schedule.html" class="mobile-link" aria-current="page">Find the truck<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="menu.html" class="mobile-link">Menu<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="order.html" class="mobile-link">Order ahead<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="catering.html" class="mobile-link">Catering<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="about.html" class="mobile-link">About<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="reviews.html" class="mobile-link">Reviews<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+          <li><a href="contact.html" class="mobile-link">Contact<span aria-hidden="true" class="text-flamingo-deep">→</span></a></li>
+        </ul>
+        <a href="order.html" class="btn-pink mt-8 w-full">Order ahead</a>
+        <p class="mt-6 flex items-center gap-2 text-ink-soft"><svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><a class="link" href="tel:+18505550184">(850) 555-0184</a></p>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="flex-1">
+    <div data-schedule-page>
+    <section class="border-b-[3px] border-ink bg-sun" aria-labelledby="page-title">
+      <div class="wrap grid items-end gap-8 py-12 lg:grid-cols-[1.4fr_1fr] lg:py-16">
+        <div class="reveal">
+          <p class="eyebrow">Weekly stops · special events</p>
+          <h1 id="page-title" class="display mt-5 text-[clamp(2.5rem,6vw,4.4rem)]">Find the truck</h1>
+          <p class="mt-4 max-w-2xl text-lg">Six stops a week around Pensacola, the same places at the same times, plus <span data-upcoming-count>20</span> special events coming up. Monday is prep day at the commissary.</p>
+          <p class="mt-5 inline-flex rounded-xl border-[3px] border-ink bg-white px-4 py-2 font-bold"><span class="status" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text>See today’s stop below</span></span></p>
+        </div>
+        <nav aria-label="On this page" class="reveal">
+          <ul class="flex flex-wrap gap-2 lg:justify-end">
+            <li><a href="#week" class="btn-white btn-sm">Weekly stops</a></li>
+            <li><a href="#map" class="btn-white btn-sm">Map</a></li>
+            <li><a href="#events" class="btn-white btn-sm">Special events</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div aria-hidden="true" class="awning h-4 border-t-[3px] border-ink"></div>
+    </section>
+
+    <section id="week" class="py-14 lg:py-20" aria-labelledby="week-title">
+      <div class="wrap grid gap-10 lg:grid-cols-[1.6fr_1fr]">
+        <div class="reveal">
+          <h2 id="week-title" class="section-title">The weekly rotation</h2>
+          <p class="lede mt-3">Rain or shine, unless it’s lightning or a named storm. “Every Tue” and the other calendar buttons add a repeating stop to your phone.</p>
+          <p class="mt-5 rounded-xl border-[3px] border-flamingo-deep bg-flamingo-soft px-4 py-3 font-bold text-flamingo-deep" data-today-closed hidden></p>
+          <ul class="plate mt-6 px-4 py-2 sm:px-6" data-rotation>
+            <li class="day-row"><div class="day-chip">Tue</div><div>Community Maritime Park, 11am–2pm</div></li>
+          </ul>
+        </div>
+        <aside class="reveal grid content-start gap-6">
+          <div class="plate bg-gulf-soft p-6">
+            <h3 class="font-display text-xl">Good to know</h3>
+            <ul class="mt-4 grid gap-3">
+              <li class="flex gap-3"><span class="mt-1.5 size-3 shrink-0 rounded-full border-2 border-ink bg-sun" aria-hidden="true"></span>We sell out of Royal Reds and soft-shells most Fridays. Order ahead to hold yours.</li>
+              <li class="flex gap-3"><span class="mt-1.5 size-3 shrink-0 rounded-full border-2 border-ink bg-sun" aria-hidden="true"></span>If weather pulls us off a stop, the top of this site says so by 9am.</li>
+              <li class="flex gap-3"><span class="mt-1.5 size-3 shrink-0 rounded-full border-2 border-ink bg-sun" aria-hidden="true"></span>Card, cash and tap at the window. Free water for dogs and their people.</li>
+            </ul>
+          </div>
+          <div class="plate p-6">
+            <h3 class="font-display text-xl">Days off coming up</h3>
+            <ul class="mt-3" data-closures>
+              <li>Thanksgiving, Christmas Eve, Christmas Day, New Year’s Day and Easter Sunday</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="map" class="dots border-y-[3px] border-ink py-14 lg:py-20" aria-labelledby="map-heading">
+      <div class="wrap">
+        <h2 id="map-heading" class="section-title reveal">Every stop on one map</h2>
+        <p class="lede reveal mt-3 max-w-2xl">Pink pins are weekly stops, yellow pins are special-event spots. Pick one to see when we’re next there.</p>
+        <div class="mt-8 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+          <div class="plate reveal self-start overflow-hidden"><svg viewBox="0 0 640 400" class="block h-auto w-full" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">Map of Mullet Moon’s stops around Pensacola</title>
+  <desc id="map-desc">A hand-drawn map of Pensacola between Bayou Chico and Bayou Texar, with Pensacola Bay along the bottom and the bridge to Pensacola Beach. Numbered pins mark each stop; the chosen stop is teal. The list beside the map names every stop.</desc>
+  <rect width="640" height="400" class="fill-shell-deep"/>
+  <g class="stroke-ink" stroke-opacity=".08" stroke-width="1"><path d="M0 40h640M0 80h640M0 120h640M0 160h640M0 200h640M0 240h640M0 280h640M40 0v400M80 0v400M120 0v400M160 0v400M200 0v400M240 0v400M280 0v400M320 0v400M360 0v400M400 0v400M440 0v400M480 0v400M520 0v400M560 0v400M600 0v400"/></g>
+  <!-- Parks -->
+  <path d="M360 40h70v40h-70Z" fill="#b8e3a0" class="stroke-ink" stroke-width="2" stroke-opacity=".5"/>
+  <path d="M250 282h70v18h-70Z" fill="#b8e3a0" class="stroke-ink" stroke-width="2" stroke-opacity=".5"/>
+  <!-- Water -->
+  <path d="M0 312Q80 296 140 312T260 312Q300 306 330 300T430 304Q470 306 500 296T560 300Q600 304 640 300V400H0Z" class="fill-bay stroke-ink" stroke-width="3"/>
+  <path d="M498 298Q526 252 516 200T530 110T514 30L536 26Q556 108 548 200T538 300Z" class="fill-bay stroke-ink" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M52 316Q40 282 72 260T64 222L82 218Q98 258 78 286T78 316Z" class="fill-bay stroke-ink" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M440 392Q540 370 640 356V376Q540 390 440 400Z" fill="#f7e3a8" class="stroke-ink" stroke-width="3"/>
+  <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M60 350q10-6 20 0t20 0M200 372q10-6 20 0t20 0M330 345q10-6 20 0t20 0"/></g>
+  <!-- Bridge -->
+  <path d="M478 300L606 368" class="stroke-ink" stroke-width="9" stroke-linecap="round"/>
+  <path d="M478 300L606 368" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 6"/>
+  <!-- Streets -->
+  <g fill="none" stroke-linecap="round">
+    <g class="stroke-ink" stroke-width="10"><path d="M330 300V24"/><path d="M40 218H500"/><path d="M120 300Q300 296 476 298"/><path d="M200 60H500"/><path d="M350 230Q362 120 384 20"/><path d="M430 296Q452 160 470 24"/><path d="M150 300V120"/></g>
+    <g stroke="#fff" stroke-width="5"><path d="M330 300V24"/><path d="M40 218H500"/><path d="M120 300Q300 296 476 298"/><path d="M200 60H500"/><path d="M430 296Q452 160 470 24"/><path d="M150 300V120"/></g>
+    <path d="M350 230Q362 120 384 20" class="stroke-sun" stroke-width="5"/>
+  </g>
+  <!-- Labels -->
+  <g class="map-label" font-size="12">
+    <text x="322" y="40" text-anchor="end">Palafox St</text>
+    <text x="46" y="210">Garden St</text>
+    <text x="210" y="52">Langley Ave</text>
+    <text x="392" y="34">I-110</text>
+    <text x="474" y="40">9th Ave</text>
+    <text x="158" y="140">I St</text>
+  </g>
+  <g font-size="14" font-style="italic" font-weight="700" fill="#fff" class="stroke-ink" stroke-width=".6">
+    <text x="190" y="352">Pensacola Bay</text>
+    <text x="548" y="236" transform="rotate(-80 548 236)">Bayou Texar</text>
+    <text x="18" y="252" transform="rotate(-70 18 252)">Bayou Chico</text>
+  </g>
+  <text x="470" y="394" font-size="11" font-weight="700" class="fill-ink">Santa Rosa Island</text>
+  <!-- Compass -->
+  <g transform="translate(70 70)"><circle r="22" fill="#fff" class="stroke-ink" stroke-width="3"/><path d="M0-17l6 17H-6Z" class="fill-flamingo stroke-ink" stroke-width="2" stroke-linejoin="round"/><path d="M0 17l6-17H-6Z" fill="#fff" class="stroke-ink" stroke-width="2" stroke-linejoin="round"/><text y="-26" text-anchor="middle" class="fill-ink font-display" font-size="13">N</text></g>
+  <g data-map-pins></g>
+</svg></div>
+          <div class="reveal grid content-start gap-5">
+            <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-1" data-place-list aria-label="Stops on the map"></ul>
+            <div class="plate p-5" data-place-panel aria-live="polite">
+              <p>Choose a stop to see its days and times.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events" class="py-14 lg:py-20" aria-labelledby="events-heading">
+      <div class="wrap">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="reveal max-w-2xl">
+            <h2 id="events-heading" class="section-title">Special events</h2>
+            <p class="lede mt-3">Night markets, porch nights, festivals and finish lines, in date order. These are on top of the weekly stops.</p>
+          </div>
+          <div class="reveal">
+            <label for="event-month" class="label">Month</label>
+            <select id="event-month" class="field min-w-52" data-event-month><option value="all">All months</option></select>
+          </div>
+        </div>
+        <div class="reveal mt-8 flex flex-wrap gap-2" data-event-types role="group" aria-label="Event type"></div>
+        <p class="mt-5 font-bold" data-event-count aria-live="polite">20 events</p>
+        <ul class="mt-5 grid gap-5 md:grid-cols-2" data-events></ul>
+        <div class="plate-flat mt-5 p-8 text-center" data-events-empty hidden>
+          <p class="text-lg font-bold">Nothing of that kind that month.</p>
+          <button type="button" class="btn-white btn-sm mt-4" data-events-reset>Show all events</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-16 lg:pb-24" aria-labelledby="private-title">
+      <div class="wrap">
+        <div class="plate reveal grid items-center gap-6 bg-gulf p-8 on-dark sm:p-10 md:grid-cols-[1fr_auto]">
+          <div>
+            <h2 id="private-title" class="display text-[clamp(1.8rem,3.6vw,2.6rem)] text-white">Want the truck at your event?</h2>
+            <p class="mt-2 text-lg text-white/90">Mondays and evenings are open for private bookings. Check your date in the catering quote builder.</p>
+          </div>
+          <a href="catering.html#quote" class="btn-sun">Check a date</a>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+  <footer class="on-dark mt-auto bg-ink-deep">
+    <div aria-hidden="true" class="awning h-5 border-y-[3px] border-ink"></div>
+    <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-3"><svg viewBox="0 0 48 48" class="size-12 shrink-0" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21.5" class="fill-sun stroke-ink" stroke-width="3"/><path d="M30 8a15 15 0 1 0 9 22A12 12 0 0 1 30 8Z" fill="#fff" class="stroke-ink" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 33q7-8 18-6 5 1 8 4-4 3-9 3-10 1-17-1Z" class="fill-gulf stroke-ink" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 33l-4-5 1 9Z" class="fill-gulf stroke-ink" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="30.5" r="1.4" class="fill-ink"/><path d="M14 31l4-3" class="stroke-flamingo" stroke-width="2" stroke-linecap="round"/></svg><span class="font-display text-2xl text-white">Mullet Moon</span></a>
+        <p class="mt-4 max-w-xs text-foam">Gulf Coast street food from a teal truck with a pink awning. Tuesday to Sunday around Pensacola, and catering anywhere from Molino to Navarre.</p>
+        <p class="mt-4 text-sm text-foam"><span class="status" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text>See today’s stop on the schedule</span></span></p>
+      </div>
+      <nav aria-label="Footer">
+        <h2 class="footer-heading">Eat</h2>
+        <ul class="mt-4 space-y-2">
+          <li><a href="schedule.html" class="footer-link">Find the truck</a></li>
+          <li><a href="schedule.html#events" class="footer-link">Special events</a></li>
+          <li><a href="menu.html" class="footer-link">Menu</a></li>
+          <li><a href="order.html" class="footer-link">Order ahead</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="More">
+        <h2 class="footer-heading">More</h2>
+        <ul class="mt-4 space-y-2">
+          <li><a href="catering.html" class="footer-link">Catering</a></li>
+          <li><a href="about.html" class="footer-link">About the crew</a></li>
+          <li><a href="reviews.html" class="footer-link">Reviews and press</a></li>
+          <li><a href="contact.html" class="footer-link">Contact and FAQ</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-heading">Call or write</h2>
+        <p class="mt-4 text-sm leading-relaxed"><a href="tel:+18505550184" class="footer-link font-semibold text-white">(850) 555-0184</a> · truck line<br><a href="tel:+18505550186" class="footer-link font-semibold text-white">(850) 555-0186</a> · catering<br><a href="mailto:hello@mulletmoon.example" class="footer-link">hello@mulletmoon.example</a></p>
+        <address class="mt-4 text-sm not-italic leading-relaxed text-foam">Commissary and mail (no walk-up window)<br>3410 Barrancas Ave<br>Pensacola, FL 32507</address>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="wrap flex flex-col gap-2 py-6 text-sm text-foam sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; <span data-year>2026</span> Mullet Moon. A fictional food truck from a Freeframe template.</p>
+        <p>Times are Central (Pensacola).</p>
+      </div>
+    </div>
+  </footer>
+  <div class="toast" data-toast aria-hidden="true" hidden><svg viewBox="0 0 24 24" class="size-5 shrink-0 text-sun" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span data-toast-text></span></div>
+  <div class="sr-only" role="status" aria-live="polite" data-toast-live></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

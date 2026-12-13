@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retirement, college and emergency fund calculators — Larkfield</title>
+  <meta name="description" content="Free planning calculators: a retirement savings projection with a chart, a college savings goal calculator and an emergency fund helper. Estimates for education only.">
+  <meta name="theme-color" content="#1f4537">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Larkfield Financial Planning">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Retirement, college and emergency fund calculators — Larkfield">
+  <meta property="og:description" content="Free planning calculators: a retirement savings projection with a chart, a college savings goal calculator and an emergency fund helper. Estimates for education only.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="flex min-h-screen flex-col">
+  <a href="#main" class="sr-only z-[60] rounded-[3px] bg-forest px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+  <header id="site-header" class="site-header">
+    <div class="topbar on-dark">
+      <div class="wrap flex h-9 items-center justify-between gap-4">
+        <p class="status text-sage-light" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text>Office Mon–Thu 8:30am–5pm · Fri 8:30am–3pm</span></p>
+        <p class="hidden tracking-[0.04em] lg:block">Fee-only · Fiduciary at all times · No commissions, ever</p>
+        <a href="tel:+17065550172" class="hidden items-center gap-2 font-semibold text-white hover:text-brass-light sm:flex"><svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>(706) 555-0172</a>
+      </div>
+    </div>
+    <div class="wrap flex h-[4.75rem] items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <svg viewBox="0 0 44 44" class="size-11 shrink-0" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="3" class="fill-forest"/><rect x="3" y="3" width="38" height="38" rx="1.5" fill="none" class="stroke-brass-light" stroke-opacity=".55"/><path d="M9 30h26" class="stroke-brass-light" stroke-width="1.4" stroke-linecap="round"/><path d="M12 34h20" class="stroke-brass-light" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".6"/><path d="M11 20c3-3 6.5-3 9 1 2.5-4 6-4 9-1" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="12" r="2.6" class="fill-brass-light"/></svg>
+        <span class="flex flex-col leading-none"><span class="font-display text-[1.6rem] tracking-[-0.01em]">Larkfield</span><span class="mt-1 text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-muted">Financial Planning<span class="hidden sm:inline"> · Augusta</span></span></span>
+      </a>
+      <nav aria-label="Main" class="hidden xl:block">
+        <ul class="flex items-center gap-1"><li><a href="services.html" class="nav-link">Services</a></li><li><a href="fees.html" class="nav-link">Fees</a></li><li><a href="tools.html" class="nav-link" aria-current="page">Tools</a></li><li><a href="team.html" class="nav-link">Team</a></li><li><a href="insights.html" class="nav-link">Insights</a></li><li><a href="contact.html" class="nav-link">Contact</a></li></ul>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="book.html" class="btn-forest btn-sm hidden sm:inline-flex">Book an intro call</a>
+        <button id="menu-toggle" type="button" class="menu-toggle xl:hidden" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="sr-only">Menu</span>
+          <svg data-icon-open viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg data-icon-close viewBox="0 0 24 24" class="hidden size-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" hidden class="mobile-menu xl:hidden">
+      <nav aria-label="Mobile" class="wrap pb-10 pt-2">
+        <ul><li><a href="services.html" class="mobile-link">Services<span aria-hidden="true" class="text-brass">→</span></a></li><li><a href="fees.html" class="mobile-link">Fees<span aria-hidden="true" class="text-brass">→</span></a></li><li><a href="tools.html" class="mobile-link" aria-current="page">Tools<span aria-hidden="true" class="text-brass">→</span></a></li><li><a href="team.html" class="mobile-link">Team<span aria-hidden="true" class="text-brass">→</span></a></li><li><a href="insights.html" class="mobile-link">Insights<span aria-hidden="true" class="text-brass">→</span></a></li><li><a href="contact.html" class="mobile-link">Contact<span aria-hidden="true" class="text-brass">→</span></a></li></ul>
+        <a href="book.html" class="btn-forest mt-8 w-full">Book a free intro call</a>
+        <p class="mt-6 flex items-center gap-2 text-muted"><svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><a class="link" href="tel:+17065550172">(706) 555-0172</a></p>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="flex-1">
+    <section class="border-b border-line py-16 lg:py-20" aria-labelledby="page-title">
+      <div class="wrap grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+        <div>
+          <p class="kicker">Planning tools</p>
+          <h1 id="page-title" class="display mt-4 text-[clamp(2.6rem,5.6vw,4.4rem)]">Three honest calculators.</h1>
+          <p class="lede mt-6 max-w-2xl">The same simple math we sketch on a legal pad in a first meeting. Change any number and the results update. Every result is an estimate built on the assumptions shown under it.</p>
+        </div>
+        <div>
+          <nav aria-label="Tools on this page" class="rule-double pt-2">
+            <ol>
+              <li><a href="#retirement" class="flex items-baseline gap-3 border-b border-line py-2.5 hover:text-forest"><span class="numeral">01</span><span class="font-display text-lg">Retirement savings projection</span></a></li>
+              <li><a href="#college" class="flex items-baseline gap-3 border-b border-line py-2.5 hover:text-forest"><span class="numeral">02</span><span class="font-display text-lg">College savings goal</span></a></li>
+              <li><a href="#emergency" class="flex items-baseline gap-3 border-b border-line py-2.5 hover:text-forest"><span class="numeral">03</span><span class="font-display text-lg">Emergency fund helper</span></a></li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <div class="wrap mt-10">
+        <p class="border-l-2 border-brass bg-card px-5 py-4 text-sm text-muted"><strong class="font-semibold text-ink">For education only.</strong> These tools are not investment, tax or legal advice and don’t know your full situation. Returns are assumptions, not predictions; real returns vary from year to year and can be negative. Taxes, fees and fund costs are left out.</p>
+      </div>
+    </section>
+
+    <section id="retirement" class="py-20 lg:py-24" aria-labelledby="retire-title">
+      <div class="wrap">
+        <div class="grid gap-6 sm:grid-cols-[7rem_1fr] sm:items-end">
+          <svg viewBox="0 0 120 80" class="line-art h-20 w-auto" aria-hidden="true" focusable="false"><path d="M10 66h100"/><path d="M14 62c20-4 30-14 44-24s30-22 52-30" class="accent"/><path d="M14 62c22-2 36-8 50-16s28-16 46-20" stroke-dasharray="4 4"/><circle cx="110" cy="8" r="3" class="accent"/></svg>
+          <div><p class="numeral">01 / 03</p><h2 id="retire-title" class="section-title mt-1">Retirement savings projection</h2></div>
+        </div>
+        <p class="lede mt-5 max-w-3xl">How your savings might grow between now and the year you stop working, in future dollars and in today’s dollars.</p>
+        <div class="mt-10 grid items-start gap-8 lg:grid-cols-[22rem_1fr] lg:gap-12">
+          <form data-retire class="card grid gap-5 p-6" novalidate aria-label="Retirement projection inputs">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+              <label for="rt-age" class="label">Your age</label>
+              <div class="relative"><input id="rt-age" name="age" class="field tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-rt-age"></div>
+              
+              <p id="err-rt-age" class="field-error" data-error="age"></p>
+            </div>
+              <div>
+              <label for="rt-retireAge" class="label">Retire at</label>
+              <div class="relative"><input id="rt-retireAge" name="retireAge" class="field tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-rt-retireAge"></div>
+              
+              <p id="err-rt-retireAge" class="field-error" data-error="retireAge"></p>
+            </div>
+            </div>
+            <div>
+              <label for="rt-savings" class="label">Retirement savings today</label>
+              <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">$</span><input id="rt-savings" name="savings" class="field pl-7 tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-rt-savings"></div>
+              
+              <p id="err-rt-savings" class="field-error" data-error="savings"></p>
+            </div>
+            <div>
+              <label for="rt-monthly" class="label">Added each month</label>
+              <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">$</span><input id="rt-monthly" name="monthly" class="field pl-7 tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-rt-monthly rt-monthly-hint"></div>
+              <p id="rt-monthly-hint" class="hint">Your contributions plus any employer match.</p>
+              <p id="err-rt-monthly" class="field-error" data-error="monthly"></p>
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between gap-3"><label for="rt-rate" class="label">Yearly return</label><output data-for="rate" for="rt-rate" class="font-display text-xl tabular-nums">0%</output></div>
+              <input id="rt-rate" name="rate" type="range" class="range" min="0" max="12" step="0.25" aria-describedby="rt-rate-hint err-rt-rate">
+              <p id="rt-rate-hint" class="hint">Before inflation. Many plans assume 5–7% for a stock-heavy mix.</p>
+              <p id="err-rt-rate" class="field-error" data-error="rate"></p>
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between gap-3"><label for="rt-inflation" class="label">Inflation</label><output data-for="inflation" for="rt-inflation" class="font-display text-xl tabular-nums">0%</output></div>
+              <input id="rt-inflation" name="inflation" type="range" class="range" min="0" max="8" step="0.25" aria-describedby="rt-inflation-hint err-rt-inflation">
+              <p id="rt-inflation-hint" class="hint">Used only to show the result in today’s dollars.</p>
+              <p id="err-rt-inflation" class="field-error" data-error="inflation"></p>
+            </div>
+            <button type="button" class="btn-outline btn-sm justify-self-start" data-reset>Reset to the example</button>
+          </form>
+          <div data-retire-result class="min-w-0" aria-live="polite">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="panel-forest on-dark p-6">
+                <p class="kicker"><span>At <span data-r-age>67</span>, in <span data-r-year>2053</span></span></p>
+                <p class="mt-2 font-display text-[clamp(2.2rem,5vw,3.2rem)] leading-none tabular-nums" data-r-nominal>$1,561,457</p>
+                <p class="mt-2 text-sage-light">Estimated savings in <span data-r-years>27 years</span></p>
+              </div>
+              <div class="card p-6">
+                <p class="kicker">In today’s dollars</p>
+                <p class="mt-2 font-display text-[clamp(2.2rem,5vw,3.2rem)] leading-none tabular-nums" data-r-real>$801,652</p>
+                <p class="mt-2 text-muted">You’d put in <span data-r-contrib>$474,000</span> of it yourself</p>
+              </div>
+            </div>
+            <figure class="card mt-4 p-4 sm:p-6">
+              <figcaption class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+                <span class="flex items-center gap-2"><svg viewBox="0 0 24 4" class="h-1 w-6" aria-hidden="true"><path d="M0 2h24" class="stroke-brass" stroke-width="3"/></svg>Future dollars</span>
+                <span class="flex items-center gap-2"><svg viewBox="0 0 24 4" class="h-1 w-6" aria-hidden="true"><path d="M0 2h24" class="stroke-forest" stroke-width="3" stroke-dasharray="5 3"/></svg>Today’s dollars</span>
+              </figcaption>
+              <div class="mt-3" data-r-chart></div>
+            </figure>
+            <p class="mt-4 text-muted">A 4% first-year withdrawal, a rule of thumb some planners start from, would be about <strong class="font-semibold text-ink" data-r-income>$2,672</strong> a month in today’s dollars. It isn’t a safe spending rate for everyone; a real income plan looks at your other income, taxes and how long the money needs to last.</p>
+            <details class="mt-4 card">
+              <summary class="flex items-center justify-between gap-4 px-5 py-3.5 font-semibold">Year-by-year milestones<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="relative overflow-x-auto px-5 pb-4">
+                <table class="w-full min-w-[26rem] text-sm">
+                  <thead><tr class="border-b border-ink/70 text-left text-muted"><th scope="col" class="py-2 pr-3 font-semibold">Year</th><th scope="col" class="py-2 pr-3 font-semibold">Age</th><th scope="col" class="py-2 pr-3 text-right font-semibold">Future dollars</th><th scope="col" class="py-2 text-right font-semibold">Today’s dollars</th></tr></thead>
+                  <tbody data-r-rows></tbody>
+                </table>
+              </div>
+            </details>
+            <p class="mt-4 text-sm text-muted"><strong class="font-semibold text-ink">Estimate. Assumes</strong> <span data-r-assume>6% a year, compounded monthly.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="college" class="border-y border-line bg-paper-deep/50 py-20 lg:py-24" aria-labelledby="college-title">
+      <div class="wrap">
+        <div class="grid gap-6 sm:grid-cols-[7rem_1fr] sm:items-end">
+          <svg viewBox="0 0 120 80" class="line-art h-20 w-auto" aria-hidden="true" focusable="false"><path d="M60 14 18 30l42 16 42-16z"/><path d="M32 36v14c8 8 20 10 28 10s20-2 28-10V36"/><path d="M96 32v18" class="accent"/><path d="M14 70h92" class="accent" stroke-dasharray="2 5"/></svg>
+          <div><p class="numeral">02 / 03</p><h2 id="college-title" class="section-title mt-1">College savings goal</h2></div>
+        </div>
+        <p class="lede mt-5 max-w-3xl">What four years of school might cost by the time your child starts, and the monthly saving that would cover it.</p>
+        <div class="mt-10 grid items-start gap-8 lg:grid-cols-[22rem_1fr] lg:gap-12">
+          <form data-college class="card grid gap-5 p-6" novalidate aria-label="College savings inputs">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+              <label for="cg-childAge" class="label">Child’s age</label>
+              <div class="relative"><input id="cg-childAge" name="childAge" class="field tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-cg-childAge"></div>
+              
+              <p id="err-cg-childAge" class="field-error" data-error="childAge"></p>
+            </div>
+              <div>
+              <label for="cg-years" class="label">Years of school</label>
+              <div class="relative"><input id="cg-years" name="years" class="field tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-cg-years"></div>
+              
+              <p id="err-cg-years" class="field-error" data-error="years"></p>
+            </div>
+            </div>
+            <div>
+              <label for="cg-cost" class="label">Yearly cost today</label>
+              <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">$</span><input id="cg-cost" name="cost" class="field pl-7 tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-cg-cost cg-cost-hint"></div>
+              <p id="cg-cost-hint" class="hint">Tuition, fees, housing and meals. Each school publishes its own cost of attendance.</p>
+              <p id="err-cg-cost" class="field-error" data-error="cost"></p>
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between gap-3"><label for="cg-costGrowth" class="label">Cost growth each year</label><output data-for="costGrowth" for="cg-costGrowth" class="font-display text-xl tabular-nums">0%</output></div>
+              <input id="cg-costGrowth" name="costGrowth" type="range" class="range" min="0" max="10" step="0.25" aria-describedby="cg-costGrowth-hint err-cg-costGrowth">
+              <p id="cg-costGrowth-hint" class="hint">College costs have often risen faster than general inflation.</p>
+              <p id="err-cg-costGrowth" class="field-error" data-error="costGrowth"></p>
+            </div>
+            <div>
+              <label for="cg-saved" class="label">Saved so far</label>
+              <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">$</span><input id="cg-saved" name="saved" class="field pl-7 tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-cg-saved"></div>
+              
+              <p id="err-cg-saved" class="field-error" data-error="saved"></p>
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between gap-3"><label for="cg-rate" class="label">Yearly return on savings</label><output data-for="rate" for="cg-rate" class="font-display text-xl tabular-nums">0%</output></div>
+              <input id="cg-rate" name="rate" type="range" class="range" min="0" max="12" step="0.25" aria-describedby="cg-rate-hint err-cg-rate">
+              <p id="cg-rate-hint" class="hint">Age-based 529 portfolios grow more cautious as school gets closer.</p>
+              <p id="err-cg-rate" class="field-error" data-error="rate"></p>
+            </div>
+          </form>
+          <div data-college-result class="min-w-0" aria-live="polite">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="panel-forest on-dark p-6">
+                <p class="kicker">Save each month</p>
+                <p class="mt-2 font-display text-[clamp(2.2rem,5vw,3.2rem)] leading-none tabular-nums" data-c-monthly>$815</p>
+                <p class="mt-2 text-sage-light">for <span data-c-years>14 years</span>, until fall <span data-c-start>2040</span></p>
+              </div>
+              <div class="card p-6">
+                <p class="kicker">Estimated total cost</p>
+                <p class="mt-2 font-display text-[clamp(2.2rem,5vw,3.2rem)] leading-none tabular-nums" data-c-goal>$221,878</p>
+                <p class="mt-2 text-muted">across every year of school</p>
+              </div>
+            </div>
+            <div class="card mt-4 p-6">
+              <p class="flex flex-wrap items-baseline justify-between gap-2"><span class="font-semibold">What you’ve saved covers <span data-c-share>11%</span></span><span class="text-sm text-muted">growing to <span data-c-grown>$24,130</span> by then</span></p>
+              <div class="mt-3 h-3 border border-ink/40 bg-white" aria-hidden="true"><div class="h-full bg-brass transition-[width]" data-c-bar style="width:11%"></div></div>
+              <p class="mt-4 text-sm text-muted">Many families aim to cover part of the cost from savings and the rest from income, aid and scholarships while the student is in school. Retirement savings come first: you can borrow for college, but not for retirement.</p>
+            </div>
+            <p class="mt-4 text-sm text-muted"><strong class="font-semibold text-ink">Estimate. Assumes</strong> <span data-c-assume>costs grow 5% a year.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="emergency" class="py-20 lg:py-24" aria-labelledby="emergency-title">
+      <div class="wrap">
+        <div class="grid gap-6 sm:grid-cols-[7rem_1fr] sm:items-end">
+          <svg viewBox="0 0 120 80" class="line-art h-20 w-auto" aria-hidden="true" focusable="false"><rect x="22" y="24" width="76" height="44" rx="3"/><path d="M22 36h76"/><circle cx="60" cy="52" r="8" class="accent"/><path d="M44 24v-8h32v8"/><path d="M60 47v10M55 52h10" class="accent"/></svg>
+          <div><p class="numeral">03 / 03</p><h2 id="emergency-title" class="section-title mt-1">Emergency fund helper</h2></div>
+        </div>
+        <p class="lede mt-5 max-w-3xl">How much cash to keep for a job loss or a surprise bill, based on what you must spend each month, and when you’d get there.</p>
+        <form data-emergency class="mt-10 grid items-start gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12" novalidate aria-label="Emergency fund inputs">
+          <div class="card p-6">
+            <fieldset>
+              <legend class="font-display text-xl">Monthly essentials</legend>
+              <p class="hint">What you’d still have to pay if income stopped. Leave out savings and extras.</p>
+              <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div>
+              <label for="ef-housing" class="label">Rent or mortgage</label>
+              <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">$</span><input id="ef-housing" name="housing" class="field pl-7 tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-ef-housing"></div>
+              
+              <p id="err-ef-housing" class="field-error" data-error="housing"></p>
+            </div>
+                <div>
+              <label for="ef-utilities" class="label">Utilities and phone</label>
+              <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">$</span><input id="ef-utilities" name="utilities" class="field pl-7 tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-ef-utilities"></div>
+              
+              <p id="err-ef-utilities" class="field-error" data-error="utilities"></p>
+            </div>
+                <div>
+              <label for="ef-food" class="label">Groceries</label>
+              <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">$</span><input id="ef-food" name="food" class="field pl-7 tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-ef-food"></div>
+              
+              <p id="err-ef-food" class="field-error" data-error="food"></p>
+            </div>
+                <div>
+              <label for="ef-insurance" class="label">Insurance premiums</label>
+              <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">$</span><input id="ef-insurance" name="insurance" class="field pl-7 tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-ef-insurance"></div>
+              
+              <p id="err-ef-insurance" class="field-error" data-error="insurance"></p>
+            </div>
+                <div>
+              <label for="ef-transport" class="label">Car and transportation</label>
+              <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">$</span><input id="ef-transport" name="transport" class="field pl-7 tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-ef-transport"></div>
+              
+              <p id="err-ef-transport" class="field-error" data-error="transport"></p>
+            </div>
+                <div>
+              <label for="ef-other" class="label">Minimum debt payments and other</label>
+              <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">$</span><input id="ef-other" name="other" class="field pl-7 tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-ef-other"></div>
+              
+              <p id="err-ef-other" class="field-error" data-error="other"></p>
+            </div>
+              </div>
+            </fieldset>
+            <fieldset class="mt-6">
+              <legend class="font-display text-xl">How many months?</legend>
+              <div class="mt-3 grid gap-2" data-months-options></div>
+            </fieldset>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <div>
+              <label for="ef-saved" class="label">Cash set aside now</label>
+              <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">$</span><input id="ef-saved" name="saved" class="field pl-7 tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-ef-saved"></div>
+              
+              <p id="err-ef-saved" class="field-error" data-error="saved"></p>
+            </div>
+              <div>
+              <label for="ef-monthly" class="label">You can add each month</label>
+              <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">$</span><input id="ef-monthly" name="monthly" class="field pl-7 tabular-nums" inputmode="decimal" autocomplete="off" aria-describedby="err-ef-monthly"></div>
+              
+              <p id="err-ef-monthly" class="field-error" data-error="monthly"></p>
+            </div>
+            </div>
+          </div>
+          <div data-emergency-result class="min-w-0 lg:sticky lg:top-32" aria-live="polite">
+            <div class="panel-forest on-dark p-6">
+              <p class="kicker">Your target</p>
+              <p class="mt-2 font-display text-[clamp(2.2rem,5vw,3.2rem)] leading-none tabular-nums" data-e-target>$25,200</p>
+              <p class="mt-2 text-sage-light"><span data-e-essentials>$4,200</span> of essentials a month</p>
+            </div>
+            <div class="card mt-4 p-6">
+              <p class="flex items-baseline justify-between gap-3"><span class="font-semibold">Still to save</span><span class="font-display text-2xl tabular-nums" data-e-gap>$16,200</span></p>
+              <div class="mt-3 h-3 border border-ink/40 bg-white" aria-hidden="true"><div class="h-full bg-brass transition-[width]" data-e-bar style="width:36%"></div></div>
+              <p class="mt-4" data-e-when>At $600 a month, about 27 months.</p>
+              <p class="mt-4 text-sm text-muted">Keep it in an FDIC-insured savings or money market deposit account you can reach in a day or two, separate from everyday checking.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="on-dark bg-forest py-16" aria-labelledby="tools-cta">
+      <div class="wrap flex flex-wrap items-center justify-between gap-8">
+        <div class="max-w-2xl">
+          <h2 id="tools-cta" class="font-display text-3xl">Numbers are the start of the conversation.</h2>
+          <p class="mt-3 text-sage-light">A plan adds taxes, Social Security, pensions, insurance and the things a calculator can’t know. The first call is free.</p>
+        </div>
+        <a href="book.html" class="btn-brass">Book an intro call</a>
+      </div>
+    </section>
+  </main>
+  <footer class="on-dark mt-auto bg-forest-deep">
+    <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr]">
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-3"><svg viewBox="0 0 44 44" class="size-11 shrink-0" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="3" class="fill-forest"/><rect x="3" y="3" width="38" height="38" rx="1.5" fill="none" class="stroke-brass-light" stroke-opacity=".55"/><path d="M9 30h26" class="stroke-brass-light" stroke-width="1.4" stroke-linecap="round"/><path d="M12 34h20" class="stroke-brass-light" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".6"/><path d="M11 20c3-3 6.5-3 9 1 2.5-4 6-4 9-1" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="12" r="2.6" class="fill-brass-light"/></svg><span class="font-display text-[1.6rem]">Larkfield</span></a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-sage-light">Fee-only financial planning and investment management for families, retirees and business owners in Augusta and the CSRA since 2009.</p>
+        <p class="mt-4 max-w-xs text-xs leading-relaxed text-sage-light">We are paid only by our clients. We don’t sell insurance or investment products, and we take no commissions or referral fees.</p>
+      </div>
+      <nav aria-label="Footer: planning">
+        <h2 class="footer-heading">Planning</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="services.html" class="footer-link">Services</a></li>
+          <li><a href="fees.html" class="footer-link">Fees and calculator</a></li>
+          <li><a href="tools.html" class="footer-link">Planning tools</a></li>
+          <li><a href="book.html" class="footer-link">Book an intro call</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer: the firm">
+        <h2 class="footer-heading">The firm</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="team.html" class="footer-link">Our team</a></li>
+          <li><a href="insights.html" class="footer-link">Insights</a></li>
+          <li><a href="insights.html#dates" class="footer-link">Dates to know</a></li>
+          <li><a href="contact.html" class="footer-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-heading">Visit</h2>
+        <address class="mt-4 text-sm not-italic leading-relaxed text-sage-light">1847 Walton Way, Suite 2B<br>Augusta, GA 30904</address>
+        <p class="mt-3 text-sm"><a href="tel:+17065550172" class="footer-link font-semibold text-white">(706) 555-0172</a><br><a href="mailto:hello@larkfieldplanning.example" class="footer-link">hello@larkfieldplanning.example</a></p>
+        <p class="mt-4 text-sm text-sage-light"><span class="status" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text>Office Mon–Thu 8:30am–5pm, Fri 8:30am–3pm</span></span></p>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="wrap space-y-3 py-6 text-xs leading-relaxed text-sage-light">
+        <p>Everything on this site is general education, not investment, tax or legal advice for your situation. Calculator results are estimates based on the assumptions shown. Investing involves risk, including the loss of principal, and past performance does not guarantee future results.</p>
+        <p>CFP® and CERTIFIED FINANCIAL PLANNER® are certification marks of the Certified Financial Planner Board of Standards. Our planners use them only while they hold the certification.</p>
+        <div class="flex flex-col gap-2 pt-1 sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; <span data-year>2026</span> Larkfield Financial Planning. A fictional planning firm from a Freeframe template.</p>
+          <p><a href="contact.html" class="footer-link">Hours and directions</a> · <a href="fees.html#schedule" class="footer-link">Fee schedule</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Security and trust · Conduit</title>
+    <meta name="description" content="How Conduit protects your data: no training on customer data, SOC 2-style controls, encryption, redaction, retention by plan and the subprocessors we use." />
+    <meta name="theme-color" content="#07110d" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Conduit" />
+    <meta property="og:title" content="Security and trust · Conduit" />
+    <meta property="og:description" content="How Conduit protects your data: no training on customer data, SOC 2-style controls, encryption, redaction, retention by plan and the subprocessors we use." />
+    <meta property="og:image" content="assets/img/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400..800&amp;family=Inconsolata:wght@400..700&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=window.localStorage.getItem('conduit:theme')}catch(e){}if(t==='light')d.classList.add('light')})();</script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body class="flex min-h-screen flex-col ">
+    <a href="#main" class="sr-only z-[60] rounded bg-copper px-4 py-3 font-semibold text-on-copper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-40 border-b border-line bg-board/90 backdrop-blur transition-shadow [&.is-scrolled]:shadow-[0_10px_30px_rgb(0_0_0/.28)]">
+      <div class="wrap flex min-h-16 items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Conduit home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="var(--color-board-3)" stroke="var(--color-copper)" stroke-width="1.5"/><path d="M7 21h5l7-10h6" fill="none" stroke="var(--color-copper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="21" r="2.7" fill="var(--color-volt)"/><circle cx="25" cy="11" r="2.7" fill="var(--color-volt)"/></svg><span class="text-[1.4rem] font-extrabold tracking-[-0.02em]">Conduit</span></a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-0.5">
+            <li><a class="nav-link" href="product.html">Product</a></li>
+            <li><a class="nav-link" href="integrations.html">Integrations</a></li>
+            <li><a class="nav-link" href="templates.html">Templates</a></li>
+            <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+            <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+            <li><a class="nav-link" href="company.html">Company</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Light theme" class="grid size-11 place-items-center rounded border border-line-strong bg-board-2 text-fg transition hover:border-copper hover:text-copper">
+            <svg data-icon-sun viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+            <svg data-icon-moon viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </button>
+          <a href="demo.html" class="btn-copper btn-sm hidden sm:inline-flex">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <button id="menu-toggle" type="button" class="grid size-11 place-items-center rounded border border-line-strong bg-board-2 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg data-icon-open viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <svg data-icon-close viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="wrap max-h-[calc(100vh-4.25rem)] overflow-y-auto pb-6 lg:hidden" aria-label="Mobile" hidden>
+        <ul class="grid">
+          <li><a class="m-link" href="product.html">Product<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="integrations.html">Integrations<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="templates.html">Templates<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="pricing.html">Pricing<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="changelog.html">Changelog<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="company.html">Company<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+          <li><a class="m-link" href="security.html" aria-current="page">Security<svg viewBox="0 0 20 20" class="size-4 text-subtle" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></a></li>
+        </ul>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <a href="demo.html" class="btn-copper w-full">Book a demo <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a>
+          <a href="pricing.html" class="btn-ghost w-full">Start free on Starter</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="flex-1">
+      <section class="relative overflow-hidden border-b border-line">
+        <div class="vias pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,#000,transparent_95%)]" aria-hidden="true"></div>
+        <div class="wrap relative grid gap-10 pt-12 pb-14 sm:pt-16 lg:grid-cols-12 lg:items-center lg:pb-20">
+          <div class="lg:col-span-7">
+            <p class="silk">T1 · Security and trust</p>
+            <h1 class="h-page mt-5">Your data runs your workflows. It doesn’t train anyone’s models.</h1>
+            <p class="lead mt-5 max-w-2xl">We built Conduit for support, finance and operations teams who answer to auditors. Here is how we protect your data, how long we keep it and who else touches it.</p>
+            <div class="mt-8 flex flex-wrap gap-3"><a href="mailto:security@conduit.example" class="btn-copper">Ask for our security packet <svg viewBox="0 0 20 20" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg></a><a href="#retention" class="btn-ghost">How long we keep data</a></div>
+          </div>
+          <div class="lg:col-span-5"><div class="brackets panel p-3"><svg viewBox="0 0 420 280" class="h-auto w-full" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="418" height="278" rx="10" fill="var(--color-board-2)" stroke="var(--color-line)"/>
+  <g fill="none" stroke="var(--color-line-strong)" stroke-width="1.5"><path d="M0 70h120l20 20M420 70H300l-20 20M0 210h120l20-20M420 210H300l-20-20"/></g>
+  <path d="M210 40l70 26v54c0 50-34 84-70 100-36-16-70-50-70-100V66z" fill="var(--color-board-3)" stroke="var(--color-copper)" stroke-width="2.5"/>
+  <rect x="186" y="122" width="48" height="40" rx="6" fill="none" stroke="var(--color-volt)" stroke-width="2.5"/><path d="M196 122v-12a14 14 0 0 1 28 0v12" fill="none" stroke="var(--color-volt)" stroke-width="2.5"/><circle cx="210" cy="140" r="5" fill="var(--color-volt)"/><path d="M210 145v8" stroke="var(--color-volt)" stroke-width="2.5"/>
+  <g fill="var(--color-copper)"><circle cx="140" cy="90" r="4"/><circle cx="280" cy="90" r="4"/><circle cx="140" cy="190" r="4"/><circle cx="280" cy="190" r="4"/></g>
+  <g font-family="Inconsolata, monospace" font-size="12" fill="var(--color-subtle)"><text x="20" y="62">ENCRYPTED AT REST</text><text x="300" y="62">TLS 1.2+</text><text x="20" y="232">REDACTED LOGS</text><text x="312" y="232">AUDITED</text></g>
+</svg></div></div>
+        </div>
+      </section>
+
+      <section class="py-14 sm:py-20" aria-labelledby="promise-title">
+        <div class="wrap">
+          <div class="brackets panel grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-5">
+              <p class="silk">T2 · Our promise</p>
+              <h2 id="promise-title" class="h-section mt-4">No training on customer data. Not ours, not our providers’.</h2>
+            </div>
+            <ul class="grid gap-4 lg:col-span-7">
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-volt" aria-hidden="true"></span><span class="leading-relaxed">We don’t use your inputs, outputs, prompts or run logs to train or tune models.</span></li>
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-volt" aria-hidden="true"></span><span class="leading-relaxed">Our agreements with model providers forbid training on your data and keeping it after a request is answered.</span></li>
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-volt" aria-hidden="true"></span><span class="leading-relaxed">Redaction rules mask email addresses, phone numbers and card numbers before a model sees them and before anything is stored.</span></li>
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rotate-45 bg-volt" aria-hidden="true"></span><span class="leading-relaxed">If you bring your own model keys, requests go straight to your provider under your own agreement.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-t border-line bg-board-2/50 py-14 sm:py-20" aria-labelledby="controls-title">
+        <div class="wrap">
+          <div class="grid gap-6 lg:grid-cols-12">
+            <div class="lg:col-span-6"><p class="silk">T3 · Controls</p><h2 id="controls-title" class="h-section mt-4">The controls an auditor asks about.</h2></div>
+            <p class="lead lg:col-span-6 lg:pt-10">We run a controls program modeled on the SOC 2 trust criteria for security, availability and confidentiality, and an independent firm reviews it every year. Ask for the latest report under NDA.</p>
+          </div>
+          <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <li class="reveal panel p-5"><p class="font-mono text-[13px] text-copper">CC-01</p><h3 class="mt-2 text-lg font-bold">Access control</h3><p class="mt-2 text-[15px] leading-relaxed text-muted">Single sign-on, SCIM provisioning and roles per workspace. Staff access to customer data needs a ticket, a reason and a time limit, and is logged.</p></li>
+            <li class="reveal panel p-5"><p class="font-mono text-[13px] text-copper">CC-02</p><h3 class="mt-2 text-lg font-bold">Encryption</h3><p class="mt-2 text-[15px] leading-relaxed text-muted">TLS 1.2 or newer in transit. AES-256 at rest. Secrets for your integrations sit in a separate vault and never appear in prompts or logs.</p></li>
+            <li class="reveal panel p-5"><p class="font-mono text-[13px] text-copper">CC-03</p><h3 class="mt-2 text-lg font-bold">Logging and monitoring</h3><p class="mt-2 text-[15px] leading-relaxed text-muted">Every change to a workflow, every approval and every staff action goes to an append-only audit log, kept up to 400 days.</p></li>
+            <li class="reveal panel p-5"><p class="font-mono text-[13px] text-copper">CC-04</p><h3 class="mt-2 text-lg font-bold">Change management</h3><p class="mt-2 text-[15px] leading-relaxed text-muted">Code is reviewed by a second engineer, tested in staging and deployed by automation. Emergency changes are reviewed the next business day.</p></li>
+            <li class="reveal panel p-5"><p class="font-mono text-[13px] text-copper">CC-05</p><h3 class="mt-2 text-lg font-bold">Vendor management</h3><p class="mt-2 text-[15px] leading-relaxed text-muted">Each subprocessor is reviewed before use and once a year, with a data processing agreement in place.</p></li>
+            <li class="reveal panel p-5"><p class="font-mono text-[13px] text-copper">CC-06</p><h3 class="mt-2 text-lg font-bold">Incident response</h3><p class="mt-2 text-[15px] leading-relaxed text-muted">An on-call engineer is paged within five minutes. Customers affected by a security incident hear from us within 72 hours.</p></li>
+            <li class="reveal panel p-5"><p class="font-mono text-[13px] text-copper">CC-07</p><h3 class="mt-2 text-lg font-bold">Business continuity</h3><p class="mt-2 text-[15px] leading-relaxed text-muted">Backups every hour, restored and checked every quarter. Runs resume from their last finished step after a failover.</p></li>
+            <li class="reveal panel p-5"><p class="font-mono text-[13px] text-copper">CC-08</p><h3 class="mt-2 text-lg font-bold">People</h3><p class="mt-2 text-[15px] leading-relaxed text-muted">Background checks where the law allows, security training at hiring and every year, and laptops with full-disk encryption.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="retention" class="py-14 sm:py-20" aria-labelledby="ret-title" data-retention>
+        <div class="wrap grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="silk">T4 · Data retention</p>
+            <h2 id="ret-title" class="h-section mt-4">How long we keep what.</h2>
+            <p class="lead mt-5">Retention depends on your plan. Deleted means deleted from the database and, within 30 more days, from backups. You can delete a run, a workflow or the whole workspace sooner, at any time.</p>
+          </div>
+          <div class="panel p-5 sm:p-6 lg:col-span-7">
+            <div class="seg" role="group" aria-label="Plan">
+              <button type="button" data-ret-plan="starter" aria-pressed="false">Starter</button>
+              <button type="button" data-ret-plan="team" aria-pressed="true">Team</button>
+              <button type="button" data-ret-plan="business" aria-pressed="false">Business</button>
+              <button type="button" data-ret-plan="enterprise" aria-pressed="false">Enterprise</button>
+            </div>
+            <div class="mt-5" data-ret-custom hidden>
+              <label for="ret-custom" class="field-label">Run log retention you choose: <span class="font-mono text-copper" data-ret-custom-out>180 days</span></label>
+              <input id="ret-custom" type="range" min="1" max="400" step="1" value="180" class="w-full" />
+            </div>
+            <dl class="mt-5 divide-y divide-line border-y border-line">
+              <div class="flex flex-wrap justify-between gap-2 py-3"><dt>Run logs (steps, timings, costs)</dt><dd class="font-mono" data-ret="logs">30 days</dd></div>
+              <div class="flex flex-wrap justify-between gap-2 py-3"><dt>Step inputs and outputs</dt><dd class="font-mono" data-ret="io">30 days</dd></div>
+              <div class="flex flex-wrap justify-between gap-2 py-3"><dt>Audit log</dt><dd class="font-mono" data-ret="audit">365 days</dd></div>
+              <div class="flex flex-wrap justify-between gap-2 py-3"><dt>Workspace data after you cancel</dt><dd class="font-mono">90 days, then deleted</dd></div>
+            </dl>
+            <p class="mt-5 rounded border-l-4 border-copper bg-copper-soft p-4 leading-relaxed" aria-live="polite">On <strong data-ret-name>Team</strong>, the log of a run started today is deleted on <strong class="font-mono" data-ret-date></strong>, and its inputs and outputs on <strong class="font-mono" data-ret-io-date></strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-t border-line bg-board-2/50 py-14 sm:py-20" aria-labelledby="sub-title">
+        <div class="wrap">
+          <p class="silk">T5 · Subprocessors</p>
+          <h2 id="sub-title" class="h-section mt-4">Who else handles your data.</h2>
+          <p class="lead mt-4 max-w-3xl">We tell customers 30 days before adding a subprocessor. Write to security@conduit.example for the named list and their agreements.</p>
+          <div class="panel relative mt-8 overflow-x-auto">
+            <table class="cmp w-full min-w-[40rem] text-[15px]">
+              <caption class="sr-only">Subprocessors</caption>
+              <thead><tr><th scope="col">Subprocessor</th><th scope="col">What for</th><th scope="col">Where</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" class="font-semibold">Cloud hosting provider</th><td class="text-muted">Runs Conduit and stores workspace data</td><td class="text-muted">United States (Oregon and Virginia regions)</td></tr>
+                <tr><th scope="row" class="font-semibold">Model providers you choose</th><td class="text-muted">Run agent steps; no retention and no training under our agreements</td><td class="text-muted">United States</td></tr>
+                <tr><th scope="row" class="font-semibold">Email delivery provider</th><td class="text-muted">Sends sign-in links, alerts and usage emails</td><td class="text-muted">United States</td></tr>
+                <tr><th scope="row" class="font-semibold">Payment processor</th><td class="text-muted">Handles subscription billing; we never see full card numbers</td><td class="text-muted">United States</td></tr>
+                <tr><th scope="row" class="font-semibold">Support desk provider</th><td class="text-muted">Stores your support conversations with us</td><td class="text-muted">United States</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-14 sm:py-20" aria-labelledby="report-title">
+        <div class="wrap grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="silk">T6 · Report a problem</p>
+            <h2 id="report-title" class="h-section mt-4">Found a vulnerability? Tell us first.</h2>
+            <p class="lead mt-5">Email <a class="link" href="mailto:security@conduit.example">security@conduit.example</a> or call <a class="link" href="tel:+15415550193">(541) 555-0193</a>. We reply within one business day, keep you posted while we fix it, and credit you if you’d like.</p>
+          </div>
+          <div class="term min-w-0 p-5 lg:col-span-6">
+            <p class="t-dim">Good faith rules</p>
+            <ul class="mt-3 grid gap-2">
+              <li><span class="t-ok">✓</span> Test only against a workspace you own</li>
+              <li><span class="t-ok">✓</span> Stop and tell us if you reach someone else’s data</li>
+              <li><span class="t-ok">✓</span> Give us 90 days before publishing</li>
+              <li><span class="t-err">✗</span> No denial-of-service or social engineering</li>
+            </ul>
+            <p class="mt-4 t-dim">We won’t pursue legal action against research done this way.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t border-line bg-board-2">
+      <div class="wrap grid gap-10 py-14 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Conduit home"><svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="var(--color-board-3)" stroke="var(--color-copper)" stroke-width="1.5"/><path d="M7 21h5l7-10h6" fill="none" stroke="var(--color-copper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="21" r="2.7" fill="var(--color-volt)"/><circle cx="25" cy="11" r="2.7" fill="var(--color-volt)"/></svg><span class="text-[1.4rem] font-extrabold tracking-[-0.02em]">Conduit</span></a>
+          <p class="mt-4 max-w-sm leading-relaxed text-muted">Workflow automation with AI agent steps, tool calls and human approvals, from Switchyard Labs in Medford, Oregon.</p>
+          <a href="changelog.html#status" class="mt-5 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[13px] text-muted hover:border-volt hover:text-fg"><span class="relative grid size-2.5 place-items-center"><span class="pulse absolute size-2.5 rounded-full bg-volt/50"></span><span class="size-2 rounded-full bg-volt"></span></span><span data-status-pill>All systems operational</span></a>
+        </div>
+        <nav class="md:col-span-2" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="foot-link" href="product.html">Product tour</a></li>
+            <li><a class="foot-link" href="integrations.html">Integrations</a></li>
+            <li><a class="foot-link" href="templates.html">Templates</a></li>
+            <li><a class="foot-link" href="pricing.html">Pricing</a></li>
+            <li><a class="foot-link" href="changelog.html">Changelog</a></li>
+          </ul>
+        </nav>
+        <nav class="md:col-span-2" aria-label="Company">
+          <h2 class="label">Company</h2>
+          <ul class="mt-4 grid gap-2.5 text-[15px]">
+            <li><a class="foot-link" href="company.html">About us</a></li>
+            <li><a class="foot-link" href="company.html#careers">Careers</a></li>
+            <li><a class="foot-link" href="security.html">Security and trust</a></li>
+            <li><a class="foot-link" href="changelog.html#status">Status</a></li>
+            <li><a class="foot-link" href="demo.html">Book a demo</a></li>
+          </ul>
+        </nav>
+        <div class="md:col-span-4">
+          <h2 class="label">Switchyard Labs</h2>
+          <address class="mt-4 text-[15px] leading-relaxed text-muted not-italic">33 N Central Ave, Suite 210<br />Medford, OR 97501</address>
+          <ul class="mt-3 grid gap-1.5 text-[15px]">
+            <li><a class="foot-link" href="tel:+15415550190">(541) 555-0190</a> <span class="text-subtle">main</span></li>
+            <li><a class="foot-link" href="mailto:hello@conduit.example">hello@conduit.example</a></li>
+            <li><a class="foot-link" href="mailto:security@conduit.example">security@conduit.example</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-line">
+        <div class="wrap flex flex-col gap-2 py-6 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span data-year>2026</span> Switchyard Labs, Inc. Conduit is a fictional product; its company, customers and people are made up.</p>
+          <p class="font-mono text-[13px]">Made in Medford, Oregon · Pacific time</p>
+        </div>
+      </div>
+    </footer>
+    <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

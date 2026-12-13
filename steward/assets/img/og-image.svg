@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#1f4537"/>
+  <rect x="28" y="28" width="1144" height="574" fill="none" stroke="#dcc28c" stroke-opacity=".5"/>
+  <rect x="36" y="36" width="1128" height="558" fill="none" stroke="#dcc28c" stroke-opacity=".25"/>
+  <g fill="none" stroke="#c2d2c6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-opacity=".16"><path d="M36 90H1164M36 110H1164M36 130H1164M36 150H1164M36 170H1164M36 190H900"/></g>
+    <circle cx="1010" cy="200" r="46" stroke="#dcc28c"/>
+    <path d="M1010 134v-16M1010 266v12M944 200h-16M1076 200h16" stroke="#dcc28c" stroke-opacity=".7"/>
+    <path d="M36 420C220 380 380 410 520 392S860 350 1164 380"/>
+    <path d="M36 520C240 476 440 520 620 492S960 450 1164 466"/>
+    <path d="M36 556C260 512 460 556 640 528S980 488 1164 500" stroke-opacity=".7"/>
+    <g stroke-opacity=".45"><path d="M90 524h40M200 512h30M330 520h50M480 510h30M600 500h40M760 486h34M900 474h40M1040 470h30"/></g>
+    <path d="M120 412V340M120 348l-14 12M120 348l14 12M120 362l-18 14M120 362l18 14M120 378l-22 15M120 378l22 15"/>
+    <path d="M160 404V320M160 328l-14 13M160 328l14 13M160 344l-19 15M160 344l19 15M160 362l-23 16M160 362l23 16M160 380l-26 16M160 380l26 16"/>
+    <path d="M880 370V316M880 324l-12 11M880 324l12 11M880 338l-16 13M880 338l16 13M880 353l-20 14M880 353l20 14"/>
+    <path d="M150 560C320 540 420 500 520 470S700 400 780 350 940 260 1100 150" stroke="#dcc28c" stroke-dasharray="2 9" stroke-width="2.6"/>
+  </g>
+  <g fill="#1f4537" stroke="#dcc28c" stroke-width="2"><circle cx="330" cy="528" r="8"/><circle cx="560" cy="458" r="8"/><circle cx="780" cy="350" r="8"/><circle cx="960" cy="240" r="8"/></g>
+  <g font-family="Noto Sans" fill="#c2d2c6"><text x="84" y="120" font-size="20" letter-spacing="5" fill="#dcc28c">FEE-ONLY FINANCIAL PLANNING · AUGUSTA, GEORGIA</text></g>
+  <g font-family="Libre Caslon Text" fill="#ffffff"><text x="82" y="222" font-size="76">Larkfield</text><text x="84" y="290" font-size="38" font-style="italic" fill="#dcc28c">A steady hand for the money decisions</text><text x="84" y="338" font-size="38" font-style="italic" fill="#dcc28c">that shape a life.</text></g>
+</svg>

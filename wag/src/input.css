@@ -1,0 +1,225 @@
+/* Wag (Scruff & Suds) — Tailwind CSS v4 source.
+   Edit the brand tokens below, then rebuild with `npm run build`. */
+@import "tailwindcss";
+
+/* Docs and metadata are not markup: keep their words out of the generated CSS. */
+@source not "../*.md";
+@source not "../*.json";
+
+@theme {
+  --font-sans: "Livvic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Sniglet", ui-rounded, "Arial Rounded MT Bold", ui-sans-serif, system-ui, sans-serif;
+
+  /* Cream ground */
+  --color-cream: #fff7ec;       /* page background */
+  --color-cream-deep: #fbead3;  /* alternate bands */
+  --color-line: #ead9c6;        /* hairlines on cream */
+
+  /* Plum ink */
+  --color-ink: #2a1838;         /* text, outlines in the art, dark sections */
+  --color-ink-deep: #1d0f29;    /* footer */
+  --color-ink-soft: #5a4868;    /* secondary text on cream and white (AA) */
+  --color-lilac: #c9bcd6;       /* secondary text on ink (AA) */
+
+  /* Raspberry: buttons (white text), links and accents */
+  --color-berry: #c2255c;
+  --color-berry-deep: #9c1848;
+  --color-berry-soft: #fde1ea;
+  --color-pink: #ff8fab;        /* bows and accents on ink */
+
+  /* Butter yellow: highlights, ink text on it */
+  --color-butter: #ffd166;
+  --color-butter-soft: #fff1c9;
+
+  /* Periwinkle: bath water, bubbles, the top bar */
+  --color-peri: #6c7ee1;
+  --color-peri-deep: #3d4db0;   /* white text on it */
+  --color-peri-soft: #e4e8fc;
+
+  /* Mint: open now, current vaccines */
+  --color-mint: #7fd1b0;
+  --color-mint-deep: #1f7a57;   /* text on cream and on mint-soft */
+  --color-mint-soft: #dff5ea;
+
+  --ease-bounce: cubic-bezier(.34, 1.4, .64, 1);
+}
+
+@utility display { @apply font-display leading-[1.02] tracking-[-0.01em]; }
+
+/* Soap bubbles in the background of a section */
+@utility bubbles {
+  background-image:
+    radial-gradient(circle at 53% 10%, rgb(108 126 225 / .14) 0 18px, transparent 19px),
+    radial-gradient(circle at 86% 14%, rgb(108 126 225 / .12) 0 30px, transparent 31px),
+    radial-gradient(circle at 72% 78%, rgb(194 37 92 / .08) 0 22px, transparent 23px),
+    radial-gradient(circle at 46% 94%, rgb(255 209 102 / .35) 0 12px, transparent 13px);
+  @media (width < 48rem) {
+    background-image: none;
+  }
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink px-6 py-2.5 font-display text-lg whitespace-nowrap transition duration-150 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility field {
+  @apply block min-h-12 w-full rounded-2xl border-2 border-line bg-white px-4 py-2.5 text-base text-ink placeholder:text-ink-soft/70 transition-colors hover:border-ink-soft/50 focus:border-peri-deep focus:outline-3 focus:outline-offset-1 focus:outline-peri/40;
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  @media (prefers-reduced-motion: no-preference) { html:focus-within { scroll-behavior: smooth; } }
+  body { @apply bg-cream font-sans text-[1.0625rem] leading-relaxed text-ink antialiased; }
+  ::selection { background: var(--color-butter); color: var(--color-ink); }
+  :focus-visible { outline: 3px solid var(--color-peri-deep); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-butter); }
+  [id] { scroll-margin-top: 7rem; }
+  #main:focus, [tabindex="-1"]:focus { outline: none; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  [hidden] { display: none !important; }
+  input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color: var(--color-berry); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .on-dark { color: #fff; }
+
+  /* Header */
+  .topbar { @apply bg-peri-deep text-[0.9rem] text-white; }
+  .site-header { @apply sticky top-0 z-40 border-b-2 border-ink bg-cream/95 backdrop-blur; }
+  .site-header.is-scrolled { box-shadow: 0 10px 24px -18px rgb(42 24 56 / .5); }
+  .nav-link { @apply inline-flex min-h-11 items-center rounded-full px-3.5 font-display text-[1.1rem] text-ink transition hover:bg-butter-soft; }
+  .nav-link[aria-current="page"] { @apply bg-butter ring-2 ring-ink; }
+  .menu-toggle { @apply grid size-11 place-items-center rounded-full border-2 border-ink bg-white text-ink transition hover:bg-butter-soft; }
+  .mobile-menu { @apply fixed inset-x-0 bottom-0 top-[80px] overflow-y-auto border-t-2 border-ink bg-cream; }
+  .mobile-link { @apply flex items-center justify-between border-b-2 border-dashed border-line py-3 font-display text-[1.75rem] leading-tight; }
+  .mobile-link[aria-current="page"] { @apply text-berry; }
+  .menu-is-open { overflow: hidden; }
+
+  /* Buttons and links: chunky, like a squeaky toy */
+  .btn-berry { @apply btn bg-berry text-white shadow-[0_4px_0_0_var(--color-ink)] hover:bg-berry-deep active:shadow-[0_2px_0_0_var(--color-ink)]; }
+  .btn-butter { @apply btn bg-butter text-ink shadow-[0_4px_0_0_var(--color-ink)] hover:bg-butter-soft active:shadow-[0_2px_0_0_var(--color-ink)]; }
+  .btn-white { @apply btn bg-white text-ink hover:bg-peri-soft; }
+  .btn-ghost-light { @apply btn border-white bg-transparent text-white hover:bg-white hover:text-ink; }
+  .btn-sm { @apply min-h-10 px-4 py-1.5 text-base; }
+  .link { @apply font-semibold text-berry underline decoration-berry/35 decoration-2 underline-offset-4 transition hover:decoration-berry; }
+  .on-dark .link { @apply text-butter decoration-butter/50 hover:decoration-butter; }
+  .link-arrow { @apply inline-flex items-center gap-2 font-display text-lg text-berry transition-[gap] hover:gap-3; }
+  .link-arrow::after { content: "→"; }
+  .on-dark .link-arrow { @apply text-butter; }
+
+  /* Type */
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-berry ring-2 ring-ink; }
+  .on-dark .eyebrow { @apply bg-ink-deep text-butter ring-butter; }
+  .section-title { @apply display text-[clamp(2.2rem,4.8vw,3.6rem)]; }
+  .lede { @apply text-lg leading-relaxed text-ink-soft; }
+  .on-dark .lede { @apply text-lilac; }
+
+  /* Surfaces */
+  .card { @apply rounded-3xl border-2 border-ink bg-white; }
+  .card-soft { @apply rounded-3xl bg-white ring-1 ring-line; }
+  .panel-ink { @apply rounded-[2rem] bg-ink text-white; }
+  /* A dog-tag: a rounded tag with a ring hole, used for prices */
+  .dog-tag { @apply relative inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-butter py-1 pr-3.5 pl-7 font-display text-lg leading-none text-ink; }
+  .dog-tag::before { content: ""; @apply absolute left-2 top-1/2 size-3 -translate-y-1/2 rounded-full border-2 border-ink bg-cream; }
+  .pill { @apply inline-flex items-center gap-1.5 rounded-full bg-peri-soft px-3 py-1 text-sm font-semibold text-peri-deep; }
+  .pill-berry { @apply bg-berry-soft text-berry-deep; }
+  .pill-butter { @apply bg-butter-soft text-ink; }
+  .pill-mint { @apply bg-mint-soft text-mint-deep; }
+  .num { @apply grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-butter font-display text-lg; }
+  /* The frame around a dog drawing */
+  .dog-frame { @apply relative overflow-hidden rounded-[1.75rem] border-2 border-ink; }
+  .dog-frame svg { @apply block h-auto w-full; }
+
+  /* Scalloped edge like a bath towel, under a section */
+  .scallop { height: 18px; background: radial-gradient(circle at 12px 0, var(--scallop, var(--color-cream-deep)) 12px, transparent 12.5px) 0 0 / 24px 18px repeat-x; }
+
+  /* Forms */
+  .label { @apply mb-1.5 block font-bold text-ink; }
+  .hint { @apply mt-1 text-sm text-ink-soft; }
+  .field-error { @apply mt-1.5 text-sm font-bold text-berry-deep empty:hidden; }
+  .on-dark .field-error { @apply text-pink; }
+  [aria-invalid="true"].field, .field[aria-invalid="true"] { @apply border-berry; }
+  .choice { @apply flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-line bg-white p-4 transition hover:border-ink-soft/50 has-[:checked]:border-ink has-[:checked]:bg-butter-soft has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-55 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-peri-deep; }
+  .choice input { @apply mt-1 size-5 shrink-0; }
+  .slot { @apply flex min-h-12 cursor-pointer items-center justify-center rounded-full border-2 border-line bg-white px-3 text-center font-bold transition hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-butter has-[:disabled]:cursor-not-allowed has-[:disabled]:border-dashed has-[:disabled]:bg-cream has-[:disabled]:font-normal has-[:disabled]:text-ink-soft has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-peri-deep; }
+
+  /* Filter chips (aria-pressed) */
+  .chip { @apply inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-white px-4 font-bold text-ink transition hover:bg-butter-soft; }
+  .chip[aria-pressed="true"] { @apply bg-ink text-white hover:bg-ink; }
+
+  /* Open-now status */
+  .status { @apply inline-flex items-center gap-2; }
+  .status-dot { @apply size-2.5 shrink-0 rounded-full bg-lilac; }
+  [data-state="open"] .status-dot { @apply bg-mint; box-shadow: 0 0 0 3px rgb(127 209 176 / .3); }
+  [data-state="closed"] .status-dot { @apply bg-butter; }
+  /* Spots-left bars */
+  .bar { @apply h-3 overflow-hidden rounded-full bg-cream-deep ring-1 ring-ink/15; }
+  .bar > span { @apply block h-full rounded-full bg-peri; }
+
+  /* Booking steps */
+  .step-dot { @apply grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-white font-display text-lg text-ink-soft; }
+  [aria-current="step"] .step-dot { @apply bg-berry text-white; }
+  [data-done] .step-dot { @apply bg-mint text-ink; }
+
+  /* Vaccine status */
+  .vax { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-bold; }
+  .vax[data-vax="ok"] { @apply bg-mint-soft text-mint-deep; }
+  .vax[data-vax="soon"] { @apply bg-butter-soft text-ink; }
+  .vax[data-vax="expired"] { @apply bg-berry-soft text-berry-deep; }
+  .vax[data-vax="none"] { @apply bg-cream-deep text-ink-soft; }
+
+  /* FAQ */
+  .faq-item { @apply rounded-2xl border-2 border-ink bg-white px-5; }
+  .faq-q { @apply flex items-center justify-between gap-4 py-4 font-display text-xl; }
+  .faq-icon { @apply relative size-7 shrink-0 rounded-full border-2 border-ink bg-butter; }
+  .faq-icon::before, .faq-icon::after { content: ""; @apply absolute left-1/2 top-1/2 h-0.5 w-3 -translate-x-1/2 -translate-y-1/2 bg-ink; }
+  .faq-icon::after { @apply rotate-90 transition-transform duration-200; }
+  details[open] .faq-icon::after { @apply rotate-0; }
+
+  /* Before-and-after wipe in the gallery */
+  .wipe { @apply relative; }
+  .wipe-after { clip-path: inset(0 0 0 var(--wipe, 50%)); }
+  .wipe-line { @apply pointer-events-none absolute inset-y-0 w-1 -translate-x-1/2 bg-ink; left: var(--wipe, 50%); }
+  .wipe-line::after { content: ""; @apply absolute left-1/2 top-1/2 size-8 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-butter; }
+  .wipe-range { @apply absolute inset-0 h-full w-full cursor-ew-resize opacity-0; }
+  .wipe:has(.wipe-range:focus-visible) { @apply outline-3 outline-offset-4 outline-peri-deep; }
+
+  /* Footer */
+  .footer-heading { @apply font-display text-xl text-butter; }
+  .footer-link { @apply text-lilac underline-offset-4 transition hover:text-white hover:underline; }
+
+  /* Reveal */
+  .js .reveal { opacity: 0; transform: translateY(18px) scale(.985); transition: opacity .55s ease, transform .6s var(--ease-bounce); }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .wiggle:hover svg { animation: wiggle .5s ease; }
+    @keyframes wiggle { 30% { transform: rotate(-3deg); } 60% { transform: rotate(2deg); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .faq-icon::after { transition: none; }
+  }
+
+  /* Back to top */
+  .back-to-top {
+    position: fixed; z-index: 40;
+    right: calc(1.25rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px) + var(--btt-lift, 0px));
+    display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; cursor: pointer; border-radius: 9999px;
+    opacity: 0; visibility: hidden; transform: translateY(.75rem);
+    transition: opacity .25s ease, transform .25s ease, bottom .25s ease, visibility 0s linear .25s, background-color .2s;
+    border: 2px solid var(--color-ink);
+    background: var(--color-butter); color: var(--color-ink);
+  }
+  .back-to-top svg { width: 1.25rem; height: 1.25rem; transition: transform .2s ease; }
+  .back-to-top.is-visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .back-to-top.is-visible:hover svg { transform: translateY(-2px); }
+  .back-to-top:hover { background: var(--color-butter-soft); }
+  .back-to-top:focus-visible { outline: 3px solid var(--color-peri-deep); outline-offset: 3px; }
+  .back-to-top-target:focus { outline: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top, .back-to-top svg { transition: opacity .01s linear, visibility 0s linear; transform: none !important; }
+  }
+  @media print { .back-to-top { display: none !important; } }
+}
