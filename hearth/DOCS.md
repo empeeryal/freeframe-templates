@@ -7,7 +7,7 @@ Hart**, a fictional old stagecoach inn with six rooms just off the green in Wood
 "fire's lit" status worked out from the opening hours, rooms with seasonal prices and a stay checker, tabbed
 menus with a dietary filter and a daily specials board, trails from the door with a route map, events, gift
 certificates and directions. The look is rustic and warm: woodcut-style SVG artwork, cream paper, forest green and
-ox-blood, a slab serif and a chalkboard. This is the **HTML + Tailwind CSS v4** version (1.0.6): plain HTML
+ox-blood, a slab serif and a chalkboard. This is the **HTML + Tailwind CSS v4** version, version 1.0.10: plain HTML
 files, one stylesheet and one vanilla JavaScript file, with no build step needed to run it.
 
 Live demo: [freeframe.dev/templates/hearth](https://freeframe.dev/templates/hearth)
@@ -117,6 +117,7 @@ Text lives in the HTML files. Data that features compute with lives in constants
 | Constant | What it holds |
 |----------|---------------|
 | `TIME_ZONE` | `'America/New_York'`: every clock-based feature uses the inn's time, not the visitor's |
+| `FIRE_MONTHS` | Months (`1` to `12`) when the fire is lit every day: October to April. The open status says "The fire's lit" in these months and "The doors are open" in the others |
 | `HOURS` | Per weekday (`0` = Sunday): `bar` `[open, close]`, `kitchen` list of `[from, to]`, `breakfast` `[from, to]`, all `'HH:MM'` |
 | `SEASONS` | `low` (Mar, Apr, Nov), `mid` (Dec to Feb, May, Jun), `high` (Jul to Oct): a `label` and its `months` |
 | `ROOMS` | Per room id: `name`, `sleeps`, `dogs` (true if dogs allowed), `rates` per season in dollars, before tax |
@@ -192,8 +193,10 @@ The green strip above the header shows the short status (`[data-status-short]`),
 
 `initStatus()` reads the time in `TIME_ZONE` and the day's `HOURS`, then fills:
 
-- `[data-status-title]`: "The fire's lit" while the bar is open; "Morning at the Hart" from 5am until the bar
-  opens; "The fire's banked for the night" otherwise. The site never shows a bare "Closed".
+- `[data-status-title]`: "The fire's lit" while the bar is open; "Morning at the Hart" from 5am to noon and
+  "Afternoon at the Hart" from noon until the bar opens (Mondays, when it opens at 5pm); "The fire's banked for the
+  night" otherwise. From May to September (months not in `FIRE_MONTHS`) the open and night titles read "The doors
+  are open" and "Quiet for the night" instead. The site never shows a bare "Closed".
 - `[data-status-detail]` and `[data-status-short]`: bar closing time and kitchen state ("Kitchen serving until
   9pm", "Kitchen opens at 6pm"), or when the bar opens next.
 - `data-state` on every `[data-status]` element: `open` (a glowing ember dot) or `resting`.
@@ -229,6 +232,9 @@ checker, then opens `rooms.html?checkin=YYYY-MM-DD&checkout=YYYY-MM-DD&guests=N#
 - URL parameters prefill the form and show prices at once: `room` (a room id), `checkin`, `checkout`
   (`YYYY-MM-DD`), `guests` (1 to 4), `dogs` (0 to 2). Room ids are checked with
   `Object.prototype.hasOwnProperty.call(ROOMS, id)`, so `?room=constructor` is ignored.
+- After Back or a reload the browser may put back dates it remembers. `afterRestore()` then fills the stay fields
+  again the way a fresh load does (the saved inquiry, then the URL) and redraws the prices and the inquiry summary,
+  so the fields and the prices beside them always agree. The home page check-a-stay form starts empty again.
 
 The results area (`#stay-results`) is a polite live region and receives focus after "Check prices".
 
@@ -243,7 +249,8 @@ the inquiry fields are saved as you type (see [Saved data](#saved-data-localstor
 `initMenu()` on `food.html` follows the ARIA tabs pattern: arrow keys, Home and End move between tabs, only the
 selected tab is in the tab order. The hash selects a tab (`food.html#roast`; ids `breakfast`, `lunch`,
 `dinner`, `roast`, checked against the tabs on the page). Without a hash it opens what the kitchen is serving now
-at the inn: breakfast before 11am, Sunday roast on Sundays until 4pm, lunch until 5pm, dinner after.
+at the inn: breakfast before 11am, Sunday roast on Sundays until 4pm, lunch until 5pm (dinner on Mondays, when
+there is no lunch), dinner after.
 
 The diet toggles (`[data-diet-filter="v|vg|gf"]`, `aria-pressed`) combine: pressing vegan and gluten-free shows
 dishes that are both. Empty groups hide, `[data-menu-empty]` shows when nothing matches, and
@@ -273,7 +280,8 @@ dishes that are both. Empty groups hide, `[data-menu-empty]` shows when nothing 
 `initEvents()` builds the list for the next `EVENT_WINDOW_DAYS` days from `EVENT_RULES` and `EVENTS`, sorted by
 date and time at the inn. Today's events stay listed until three hours after they start and are labeled
 "Today" or "Tonight" (from 5pm); tomorrow's say "Tomorrow". The type filter (`[data-event-type]`) is kept in the
-URL as `?type=quiz|music|food|special`. On the home page `[data-next-event]` shows the next event.
+URL as `?type=quiz|music|food|special`. On the home page `[data-next-event]` shows the next event ("Tonight, 8:30pm", "Tomorrow, 8pm" or
+"Thursday, Dec 17, 8pm").
 
 Demo dates: while `KEEP_DEMO_CURRENT` is `true`, a one-off event whose date has passed is moved on by whole
 years until it is today or later, so the lantern walk is always on October 31 and the contra dance on December 31.
@@ -359,7 +367,7 @@ form service.
 | `hearth:enquiry` | `{ checkin, checkout, guests, dogs, room, name, email, phone, message }` (every field optional) | Dates must be real `YYYY-MM-DD` dates, arrival not in the past, departure after arrival; `guests` an integer 1 to 4; `dogs` 0 to 2; `room` an own key of `ROOMS`; strings trimmed to 120 characters (message 1000). Anything else is dropped. |
 | `hearth:saved-walks` | `["cove", "tarn"]` | Only ids that are own keys of `WALKS`, without duplicates |
 
-URL parameters override the saved inquiry for that visit. All storage goes through one `safeStorage` object: it
+The inquiry key keeps its first spelling (`hearth:enquiry`) so drafts saved by earlier versions still load. URL parameters override the saved inquiry for that visit. All storage goes through one `safeStorage` object: it
 is `localStorage`, or an in-memory stand-in when the browser blocks storage (a sandboxed iframe, strict privacy
 settings), so saving still works for the rest of the page view. To reset, use "Clear saved details" on the rooms
 page, unsave the trails, or run `localStorage.removeItem('hearth:enquiry')` in the browser console.

@@ -58,6 +58,9 @@
     6: { bar: ['12:00', '23:30'], kitchen: [['12:00', '14:30'], ['18:00', '21:00']], breakfast: ['08:00', '10:00'] }
   };
 
+  // Months (1-12) when the fire is lit every day. In the other months the open status reads "The doors are open".
+  var FIRE_MONTHS = [10, 11, 12, 1, 2, 3, 4];
+
   // Seasons by month (1-12). Each room has one nightly rate per season, in dollars before tax, breakfast included.
   // Vermont's busy months are summer and foliage; mud season and stick season are the quiet ones.
   var SEASONS = {
@@ -150,8 +153,8 @@
 
   var CONTACT_TOPICS = { general: 1, rooms: 1, table: 1, events: 1, vouchers: 1, dogs: 1 };
 
-  // Saved data (localStorage keys).
-  var ENQUIRY_KEY = 'hearth:enquiry';
+  // Saved data (localStorage keys). The inquiry key keeps its first spelling so drafts saved by older versions still load.
+  var INQUIRY_KEY = 'hearth:enquiry';
   var WALKS_KEY = 'hearth:saved-walks';
 
   /* ------------------------------------------------------------------
@@ -225,7 +228,7 @@
   function nowLocal() {
     var p = localParts(new Date());
     var iso = p.y + '-' + pad(p.m) + '-' + pad(p.d);
-    return { iso: iso, day: dayNumber(iso), weekday: weekdayOf(dayNumber(iso)), minutes: p.hh * 60 + p.mm };
+    return { iso: iso, day: dayNumber(iso), weekday: weekdayOf(dayNumber(iso)), month: p.m, minutes: p.hh * 60 + p.mm };
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function isIsoDate(s) {
@@ -255,23 +258,26 @@
   function getStatus(now) {
     var today = HOURS[now.weekday], t = now.minutes;
     var tomorrow = HOURS[(now.weekday + 1) % 7];
+    var fire = FIRE_MONTHS.indexOf(now.month) !== -1;
+    var openTitle = fire ? 'The fire’s lit' : 'The doors are open';
+    var nightTitle = fire ? 'The fire’s banked for the night' : 'Quiet for the night';
     if (within(t, today.bar)) {
       var serving = today.kitchen.filter(function (k) { return within(t, k); })[0];
       var next = today.kitchen.filter(function (k) { return toMinutes(k[0]) > t; })[0];
       var food = serving ? 'Kitchen serving until ' + clock(serving[1])
         : next ? 'Kitchen opens at ' + clock(next[0])
         : 'Kitchen closed for the night, bar snacks till late';
-      return { state: 'open', title: 'The fire’s lit', short: 'The fire’s lit · bar open until ' + clock(today.bar[1]),
+      return { state: 'open', title: openTitle, short: openTitle + ' · bar open until ' + clock(today.bar[1]),
         detail: 'Bar open until ' + clock(today.bar[1]) + '. ' + food + '.' };
     }
     if (t < toMinutes(today.bar[0])) {
       var morning = t >= 5 * 60;
-      return { state: 'resting', title: morning ? 'Morning at the Hart' : 'The fire’s banked for the night',
+      return { state: 'resting', title: !morning ? nightTitle : t < 12 * 60 ? 'Morning at the Hart' : 'Afternoon at the Hart',
         short: 'Bar opens at ' + clock(today.bar[0]) + ' today',
         detail: (morning && t < toMinutes(today.breakfast[1]) ? 'Breakfast for inn guests until ' + clock(today.breakfast[1]) + '. ' : '') +
           'The bar opens at ' + clock(today.bar[0]) + ' today.' };
     }
-    return { state: 'resting', title: 'The fire’s banked for the night', short: 'Bar opens at ' + clock(tomorrow.bar[0]) + ' tomorrow',
+    return { state: 'resting', title: nightTitle, short: 'Bar opens at ' + clock(tomorrow.bar[0]) + ' tomorrow',
       detail: 'Inn guests, the night manager has your key. The bar opens at ' + clock(tomorrow.bar[0]) + ' tomorrow.' };
   }
   function initStatus() {
@@ -382,8 +388,7 @@
     f.checkin.min = isoOf(today); f.checkout.min = isoOf(today + 1);
     f.checkin.max = isoOf(today + STAY_RULES.maxDaysAhead);
 
-    // Restore the saved inquiry, then let URL parameters (from a room card or the home page) win.
-    var saved = cleanInquiry(readJSON(ENQUIRY_KEY), today);
+    // URL parameters (from a room card or the home page) win over the saved inquiry.
     var q = params();
     var fromUrl = {};
     if (isIsoDate(q.get('checkin'))) fromUrl.checkin = q.get('checkin');
@@ -391,16 +396,28 @@
     if (/^[1-4]$/.test(q.get('guests') || '')) fromUrl.guests = +q.get('guests');
     if (/^[0-2]$/.test(q.get('dogs') || '')) fromUrl.dogs = +q.get('dogs');
     if (has(ROOMS, q.get('room'))) fromUrl.room = q.get('room');
-    var start = cleanInquiry(Object.assign({}, saved, fromUrl), today);
-    if (start.checkin) f.checkin.value = start.checkin;
-    if (start.checkout) f.checkout.value = start.checkout;
-    if (start.guests) f.guests.value = String(start.guests);
-    if (typeof start.dogs === 'number') f.dogs.value = String(start.dogs);
-    f.room.value = start.room || '';
-    if (ef) ['name', 'email', 'phone', 'message'].forEach(function (k) { if (start[k] && ef[k]) ef[k].value = start[k]; });
-    var restored = Object.keys(saved).length > 0;
     var note = $('[data-draft-note]');
-    if (note) note.hidden = !restored;
+    var placeholder = results.innerHTML;
+    function defaultValue(select) {
+      var o = $$('option', select).filter(function (opt) { return opt.defaultSelected; })[0] || select.options[0];
+      return o.value;
+    }
+    // Fill the stay fields from the saved inquiry, then the URL. Runs on load and again after Back or a reload
+    // (afterRestore), where the browser may put back the dates it remembers once this script has run: the fields
+    // then show what a fresh load of this address shows, and the prices and summary follow them. Words typed into
+    // the inquiry form that the browser puts back stay (it is a form to send).
+    function applyStart() {
+      var saved = cleanInquiry(readJSON(INQUIRY_KEY), today);
+      var start = cleanInquiry(Object.assign({}, saved, fromUrl), today);
+      f.checkin.value = start.checkin || '';
+      f.checkout.value = start.checkout || '';
+      f.guests.value = start.guests ? String(start.guests) : defaultValue(f.guests);
+      f.dogs.value = typeof start.dogs === 'number' ? String(start.dogs) : defaultValue(f.dogs);
+      f.room.value = start.room || '';
+      if (ef) ['name', 'email', 'phone', 'message'].forEach(function (k) { if (start[k] && ef[k]) ef[k].value = start[k]; });
+      if (note) note.hidden = !Object.keys(saved).length;
+    }
+    applyStart();
 
     function values() {
       return { checkin: f.checkin.value, checkout: f.checkout.value, guests: +f.guests.value, dogs: +f.dogs.value, room: f.room.value };
@@ -409,7 +426,7 @@
       var v = values(), data = { checkin: v.checkin, checkout: v.checkout, guests: v.guests, dogs: v.dogs, room: v.room };
       if (ef) ['name', 'email', 'phone', 'message'].forEach(function (k) { if (ef[k]) data[k] = ef[k].value; });
       var clean = cleanInquiry(data, today);
-      writeJSON(ENQUIRY_KEY, Object.keys(clean).length ? clean : null);
+      writeJSON(INQUIRY_KEY, Object.keys(clean).length ? clean : null);
     }
     function showErrors(errors) {
       ['checkin', 'checkout', 'guests', 'dogs'].forEach(function (name) {
@@ -475,7 +492,10 @@
         inquiry.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
         ef.name.focus({ preventScroll: true });
       }
-      if (e.target.closest('[data-any-room]')) { f.room.value = ''; save(); render(false); }
+      if (e.target.closest('[data-any-room]')) {
+        f.room.value = ''; save(); render(false);
+        if (inquiry) $('[data-inquiry-summary]').textContent = summaryText();
+      }
     });
     function summaryText() {
       var v = values(), r = checkStay(v, today);
@@ -490,17 +510,24 @@
       inquiry.addEventListener('input', save);
       var clear = $('[data-clear-draft]');
       if (clear) clear.addEventListener('click', function () {
-        writeJSON(ENQUIRY_KEY, null);
+        writeJSON(INQUIRY_KEY, null);
         form.reset(); inquiry.reset(); f.room.value = '';
         submitted = false; results.innerHTML = ''; showErrors({});
         $('[data-inquiry-summary]').textContent = summaryText();
         if (note) note.hidden = true;
         announce('Saved details cleared.');
       });
-      inquiry.addEventListener('inquiry:sent', function () { writeJSON(ENQUIRY_KEY, null); if (note) note.hidden = true; });
+      inquiry.addEventListener('inquiry:sent', function () { writeJSON(INQUIRY_KEY, null); if (note) note.hidden = true; });
     }
     // Arriving with dates in the URL: show prices straight away.
-    if (fromUrl.checkin && fromUrl.checkout) { submitted = true; render(false); }
+    function showStart() {
+      showErrors({});
+      submitted = !!(fromUrl.checkin && fromUrl.checkout);
+      if (submitted) render(false); else results.innerHTML = placeholder;
+      if (inquiry) $('[data-inquiry-summary]').textContent = summaryText();
+    }
+    showStart();
+    afterRestore(function () { applyStart(); showStart(); });
   }
 
   // Home page "check a stay" mini form: validates, then opens rooms.html with the dates.
@@ -521,6 +548,11 @@
       if (r.errors.checkin) { f.checkin.focus(); return; }
       if (r.errors.checkout) { f.checkout.focus(); return; }
       window.location.href = 'rooms.html?checkin=' + v.checkin + '&checkout=' + v.checkout + '&guests=' + v.guests + '#check';
+    });
+    // After Back (from the rooms page it opened) or a reload, start empty like a fresh load: the rooms page holds the stay.
+    afterRestore(function () {
+      form.reset();
+      ['checkin', 'checkout'].forEach(function (name) { $('#quick-' + name + '-error').textContent = ''; f[name].removeAttribute('aria-invalid'); });
     });
   }
 
@@ -555,7 +587,8 @@
       var now = nowLocal(), t = now.minutes;
       if (t < 11 * 60) return 'breakfast';
       if (now.weekday === 0 && t < 16 * 60) return 'roast';
-      if (t < 17 * 60) return now.weekday === 0 ? 'dinner' : 'lunch';
+      // No lunch on Sundays (the roast) or Mondays (the kitchen opens for dinner).
+      if (t < 17 * 60 && now.weekday !== 0 && now.weekday !== 1) return 'lunch';
       return 'dinner';
     }
     var fromHash = window.location.hash.slice(1);
@@ -757,7 +790,7 @@
     if (next) {
       var first = upcomingEvents(now, EVENT_WINDOW_DAYS)[0];
       if (first) {
-        next.innerHTML = '<span class="font-display font-bold">' + escapeHtml(first.title) + '</span><br><span class="text-chalk/80">' + escapeHtml(whenLabel(first, now)) + (first.day > now.day + 1 ? ' ' + shortDate(first.day).slice(5) : '') + ', ' + clock(first.time) + '</span>';
+        next.innerHTML = '<span class="font-display font-bold">' + escapeHtml(first.title) + '</span><br><span class="text-chalk/80">' + escapeHtml(whenLabel(first, now)) + (first.day > now.day + 1 ? ', ' + shortDate(first.day).slice(5) : '') + ', ' + clock(first.time) + '</span>';
       }
     }
     var list = $('[data-event-list]');

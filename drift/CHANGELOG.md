@@ -7,6 +7,30 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-14
+
+### Fixed
+
+- Large buttons ("Start free", the form buttons, "Get the app" in the menu) are large again: `.btn-lg` now comes after
+  `.btn-moon` and `.btn-ghost` in `src/input.css`, so its size isn't overridden.
+- Pressing Enter in the routine builder's "Lights out at" field applies the time instead of reloading the page.
+- The routine builder and the bedtime calculator always show the steps and settings their results were worked out
+  from, also after Back or a reload when the browser can't save them.
+- "Show all sounds" also clears the category from the address, so a reload or Back no longer brings the old filter
+  back.
+- The calculator's cycle drawing now marks the lighter moments at 1:00, 2:30, 4:00 and 5:30 AM (counted from falling
+  asleep at 11:30 PM), and its heading matches the results before the page script runs.
+- The home page calculator teaser says "In bed by 9:45 PM or 11:15 PM", which is what the calculator works out.
+- The wind-down times agree everywhere: the suggested routine takes 25 minutes (the phone step is 1 minute, as on the
+  app screens), starts at 10:20 PM, and the home screen shows "Wind-down starts in 12 min" at 10:08.
+- An invalid calculator time loses its error state as soon as a valid time is picked.
+
+### Changed
+
+- American spelling in the code too: the favorites filter is `?cat=favorites`, favorites are saved under
+  `drift-favorites`, and the guide anchor is `#noise-colors`.
+- `DOCS.md` and `README.md` name the current version.
+
 ## [1.0.7] - 2026-12-04
 
 ### Fixed

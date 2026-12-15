@@ -7,6 +7,25 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-14
+
+### Fixed
+
+- While the demo dates roll forward, a workshop that would land on Christmas Eve or Day, New Year's Eve or Day or the Fourth of July moves one more week (`DEMO_SKIP_DAYS` in `main.js`).
+- The early-bird countdown updates its "until" date when the rolling demo deadline moves to the next month while the page is open, and keeps counting down afterward instead of freezing.
+- The course page's "Expand all" button reads "Collapse all" once every module is open, also when you open them one by one, so the next click does what the label says.
+- After joining a workshop waitlist, closing the dialog puts focus on the card's new "Undo" button instead of losing it.
+- In the "Saved only" view of the catalog, removing a course keeps focus on the page (on the "Saved only" chip).
+- A page you return to with Back shows the saved courses and waitlist requests you changed on another page.
+- A full workshop reads "Fully booked" instead of "Fully booked of 40".
+- The "When does the early-bird price end?" question only shows on courses that have an early-bird price.
+- The free resources page no longer scrolls sideways on phones narrower than 390px (the "Get it with the newsletter" button wraps).
+
+### Changed
+
+- Students' hometowns and two first names no longer repeat names used in other Freeframe templates.
+- The footer says Marnie Draws is a fictional brand, the home page says workshops run on weekends (one is on a Sunday), and the newsletter page shows "A few past issues" instead of "Recent issues".
+
 ## [1.0.6] - 2026-11-05
 
 ### Changed

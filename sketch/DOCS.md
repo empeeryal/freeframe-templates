@@ -6,7 +6,7 @@ Sketch is a playful personal-brand website for an online course creator. The dem
 Draws**, the fictional illustrator Marnie Ashdown, who teaches drawing on the iPad from Asbury Park, New Jersey,
 through self-paced courses, a Sunday newsletter and live online workshops. It is built with plain HTML,
 Tailwind CSS v4 and one vanilla JavaScript file, with no build step needed to run it. This is version
-1.0.6 (see `template.json` and [CHANGELOG.md](CHANGELOG.md)). Live demo:
+1.0.7 (see `template.json` and [CHANGELOG.md](CHANGELOG.md)). Live demo:
 [freeframe.dev/templates/sketch](https://freeframe.dev/templates/sketch).
 
 Copy uses American English, prices are in US dollars (USD) and every date and time is Eastern time
@@ -36,7 +36,7 @@ You only need Node.js 24 or newer if you want to change the styles and rebuild t
 | `resources.html` | Free resources | Type filter, worksheets, palettes and cheat sheets downloaded as generated SVG files, brush packs linked to the newsletter |
 | `gallery.html` | Student gallery | Course filter, generated artwork grid, lightbox with previous/next and keyboard arrows |
 | `about.html` | About Marnie | Story, timeline, beliefs, kit list, call to action |
-| `newsletter.html` | The Sunday Sketch | Sign-up form with interests, recent issues, reader quotes |
+| `newsletter.html` | The Sunday Sketch | Sign-up form with interests, a few past issues, reader quotes |
 | `contact.html` | Contact | Validated form with `?topic=` preselect, quick answers, contact details |
 | `404.html` | Not found | Friendly error page with links back |
 
@@ -122,7 +122,7 @@ the top of `assets/js/main.js`:
 | `TIMEZONE`, `LOCALE`, `CURRENCY` | `'America/New_York'`, `'en-US'`, `'USD'` |
 | `STORAGE_KEYS` | `{ saved: 'sketch-saved', waitlist: 'sketch-waitlist' }` |
 | `EARLY_BIRD_ENDS` | Flagship early-bird deadline: `null` (rolling demo deadline) or `'YYYY-MM-DDTHH:MM'` Eastern time (see [Demo dates](#demo-dates)) |
-| `KEEP_DEMO_CURRENT`, `DEMO_ANCHOR` | `true` and `'2026-10-17'`: move the demo workshops forward in whole weeks (see [Demo dates](#demo-dates)) |
+| `KEEP_DEMO_CURRENT`, `DEMO_ANCHOR`, `DEMO_SKIP_DAYS` | `true`, `'2026-10-17'` and `['12-24', '12-25', '12-31', '01-01', '07-04']`: move the demo workshops forward in whole weeks, skipping those days (see [Demo dates](#demo-dates)) |
 | `FEW_SEATS` | A workshop with this many seats left or fewer shows "Only N seats left" (5) |
 | `LEVELS` | `beginner`, `improver` (shown as "Intermediate"), `confident`: name and tag background |
 | `TOPICS` | `basics`, `characters`, `lettering`, `colour`, `places`, `animation` |
@@ -187,7 +187,9 @@ var DEMO_ANCHOR = '2026-10-17';   // the week the demo workshop dates were writt
   always running. With a date, the offer ends at that moment and the page switches to the full price.
 - **Workshops.** With `KEEP_DEMO_CURRENT = true`, every date in `WORKSHOPS` moves forward by the number of
   whole weeks since `DEMO_ANCHOR`, so weekdays and times never change and there are always six upcoming
-  workshops. With `false`, the dates are used exactly as written and past workshops disappear.
+  workshops. A moved date that falls on a day in `DEMO_SKIP_DAYS` (`MM-DD`: Christmas Eve and Day, New
+  Year's Eve and Day, the Fourth of July) moves one more week, so the demo never holds a draw-along on a
+  holiday; two workshops can then share a Saturday, at different times. With `false`, the dates are used exactly as written and past workshops disappear.
 
 What the demo shows at a few fixed clocks (useful for tests):
 
@@ -243,7 +245,10 @@ labeled groups, and the result count is an `aria-live` region.
 
 Every course card, the home flagship section and the course price card have a heart button
 (`[data-save="<id>"]`, `aria-pressed`). Saving toggles the id in `sketch-saved`, updates every heart on
-the page, the header count and shows a toast. Other open tabs update through the `storage` event.
+the page, the header count and shows a toast. Other open tabs update through the `storage` event, and a
+page restored by Back or Forward from the browser's back/forward cache reads the saved courses and waitlist
+again on `pageshow`, so its hearts and counts match what changed on the other page. In the "Saved only"
+view, removing a course takes its card away and focus moves to the "Saved only" chip.
 
 ### Course sales page
 
@@ -254,8 +259,10 @@ title and meta description are set from the course. Sections:
 - Stats stickers: modules, lessons, runtime, projects and the app.
 - "What you'll make" from `makes`.
 - Curriculum: a `<details>` accordion, the first module open, with lesson numbers, minutes and "Project"
-  tags. "Expand all" opens or closes every module. Counts use correct singular and plural ("1 lesson").
-- Reviews from `REVIEWS` and a static FAQ.
+  tags. "Expand all" opens every module; once every module is open (also when opened one by one) the button
+  reads "Collapse all" and closes them. Counts use correct singular and plural ("1 lesson").
+- Reviews from `REVIEWS` and a static FAQ. The "When does the early-bird price end?" question carries
+  `data-early-faq` and is hidden on courses with `earlyBird: null`.
 - The sticky price card with enroll and save buttons, and three related courses.
 
 ### Early-bird pricing and countdown
@@ -264,7 +271,9 @@ A course with `earlyBird: { price: 99, ends: '2026-11-15T23:59' }` sells at the 
 `ends`, read as Eastern time by `zonedDate()`. The flagship uses `ends: EARLY_BIRD_ENDS`, which is `null` in the
 demo: a rolling deadline at the end of the month (see [Demo dates](#demo-dates)). `renderPriceBox()` shows the price, the crossed-out full price,
 the saving, the deadline ("Sunday, November 15 at 11:59 PM (Eastern time)") and a days/hours/minutes/seconds
-countdown that ticks every second. When the deadline passes, the box re-renders by itself with the full
+countdown that ticks every second. If the deadline moves while the page is open (the rolling demo deadline
+jumps to the end of next month when 7 days are left), the box re-renders with the new date. When the
+deadline passes, the box re-renders by itself with the full
 price and "The early-bird price ended on ...", the home hero ribbon (`[data-early-ribbon]`) hides, course
 cards drop their early-bird sticker and the enroll dialog quotes the full price. To run a real offer, set
 `EARLY_BIRD_ENDS` (or a course's `ends`) to a date; to remove it, set the course's `earlyBird: null`.
@@ -279,12 +288,12 @@ described in [Demo dates](#demo-dates)). Each shows the date
 and time in Eastern time with the right label (`EST` or `EDT`, from `ZONE_LABELS`), and, when the visitor's
 browser is in another time zone, a line such as "That is Sat 7:00 AM PDT where you are." Seats left are
 `capacity - booked`: "7 seats left", "Only 1 seat left" (at or below `FEW_SEATS`, with an orange bar) or
-"Fully booked". A workshop that has started shows "Live now". When no workshops are left, an empty state
+"Fully booked", followed by "of 40" (the capacity) unless the workshop is full. A workshop that has started shows "Live now". When no workshops are left, an empty state
 points to the newsletter. The note under the heading shows the current Eastern time and zone.
 
 "Book a seat" opens the sign-up dialog. On a full workshop, "Join the waitlist" opens the same dialog in
 waitlist mode; after submitting, the workshop id is stored in `sketch-waitlist`, the card shows
-"Waitlist requested" with an "Undo" button. The home page "next live draw-along" card shows the first
+"Waitlist requested" with an "Undo" button, and closing the dialog puts focus on that "Undo" button. The home page "next live draw-along" card shows the first
 upcoming workshop that still has seats.
 
 ### Sign-up dialog
@@ -292,7 +301,7 @@ upcoming workshop that still has seats.
 `#signup-dialog` (in `course.html` and `workshops.html`) is a native `<dialog>` opened with
 `showModal()`, so focus stays inside and Esc closes it. Buttons with `data-enrol`, `data-book` or
 `data-waitlist` (set to an id) open it with the right title, details and button text. Focus returns to the
-button that opened it. Connect it as described in [Forms](#forms).
+button that opened it, or to the card's new "Undo" button after joining a waitlist. Connect it as described in [Forms](#forms).
 
 ### Free resources
 
@@ -450,4 +459,4 @@ The fonts (Lilita One, Be Vietnam Pro and Gochi Hand) are from Google Fonts unde
 License.
 
 Marnie Draws, Marnie Ashdown, the students and their quotes are fictional placeholders; replace them with
-your own content.
+your own content, and remove the footer line that says the brand is fictional.

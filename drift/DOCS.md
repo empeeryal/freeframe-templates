@@ -7,7 +7,7 @@ by a small team in Sacramento, California. It is dark first: a night-sky design 
 aurora gradients and glassy phone mockups built in HTML, plus a light ("dawn") theme. It has a tabbed feature
 tour, a bedtime calculator, a sound library with generated previews and saved favorites, a wind-down routine
 builder, pricing with a monthly/annual switch, filterable reviews, sleep guides and a support page with a
-searchable help center, contact form and press kit. This is the **HTML + Tailwind CSS v4** version, **1.0.5**:
+searchable help center, contact form and press kit. This is the **HTML + Tailwind CSS v4** edition, version **1.0.8**:
 static pages and one vanilla JavaScript file, no build step needed to run it.
 
 Live demo: [freeframe.dev/templates/drift](https://freeframe.dev/templates/drift)
@@ -166,7 +166,7 @@ motion.
 ### Routine builder (features)
 
 Checkbox steps from `ROUTINE_STEPS` plus a lights-out time. It shows the start time (lights out minus the total
-minutes), a count ("4 steps · 26 minutes") and a timed plan. Code: `initRoutine()` (section 7). Saved under
+minutes), a count ("4 steps · 25 minutes before lights out at 10:45 PM") and a timed plan. Code: `initRoutine()` (section 7). Saved under
 `drift-routine`. Results are in a polite live region.
 
 ### Bedtime calculator
@@ -186,11 +186,11 @@ saves `drift-calculator`. "Copy link" copies the shareable URL. Code: `calcTimes
 ### Sound library
 
 Filter buttons (`data-filter`, `aria-pressed`), a search box and a Favorites filter with a live count. The
-heart buttons (`data-fav`, `aria-pressed`) save ids to `drift-favourites`. Preview buttons (`data-play`,
+heart buttons (`data-fav`, `aria-pressed`) save ids to `drift-favorites`. Preview buttons (`data-play`,
 `aria-pressed`) play one sound at a time, generated with the Web Audio API from `SOUND_RECIPES` (filtered
 noise, sine tones and slow volume waves; no audio files), fading in and stopping after `PREVIEW_SECONDS`. The
 fixed "now playing" bar (`data-now-playing`) has a Stop button; Escape also stops. Without Web Audio the
-buttons still change state and a toast explains. URL parameter: `?cat=rain|nature|noise|ambient|favourites`.
+buttons still change state and a toast explains. URL parameter: `?cat=rain|nature|noise|ambient|favorites`.
 Code: section 9. The equalizer animation is static with reduced motion.
 
 ### Pricing switch
@@ -250,7 +250,7 @@ settings) it falls back to memory, so features keep working for the page view.
 | Key | Shape | Validation on read |
 |-----|-------|--------------------|
 | `drift-theme` | `"light"` or `"dark"` | Only `"light"` switches the theme |
-| `drift-favourites` | `["tide", "brown"]` | Must be an array; unknown ids and duplicates are dropped |
+| `drift-favorites` | `["tide", "brown"]` | Must be an array; unknown ids and duplicates are dropped |
 | `drift-calculator` | `{ "mode": "wake", "time": "07:00", "latency": 15 }` | Own-key checks on `CALC_MODES` and `LATENCY_OPTIONS`, `HH:MM` pattern |
 | `drift-routine` | `{ "steps": ["dim", "read"], "lightsOut": "22:45" }` | Step ids must be own keys of `ROUTINE_STEPS`; time must match `HH:MM` |
 

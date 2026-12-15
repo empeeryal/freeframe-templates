@@ -4,6 +4,27 @@ All notable changes to the Hearth template (HTML + Tailwind CSS) are documented 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the template uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.10] - 2026-12-14
+
+### Fixed
+
+- After you change the dates on a rooms page link that already had dates in it (from a room card or the home page),
+  go to another page and press Back, the dates, guests, dogs and room now match the prices and the inquiry summary
+  beside them. The home page "Check a stay" form starts empty again after Back or a reload.
+- When the room you picked is booked and you choose "any room", the inquiry summary below now says "Any room"
+  instead of still naming the booked room and its price.
+- The status no longer says "Morning at the Hart" on a Monday afternoon before the bar opens: it says "Afternoon at
+  the Hart". From May to September, when the fire isn't lit, the open status reads "The doors are open" instead of
+  "The fire's lit" (new `FIRE_MONTHS` setting).
+- The food page opens on the dinner menu on Mondays, when there is no lunch, and the dinner menu lists Sunday supper
+  hours too.
+- The next event on the home page reads "Thursday, Dec 17, 8pm", with a comma after the weekday.
+- The food, trails and events pages have a heading for their menus, trail list and events list, so screen reader
+  headings no longer jump from the page title to the cards.
+- Guest book names and towns that other templates already used are replaced, and an FAQ question says
+  "cater to allergies".
+- `DOCS.md` names the current version and describes the new settings.
+
 ## [1.0.9] - 2026-12-09
 
 ### Fixed

@@ -87,7 +87,6 @@ html.light {
 @layer components {
   .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
 
-  .btn-lg { @apply px-6 py-3 text-[15px]; }
   .btn-moon {
     @apply btn bg-cta text-cta-fg shadow-[0_10px_40px_-12px_rgba(246,220,168,.55)] hover:bg-cta-hover
            light:shadow-[0_12px_30px_-14px_rgba(27,31,82,.6)];
@@ -95,6 +94,8 @@ html.light {
   .btn-ghost {
     @apply btn border border-line bg-card/40 text-fg hover:border-accent/60 hover:bg-card;
   }
+  /* After .btn-moon and .btn-ghost so its size wins over theirs. */
+  .btn-lg { @apply px-6 py-3 text-[15px]; }
 
   /* Text buttons styled as store badges (not official badge artwork). */
   .store-btn {

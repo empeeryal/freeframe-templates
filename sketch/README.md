@@ -8,7 +8,7 @@ worksheets and palettes, a student gallery with a lightbox, about, newsletter, c
 Every illustration is SVG, so there are no photos to replace. Plain HTML, Tailwind CSS v4 and vanilla
 JavaScript.
 
-**Version 1.0.6** · [Documentation](DOCS.md) · [Changelog](CHANGELOG.md) ·
+**Version 1.0.7** · [Documentation](DOCS.md) · [Changelog](CHANGELOG.md) ·
 [Live demo](https://freeframe.dev/templates/sketch)
 
 ## Quick start

@@ -28,6 +28,9 @@
   // times never change). Set it to false once you enter your real workshop dates.
   var KEEP_DEMO_CURRENT = true;
   var DEMO_ANCHOR = '2026-10-17';
+  // A moved workshop that lands on one of these days (MM-DD) moves one more week, so the demo never
+  // runs a draw-along on Christmas or New Year's Day.
+  var DEMO_SKIP_DAYS = ['12-24', '12-25', '12-31', '01-01', '07-04'];
 
   /* ======================================================================
      2. Helpers
@@ -118,7 +121,7 @@
   }
   // Whole days since 1970-01-01 for an ISO date, today's date in TIMEZONE, and back again.
   function dayNum(isoDate) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : NaN; }
-  function londonDayNum(date) { var p = zoneParts(date); return Date.UTC(p.y, p.m - 1, p.d) / 864e5; }
+  function zoneDayNum(date) { var p = zoneParts(date); return Date.UTC(p.y, p.m - 1, p.d) / 864e5; }
   function isoFromDayNum(n) { return new Date(n * 864e5).toISOString().slice(0, 10); }
   // The rolling demo deadline (EARLY_BIRD_ENDS = null): end of this month at 11:59 PM Eastern time, or of
   // next month when fewer than 7 days are left.
@@ -271,15 +274,15 @@
   var FLAGSHIP = 'draw-anything';
 
   var REVIEWS = [
-    { course: 'draw-anything', name: 'Hettie M.', where: 'Bellingham', text: 'I bought an iPad for drawing and then never drew. Three weeks into this course I had a sketchbook full of mugs, plants and my very judgmental cat.' },
-    { course: 'draw-anything', name: 'Faisal K.', where: 'Decatur', text: 'Marnie explains layers better than any video I have watched. Short lessons, no fluff, and the projects actually look good.' },
+    { course: 'draw-anything', name: 'Hettie M.', where: 'Kenosha', text: 'I bought an iPad for drawing and then never drew. Three weeks into this course I had a sketchbook full of mugs, plants and my very judgmental cat.' },
+    { course: 'draw-anything', name: 'Anwar K.', where: 'Decatur', text: 'Marnie explains layers better than any video I have watched. Short lessons, no fluff, and the projects actually look good.' },
     { course: 'draw-anything', name: 'Orla D.', where: 'Dubuque', text: 'The shapes-first approach clicked right away. I finally stopped erasing everything.' },
     { course: 'characters', name: 'Cosmo R.', where: 'Petaluma', text: 'My characters used to all look the same. Now they have silhouettes, moods and actual personalities.' },
     { course: 'characters', name: 'Lottie P.', where: 'Durham', text: 'The sticker sheet project paid for the course. I sold out at my first craft fair.' },
-    { course: 'loose-lettering', name: 'Imogen T.', where: 'Tulsa', text: 'Every birthday card in my family is now hand lettered. They have noticed.' },
-    { course: 'colour-confidence', name: 'Rufus A.', where: 'Kalamazoo', text: 'The value-first exercise changed how I color everything. My drawings finally glow.' },
-    { course: 'cosy-places', name: 'Zara N.', where: 'Lancaster', text: 'Perspective without the math, as promised. My café drawing is now on the actual café wall.' },
-    { course: 'sketchbook-habit', name: 'Wendell O.', where: 'Tacoma', text: 'Thirty days, thirty drawings, zero excuses. I have kept going for four months.' },
+    { course: 'loose-lettering', name: 'Imogen T.', where: 'Tuscaloosa', text: 'Every birthday card in my family is now hand lettered. They have noticed.' },
+    { course: 'colour-confidence', name: 'Rufus A.', where: 'Oshkosh', text: 'The value-first exercise changed how I color everything. My drawings finally glow.' },
+    { course: 'cosy-places', name: 'Zara N.', where: 'Chillicothe', text: 'Perspective without the math, as promised. My café drawing is now on the actual café wall.' },
+    { course: 'sketchbook-habit', name: 'Wendell O.', where: 'Hattiesburg', text: 'Thirty days, thirty drawings, zero excuses. I have kept going for four months.' },
     { course: 'wiggle', name: 'Tilly B.', where: 'Sitka', text: 'Boiling lines are my new favorite thing. Everything I post wiggles now.' }
   ];
 
@@ -302,15 +305,19 @@
   // Keep the demo current (see KEEP_DEMO_CURRENT): shift every workshop by whole weeks.
   (function keepDemoCurrent() {
     if (!KEEP_DEMO_CURRENT) return;
-    var shift = Math.max(0, Math.floor((londonDayNum(now()) - dayNum(DEMO_ANCHOR)) / 7) * 7);
+    var shift = Math.max(0, Math.floor((zoneDayNum(now()) - dayNum(DEMO_ANCHOR)) / 7) * 7);
     if (!shift) return;
-    WORKSHOPS.forEach(function (w) { w.date = isoFromDayNum(dayNum(w.date) + shift); });
+    WORKSHOPS.forEach(function (w) {
+      var n = dayNum(w.date) + shift;
+      while (DEMO_SKIP_DAYS.indexOf(isoFromDayNum(n).slice(5)) !== -1) n += 7;
+      w.date = isoFromDayNum(n);
+    });
   })();
   var WORKSHOP_BY_ID = {};
   WORKSHOPS.forEach(function (w) { WORKSHOP_BY_ID[w.id] = w; });
 
   /* Free resources. Worksheets, palettes and cheat sheets are generated as SVG files in the
-     browser (see resourceFile()); brush packs come with the newsletter. */
+     browser (see resourceSheet()); brush packs come with the newsletter. */
   var RESOURCE_TYPES = {
     worksheet: 'Worksheets',
     palette: 'Color palettes',
@@ -334,7 +341,7 @@
   /* Student gallery. Artwork is drawn in SVG from `motif` and `palette` (see art()). */
   var GALLERY = [
     { id: 'judgy-cat', title: 'Mister Biscuits, unimpressed', student: 'Hettie M.', course: 'draw-anything', motif: 'cat', palette: 'sunny', note: 'My cat, drawn from three circles. He has not forgiven me.' },
-    { id: 'first-mug', title: 'First mug, week two', student: 'Faisal K.', course: 'draw-anything', motif: 'mug', palette: 'candy', note: 'The mug project from module two. I drew it nine times.' },
+    { id: 'first-mug', title: 'First mug, week two', student: 'Anwar K.', course: 'draw-anything', motif: 'mug', palette: 'candy', note: 'The mug project from module two. I drew it nine times.' },
     { id: 'monstera', title: 'Kitchen windowsill', student: 'Orla D.', course: 'sketchbook-habit', motif: 'plant', palette: 'mint', note: 'Day 9: something that grows.' },
     { id: 'harbour-house', title: 'The house at the end of the harbor', student: 'Zara N.', course: 'cosy-places', motif: 'house', palette: 'sky', note: 'Based on a real cottage. The real one is less pink.' },
     { id: 'yay-letters', title: 'Yay!', student: 'Imogen T.', course: 'loose-lettering', motif: 'lettering', palette: 'peach', word: 'yay!', note: 'Lettered for my sister passing her driver’s test.' },
@@ -343,7 +350,7 @@
     { id: 'wiggle-whale', title: 'Wiggle the whale', student: 'Tilly B.', course: 'wiggle', motif: 'whale', palette: 'sky', note: 'He boils on Instagram. Here he holds still.' },
     { id: 'after-rain', title: 'After the rain', student: 'Wendell O.', course: 'sketchbook-habit', motif: 'rainbow', palette: 'lilac', note: 'Day 22: draw the view from your window.' },
     { id: 'desk-cactus', title: 'Desk cactus named Gary', student: 'Ayo B.', course: 'draw-anything', motif: 'cactus', palette: 'peach', note: 'Shapes first, spikes last.' },
-    { id: 'hello-card', title: 'Hello card', student: 'Rosalind F.', course: 'loose-lettering', motif: 'lettering', palette: 'candy', word: 'hello', note: 'Bouncy capitals were the hardest part.' },
+    { id: 'hello-card', title: 'Hello card', student: 'Araminta F.', course: 'loose-lettering', motif: 'lettering', palette: 'candy', word: 'hello', note: 'Bouncy capitals were the hardest part.' },
     { id: 'mood-cat', title: 'Twelve moods, one cat', student: 'Cosmo R.', course: 'characters', motif: 'cat', palette: 'lilac', note: 'The expressions project, starring my neighbor’s cat.' },
     { id: 'cocoa', title: 'Cocoa o’clock', student: 'Agnes W.', course: 'colour-confidence', motif: 'mug', palette: 'peach', note: 'Warm palette from the color course.' },
     { id: 'dream-cottage', title: 'Dream cottage', student: 'Bertie L.', course: 'cosy-places', motif: 'house', palette: 'sunny', note: 'One day. For now, I draw it.' }
@@ -579,6 +586,14 @@
   window.addEventListener('storage', function (e) {
     if (e.key === STORAGE_KEYS.saved) { syncSaveButtons(); document.dispatchEvent(new CustomEvent('sketch:saved')); }
   });
+  // A page restored by Back or Forward (back/forward cache) keeps its old hearts and counts, but a course
+  // may have been saved or removed on the page in between: read storage again.
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    syncSaveButtons();
+    document.dispatchEvent(new CustomEvent('sketch:saved'));
+    renderWorkshops();
+  });
 
   var TILTS = ['tilt-l', 'tilt-r', 'tilt-r2', 'tilt-l2'];
   function courseCard(c, i) {
@@ -801,7 +816,13 @@
     liveRevalidate(form);
     $$('[data-signup-close]', d).forEach(function (b) { b.addEventListener('click', closeSignup); });
     d.addEventListener('click', function (e) { if (e.target === d) closeSignup(); });
-    d.addEventListener('close', function () { if (signup.opener && document.contains(signup.opener)) signup.opener.focus(); });
+    d.addEventListener('close', function () {
+      // Joining a waitlist re-renders the workshop card, so the button that opened the dialog is gone:
+      // focus the card's new control (the Undo button) instead.
+      var back = signup.opener && document.contains(signup.opener) ? signup.opener
+        : $('[data-leave-waitlist="' + signup.id + '"]') || $('[data-waitlist="' + signup.id + '"]') || $('[data-book="' + signup.id + '"]');
+      if (back) back.focus();
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validate(form)) return;
@@ -841,8 +862,12 @@
      ====================================================================== */
   var countdowns = [];
   function tickCountdowns() {
-    countdowns = countdowns.filter(function (cd) { return cd(); });
-    if (!countdowns.length) clearInterval(tickTimer);
+    // A countdown's onChange can start a new countdown while this runs: those land in the fresh
+    // array and are kept alongside the survivors.
+    var running = countdowns;
+    countdowns = [];
+    countdowns = running.filter(function (cd) { return cd(); }).concat(countdowns);
+    if (!countdowns.length) { clearInterval(tickTimer); tickTimer = null; }
   }
   var tickTimer = null;
   function addCountdown(fn) {
@@ -852,11 +877,12 @@
   }
   function pad(n) { return String(n).padStart(2, '0'); }
 
-  // Fills [data-unit] boxes inside `box`; calls onExpire once the deadline passes.
-  function startCountdown(box, c, onExpire) {
+  // Fills [data-unit] boxes inside `box`, counting down to `endsMs`. Calls onChange once the deadline
+  // passes or moves (the rolling demo deadline moves to next month when fewer than 7 days are left).
+  function startCountdown(box, c, endsMs, onChange) {
     addCountdown(function () {
       var eb = earlyBird(c);
-      if (!eb || !eb.active) { onExpire(); return false; }
+      if (!eb || !eb.active || eb.ends.getTime() !== endsMs) { onChange(); return false; }
       var t = splitTime(eb.left);
       $$('[data-unit]', box).forEach(function (el) { el.textContent = pad(t[el.getAttribute('data-unit')]); });
       var label = $('[data-countdown-label]', box);
@@ -886,7 +912,7 @@
     }
     box.innerHTML = parts.join('');
     var cd = $('[data-countdown]', box);
-    if (cd) startCountdown(cd, c, function () { renderPriceBox(box, c); });
+    if (cd) startCountdown(cd, c, eb.ends.getTime(), function () { renderPriceBox(box, c); });
   }
 
   /* ======================================================================
@@ -985,7 +1011,13 @@
       if (e.target.closest && e.target.closest('[data-saved-toggle]')) { state.saved = !state.saved; render(); $('[data-saved-toggle]').focus(); }
       if (e.target.closest && e.target.closest('[data-reset-filters]')) { state = { level: '', topic: '', saved: false }; render(); }
     });
-    document.addEventListener('sketch:saved', function () { if (state.saved) render(); else renderFilters(); });
+    document.addEventListener('sketch:saved', function () {
+      if (!state.saved) { renderFilters(); return; }
+      // Un-saving a course in the saved-only view removes its card (and the focused heart) from the grid.
+      var hadFocus = grid.contains(document.activeElement);
+      render();
+      if (hadFocus && !grid.contains(document.activeElement)) $('[data-saved-toggle]').focus();
+    });
     render();
   }
 
@@ -1042,12 +1074,18 @@
     }).join('');
     var expand = $('[data-expand-all]');
     if (expand) {
+      // The label follows the modules: "Collapse all" once every module is open, also when opened one by one.
+      var syncExpand = function () {
+        expand.textContent = $$('[data-c-curriculum] details').every(function (d) { return d.open; }) ? 'Collapse all' : 'Expand all';
+      };
       expand.addEventListener('click', function () {
         var all = $$('[data-c-curriculum] details');
         var open = all.some(function (d) { return !d.open; });
         all.forEach(function (d) { d.open = open; });
-        expand.textContent = open ? 'Collapse all' : 'Expand all';
+        syncExpand();
       });
+      $('[data-c-curriculum]').addEventListener('toggle', syncExpand, true);
+      syncExpand();
     }
 
     // Reviews.
@@ -1071,6 +1109,7 @@
       save.setAttribute('aria-label', (saveLabel ? saveLabel.textContent : 'Save for later') + ': ' + c.title);
     }
     $$('[data-c-name]').forEach(function (el) { el.textContent = c.title; });
+    $$('[data-early-faq]').forEach(function (el) { el.hidden = !c.earlyBird; });
 
     // More courses.
     var more = $('[data-c-more]');
@@ -1139,7 +1178,7 @@
         (info.local ? '<p class="text-sm font-semibold text-blue-ink">' + esc(info.local) + '</p>' : '') +
         '<p class="mt-2 muted">' + esc(w.blurb) + '</p></div>' +
         '<div class="flex flex-col justify-center gap-3 sm:col-span-2 lg:col-span-1">' +
-        '<p class="text-sm font-bold">' + seatsText(w) + ' <span class="font-semibold muted">of ' + w.capacity + '</span></p>' +
+        '<p class="text-sm font-bold">' + seatsText(w) + (full ? '' : ' <span class="font-semibold muted">of ' + w.capacity + '</span>') + '</p>' +
         '<div class="bar' + (full ? ' is-full' : left <= FEW_SEATS ? ' is-low' : '') + '" role="img" aria-label="' + w.booked + ' of ' + w.capacity + ' seats booked"><span style="width:' + pct + '%"></span></div>' +
         '<div>' + action + '</div></div></li>';
     }).join('');
@@ -1264,9 +1303,9 @@
       list.innerHTML = items.map(function (r, i) {
         var thumb = r.type === 'brushes' ? brushPreview() : resourceSheet(r).replace(/^<\?xml[^>]*>\n/, '').replace('<svg ', '<svg class="block h-full w-full" aria-hidden="true" focusable="false" ');
         var action = r.type === 'brushes'
-          ? '<a href="newsletter.html" class="btn btn-pink btn-sm">Get it with the newsletter<span class="sr-only">: ' + esc(r.title) + '</span></a>'
+          ? '<a href="newsletter.html" class="btn btn-pink btn-sm text-center whitespace-normal">Get it with the newsletter<span class="sr-only">: ' + esc(r.title) + '</span></a>'
           : '<button type="button" class="btn btn-yellow btn-sm" data-download="' + esc(r.id) + '">Download SVG<span class="sr-only">: ' + esc(r.title) + '</span></button>';
-        return '<li class="card lift ' + TILTS[i % TILTS.length] + ' flex gap-4 p-4">' +
+        return '<li class="card lift ' + TILTS[i % TILTS.length] + ' flex min-w-0 gap-4 p-4">' +
           '<span class="block aspect-[595/842] w-24 shrink-0 overflow-hidden rounded-lg border-2 border-ink bg-white sm:w-28">' + thumb + '</span>' +
           '<div class="flex min-w-0 flex-1 flex-col"><p><span class="tag bg-paper-2">' + esc(RESOURCE_TYPES[r.type]) + '</span></p>' +
           '<h3 class="mt-2 font-display text-xl leading-tight">' + esc(r.title) + '</h3>' +

@@ -59,7 +59,7 @@
   // Keys used in localStorage (see DOCS.md, "Saved data").
   var STORAGE = {
     theme: 'drift-theme',             // 'light' or 'dark'
-    favourites: 'drift-favourites',   // array of sound ids
+    favorites: 'drift-favorites',     // array of sound ids
     calculator: 'drift-calculator',   // { mode, time, latency }
     routine: 'drift-routine'          // { steps: [step ids], lightsOut: 'HH:MM' }
   };
@@ -78,7 +78,7 @@
   // Wind-down routine builder. Steps run in this order.
   var ROUTINE_STEPS = {
     dim: { label: 'Dim the lights', minutes: 5 },
-    screens: { label: 'Phone on the charger, out of reach', minutes: 2 },
+    screens: { label: 'Phone on the charger, out of reach', minutes: 1 },
     shower: { label: 'Warm shower or bath', minutes: 15 },
     stretch: { label: 'Gentle stretches', minutes: 8 },
     journal: { label: 'Write tomorrow’s to-do list', minutes: 5 },
@@ -111,7 +111,7 @@
     bowl: { tones: [220, 331, 528.5], swell: 0.25, gain: 0.12 }
   };
   var PREVIEW_SECONDS = 30;
-  var SOUND_CATEGORIES = { all: true, rain: true, nature: true, noise: true, ambient: true, favourites: true };
+  var SOUND_CATEGORIES = { all: true, rain: true, nature: true, noise: true, ambient: true, favorites: true };
 
   // Pricing (US dollars, before any sales tax). Annual prices are what's charged once a year.
   var PLANS = {
@@ -400,11 +400,17 @@
       save();
       render();
     });
-    lights.addEventListener('change', function () {
+    function applyLights() {
       if (toMinutes(lights.value) === null) return;
       state.lightsOut = lights.value;
       save();
       render();
+    }
+    lights.addEventListener('change', applyLights);
+    // Enter in the time field would submit the form and reload the page: apply the time instead.
+    $('[data-routine-form]', box).addEventListener('submit', function (e) {
+      e.preventDefault();
+      applyLights();
     });
     $('[data-routine-reset]', box).addEventListener('click', function () {
       state = { steps: ROUTINE_DEFAULTS.steps.slice(), lightsOut: ROUTINE_DEFAULTS.lightsOut };
@@ -413,6 +419,9 @@
       toast('Routine reset to the suggested steps');
     });
     render();
+    // After Back or a reload the browser may put back checkboxes and a time that differ from the plan (for example
+    // when storage is blocked and the saved routine is gone): show the routine the plan was worked out from.
+    afterRestore(render);
   }
 
   /* ------------------------------------------------------------------
@@ -484,7 +493,7 @@
 
     form.addEventListener('change', function (e) {
       if (e.target.name === 'mode' && own(CALC_MODES, e.target.value)) state.mode = e.target.value;
-      if (e.target === timeEl && toMinutes(timeEl.value) !== null) state.time = timeEl.value;
+      if (e.target === timeEl && toMinutes(timeEl.value) !== null) { state.time = timeEl.value; timeEl.removeAttribute('aria-invalid'); }
       if (e.target === latencyEl && own(LATENCY_OPTIONS, latencyEl.value)) state.latency = +latencyEl.value;
       render(true);
     });
@@ -510,29 +519,32 @@
       copyText(shareUrl().toString(), function (ok) { toast(ok ? 'Link copied' : 'Couldn’t copy the link'); });
     });
     render(false);
+    // The browser may put back a mode, time or fall-asleep choice after Back or a reload: show the settings the
+    // results were worked out from (the address's, then saved, then defaults).
+    afterRestore(function () { render(false); });
   }
 
   /* ------------------------------------------------------------------
    * 9. Sound library. Filters (?cat=rain), search, favorites saved under
-   *    STORAGE.favourites, and one preview at a time that stops after
+   *    STORAGE.favorites, and one preview at a time that stops after
    *    PREVIEW_SECONDS. Without Web Audio, the buttons still show their state.
    * ------------------------------------------------------------------ */
   var audio = { ctx: null, master: null, sources: [], timer: null, tick: null, id: null };
 
-  function noiseBuffer(ctx, colour) {
+  function noiseBuffer(ctx, color) {
     var length = ctx.sampleRate * 2;
     var buffer = ctx.createBuffer(1, length, ctx.sampleRate);
     var data = buffer.getChannelData(0);
     var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, last = 0;
     for (var i = 0; i < length; i++) {
       var white = Math.random() * 2 - 1;
-      if (colour === 'pink') {
+      if (color === 'pink') {
         b0 = 0.99886 * b0 + white * 0.0555179; b1 = 0.99332 * b1 + white * 0.0750759;
         b2 = 0.96900 * b2 + white * 0.1538520; b3 = 0.86650 * b3 + white * 0.3104856;
         b4 = 0.55000 * b4 + white * 0.5329522; b5 = -0.7616 * b5 - white * 0.0168980;
         data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
         b6 = white * 0.115926;
-      } else if (colour === 'brown') {
+      } else if (color === 'brown') {
         last = (last + 0.02 * white) / 1.02;
         data[i] = last * 3.5;
       } else {
@@ -636,7 +648,7 @@
     var known = {};
     cards.forEach(function (c) { known[c.getAttribute('data-sound')] = c; });
 
-    var favs = readJSON(STORAGE.favourites, []);
+    var favs = readJSON(STORAGE.favorites, []);
     favs = Array.isArray(favs) ? favs.filter(function (id, i, a) { return typeof id === 'string' && own(known, id) && a.indexOf(id) === i; }) : [];
     var filter = own(SOUND_CATEGORIES, params.get('cat')) ? params.get('cat') : 'all';
     var playing = null;
@@ -647,7 +659,7 @@
       var shown = 0;
       cards.forEach(function (c) {
         var id = c.getAttribute('data-sound');
-        var okCat = filter === 'all' || (filter === 'favourites' ? favs.indexOf(id) !== -1 : c.getAttribute('data-category') === filter);
+        var okCat = filter === 'all' || (filter === 'favorites' ? favs.indexOf(id) !== -1 : c.getAttribute('data-category') === filter);
         var okText = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
         c.hidden = !(okCat && okText);
         if (!c.hidden) shown++;
@@ -656,7 +668,7 @@
       $('[data-sound-count]').textContent = 'Showing ' + plural(shown, 'sound');
       var empty = $('[data-sound-empty]');
       empty.hidden = shown > 0;
-      $('[data-sound-empty-text]').textContent = filter === 'favourites' && !favs.length
+      $('[data-sound-empty-text]').textContent = filter === 'favorites' && !favs.length
         ? 'Tap the heart on any sound to save it here.'
         : 'No sounds match your search.';
     }
@@ -705,10 +717,10 @@
       if (fav) {
         var at = favs.indexOf(id);
         if (at === -1) favs.push(id); else favs.splice(at, 1);
-        writeJSON(STORAGE.favourites, favs);
+        writeJSON(STORAGE.favorites, favs);
         renderFavs();
         toast(at === -1 ? name + ' saved to favorites' : name + ' removed from favorites');
-        if (filter === 'favourites') apply();
+        if (filter === 'favorites') apply();
       } else if (play) {
         if (playing === id) { stop(); return; }
         var started = startAudio(id);
@@ -732,6 +744,11 @@
       search.value = '';
       filter = 'all';
       apply();
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.delete('cat');
+        history.replaceState(null, '', url.toString());
+      } catch (e) { /* file:// or sandbox */ }
     });
     if (bar) $('[data-now-stop]', bar).addEventListener('click', stop);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && playing) stop(); });
