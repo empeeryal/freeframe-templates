@@ -5,7 +5,7 @@
 Counsel is a complete website for a law firm or professional services practice, shown as **Hartwell & Sloane LLP**, a
 fictional partner-led firm with offices in Boston, Hartford and Providence. It has practice areas with an audience
 filter, an attorney directory with search, case results, insights articles with a reading progress bar, and a
-consultation request form with a conflict-check notice. This is the **HTML + Tailwind CSS v4** version (1.0.4): plain
+consultation request form with a conflict-check notice. This is the **HTML + Tailwind CSS v4** template, version 1.0.12: plain
 HTML files, one stylesheet and one small vanilla JavaScript file, with no build step needed to run it.
 
 Live demo: [freeframe.dev/templates/counsel](https://freeframe.dev/templates/counsel)

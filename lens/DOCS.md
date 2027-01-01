@@ -6,7 +6,7 @@ Lens is an image-led portfolio for wedding, portrait and travel photographers, b
 Photography**, a fictional photographer in Monterey, California. It has a full-bleed slideshow home page, filterable galleries
 with a masonry layout and a lightbox, photo stories, packages with a live price calculator, a client proofing page
 for choosing album favorites and an inquiry form. The 49 "photographs" are original SVG illustrations ready to be
-swapped for your own. This is the **HTML + Tailwind CSS v4** version, **1.0.11**: static pages and one vanilla
+swapped for your own. This is the **HTML + Tailwind CSS v4** template, version **1.0.14**: static pages and one vanilla
 JavaScript file, no build step needed to run it.
 
 Live demo: [freeframe.dev/templates/lens](https://freeframe.dev/templates/lens)

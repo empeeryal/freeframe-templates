@@ -2,7 +2,7 @@
 
 ## Overview
 
-Sonata 1.0.4 is a standalone HTML + Tailwind CSS v4 website for Sonata Music Rooms, a fictional independent music school in Bloomington, Indiana. It includes twelve courses, six teachers, twenty-four weekly sessions, a tuition calculator, a guided enrollment inquiry and a saved practice planner. See the [template page](https://freeframe.dev/templates/sonata) for the live preview and available downloads.
+Sonata, version 1.0.7, is a standalone HTML + Tailwind CSS v4 website for Sonata Music Rooms, a fictional independent music school in Bloomington, Indiana. It includes twelve courses, six teachers, twenty-four weekly sessions, a tuition calculator, a guided enrollment inquiry and a saved practice planner. See the [template page](https://freeframe.dev/templates/sonata) for the live preview and available downloads.
 
 ## Quick start
 

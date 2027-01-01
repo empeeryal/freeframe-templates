@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.14] - 2027-01-01
+
+### Fixed
+
+- The overview in `DOCS.md` names the template's current version.
+
 ## [1.0.13] - 2026-11-19
 
 ### Fixed

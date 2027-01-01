@@ -2,9 +2,9 @@
 
 An image-led website for a wedding, portrait and travel photographer (the fictional Ines Morrow): full-bleed
 slideshow, filterable galleries with a masonry layout and lightbox, photo stories, packages with a price
-calculator, client proofing and an inquiry form. Built with HTML5, Tailwind CSS v4 and vanilla JavaScript. A Next.js version of this template is also available.
+calculator, client proofing and an inquiry form. Built with HTML5, Tailwind CSS v4 and vanilla JavaScript. Next.js, Astro and WordPress versions of this template are also available.
 
-**Version 1.0.13** · see [CHANGELOG.md](CHANGELOG.md) for what changed.
+**Version 1.0.14** · see [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 Live demo: [freeframe.dev/templates/lens](https://freeframe.dev/templates/lens)
 

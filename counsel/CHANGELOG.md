@@ -7,6 +7,12 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.12] - 2027-01-01
+
+### Fixed
+
+- The overview in `DOCS.md` names the template's current version.
+
 ## [1.0.11] - 2026-12-07
 
 ### Fixed

@@ -7,6 +7,13 @@ and this template follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [1.0.16] - 2027-01-01
+
+### Fixed
+
+- The overview in `DOCS.md` names the template's current version.
+- `README.md` says the template also comes in Next.js, Astro and WordPress, not only Next.js.
+
 ## [1.0.15] - 2026-12-04
 
 ### Fixed

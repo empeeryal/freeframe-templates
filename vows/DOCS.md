@@ -6,7 +6,7 @@ Vows is a wedding website for **Amara & Theo**, a fictional couple marrying at H
 needs, plus-ones, song requests). It has a live countdown, a weekend schedule with add-to-calendar `.ics` files, a
 travel page with an illustrated map and room blocks, a registry with reservations and a honeymoon fund, an
 illustrated gallery with a lightbox and a searchable FAQ. All artwork is botanical SVG, no photos needed. This is the
-**HTML + Tailwind CSS v4** version, **1.0.12**: static pages plus two vanilla JavaScript files, no build step needed
+**HTML + Tailwind CSS v4** template, version **1.0.16**: static pages plus two vanilla JavaScript files, no build step needed
 to run it.
 
 Live demo: [freeframe.dev/templates/vows](https://freeframe.dev/templates/vows)

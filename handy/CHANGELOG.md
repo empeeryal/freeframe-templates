@@ -6,6 +6,12 @@ All notable changes to the Handy HTML template are documented here. The format f
 
 ## [Unreleased]
 
+## [1.0.11] - 2027-01-01
+
+### Fixed
+
+- `DOCS.md` no longer mentions a Next.js version: Handy comes as HTML only.
+
 ## [1.0.10] - 2026-11-19
 
 ### Fixed

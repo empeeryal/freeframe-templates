@@ -6,6 +6,13 @@ All notable changes to the Lens template are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.14] - 2027-01-01
+
+### Fixed
+
+- The overview in `DOCS.md` names the template's current version.
+- `README.md` says the template also comes in Next.js, Astro and WordPress, not only Next.js.
+
 ## [1.0.13] - 2026-11-19
 
 ### Fixed

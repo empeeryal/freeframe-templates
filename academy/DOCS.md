@@ -5,7 +5,7 @@
 Academy is a complete website for an online school, built for the fictional **Northfield Academy**, which
 teaches design, code and data. It has a searchable course catalog, course pages with a curriculum, learning
 paths, instructor profiles, pricing with a team seats calculator, a student dashboard and a lesson player.
-This is the **HTML + Tailwind CSS v4** version, **1.0.5**. Plain HTML pages share one vanilla JavaScript file,
+This is the **HTML + Tailwind CSS v4** template, version **1.0.12**. Plain HTML pages share one vanilla JavaScript file,
 with no framework or build step needed to run it.
 
 Live demo: [freeframe.dev/templates/academy](https://freeframe.dev/templates/academy)

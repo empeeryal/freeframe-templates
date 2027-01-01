@@ -4,6 +4,12 @@ All notable changes to Sonata are recorded here.
 
 ## [Unreleased]
 
+## [1.0.7] - 2027-01-01
+
+### Fixed
+
+- The overview in `DOCS.md` names the template's current version.
+
 ## [1.0.6] - 2026-11-24
 
 ### Fixed

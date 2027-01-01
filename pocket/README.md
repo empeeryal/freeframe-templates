@@ -2,9 +2,9 @@
 
 A multi-page launch site for a mobile app (a fictional budgeting app): phone mockups built in HTML, a scroll-driven
 feature tour, screenshot carousel and lightbox, pricing, release notes, help center, press kit and privacy policy,
-with light and dark themes. Built with HTML5, Tailwind CSS v4 and vanilla JavaScript. A Next.js version of this template is also available.
+with light and dark themes. Built with HTML5, Tailwind CSS v4 and vanilla JavaScript. Next.js, Astro and WordPress versions of this template are also available.
 
-**Version 1.0.10** · see [CHANGELOG.md](CHANGELOG.md) for what changed.
+**Version 1.0.11** · see [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 Live demo: [freeframe.dev/templates/pocket](https://freeframe.dev/templates/pocket)
 

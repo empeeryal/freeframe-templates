@@ -5,8 +5,8 @@
 Stay is a complete website for a small hotel or resort, shown as **Casa Marea**, a fictional 22-room boutique
 hotel in a 1903 villa above the sea in Newport, Rhode Island. It has an immersive home page with a booking bar,
 filterable rooms, a room page with live prices and an availability calendar, dining menus, experiences, offers
-with promo codes, a location page and a five-step booking flow. This is the **HTML + Tailwind CSS v4** version
-(1.0.7): plain HTML files, one stylesheet and one vanilla JavaScript file, with no build step needed to run it.
+with promo codes, a location page and a five-step booking flow. This is the **HTML + Tailwind CSS v4** template,
+version 1.0.14: plain HTML files, one stylesheet and one vanilla JavaScript file, with no build step needed to run it.
 
 Live demo: [freeframe.dev/templates/stay](https://freeframe.dev/templates/stay)
 

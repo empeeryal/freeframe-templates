@@ -8,7 +8,7 @@ filterable services with guide prices, a fixed-price service checker, a booking 
 formatting, a drop-off calendar that skips Sundays and federal holidays and a loaner car option, an inspection
 due-date calculator with saved reminders, reviews, a team page, a searchable FAQ and directions. The look is bold
 and mechanical: license-plate yellow on charcoal, condensed industrial type, chamfered "cut metal" corners, checkered
-strips and technical SVG line drawings of cars and parts. This is the **HTML + Tailwind CSS v4** version (1.0.6):
+strips and technical SVG line drawings of cars and parts. This is the **HTML + Tailwind CSS v4** template, version 1.0.9:
 plain HTML files, one stylesheet and one vanilla JavaScript file, with no build step needed to run it.
 
 Nothing on the site goes out of date: opening status, drop-off days, federal holidays, review dates and inspection
